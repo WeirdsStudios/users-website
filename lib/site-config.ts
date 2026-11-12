@@ -217,7 +217,13 @@ export const siteConfig = {
   shortDescription: "Desarrollo web y software para PyMEs en México",
 
   contact: {
+    /** Canal comercial: prospectos y ventas. */
     email: "hola@users.mx",
+    /**
+     * Soporte de clientes existentes. Nunca para prospectos: ellos escriben a
+     * `email` o entran por /analisis.
+     */
+    supportEmail: "soporte@users.mx",
     /** Formato E.164 sin signos, como lo requiere wa.me */
     whatsapp: "5215612934010",
     /** Mismo número en formato legible para humanos. */

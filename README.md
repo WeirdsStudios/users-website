@@ -148,7 +148,12 @@ Variables. Nunca se versionan: `.env*` está en `.gitignore`.
 | `SUPABASE_SERVICE_ROLE_KEY` | Escritura server-side. **Nunca `NEXT_PUBLIC_`** |
 | `RESEND_API_KEY` | Envío de notificaciones y activaciones del CRM |
 | `RESEND_FROM` | Remitente verificado; para CRM se recomienda `USERS <acceso@users.mx>` |
-| `NOTIFICATION_EMAIL` | Destinatario del aviso de lead |
+| `NOTIFICATION_EMAIL` | Destinatario del aviso de lead. Debe valer `hola@users.mx` (canal comercial). Si falta, el código usa `siteConfig.contact.email`. Acepta varios separados por coma |
+
+Canales: prospectos y ventas → `hola@users.mx` y WhatsApp +52 56 1293 4010.
+Clientes existentes y soporte → `soporte@users.mx` (`siteConfig.contact.supportEmail`).
+Los leads entran por `lib/leads/` (`ingestLead`): guardan en `analisis_negocio`
+(bandeja de `/crm/leads`) y avisan por correo. WhatsApp automático no existe aún.
 
 ### Requeridas para CRM y Client Console
 
@@ -161,7 +166,7 @@ Variables. Nunca se versionan: `.env*` está en `.gitignore`.
 | `USERS_CRM_FROM` | Remitente de accesos del CRM, por ejemplo `USERS <acceso@users.mx>` |
 
 Las invitaciones iniciadas desde `/crm` se generan con Supabase y se entregan
-por Resend. Sus respuestas se dirigen a `hola@users.mx`; el reenvío entrante de
+por Resend. Sus respuestas se dirigen a `soporte@users.mx`; el reenvío entrante de
 esa dirección debe permanecer activo hacia el correo operativo de USERS.
 
 ### Opcionales

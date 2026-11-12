@@ -136,7 +136,8 @@ abajo.
 
 ## Contacto
 
-- Email: ${contact.email}
+- Email comercial: ${contact.email}
+- Soporte para clientes existentes: ${contact.supportEmail}
 - WhatsApp: ${contact.whatsappDisplay}
 - Ubicación: ${contact.city}, México
 - Horario: ${contact.hours}

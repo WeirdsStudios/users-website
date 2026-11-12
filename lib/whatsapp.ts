@@ -15,7 +15,15 @@ const WA_MESSAGES = {
 
 export type WhatsAppOrigin = keyof typeof WA_MESSAGES
 
+/**
+ * Enlace al WhatsApp comercial con un texto libre. Para mensajes armados en
+ * tiempo de ejecución (resumen del diagnóstico, escalamiento del Centro). El
+ * número sale siempre de `siteConfig`; no armar `wa.me` a mano en otro lado.
+ */
+export function getWhatsAppUrlWithText(text: string): string {
+  return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`
+}
+
 export function getWhatsAppLink(origin: WhatsAppOrigin = "default"): string {
-  const msg = WA_MESSAGES[origin]
-  return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`
+  return getWhatsAppUrlWithText(WA_MESSAGES[origin])
 }

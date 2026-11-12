@@ -14,6 +14,7 @@ import {
 import DiagnosisView from "@/components/motor/DiagnosisView"
 import { trackEvent } from "@/lib/analytics/track"
 import { siteConfig } from "@/lib/site-config"
+import { getWhatsAppUrlWithText } from "@/lib/whatsapp"
 import type { Diagnosis } from "@/lib/motor/types"
 
 /**
@@ -229,7 +230,7 @@ export default function MotorClient() {
     ]
       .filter(Boolean)
       .join("\n")
-    return `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(texto)}`
+    return getWhatsAppUrlWithText(texto)
   }
 
   const submitContact = async (e: React.FormEvent) => {

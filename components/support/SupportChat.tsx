@@ -174,7 +174,7 @@ export default function SupportChat({
     if (!opened) {
       setError(
         "Tu navegador bloqueó la ventana de WhatsApp. Puedes escribirnos directamente al " +
-          `${siteConfig.contact.whatsappDisplay} o por correo a ${siteConfig.contact.email}.`
+          `${siteConfig.contact.whatsappDisplay} o por correo a ${siteConfig.contact.supportEmail}.`
       )
     }
   }, [state, surface])

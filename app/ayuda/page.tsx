@@ -82,10 +82,10 @@ export default function AyudaPage() {
                   Escribir por WhatsApp
                 </a>
                 <a
-                  href={`mailto:${siteConfig.contact.email}`}
+                  href={`mailto:${siteConfig.contact.supportEmail}`}
                   className="border border-[#2E2E2E] text-white font-semibold px-6 py-4 text-[15px] inline-flex items-center justify-center gap-2.5 transition-colors hover:border-[#4cfc0f] hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
                 >
-                  {siteConfig.contact.email}
+                  {siteConfig.contact.supportEmail}
                 </a>
               </div>
             </div>

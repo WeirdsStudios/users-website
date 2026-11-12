@@ -1,4 +1,4 @@
-import { siteConfig } from "@/lib/site-config"
+import { getWhatsAppUrlWithText } from "@/lib/whatsapp"
 import { getAvailability } from "./schedule"
 import { redact } from "./redact"
 import type { ConversationState } from "./types"
@@ -64,5 +64,5 @@ export function buildSummary(state: ConversationState): string {
 
 /** Enlace de WhatsApp al número centralizado, con el resumen codificado. */
 export function buildWhatsAppUrl(state: ConversationState): string {
-  return `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(buildSummary(state))}`
+  return getWhatsAppUrlWithText(buildSummary(state))
 }

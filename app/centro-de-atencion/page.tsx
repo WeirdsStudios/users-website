@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 }
 
 export default function CentroDeAtencionPage() {
-  const { supportHours, supportDaysLabel, email } = siteConfig.contact
+  const { supportHours, supportDaysLabel, supportEmail: email } = siteConfig.contact
 
   const breadcrumb = {
     "@context": "https://schema.org",

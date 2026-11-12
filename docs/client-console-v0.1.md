@@ -9,7 +9,7 @@ no depende del límite de envío de Supabase Auth.
 - CRM restringido por `USERS_STAFF_EMAILS`;
 - conversión idempotente de un prospecto completado en organización;
 - invitación del propietario desde `acceso@users.mx`, con respuestas a
-  `hola@users.mx`;
+  `soporte@users.mx`;
 - activación de la propia membresía;
 - cuenta del cliente limitada por RLS a sus organizaciones.
 

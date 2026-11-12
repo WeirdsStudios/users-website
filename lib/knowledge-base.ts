@@ -503,7 +503,7 @@ export const KB_ENTRIES: KbEntry[] = [
     id: "hablar-con-persona",
     category: "ajustes",
     question: "Quiero hablar con una persona",
-    answer: `Escríbenos por WhatsApp al ${siteConfig.contact.whatsappDisplay} o por correo a ${siteConfig.contact.email}. Atendemos ${siteConfig.contact.hours.toLowerCase()}.`,
+    answer: `Escríbenos por WhatsApp al ${siteConfig.contact.whatsappDisplay} o por correo a ${siteConfig.contact.supportEmail}. Atendemos ${siteConfig.contact.hours.toLowerCase()}.`,
     mode: "SPECIALIST",
     tags: ["asesor", "humano", "persona", "hablar", "contacto", "llamar"],
   },

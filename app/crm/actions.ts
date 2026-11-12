@@ -9,6 +9,7 @@ import { revalidatePath } from "next/cache"
 import { requireStaffIdentity } from "@/lib/account-auth"
 import { createAdminClient } from "@/lib/supabase-admin"
 import { getSiteUrl } from "@/lib/site-url"
+import { siteConfig } from "@/lib/site-config"
 
 export type ConvertLeadState = { ok?: boolean; message?: string }
 export type RegisterBusinessState = { ok?: boolean; message?: string }
@@ -60,7 +61,7 @@ async function sendAccountAccessEmail({
       body: JSON.stringify({
         from,
         to: [email],
-        reply_to: "hola@users.mx",
+        reply_to: siteConfig.contact.supportEmail,
         subject: `Activa tu cuenta de ${organizationName} en USERS`,
         text: `${opening}\n\nNegocio: ${organizationName}\n\nActiva tu cuenta: ${actionLink}\n\nSi no reconoces esta invitación, puedes ignorar este correo.`,
         html: `
