@@ -1,6 +1,7 @@
 "use client"
 
 import { useActionState } from "react"
+import Link from "next/link"
 import { signIn } from "./actions"
 
 export default function AccessForm({
@@ -47,6 +48,9 @@ export default function AccessForm({
       >
         {pending ? "Validando…" : "Entrar"}
       </button>
+      <Link className="block text-center text-sm text-zinc-400 underline" href="/acceso/recuperar">
+        ¿Olvidaste tu contraseña?
+      </Link>
     </form>
   )
 }

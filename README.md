@@ -72,7 +72,7 @@ app/                      rutas (App Router)
   acceso/                 inicio de sesión de clientes y personal
   crm/                    conversión de prospecto a cliente
   cuenta/                 Client Console aislada por organización
-  auth/confirm/           confirmación SSR de invitaciones
+  auth/confirm/           confirmación SSR (invitaciones y recuperación; ver docs/auth-recovery.md)
   hola/                   entrada corta para QR e impresos (307 + UTM)
   llms.txt/               resumen factual para modelos
   robots.ts · sitemap.ts · opengraph-image.tsx

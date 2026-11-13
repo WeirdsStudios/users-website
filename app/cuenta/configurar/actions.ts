@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation"
 import { isStaffEmail, requireAccountIdentity } from "@/lib/account-auth"
+import { validateNewPassword } from "@/lib/password-policy"
 import { createSupabaseServerClient } from "@/lib/supabase/server"
 
 export type SetupActionState = { message?: string }
@@ -13,8 +14,8 @@ export async function finishAccountSetup(
   const identity = await requireAccountIdentity()
   const password = String(formData.get("password") ?? "")
   const confirmation = String(formData.get("confirmation") ?? "")
-  if (password.length < 12) return { message: "Usa al menos 12 caracteres." }
-  if (password !== confirmation) return { message: "Las contraseñas no coinciden." }
+  const invalid = validateNewPassword(password, confirmation)
+  if (invalid) return { message: invalid }
 
   const supabase = await createSupabaseServerClient()
   const { error: passwordError } = await supabase.auth.updateUser({ password })
