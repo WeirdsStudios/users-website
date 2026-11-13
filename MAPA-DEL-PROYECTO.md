@@ -91,7 +91,7 @@ desde `siteConfig.pricing`, incluido en metadata y en el resultado del Motor.
 | Resultado | `components/motor/DiagnosisView.tsx` |
 | Lead | `app/api/analisis/calcular/route.ts` → Supabase + Resend |
 | Progreso | `app/api/analisis/guardar-progreso/route.ts` |
-| Admin DB | `lib/supabase-admin.ts` · esquema en `supabase/schema.sql` |
+| Admin DB | `lib/supabase-admin.ts` · esquema en `supabase/migrations/` (única fuente de verdad) |
 | Banco | `npx tsx scripts/motor-qa.mts` |
 
 **Qué entrega:** prioridades por dimensión, qué construir primero, qué puede

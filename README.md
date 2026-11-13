@@ -95,8 +95,8 @@ lib/
   analytics/              catálogo de eventos, consentimiento, proveedores
   knowledge-base.ts       base de conocimiento del Centro
 
-supabase/schema.sql       esquema de la tabla de análisis
-supabase/migrations/      adopciones deliberadas de esquema
+supabase/migrations/      ÚNICA fuente de verdad del esquema (se reconstruye con `supabase db reset`)
+supabase/config.toml      configuración del stack local de Supabase
 docs/                     lanzamiento, medición, publicidad, post-deploy
 scripts/                  bancos de prueba y utilidades de desarrollo
 ```
@@ -201,8 +201,11 @@ Repositorio `users-website`; Vercel conserva por ahora el nombre técnico
 
 - El DNS no se toca desde aquí. Cambiarlo puede tirar el correo del dominio.
 - Las variables de entorno se configuran en Vercel, no en el código.
-- El esquema de Supabase (`supabase/schema.sql`) es referencia; las migraciones
-  se aplican deliberadamente, no en el build.
+- `supabase/migrations/` es la única fuente de verdad del esquema de Supabase.
+  Se aplican con la CLI (`supabase db push`), deliberadamente, nunca en el build.
+  No se ejecutan scripts SQL sueltos a mano en producción; el antiguo
+  `schema.sql` se eliminó (desactivaba RLS) y su contenido vive en la migración
+  `20260927000000_users_base_leads.sql`.
 - No hay Content-Security-Policy. La decisión y su motivo están en
   `next.config.ts`; está documentada como pendiente, no resuelta.
 
