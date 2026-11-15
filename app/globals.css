@@ -35,6 +35,53 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* ── Sistema visual USERS v2 (REDESIGN_BRIEF_v2 §8) ─────────────────────────
+   Tokens del rediseño. Viven aparte de los de shadcn (background, muted…) y
+   no se aplican a nada todavía: cada slice los adopta en lo que interviene.
+
+   Claro = cara pública del negocio (Papel). Oscuro = cara interna (Monte).
+
+   Contrastes WCAG verificados:
+     tinta sobre papel 16.38 · piedra sobre papel 6.07 · hoja sobre papel 6.26
+     tinta sobre señal 13.54 · señal sobre monte 11.21 · papel sobre monte 13.56
+     liquen sobre monte 7.07 · liquen sobre tinta 8.55
+
+   Reglas del verde (no negociables):
+     · Señal sobre claro va SOLO como área (marcatextos, fondo de botón,
+       campo de la cortina), siempre con texto Tinta encima.
+       Como texto sobre Papel da 1.21:1 → ilegible.
+     · Texto o enlace verde sobre claro = Hoja.
+     · Nunca texto blanco/Papel sobre Señal.
+     · Piedra no va sobre Monte (2.23:1); ahí el texto secundario es Liquen. */
+@theme {
+  --color-senal: #4cfc0f; /* Señal: el único verde intenso */
+  --color-tinta: #0f140c; /* texto principal sobre claro */
+  --color-papel: #f3f0e8; /* fondo claro */
+  --color-monte: #0e2a14; /* fondo oscuro, caras internas */
+  --color-hoja: #1a6600; /* verde legible sobre claro */
+  --color-piedra: #5c5a52; /* texto secundario sobre claro */
+  --color-liquen: #a8b3a0; /* texto secundario sobre oscuro, filetes */
+
+  /* Escala de rótulo (Big Shoulders). Fluida entre 390 y 1440 px; se valida
+     contra el titular real en el Slice 2. 390 px ≈ 55 / 38 / 28 px. */
+  --text-rotulo-1: clamp(3.25rem, 1.9rem + 6.2vw, 7.5rem);
+  --text-rotulo-1--line-height: 0.92;
+  --text-rotulo-2: clamp(2.25rem, 1.5rem + 3.6vw, 4.5rem);
+  --text-rotulo-2--line-height: 0.95;
+  --text-rotulo-3: clamp(1.625rem, 1.25rem + 1.6vw, 2.5rem);
+  --text-rotulo-3--line-height: 1;
+}
+
+/* Familias del rediseño (variables que inyecta next/font en <html>).
+   font-rotulo → Big Shoulders, instancia fija opsz 72 · 800 (14 KB).
+   font-texto  → Archivo variable, eje wght (34 KB).
+   Ambas con preload desactivado hasta que un slice las use: mientras ningún
+   elemento las pida, el navegador no las descarga. */
+@theme inline {
+  --font-rotulo: var(--ff-rotulo);
+  --font-texto: var(--ff-texto);
+}
+
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
