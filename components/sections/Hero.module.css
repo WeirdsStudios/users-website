@@ -1,0 +1,78 @@
+/*
+ * La cortina del Hero (REDESIGN_BRIEF_v2 §5).
+ *
+ * El vano es la entrada del local: arriba la caja donde se enrolla la
+ * cortina y a los lados sus guías, en Tinta. Adentro, el campo Señal (el
+ * único verde intenso de la página) con la primera pregunta del Motor.
+ *
+ * ESTADO BASE = ESTADO FINAL. La lámina está fuera de vista por defecto; solo
+ * se anima (bajada → sube) cuando hay JavaScript, no se pidió menos
+ * movimiento y no hay Save-Data. Sin cualquiera de esas condiciones la
+ * pregunta se ve desde el primer pintado. Un navegador que no entienda
+ * `scripting` descarta la regla entera: también ve el estado final.
+ *
+ * Solo se anima `transform`: corre en el compositor, no provoca
+ * reacomodos (CLS 0) y no compite con el hilo principal.
+ */
+
+.vano {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-senal, #4cfc0f);
+  border-style: solid;
+  border-color: var(--color-tinta, #0f140c);
+  /* caja de la cortina arriba, guías a los lados, piso abierto */
+  border-width: 14px 6px 0;
+}
+
+.lamina {
+  --acero: color-mix(in oklab, var(--color-tinta, #0f140c) 74%, var(--color-liquen, #a8b3a0));
+  --acero-luz: color-mix(in oklab, var(--color-tinta, #0f140c) 50%, var(--color-liquen, #a8b3a0));
+
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  transform: translateY(-100%);
+  /* tablillas: canto iluminado, cara, junta en sombra */
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--acero-luz) 0 1px,
+    var(--acero) 1px 9px,
+    var(--color-tinta, #0f140c) 9px 11px
+  );
+}
+
+/* Contera: la barra de abajo, con su jaladera al centro. */
+.lamina::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 14px;
+  border-top: 1px solid var(--color-liquen, #a8b3a0);
+  background:
+    linear-gradient(var(--acero-luz), var(--acero-luz)) center 4px / 64px 4px no-repeat,
+    var(--color-tinta, #0f140c);
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .lamina {
+    animation: abrir 1200ms cubic-bezier(0.62, 0, 0.32, 1) 600ms both;
+  }
+}
+
+@keyframes abrir {
+  0% {
+    transform: translateY(0);
+  }
+  /* el jalón al quitar el candado: sube un poco y se detiene */
+  9% {
+    transform: translateY(-4%);
+  }
+  17% {
+    transform: translateY(-4%);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}

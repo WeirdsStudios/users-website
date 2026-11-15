@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
-import { Archivo, DM_Sans, JetBrains_Mono } from "next/font/google"
-import localFont from "next/font/local"
+import { DM_Sans, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 import PrivateAwareUtilities from "@/components/site/PrivateAwareUtilities"
 import { siteConfig } from "@/lib/site-config"
@@ -39,34 +38,9 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "700"],
 })
 
-/**
- * Tipografía del rediseño v2 (REDESIGN_BRIEF_v2 §8). Instaladas pero inertes:
- * `preload: false` y ningún componente las usa todavía, así que hoy no se
- * descarga ni un byte. El slice que las adopte activa el preload.
- *
- * Big Shoulders va alojada en el repo y no vía next/font/google porque
- * next/font no puede fijar un eje: sin `axes` sirve la óptica de texto
- * (opsz 14) y con `axes: ["opsz"]` el rango completo (57 KB). La instancia
- * fija de rótulo (opsz 72 · 800 · latin) pesa 14 KB. Licencia OFL junto al
- * archivo. El subconjunto latin cubre el español (á é í ó ú ñ ü ¿ ¡).
- */
-const bigShoulders = localFont({
-  src: "./fonts/big-shoulders-rotulo-800-latin.woff2",
-  weight: "800",
-  style: "normal",
-  variable: "--ff-rotulo",
-  display: "optional",
-  preload: false,
-  fallback: ["Arial Narrow", "Arial", "sans-serif"],
-})
-
-/** Archivo variable, solo eje wght (34 KB). Sin eje wdth: sumaría 54 KB. */
-const archivo = Archivo({
-  subsets: ["latin"],
-  variable: "--ff-texto",
-  display: "optional",
-  preload: false,
-})
+// La tipografía del rediseño v2 (Big Shoulders + Archivo) vive en
+// app/fonts/rediseno.ts y la importa cada sección que la usa, para que solo
+// se precargue en las rutas que la necesitan.
 
 const TITLE = "users.mx — Desarrollo web y software para PyMEs en México"
 
@@ -124,7 +98,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="es"
       data-scroll-behavior="smooth"
-      className={`${dmSans.variable} ${jetbrainsMono.variable} ${bigShoulders.variable} ${archivo.variable}`}
+      className={`${dmSans.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script

@@ -72,11 +72,10 @@
   --text-rotulo-3--line-height: 1;
 }
 
-/* Familias del rediseño (variables que inyecta next/font en <html>).
+/* Familias del rediseño. Las variables las define app/fonts/rediseno.ts y
+   solo existen dentro del contenedor que aplica su `.variable` (hoy, el Hero).
    font-rotulo → Big Shoulders, instancia fija opsz 72 · 800 (14 KB).
-   font-texto  → Archivo variable, eje wght (34 KB).
-   Ambas con preload desactivado hasta que un slice las use: mientras ningún
-   elemento las pida, el navegador no las descarga. */
+   font-texto  → Archivo variable, eje wght (34 KB). */
 @theme inline {
   --font-rotulo: var(--ff-rotulo);
   --font-texto: var(--ff-texto);
