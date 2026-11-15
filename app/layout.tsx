@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import { Archivo, DM_Sans, JetBrains_Mono } from "next/font/google"
 import localFont from "next/font/local"
 import "./globals.css"
-import SmoothScroll from "@/components/site/SmoothScroll"
 import PrivateAwareUtilities from "@/components/site/PrivateAwareUtilities"
 import { siteConfig } from "@/lib/site-config"
 
@@ -124,6 +123,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="es"
+      data-scroll-behavior="smooth"
       className={`${dmSans.variable} ${jetbrainsMono.variable} ${bigShoulders.variable} ${archivo.variable}`}
     >
       <head>
@@ -138,7 +138,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#contenido" className="skip-link">
           Saltar al contenido
         </a>
-        <SmoothScroll />
         {children}
         <PrivateAwareUtilities />
       </body>
