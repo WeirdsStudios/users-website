@@ -10,6 +10,16 @@ interface LazyVideoProps {
   dir?: string
   label?: string
   className?: string
+  /**
+   * Pide el póster solo cuando el video se acerca a la pantalla.
+   *
+   * El atributo `poster` se descarga al cargar la página aunque el video esté
+   * muy abajo: en el home eran 160 KB antes del LCP (medido en
+   * docs/users-website/LINEA_BASE_RENDIMIENTO.md). Es opcional y apagado por
+   * defecto, porque donde el video está en la primera pantalla el póster sí
+   * debe llegar cuanto antes. Sin JavaScript, el póster diferido no aparece.
+   */
+  diferirPoster?: boolean
 }
 
 /**
@@ -20,9 +30,27 @@ interface LazyVideoProps {
  * Hasta ese momento se muestra el póster, que además es lo que ve quien tiene
  * el autoplay bloqueado (iOS en modo de bajo consumo) o pidió menos animación.
  */
-export default function LazyVideo({ name, dir = "video", label, className = "" }: LazyVideoProps) {
+export default function LazyVideo({ name, dir = "video", label, className = "", diferirPoster = false }: LazyVideoProps) {
   const ref = useRef<HTMLVideoElement>(null)
   const [load, setLoad] = useState(false)
+  const [verPoster, setVerPoster] = useState(!diferirPoster)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!diferirPoster || !el) return
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVerPoster(true)
+          io.disconnect()
+        }
+      },
+      // Con margen amplio para que el póster ya esté cuando el video entra.
+      { rootMargin: "800px" }
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [diferirPoster])
 
   useEffect(() => {
     const el = ref.current
@@ -61,7 +89,7 @@ export default function LazyVideo({ name, dir = "video", label, className = "" }
     <video
       ref={ref}
       className={className}
-      poster={`/imgs/${dir}/${name}-poster.webp`}
+      poster={verPoster ? `/imgs/${dir}/${name}-poster.webp` : undefined}
       width={960}
       height={540}
       muted

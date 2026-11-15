@@ -19,6 +19,7 @@ export default function MediaFrame({
   chrome = true,
   priority = false,
   uniform = false,
+  diferirPoster = false,
   className = "",
 }: {
   slot: MediaSlot
@@ -38,6 +39,8 @@ export default function MediaFrame({
    * En la página de detalle no se usa: ahí el material se ve completo.
    */
   uniform?: boolean
+  /** Solo para videos lejos de la primera pantalla. Ver LazyVideo. */
+  diferirPoster?: boolean
   className?: string
 }) {
   const src = slot.video ? mediaSources(slot) : null
@@ -68,6 +71,7 @@ export default function MediaFrame({
               dir={slot.dir}
               label={slot.alt}
               className="w-full block"
+              diferirPoster={diferirPoster}
             />
           </div>
         ) : slot.image ? (

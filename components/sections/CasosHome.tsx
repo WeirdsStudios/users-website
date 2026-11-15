@@ -48,6 +48,7 @@ export default function CasosHome() {
                   slot={project.preview ?? project.assets[0]}
                   urlLabel={project.externalLabel ?? project.industry}
                   uniform
+                  diferirPoster
                 />
 
                 <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8A8A8A] mt-4">
