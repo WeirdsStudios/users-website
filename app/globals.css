@@ -87,6 +87,14 @@
   }
   html {
     @apply font-sans;
+  }
+}
+
+/* Desplazamiento suave solo para anclas internas y solo si la persona no
+   pidió reducir el movimiento. En las navegaciones entre rutas Next lo
+   desactiva gracias a data-scroll-behavior="smooth" en <html> (Next 16). */
+@media (prefers-reduced-motion: no-preference) {
+  html {
     scroll-behavior: smooth;
   }
 }
