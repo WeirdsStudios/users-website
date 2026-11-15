@@ -145,7 +145,7 @@ Variables. Nunca se versionan: `.env*` está en `.gitignore`.
 | Variable | Para qué |
 |---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | Proyecto de Supabase |
-| `SUPABASE_SERVICE_ROLE_KEY` | Escritura server-side. **Nunca `NEXT_PUBLIC_`** |
+| `SUPABASE_SECRET_KEY` | Escritura server-side (leads, CRM). **Nunca `NEXT_PUBLIC_`**. Tiene prioridad sobre el nombre legacy `SUPABASE_SERVICE_ROLE_KEY`, que se acepta solo como respaldo |
 | `RESEND_API_KEY` | Envío de notificaciones y activaciones del CRM |
 | `RESEND_FROM` | Remitente verificado; para CRM se recomienda `USERS <acceso@users.mx>` |
 | `NOTIFICATION_EMAIL` | Destinatario del aviso de lead. Debe valer `hola@users.mx` (canal comercial). Si falta, el código usa `siteConfig.contact.email`. Acepta varios separados por coma |
@@ -159,7 +159,7 @@ Los leads entran por `lib/leads/` (`ingestLead`): guardan en `analisis_negocio`
 
 | Variable | Para qué |
 |---|---|
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Sesiones SSR del cliente |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Sesiones SSR del cliente. Tiene prioridad sobre el nombre legacy `NEXT_PUBLIC_SUPABASE_ANON_KEY` |
 | `SUPABASE_SECRET_KEY` | Invitaciones y conversión server-side |
 | `USERS_STAFF_EMAILS` | Lista explícita de personal con acceso al CRM |
 | `NEXT_PUBLIC_SITE_URL` | Retorno seguro de invitaciones |
