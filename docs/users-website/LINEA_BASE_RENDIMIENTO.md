@@ -106,4 +106,43 @@ Era un desplazamiento suavizado propio: un listener de `wheel` **no pasivo** con
 
 ## 6. Cómo repetir la medición
 
-Las herramientas (Lighthouse y playwright-core) se instalaron fuera del repo; `package.json` no cambia. Los scripts usados fueron `lh.sh` (Lighthouse con N corridas y mediana) e `inp.cjs` (LCP, CLS e INP con throttling aplicado). Viven en el scratchpad de la sesión, y su lógica está descrita en el §1 para reproducirlos. Si se van a usar en cada slice, conviene versionarlos en `scripts/perf/` con autorización.
+Los scripts están en [`scripts/perf/`](../../scripts/perf/README.md) desde el Slice 2. Las herramientas se instalan fuera del repo con `setup.sh` y no cambian `package.json`.
+
+## 7. Slice 2: Hero con cortina (mismo método, mismos scripts)
+
+El "antes" se volvió a medir el mismo día con `scripts/perf/` sobre el estado del Slice 1 (`a156a83`). Coincide con la §2.
+
+| Home móvil | Antes (Slice 1) | Después (Slice 2) | Cambio |
+|---|---|---|---|
+| LCP · A simulado | 4.08 s (4.00–4.09) | **3.11 s** (2.74–3.12) | **−0.97 s** |
+| LCP · B aplicado | 1.80 s | 1.68 s | −0.12 s |
+| LCP · C real | 0.92 s | 0.82 s | −0.10 s |
+| Elemento LCP | párrafo del Hero viejo | **`h1` del titular** (texto en servidor) | — |
+| FCP · A simulado | 0.91 s | 1.06 s | +0.15 s: precarga de Big Shoulders (14 KB) |
+| CLS | 0 | 0 | — |
+| INP · C real | 160 ms (máx. 200) | 72 ms (máx. 112) | Dentro del ruido; no se atribuye |
+| Peso total | 554 KB | **410 KB** | −144 KB |
+| Imágenes / fuentes / JS | 163 / 68 / 247 KB | **3 / 82 / 249 KB** | |
+
+### De dónde sale la mejora
+
+Se aisló bloqueando recursos en Lighthouse (3 corridas por variante):
+
+| Variante | LCP simulado |
+|---|---|
+| Hero nuevo tal cual | 4.32 s. Peor que antes, porque sumaba Big Shoulders y Archivo a DM Sans y JetBrains Mono |
+| + sin los posters de `CasosHome` | 3.40 s |
+| + sin Archivo | 3.18 s |
+
+Cambios aplicados:
+
+1. **Posters diferidos solo en `CasosHome`** (`diferirPoster`). El atributo `poster` de un `<video>` se descarga al cargar la página aunque el video esté varias pantallas abajo: eran 160 KB antes del LCP. Ahora se piden a 800 px de distancia. En las páginas de detalle no cambia nada.
+2. **El texto corrido del Hero sigue en DM Sans.** Archivo debe entrar como reemplazo de la fuente base de todo el sitio, no convivir con ella (+34 KB).
+
+### Lo que falta para LCP ≤ 2.5 s en el simulado
+
+Lo que queda son unos **249 KB de JavaScript** del sitio completo: React, el router y las islas globales (Header, consentimiento, chat de soporte, analítica). No es del Hero. Con throttling real el LCP ya cumple (1.68 s).
+
+### `/analisis` (sin cambios de código en el Motor)
+
+INP de 104–248 ms entre tandas. La interacción más lenta sigue siendo elegir el giro. Corresponde al Slice 3.
