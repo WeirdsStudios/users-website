@@ -284,7 +284,7 @@ export default function CentroAtencion() {
                   rel="noopener noreferrer"
                   className={enlace}
                 >
-                  Cotizar un ajuste
+                  Cotizar un cambio
                   <span aria-hidden="true">→</span>
                 </a>
               </article>
