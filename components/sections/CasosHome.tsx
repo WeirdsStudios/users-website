@@ -32,6 +32,17 @@ const POSTER: Record<string, { alto: number; alt: string }> = {
   },
 }
 
+/**
+ * Orden en la home, independiente del de lib/projects (que usan /proyectos y
+ * el sitemap). Un caso nuevo que no esté aquí aparece al final.
+ */
+const ORDEN = ["greek-gym", "las-frescas", "llevelin"]
+const pos = (slug: string) => {
+  const i = ORDEN.indexOf(slug)
+  return i === -1 ? ORDEN.length : i
+}
+const CASOS = [...PROJECTS].sort((a, b) => pos(a.slug) - pos(b.slug))
+
 export default function CasosHome() {
   return (
     <section
@@ -62,7 +73,7 @@ export default function CasosHome() {
         </div>
 
         <ul className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-5 lg:gap-6 mt-6 lg:mt-10">
-          {PROJECTS.map((project) => {
+          {CASOS.map((project) => {
             const slot = project.preview ?? project.assets[0]
             const poster = POSTER[project.slug]
             return (
