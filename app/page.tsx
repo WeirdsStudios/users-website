@@ -4,7 +4,6 @@ import Hero from "@/components/sections/Hero"
 import Capas from "@/components/sections/Capas"
 import Niveles from "@/components/sections/Niveles"
 import CasosHome from "@/components/sections/CasosHome"
-import ProductosUsers from "@/components/sections/ProductosUsers"
 import Equipo from "@/components/sections/Equipo"
 import ComoTrabajamos from "@/components/sections/ComoTrabajamos"
 import CentroAtencion from "@/components/sections/CentroAtencion"
@@ -16,16 +15,16 @@ import AuthHashRedirect from "@/components/auth/AuthHashRedirect"
 /**
  * Recorrido:
  *   qué construimos → cómo se compone → por dónde entrar y cuánto cuesta →
- *   evidencia → producto propio → cómo trabajamos → quién responde →
- *   qué pasa después → cómo empezar → prueba social → cierre
+ *   evidencia → cómo trabajamos → quién responde → qué pasa después →
+ *   cómo empezar → prueba social → cierre
  *
  * Capas y Niveles van juntos y temprano: primero el principio (una web se ve,
  * hace y se administra) y enseguida el precio de entrada. Para el negocio al
  * que le hablamos —ya vende, no es técnico, quiere saber si esto es para él—
  * esas dos respuestas son las que deciden si sigue leyendo.
  *
- * Casos y producto van antes que Equipo: primero la prueba de que el trabajo
- * existe, después quién lo hizo.
+ * Casos va antes que Equipo: primero la prueba de que el trabajo existe,
+ * después quién lo hizo.
  *
  * Cambios de esta fase:
  *   · Soluciones ("tres frentes del mismo negocio digital") → sustituida por
@@ -35,6 +34,10 @@ import AuthHashRedirect from "@/components/auth/AuthHashRedirect"
  *   · Niveles → nueva. La escalera con precios no existía en el sitio.
  *   · ComoTrabajamos pasa antes que Equipo: el proceso responde "qué me va a
  *     pasar", y la rendición de cuentas personal cierra esa respuesta.
+ *
+ * PLAN_FOTOS_V1 · A1 (captura 5): ProductosUsers sale de la home (ACTIIVA,
+ * MEDIICA, la cadena "Web Activa → … → Producto USERS" y "Ver productos").
+ * El componente y la ruta /productos se conservan.
  */
 export default function HomePage() {
   return (
@@ -46,7 +49,6 @@ export default function HomePage() {
         <Capas />
         <Niveles />
         <CasosHome />
-        <ProductosUsers />
         <ComoTrabajamos />
         <Equipo />
         <CentroAtencion />
