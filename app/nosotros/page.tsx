@@ -15,8 +15,8 @@ import { PROJECTS } from "@/lib/projects"
  *
  * QUÉ RESPONDE, en este orden: qué es USERS · por qué existe · cómo se compone
  * lo que construimos · cómo trabajamos · quién responde · por qué web ·
- * cómo un proyecto se vuelve producto · qué pasa después de publicar ·
- * en qué condiciones se trabaja.
+ * qué pasa después de publicar · en qué condiciones se trabaja.
+ * (El bloque "cómo un proyecto se vuelve producto" salió en PLAN_FOTOS_V1 · A1b.)
  *
  * LA MARCA ES LA PROTAGONISTA. La persona aparece porque para este comprador
  * saber con quién va a hablar baja la ansiedad, no porque USERS sea el
@@ -270,51 +270,6 @@ export default function NosotrosPage() {
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
-
-        {/* ── Proyecto → producto ── */}
-        <section aria-labelledby="producto" className="py-12 lg:py-20 border-t border-[#1A1A1A]">
-          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 lg:grid lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#4cfc0f]">
-                De proyecto a producto
-              </span>
-              <h2 id="producto" className="text-xl lg:text-2xl font-bold tracking-tight mt-3">
-                Cuando un giro se repite, lo convertimos en producto
-              </h2>
-            </div>
-            <div className="lg:col-span-7 mt-4 lg:mt-0">
-              <p className="text-[#B0B0B0] text-[15px] lg:text-base leading-relaxed">
-                Trabajar con varios negocios del mismo sector deja ver los mismos
-                problemas una y otra vez. Llega un punto en que reconstruir desde
-                cero deja de tener sentido y lo aprendido se convierte en un
-                producto propio.
-              </p>
-              <ol className="flex flex-wrap items-center gap-x-2 gap-y-1.5 mt-5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em]">
-                {["Proyecto de cliente", "Aprendizaje reutilizable", "Problema que se repite", "Producto USERS"].map(
-                  (paso, i, arr) => (
-                    <li key={paso} className="flex items-center gap-2">
-                      <span className={i === arr.length - 1 ? "text-[#4cfc0f]" : "text-[#8A8A8A]"}>
-                        {paso}
-                      </span>
-                      {i < arr.length - 1 && (
-                        <span className="text-[#3A3A3A]" aria-hidden="true">→</span>
-                      )}
-                    </li>
-                  )
-                )}
-              </ol>
-              <p className="text-[#8A8A8A] text-sm mt-5 leading-relaxed">
-                Hoy tenemos uno recorriendo ese camino:{" "}
-                <Link href="/productos" className="text-[#4cfc0f] hover:underline underline-offset-4">
-                  ACTIIVA
-                </Link>
-                , para negocios fitness. Está en desarrollo: no tiene fecha ni
-                precio publicado, y no vamos a describir funciones que todavía no
-                se pueden usar.
-              </p>
-            </div>
           </div>
         </section>
 
