@@ -44,7 +44,8 @@ convenciones de Next.js.
 ## Git workflow
 
 - verificar `git status` antes de editar;
-- trabajar en ramas feature (actual: `feat/editorial-homepage`);
+- trabajar en ramas feature (actual: `feat/users-fotos-v1`, en el worktree
+  `../users-website-fotos`; `feat/editorial-homepage` quedó descartada);
 - no force push;
 - no reescribir historia;
 - no commit de secretos;

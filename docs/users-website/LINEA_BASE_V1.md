@@ -96,3 +96,27 @@ Tomando esta línea base:
 - CLS = 0. Toda imagen nueva necesita dimensiones o `aspect-ratio` reservados.
 - INP · C con mediana ≤ 200 ms.
 - Peso: fotos añadidas a la primera carga ≤ 120 KB, es decir, ≤ 514 KB en total en la Fase B.
+
+## 6. Slices A1 y A1b: productos fuera de la home, del menú y de las páginas internas
+
+Mismo método y mismos scripts que en el §2. Commits medidos:
+- A1: `3ce3d35`. La home sin `ProductosUsers`, y el menú y el pie sin "Productos".
+- A1b: `ca2b54b`. `/nosotros`, `/proyectos`, `/soluciones` y `/soluciones/software-a-medida` sin los CTA de ACTIIVA; la tarjeta de la 404 → Contacto; área táctil de 44 px en "Central de Ayuda".
+
+| Home móvil | V1 (§3) | A1 | A1b | Cambio |
+|---|---|---|---|---|
+| LCP · A simulado | 3.09 s (3.09–3.44) | 3.09 s (3.09–3.09) | 3.09 s (3.09–3.10) | — |
+| LCP · B aplicado | 1.71 s | 1.71 s | 1.70 s | — |
+| LCP · C real | 0.86 s | 0.87 s | 0.87 s | Dentro del ruido |
+| CLS (A, B y C) | 0 | 0 | 0 | — |
+| TBT · A / B | 36 / 80 ms | 42 / 83 ms | 41 / 83 ms | Dentro del ruido |
+| INP · C mediana (máx.) | 96 ms (416) | 112 ms (120) | 112 ms (112) | Dentro del ruido (±100 ms) |
+| Peso total | 394 KB | 389 KB | 389 KB | −5 KB |
+| HTML | 31 KB | 28 KB | 28 KB | −3 KB: la sección ya no se renderiza |
+| JS / imágenes / fuentes / CSS | 247 / 3 / 68 / 14 KB | igual | igual | — |
+| Elemento LCP | párrafo del Hero | igual | igual | — |
+
+- **Sin regresión.** Quitar la sección solo reduce el HTML. Su logo de ACTIIVA ya se cargaba de forma diferida, así que el peso en imágenes no cambia.
+- El máximo de 416 ms de INP en V1 era una corrida aislada. En A1 y A1b, las tres corridas quedan entre 104 y 120 ms.
+- **`/analisis`** (referencia, sin cambios de código): LCP · C 1.86 s; INP · C 152–160 ms de mediana, máx. 224–232 ms. Igual que en V1.
+- **`/nosotros`** (primera medición; no hay cifra anterior con este método): LCP · A 2.85 s (2.85–2.86), CLS 0, TBT 44 ms y 363 KB en total (JS 234, HTML 18). Queda como referencia para los slices siguientes.
