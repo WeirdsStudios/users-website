@@ -28,7 +28,7 @@ import Link from "next/link"
  * agendada que ya no existen, y datos de contacto de una persona. La captura
  * actual entra en la Fase B.
  */
-const puntos = ["Qué te falta y qué resolver primero", "Qué puede esperar", "Desde dónde parte la inversión"]
+const puntos = ["Qué te falta y qué resolver primero", "Qué puede esperar", "Una referencia de inversión, o si conviene cotizar"]
 
 export default function MotorCTA() {
   return (
