@@ -187,3 +187,24 @@ Mismo método. Commit medido: `8f6e969`. `CentroAtencion` pasa a una línea de t
   - Una primera versión medía 1 630 px en móvil. Para bajarla, en móvil se quitaron la columna de nodos (el ícono pasó a la tarjeta) y la frase «Mantén tu proyecto acompañado».
 - **Precios sin cambios**: el HTML sigue mostrando $399 y Desde $1,290 MXN/mes, leídos de `siteConfig`.
 - **`/analisis`** (referencia): LCP · C 1.86 s; INP · C 136 ms de mediana y máx. 200 ms.
+
+## 10. Slice A5: sección del Motor de Análisis
+
+Mismo método. Commit medido: `bff7a00`. `MotorCTA` pasa a tener un titular verificable, una línea de apoyo, tres puntos y el CTA, sin la captura vieja del Motor.
+
+| Home móvil | A4 (§9) | A5 | Cambio |
+|---|---|---|---|
+| LCP · A simulado | 3.09 s (3.09–3.09) | 3.09 s (2.92–3.10) | — |
+| LCP · B aplicado | 1.71 s | 1.71 s | — |
+| LCP · C real | 0.92 s | 0.94 s | Dentro del ruido |
+| CLS (A, B y C) | 0 | 0 | — |
+| TBT · A / B | 34 / 80 ms | 35 / 76 ms | — |
+| INP · C mediana (máx.) | 96 ms (112) | 96 ms (96) | Sin empeorar |
+| Peso total | 386 KB | 385 KB | −1 KB |
+| JS / imágenes / fuentes / CSS / HTML | 239 / 3 / 68 / 15 / 31 KB | igual | Mismos archivos JS |
+| Elemento LCP | párrafo del Hero | igual | — |
+
+- **Texto de `#analisis`**: de 112 a 64 palabras.
+- **Alto de la sección**: 1 024 → 531 px en 390 y 790 → 431 px en 1440.
+- **La captura `motor-analisis.webp` ya no se pide** al bajar hasta la sección. Ya era diferida, así que no cambia el peso inicial. Al bajar se ahorran unos 60–90 KB, según el ancho.
+- **`/analisis`** (referencia, sin cambios de código): LCP · C 1.86 s; INP · C 144 ms de mediana y máx. 208 ms.
