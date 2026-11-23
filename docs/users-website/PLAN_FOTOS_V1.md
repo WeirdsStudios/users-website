@@ -61,3 +61,14 @@
 - Avisar a Greek Gym de que su logo aparece en la imagen de IA de "Quién responde".
 - Revisar los términos de la licencia gratuita de las fotos de stock si decide mostrar créditos.
 - Sustituir los retratos de IA por una foto real cuando la tenga.
+
+## 6. Pendientes de decisión
+
+Puntos que salieron durante la fase A y que se dejaron como estaban, a propósito:
+
+- **Precios finales.** No se cambió ningún precio. Los planes de seguimiento siguen en $399 MXN/mes (Sitio) y desde $1,290 MXN/mes (Sistemas), leídos de `siteConfig`. Queda pendiente la investigación de precios (ver §5).
+- **Destino de `/productos`.** Desde A1 y A1b, ningún enlace visible lleva a la ruta, pero sigue publicada (ACTIIVA, MEDIICA). Falta decidir si se queda, se retira o deja de indexarse. Se decide junto con los dos puntos siguientes.
+- **Sitemap.** `app/sitemap.ts` sigue incluyendo `/productos`.
+- **Chat y Central de Ayuda.** `lib/knowledge-base.ts` sigue mencionando los productos USERS (ACTIIVA, MEDIICA) en sus respuestas.
+- **`components/sections/FAQ.tsx`.** No se renderiza en ninguna página, pero promete "soporte gratuito el primer mes" y "2 meses de descuento si contratas el plan de soporte anual". Eso contradice "mensual, opcional y sin contrato forzoso" de los planes de seguimiento. No se toca; si algún día se reutiliza, hay que corregirlo antes.
+- **Precio del Centro de Atención.** El sitio no publica si tiene costo o va incluido. La home muestra solo su horario (automatizado 24/7; especialista de lunes a sábado, 09:00–16:00) y no dice "incluido" ni "gratis".
