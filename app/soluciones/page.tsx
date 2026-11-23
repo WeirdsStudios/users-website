@@ -150,34 +150,6 @@ export default function SolucionesPage() {
           )
         })}
 
-        {/* Diferencia con los productos propios */}
-        <section aria-labelledby="vs-productos" className="py-12 lg:py-20 border-t border-[#1A1A1A]">
-          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-            <div className="border border-[#222] bg-[#0E0E0E] p-6 lg:p-8 lg:grid lg:grid-cols-12 lg:gap-10 lg:items-center">
-              <div className="lg:col-span-8">
-                <h2 id="vs-productos" className="text-xl lg:text-2xl font-bold tracking-tight">
-                  ¿Tu negocio es de fitness o de salud?
-                </h2>
-                <p className="text-[#B0B0B0] text-sm lg:text-base mt-3 leading-relaxed max-w-2xl">
-                  Todo lo de arriba se construye alrededor de las necesidades
-                  específicas de un cliente. Aparte de eso desarrollamos
-                  productos propios para sectores concretos: si tu negocio encaja
-                  en uno, quizá no necesites empezar desde cero.
-                </p>
-              </div>
-              <div className="lg:col-span-4 mt-5 lg:mt-0 lg:text-right">
-                <Link
-                  href="/productos"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-white border-b-2 border-[#4cfc0f] pb-2 pt-2 transition-colors hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4cfc0f]"
-                >
-                  Ver ACTIIVA
-                  <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* Evidencia */}
         <section aria-labelledby="evidencia" className="py-12 lg:py-16 border-t border-[#1A1A1A]">
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">

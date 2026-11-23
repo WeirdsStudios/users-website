@@ -204,30 +204,6 @@ export default function SoftwareAMedidaPage() {
           </div>
         </section>
 
-        {/* Puente a productos propios — pertinente porque el visitante de este
-            página podría estar en un giro que ya tenemos cubierto */}
-        <section aria-labelledby="productos-sw" className="py-12 lg:py-16 border-t border-[#1A1A1A]">
-          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-            <div className="border border-[#222] bg-[#0E0E0E] p-6 lg:p-8">
-              <h2 id="productos-sw" className="text-lg lg:text-xl font-bold tracking-tight">
-                Si tu negocio es de fitness o de salud
-              </h2>
-              <p className="text-[#B0B0B0] text-sm lg:text-base mt-3 leading-relaxed max-w-2xl">
-                Estamos desarrollando dos plataformas propias para esos sectores.
-                Si tu operación encaja, puede salir más rápido y más barato que
-                un desarrollo desde cero.
-              </p>
-              <Link
-                href="/productos"
-                className="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-white border-b-2 border-[#4cfc0f] pb-2 pt-2 transition-colors hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4cfc0f]"
-              >
-                Ver ACTIIVA
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          </div>
-        </section>
-
         <SolutionFaq
           items={[
             {

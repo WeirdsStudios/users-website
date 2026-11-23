@@ -112,25 +112,6 @@ export default function ProyectosPage() {
                 </li>
               ))}
             </ul>
-
-            {/* Puente a productos propios: evita que se confundan con clientes */}
-            <div className="mt-10 lg:mt-14 border border-[#222] bg-[#0E0E0E] p-6 lg:p-8">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#4cfc0f]">
-                También construimos producto propio
-              </p>
-              <p className="text-[#9E9E9E] text-sm lg:text-base mt-3 leading-relaxed max-w-2xl">
-                Además del trabajo a la medida, desarrollamos plataformas
-                especializadas para industrias concretas. Si tu negocio encaja
-                en una de ellas, quizá no necesites empezar desde cero.
-              </p>
-              <Link
-                href="/productos"
-                className="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-white border-b-2 border-[#4cfc0f] pb-2 pt-2 transition-colors hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4cfc0f]"
-              >
-                Ver productos USERS
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
           </div>
         </section>
       </main>
