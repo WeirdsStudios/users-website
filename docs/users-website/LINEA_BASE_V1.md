@@ -145,7 +145,7 @@ Mismo método. Commit medido: `dd98998`. `CasosHome` muestra el póster como ima
 
 ## 8. Slice A3: "Cómo trabajamos" como flujo con conector
 
-Mismo método. Commit medido: el de `feat(proceso)` posterior a `51c1631`, que solo cambia el orden de los casos en la home. `ComoTrabajamos` pasa a un flujo de 5 nodos con íconos SVG inline renderizados en el servidor.
+Mismo método. Commit medido: `0a594a1` (incluye `51c1631`, que solo cambia el orden de los casos en la home). `ComoTrabajamos` pasa a un flujo de 5 nodos con íconos SVG inline renderizados en el servidor.
 
 | Home móvil | A2 (§7) | A3 | Cambio |
 |---|---|---|---|
@@ -164,3 +164,26 @@ Mismo método. Commit medido: el de `feat(proceso)` posterior a `51c1631`, que s
 - **Alto de `#proceso`**: 1 179 → 994 px en 390 y 922 → 601 px en 1440 (624 px en 1024).
 - **`/nosotros`** usa el mismo componente: LCP · A 2.84 s, CLS 0 y 357 KB en total (JS 226, HTML 19), frente a los 363 KB del §6.
 - **`/analisis`** (referencia): LCP · C 1.88 s; INP · C 136 ms de mediana y máx. 208 ms.
+
+## 9. Slice A4: postventa como línea de tiempo de tres servicios
+
+Mismo método. Commit medido: `8f6e969`. `CentroAtencion` pasa a una línea de tiempo que arranca en el lanzamiento y de la que salen tres caminos paralelos: Centro de Atención, Planes de seguimiento y Cambios y evolución. Los íconos son SVG inline renderizados en el servidor.
+
+| Home móvil | A3 (§8) | A4 | Cambio |
+|---|---|---|---|
+| LCP · A simulado | 3.09 s (3.09–3.09) | 3.09 s (3.09–3.09) | — |
+| LCP · B aplicado | 1.72 s | 1.71 s | — |
+| LCP · C real | 0.94 s | 0.92 s | Dentro del ruido |
+| CLS (A, B y C) | 0 | 0 | — |
+| TBT · A / B | 34 / 79 ms | 34 / 80 ms | — |
+| INP · C mediana (máx.) | 96 ms (112) | 96 ms (112) | — |
+| Peso total | 384 KB | 386 KB | +2 KB |
+| HTML | 30 KB | 31 KB | +1 KB: riel, íconos y el "para quién" de cada plan |
+| JS / imágenes / fuentes / CSS | 239 / 3 / 68 / 15 KB | igual | Mismos archivos JS que antes del cambio |
+| Elemento LCP | párrafo del Hero | igual | — |
+
+- **Alto de `#soporte`**: 1 377 → 1 431 px en 390 y 777 → 862 px en 1440.
+  - Lo que se gana en claridad cuesta algo de altura: la fila del riel, la etiqueta de cuándo aplica y el «para quién» de cada plan.
+  - Una primera versión medía 1 630 px en móvil. Para bajarla, en móvil se quitaron la columna de nodos (el ícono pasó a la tarjeta) y la frase «Mantén tu proyecto acompañado».
+- **Precios sin cambios**: el HTML sigue mostrando $399 y Desde $1,290 MXN/mes, leídos de `siteConfig`.
+- **`/analisis`** (referencia): LCP · C 1.86 s; INP · C 136 ms de mediana y máx. 200 ms.
