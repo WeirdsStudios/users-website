@@ -120,3 +120,25 @@ Mismo método y mismos scripts que en el §2. Commits medidos:
 - El máximo de 416 ms de INP en V1 era una corrida aislada. En A1 y A1b, las tres corridas quedan entre 104 y 120 ms.
 - **`/analisis`** (referencia, sin cambios de código): LCP · C 1.86 s; INP · C 152–160 ms de mediana, máx. 224–232 ms. Igual que en V1.
 - **`/nosotros`** (primera medición; no hay cifra anterior con este método): LCP · A 2.85 s (2.85–2.86), CLS 0, TBT 44 ms y 363 KB en total (JS 234, HTML 18). Queda como referencia para los slices siguientes.
+
+## 7. Slice A2: casos de la home en cuadrícula compacta
+
+Mismo método. Commit medido: `dd98998`. `CasosHome` muestra el póster como imagen fija diferida en lugar del video, sin resumen, pie de foto ni barra de navegador.
+
+| Home móvil | A1b (§6) | A2 | Cambio |
+|---|---|---|---|
+| LCP · A simulado | 3.09 s (3.09–3.10) | 3.09 s (2.91–3.09) | — |
+| LCP · B aplicado | 1.70 s | 1.72 s | Dentro del ruido |
+| LCP · C real | 0.87 s | 0.92 s | Dentro del ruido |
+| CLS (A, B y C) | 0 | 0 | — |
+| TBT · A / B | 41 / 83 ms | 38 / 81 ms | — |
+| INP · C mediana (máx.) | 112 ms (112) | 96 ms (152) | Dentro del ruido (±100 ms) |
+| Peso total | 389 KB | 381 KB | −8 KB |
+| JS | 247 KB | 239 KB | −8 KB: `LazyVideo` ya no está en la home |
+| Imágenes / fuentes / CSS / HTML | 3 / 68 / 14 / 28 KB | 3 / 68 / 15 / 28 KB | — |
+| Elemento LCP | párrafo del Hero | igual | — |
+
+- **Ningún póster ni video se pide en la carga inicial.** Lo comprobé en las 5 corridas de A: en la red no hay `poster`, `_next/image`, `.webm` ni `.mp4`. Las imágenes usan `loading="lazy"`.
+- **Al bajar hasta la sección**, las tres capturas optimizadas pesan unos 23 KB en móvil (384 px de ancho) y 72 KB en escritorio (828 px). Antes se pedían los tres pósters originales (162 KB) y después empezaban los videos, de varios MB.
+- **Alto de la sección `#proyectos`**: 1 867 → 798 px en 390 y 879 → 761 px en 1440.
+- **`/analisis`** (referencia): LCP · C 1.88 s; INP · C 144 ms de mediana y máx. 216 ms. Igual que antes.
