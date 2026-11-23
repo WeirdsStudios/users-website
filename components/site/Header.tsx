@@ -165,9 +165,15 @@ export default function Header() {
               Hablar por WhatsApp
             </a>
 
-            {/* Secundario: lo que no está en la navegación principal */}
+            {/* Secundario: lo que no está en la navegación principal.
+                min-h-11 da 44 px de área táctil; -my-1.5 la compensa para
+                que el texto quede donde estaba con py-1.5 (32 px). */}
             <div className="flex gap-6 mt-8 pt-6 border-t border-[#F0F0F0] text-sm text-[#6B6B6B]">
-              <Link href="/ayuda" className="py-1.5" onClick={() => setMenuOpen(false)}>
+              <Link
+                href="/ayuda"
+                className="inline-flex items-center min-h-11 -my-1.5"
+                onClick={() => setMenuOpen(false)}
+              >
                 Central de Ayuda
               </Link>
             </div>
