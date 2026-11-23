@@ -142,3 +142,25 @@ Mismo método. Commit medido: `dd98998`. `CasosHome` muestra el póster como ima
 - **Al bajar hasta la sección**, las tres capturas optimizadas pesan unos 23 KB en móvil (384 px de ancho) y 72 KB en escritorio (828 px). Antes se pedían los tres pósters originales (162 KB) y después empezaban los videos, de varios MB.
 - **Alto de la sección `#proyectos`**: 1 867 → 798 px en 390 y 879 → 761 px en 1440.
 - **`/analisis`** (referencia): LCP · C 1.88 s; INP · C 144 ms de mediana y máx. 216 ms. Igual que antes.
+
+## 8. Slice A3: "Cómo trabajamos" como flujo con conector
+
+Mismo método. Commit medido: el de `feat(proceso)` posterior a `51c1631`, que solo cambia el orden de los casos en la home. `ComoTrabajamos` pasa a un flujo de 5 nodos con íconos SVG inline renderizados en el servidor.
+
+| Home móvil | A2 (§7) | A3 | Cambio |
+|---|---|---|---|
+| LCP · A simulado | 3.09 s (2.91–3.09) | 3.09 s (3.09–3.09) | — |
+| LCP · B aplicado | 1.72 s | 1.72 s | — |
+| LCP · C real | 0.92 s | 0.94 s | Dentro del ruido |
+| CLS (A, B y C) | 0 | 0 | — |
+| TBT · A / B | 38 / 81 ms | 34 / 79 ms | — |
+| INP · C mediana (máx.) | 96 ms (152) | 96 ms (112) | — |
+| Peso total | 381 KB | 384 KB | +3 KB |
+| HTML | 28 KB | 30 KB | +2 KB: los 5 íconos y los conectores en SVG inline |
+| JS / imágenes / fuentes / CSS | 239 / 3 / 68 / 15 KB | igual | Mismos archivos JS que antes del cambio |
+| Elemento LCP | párrafo del Hero | igual | — |
+
+- **Una primera versión importaba `lucide-react`**: subía el JS a 247 KB y el total a 392 KB (+11 KB). En la versión 1.26 sus íconos son componentes de cliente y mandan su código al navegador aunque se usen desde un componente de servidor. Se sustituyeron por SVG inline con los mismos trazos.
+- **Alto de `#proceso`**: 1 179 → 994 px en 390 y 922 → 601 px en 1440 (624 px en 1024).
+- **`/nosotros`** usa el mismo componente: LCP · A 2.84 s, CLS 0 y 357 KB en total (JS 226, HTML 19), frente a los 363 KB del §6.
+- **`/analisis`** (referencia): LCP · C 1.88 s; INP · C 136 ms de mediana y máx. 208 ms.
