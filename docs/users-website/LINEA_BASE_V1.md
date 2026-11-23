@@ -1,0 +1,98 @@
+# Línea base V1 — home de producción antes de PLAN_FOTOS_V1
+
+> Fecha: 2026-11-23 · Rama `feat/users-fotos-v1` · Commit medido: `6848ec4` (Slice A0).
+> Todo slice de [`PLAN_FOTOS_V1.md`](PLAN_FOTOS_V1.md) se compara contra estas cifras, con el **mismo método**. Regla: no empeorar LCP, INP ni CLS.
+
+## 1. Qué se midió
+
+`origin/main` (`1d7b54c`, el diseño de producción) más los commits que preparan la medición:
+
+| Commit | Efecto en la home |
+|---|---|
+| `3174572` (de 1f75c7a) | Sin `SmoothScroll`; `scroll-behavior: smooth` solo sin reduced-motion. En móvil no se activaba, así que no cambia la medición |
+| `aab7532` (de 2cd7680) | Los posters de video de `CasosHome` se piden a 800 px de distancia, no al cargar |
+| resto | Solo documentación y `scripts/perf/` |
+
+No incluye nada del rediseño descartado (`feat/editorial-homepage`): ni tokens, ni fuentes, ni Hero.
+
+## 2. Método
+
+El mismo de [`LINEA_BASE_RENDIMIENTO.md`](LINEA_BASE_RENDIMIENTO.md) §1, con los scripts de [`scripts/perf/`](../../scripts/perf/README.md) (Lighthouse 12.8.2 y playwright-core 1.65.1 fuera del repo).
+
+Se usó un build de producción local con variables de Supabase **ficticias en línea**. No se creó ni se leyó ningún `.env`, y el home no consulta Supabase:
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321 \
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=local-preview \
+SUPABASE_SECRET_KEY=sb_secret_dummy_local_qa \
+  sh -c 'npm run build && npm run start -- -p 3117'
+```
+
+`SUPABASE_SECRET_KEY` (también ficticia) es obligatoria: sin ella el build falla al prerenderizar `/admin/cotizaciones` y `/crm/clientes`.
+
+| Prueba | Comando | Condiciones |
+|---|---|---|
+| A · Lighthouse simulado | `lighthouse.sh v1-home http://localhost:3117/ 5 simulate` | Lantern: RTT 150 ms, 1.6 Mbps, CPU 4×. Mediana de 5 corridas |
+| B · Lighthouse aplicado | `lighthouse.sh v1-home-dt http://localhost:3117/ 3 devtools` | Throttling real. Mediana de 3 corridas |
+| C · Interacción real | `node interaccion.mjs http://localhost:3117 v1-a0 3` | 390×844 táctil, Android, 150 ms / 1.6 Mbps, CPU 4×. 3 corridas |
+
+## 3. Resultados — home `/`
+
+| Métrica | A · simulado | B · aplicado | C · real | Presupuesto |
+|---|---|---|---|---|
+| LCP | **3.09 s** (3.09–3.44) ✗ | **1.71 s** (1.71–1.72) | **0.86 s** | ≤ 2.5 s |
+| FCP | 0.91 s | 1.71 s | — | — |
+| CLS | **0** | 0 | **0** | ≤ 0.1 |
+| TBT | 36 ms (un pico aislado de 6.5 s) | 80 ms | — | — |
+| INP | — | — | **96 ms** de mediana; máx. 416 ms en una corrida | ≤ 200 ms |
+| Puntaje | 94 | 99 | — | — |
+
+**Peso de la home (transferido):**
+
+| Recurso | KB |
+|---|---|
+| **Total** | **394** |
+| JavaScript | 247 |
+| Imágenes | 3 |
+| Fuentes | 68 (DM Sans + JetBrains Mono) |
+| CSS | 14 |
+| HTML | 31 |
+
+- **Elemento LCP:** el párrafo de apoyo del Hero (`<p class="text-[#9E9E9E] …">`), es decir, texto.
+- **Fases del LCP (A):** TTFB 464 ms y "render delay" de 2 980 ms. Como en la línea base anterior, el retraso viene del JavaScript global (≈247 KB), no de ninguna imagen.
+- **INP:** el máximo de 416 ms aparece en una sola corrida (un `click`). Las otras dos dan 96 y 88 ms. Con el ruido de ±100 ms conocido, la cifra para comparar es la mediana.
+
+### `/analisis` (solo referencia; la medición no toca el Motor)
+
+| LCP · C | INP · C |
+|---|---|
+| 1.86 s | 144 ms de mediana, máx. 216 ms. La interacción más lenta sigue siendo elegir "Servicios profesionales" |
+
+## 4. Comparación con la línea base anterior
+
+Contra [`LINEA_BASE_RENDIMIENTO.md`](LINEA_BASE_RENDIMIENTO.md) §2 (home de producción en `3af9622`, mismo método):
+
+| Home móvil | Anterior (§2) | V1 | Cambio |
+|---|---|---|---|
+| LCP · A simulado | 3.94 s (2.89–4.56) | 3.09 s (3.09–3.44) | −0.85 s |
+| LCP · B aplicado | 2.12 s | 1.71 s | −0.41 s |
+| LCP · C real | 0.88–1.18 s | 0.86 s | Dentro del ruido |
+| CLS | 0 | 0 | — |
+| TBT · A / B | 49 / 311 ms | 36 / 80 ms | −13 / −231 ms |
+| INP · C mediana | 184–192 ms | 96 ms | Dentro del ruido (±100 ms); no se atribuye |
+| Peso total | 554 KB | **394 KB** | **−160 KB** |
+| Imágenes / fuentes / JS | 163 / 68 / 247 KB | **3** / 68 / 247 KB | −160 KB en imágenes |
+| Elemento LCP | párrafo del Hero | párrafo del Hero | igual |
+
+- **La bajada de peso sale de `aab7532`**: los posters de `CasosHome` ya no se descargan al cargar la página (eran 160 KB antes del LCP, ver `LINEA_BASE_RENDIMIENTO.md` §7). JS, fuentes, CSS y HTML no cambian.
+- La mejora del LCP simulado es coherente con eso: hay menos bytes compitiendo con el JS en la red modelada. El LCP real (C) ya era bajo y no cambia.
+- **Lo que no cumple** el presupuesto es el LCP simulado (3.09 s > 2.5 s). Su causa es el JavaScript global, no la home, y queda fuera del alcance de PLAN_FOTOS_V1. En la Fase B, la foto del Hero no debe convertirse en el elemento LCP ni sumar retraso: ≤ 90 KB, con `fetchPriority="high"`.
+
+## 5. Presupuesto para las fases siguientes
+
+Tomando esta línea base:
+
+- LCP · A ≤ 3.09 s, B ≤ 1.71 s y C ≤ 0.86 s, más el ruido de la medición. No aceptar una subida sostenida.
+- CLS = 0. Toda imagen nueva necesita dimensiones o `aspect-ratio` reservados.
+- INP · C con mediana ≤ 200 ms.
+- Peso: fotos añadidas a la primera carga ≤ 120 KB, es decir, ≤ 514 KB en total en la Fase B.
