@@ -41,7 +41,7 @@ export default function Footer() {
           </div>
 
           {/* Navegación */}
-          <nav aria-label="Pie de página" className="lg:col-span-8 mt-10 lg:mt-0 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8">
+          <nav aria-label="Pie de página" className="lg:col-span-8 mt-10 lg:mt-0 grid grid-cols-2 sm:grid-cols-4 gap-8">
             <div>
               <h2 className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8A8A8A]">
                 Soluciones
@@ -83,24 +83,6 @@ export default function Footer() {
                     Ver todos
                   </Link>
                 </li>
-              </ul>
-            </div>
-
-            <div>
-              <h2 className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8A8A8A]">
-                Productos
-              </h2>
-              <ul className="mt-3 space-y-1">
-                {siteConfig.products.map((product) => (
-                  <li key={product.name}>
-                    <Link
-                      href="/productos"
-                      className="text-sm text-[#8A8A8A] hover:text-white transition-colors inline-block py-1.5"
-                    >
-                      {product.name}
-                    </Link>
-                  </li>
-                ))}
               </ul>
             </div>
 

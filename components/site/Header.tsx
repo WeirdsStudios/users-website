@@ -6,8 +6,9 @@ import Image from "next/image"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 
 /**
- * Navegación mínima: cinco destinos que corresponden al recorrido real del
- * sitio. Ayuda y Blog viven en el footer — no compiten aquí.
+ * Navegación mínima: cuatro destinos que corresponden al recorrido real del
+ * sitio. Ayuda y Blog viven en el footer — no compiten aquí. "Productos" salió
+ * del menú en PLAN_FOTOS_V1 · A1; la ruta /productos sigue existiendo.
  *
  * "Contacto" apuntaba a `/#contacto`, un ancla de la home: desde cualquier
  * otra página obligaba a volver al inicio y bajar. Ahora es una ruta propia,
@@ -16,7 +17,6 @@ import { getWhatsAppLink } from "@/lib/whatsapp"
 const navLinks = [
   { label: "Soluciones", href: "/soluciones" },
   { label: "Proyectos", href: "/proyectos" },
-  { label: "Productos", href: "/productos" },
   { label: "Nosotros", href: "/nosotros" },
   { label: "Contacto", href: "/contacto" },
 ]
