@@ -104,10 +104,16 @@ export default function CasosHome() {
                   </div>
 
                   <div className="flex flex-col flex-1 min-w-0 p-3.5 md:p-5">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8A8A8A] truncate">
+                    {/* Sin truncate (QA fase D): en 768 y 1024 la ubicación
+                        se cortaba con «…». Ahora pasa a la línea siguiente
+                        entera, con su separador, en vez de partirse. */}
+                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8A8A8A]">
                       {project.industry}
                       {project.location && (
-                        <span className="hidden md:inline"> · {project.location}</span>
+                        <span className="hidden md:inline">
+                          {" "}
+                          <span className="whitespace-nowrap">· {project.location}</span>
+                        </span>
                       )}
                     </p>
                     <h3 className="text-lg lg:text-xl font-bold mt-1">{project.name}</h3>
