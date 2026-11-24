@@ -500,3 +500,44 @@ La foto no entra en la carga inicial en ningún ancho, porque la sección está 
 - El enlace de la tarjeta muestra un foco visible con teclado: contorno sólido de 2 px en #4cfc0f.
 - La sección no tiene animaciones.
 - No hay scroll horizontal en 390, 768 ni 1440.
+
+## 18. Slice B4: cierre «¿Empezamos?» con círculos flotantes y el slogan
+
+Una sola tanda de medición. Commits medidos: `1881eb5` y `b40629d`.
+
+**Qué cambia:**
+- `components/sections/FinalCTA.tsx` lleva círculos decorativos con fotos de negocios (`alt=""` y `aria-hidden`), sin pisar el texto ni los botones.
+- Se agrega el slogan «Siempre contigo, siempre creciendo.» al final de la sección y como línea corta en el pie, bajo la descripción de marca.
+- El titular, el texto, los CTAs y la línea de contacto no cambian.
+
+**Círculos:**
+- Entran 9 de 10. `circulo-06` queda fuera porque es una imagen de IA con una persona.
+- Por debajo de 1280 px van 5 círculos de 60 a 80 px, en dos franjas: una sobre el titular y otra bajo el slogan.
+- Desde 1280 px van los 9, de 64 a 140 px, en la franja libre a la derecha del bloque.
+- La flotación es solo CSS (`@keyframes flotar`, `translateY` de 8 px, de 8 a 14 s por círculo) y no usa `will-change`.
+- Con `prefers-reduced-motion` no hay animación: verificado, `animationName` queda en `none`.
+
+**Peso y red** (AVIF, lazy, DPR 2):
+
+| Ancho | Círculos pedidos | Peso por círculo | Total | En la carga inicial |
+|---|---|---|---|---|
+| 390 / 768 / 1024 | 5 (los 4 ocultos no se piden) | 1.5–4.4 KB | 16.0 KB | 0 |
+| 1440 | 9 | 1.3–6.9 KB | 36.5 KB | 0 |
+
+Tope: 12 KB por círculo ✔.
+
+**Separación del texto:** ningún círculo pisa texto ni botones en 390, 1024 ni 1440. La separación mínima, ya contando los 8 px de flotación, es de 14 px en 390 y de 32 px en 1440. Como el texto sigue sobre negro liso, su contraste no cambia; el slogan, #4cfc0f sobre #0A0A0A, mide unos 15:1. No hay scroll horizontal (`overflow-x: clip`).
+
+| Home móvil | B3 (§17) | B4 | Tope |
+|---|---|---|---|
+| LCP · A simulado | 3.54 s | 3.54 s (3.54–3.54) | aceptado en B2 |
+| LCP · B aplicado | 1.86 s | 1.84 s | — |
+| LCP · C real | 1.30–1.31 s | 1.29–1.32 s | 1.6 s ✔ |
+| CLS (A, B y C) | 0 | 0 | 0 ✔ |
+| TBT · A / B | 15 / 18 ms | 15 / 20 ms | — |
+| INP · C (máx.) | 80 ms | 72 ms | — |
+| Peso total · A / B | 509 / 493 KB | 512 / 496 KB (+3 KB de HTML) | B3 + 5 KB ✔ |
+
+**Ajustes de B3 incluidos en este turno:**
+- `c6fdcea`: el enlace de la tarjeta de Haza cabe en una línea en 390. En 360 baja a dos líneas, pero la flecha sigue pegada a la última palabra.
+- `a31a6b4`: `/nosotros` suma la línea de colaboradores y conserva «USERS trabaja hoy con esta estructura…», por decisión del usuario.
