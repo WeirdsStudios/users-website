@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import Header from "@/components/site/Header"
 import Footer from "@/components/site/Footer"
 import ComoTrabajamos from "@/components/sections/ComoTrabajamos"
+import { QuienRespondeFoto } from "@/components/sections/Equipo"
 import { siteConfig, defaultOgImage } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 import { PROJECTS } from "@/lib/projects"
@@ -225,18 +226,12 @@ export default function NosotrosPage() {
               </p>
             </div>
 
-            <div className="lg:col-span-5 mt-6 lg:mt-0">
+            <div className="lg:col-span-5 mt-8 lg:mt-0">
+              {/* La misma ilustración de «Quién responde» de la home, con su
+                  pie, en lugar del avatar de iniciales (QA fase D). */}
+              <QuienRespondeFoto className="mb-6" />
               <article className="bg-[#0E0E0E] border border-[#1F1F1F] p-5 sm:p-6">
-                <span
-                  className="relative w-14 h-14 flex items-center justify-center border border-[#2E2E2E] bg-[#111] overflow-hidden"
-                  aria-hidden="true"
-                >
-                  <span className="grid-tech absolute inset-0 opacity-70" />
-                  <span className="relative font-mono text-lg font-bold text-[#4cfc0f] tracking-wide">
-                    HM
-                  </span>
-                </span>
-                <h3 className="text-lg font-bold mt-4 leading-tight">{founder.name}</h3>
+                <h3 className="text-lg font-bold leading-tight">{founder.name}</h3>
                 <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#4cfc0f] mt-2">
                   {founder.role}
                 </p>

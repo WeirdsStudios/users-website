@@ -37,6 +37,32 @@ import Image from "next/image"
  * escritorio, a la derecha sobre la tarjeta. Bajo el pliegue: lazy.
  */
 
+/**
+ * La ilustración con su pie. Se comparte con /nosotros (QA fase D), donde
+ * sustituye al avatar de iniciales: misma imagen, mismo pie y mismo alt en
+ * las dos páginas. En móvil/tablet sale a sangre (márgenes negativos del
+ * contenedor de 5/6 de padding); desde lg, dentro de su columna de 5/12.
+ */
+export function QuienRespondeFoto({ className = "" }: { className?: string }) {
+  return (
+    <figure className={`-mx-5 sm:-mx-6 lg:mx-0 ${className}`}>
+      <Image
+        src="/imgs/team/quien-responde-haza.webp"
+        alt="Ilustración de Haza Munguía, fundador de USERS, trabajando con negocios"
+        width={1536}
+        height={1024}
+        loading="lazy"
+        quality={85}
+        sizes="(min-width: 1280px) 480px, (min-width: 1024px) 40vw, 100vw"
+        className="block w-full h-auto lg:border lg:border-[#1F1F1F]"
+      />
+      <figcaption className="font-mono text-[11px] tracking-[0.04em] text-[#B0B0B0] mt-2 px-5 sm:px-6 lg:px-0">
+        Imágenes generadas con IA
+      </figcaption>
+    </figure>
+  )
+}
+
 const FOUNDER = {
   name: "Haza Munguía",
   role: "Estrategia y desarrollo",
@@ -55,21 +81,7 @@ export default function Equipo() {
             el texto ocupa la columna izquierda en las dos filas. */}
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-10 xl:gap-x-14 lg:gap-y-6">
           {/* ── La foto ── */}
-          <figure className="-mx-5 sm:-mx-6 lg:mx-0 lg:col-start-8 lg:col-span-5 lg:row-start-1">
-            <Image
-              src="/imgs/team/quien-responde-haza.webp"
-              alt="Ilustración de Haza Munguía, fundador de USERS, trabajando con negocios"
-              width={1536}
-              height={1024}
-              loading="lazy"
-              quality={85}
-              sizes="(min-width: 1280px) 480px, (min-width: 1024px) 40vw, 100vw"
-              className="block w-full h-auto lg:border lg:border-[#1F1F1F]"
-            />
-            <figcaption className="font-mono text-[11px] tracking-[0.04em] text-[#B0B0B0] mt-2 px-5 sm:px-6 lg:px-0">
-              Imágenes generadas con IA
-            </figcaption>
-          </figure>
+          <QuienRespondeFoto className="lg:col-start-8 lg:col-span-5 lg:row-start-1" />
 
           {/* ── Narrativa ── */}
           <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:self-center">
