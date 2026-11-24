@@ -33,7 +33,7 @@ export default function Capacidades() {
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <div className="lg:grid lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-[#0A0A0A]/50">
+            <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-[#0A0A0A]/60">
               Cómo lo construimos
             </span>
             <h2 className="text-[1.5rem] sm:text-2xl lg:text-3xl font-bold text-[#0A0A0A] leading-tight mt-3 tracking-tight">

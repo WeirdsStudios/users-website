@@ -31,7 +31,7 @@ export default function Differentiators() {
     <section className="bg-[#F5F5F5] py-14 lg:py-28">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-[#0A0A0A]/50">
+          <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-[#0A0A0A]/60">
             Por qué USERS
           </span>
           <h2 className="text-[1.6rem] sm:text-3xl lg:text-[2.75rem] font-bold text-[#0A0A0A] leading-[1.15] mt-3 lg:mt-4 text-balance tracking-tight">
