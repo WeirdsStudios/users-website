@@ -76,7 +76,7 @@ export default function SolucionesPage() {
                 >
                   <span className="text-sm font-semibold text-white">{offer.name}</span>
                   <span className="font-mono text-[11px] text-[#8A8A8A]">
-                    desde {siteConfig.pricing.offerLabel(offer.id)}
+                    desde <span className="whitespace-nowrap">{siteConfig.pricing.offerLabel(offer.id)}</span>
                   </span>
                 </li>
               ))}
@@ -135,7 +135,12 @@ export default function SolucionesPage() {
                                 <span className="text-white">
                                   {siteConfig.offers.find((o) => o.id === solution.startsAt)?.name}
                                 </span>
-                                , desde {siteConfig.pricing.offerLabel(solution.startsAt)}
+                                , desde{" "}
+                                {/* La cifra y «MXN» no se separan entre líneas
+                                    (QA fase D: en 390 «MXN» quedaba solo). */}
+                                <span className="whitespace-nowrap">
+                                  {siteConfig.pricing.offerLabel(solution.startsAt)}
+                                </span>
                               </p>
                             )}
                           </div>
