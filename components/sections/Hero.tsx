@@ -1,5 +1,5 @@
 import Link from "next/link"
-import Image from "next/image"
+import { getImageProps } from "next/image"
 import { siteConfig } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 
@@ -10,42 +10,65 @@ import { getWhatsAppLink } from "@/lib/whatsapp"
  * Decorativa (alt=""): ilustra el tipo de trabajo; no es un cliente real.
  *
  * Dos layouts:
- *   · < 1280: texto arriba sobre negro y, debajo, la foto entera a todo el
- *     ancho, fundida con el negro por arriba. En 1024 el texto necesitaría
- *     ~48 % del ancho para ir al lado de la foto, así que también se apila.
+ *   · < 1280: la foto entera a todo el ancho, justo bajo el header, fundida
+ *     con el negro por abajo; debajo, el texto sobre negro. En 1024 el texto
+ *     necesitaría ~48 % del ancho para ir al lado de la foto, así que también
+ *     se apila.
  *   · ≥ 1280: la foto es el fondo, desde el 10 % izquierdo hasta el borde
  *     derecho, y un degradado oscurece solo el lado del texto. Empezar en el
  *     10 % deja la tarjeta «Cotiza tu proyecto» fuera del degradado.
  *
- * Calidad (B1d): fuente original sin recomprimir, servida en AVIF a calidad
- * 85 (el optimizador la pasa a ~53 de AVIF). En escritorio se pide siempre
- * la de 1536 px, su ancho real: hasta pantallas de ~1700 px se muestra a
- * 1536 px o menos (en 1440, a 1296), así que no se estira. WebP 80 a 1536 px
- * pesaba 240 KB; AVIF 85, 135 KB con el mismo detalle. La foto es el
- * elemento LCP: fetchPriority "high" (preload no se combina con
- * fetchPriority, según la documentación de next/image).
+ * Calidad: fuente original sin recomprimir, en AVIF (next.config).
+ *   · ≥ 640: calidad 85. En escritorio se pide siempre la de 1536 px, su
+ *     ancho real: hasta pantallas de ~1700 px se muestra a 1536 px o menos
+ *     (en 1440, a 1296), así que no se estira.
+ *   · < 640: calidad 75 y como máximo 750 px de ancho (~25–30 KB); en un
+ *     teléfono la diferencia con 1200 px no se ve y pesa la mitad.
+ * La foto es el elemento LCP: fetchPriority "high" (preload no se combina
+ * con fetchPriority, según la documentación de next/image).
  */
+const FOTO = {
+  src: "/imgs/hero/hero-laptop-original.webp",
+  alt: "",
+  width: 1536,
+  height: 1024,
+  loading: "eager",
+  fetchPriority: "high",
+} as const
+const {
+  props: { srcSet: srcGrande, sizes: sizesGrande },
+} = getImageProps({ ...FOTO, quality: 85, sizes: "(min-width: 1280px) 1536px, 100vw" })
+const {
+  props: { srcSet: srcMovilCompleto, ...fotoMovil },
+} = getImageProps({ ...FOTO, quality: 75, sizes: "100vw" })
+// Solo los anchos ≤ 750 px: el navegador no pide más aunque la pantalla
+// tenga DPR 3. Se filtra en el servidor; no añade JS.
+const srcMovil = srcMovilCompleto
+  ?.split(", ")
+  .filter((c) => Number(c.match(/ (\d+)w$/)?.[1]) <= 750)
+  .join(", ")
+
 export default function Hero() {
   return (
-    <section className="relative isolate bg-[#0A0A0A] overflow-hidden pt-24 sm:pt-28 flex flex-col xl:flex-row xl:items-center xl:min-h-[820px] xl:pt-28 xl:pb-16">
-      {/* Foto: en el flujo debajo del texto (< 1280) o de fondo (≥ 1280).
-          width/height reservan el 3:2, así que no hay CLS. Sin animación. */}
-      <div className="relative order-last mt-10 sm:mt-12 xl:absolute xl:inset-y-0 xl:right-0 xl:left-[10%] xl:mt-0 xl:-z-10">
-        <Image
-          src="/imgs/hero/hero-laptop-original.webp"
-          alt=""
-          width={1536}
-          height={1024}
-          quality={85}
-          sizes="(min-width: 1280px) 1536px, 100vw"
-          loading="eager"
-          fetchPriority="high"
-          className="block w-full h-auto select-none pointer-events-none xl:h-full xl:object-cover xl:object-[70%_60%]"
-        />
-        {/* Fundido con el negro en el borde superior (layout apilado) */}
+    <section className="relative isolate bg-[#0A0A0A] overflow-hidden pt-16 pb-12 sm:pb-16 lg:pt-20 flex flex-col xl:flex-row xl:items-center xl:min-h-[820px] xl:pt-28 xl:pb-16">
+      {/* Foto: arriba del texto (< 1280) o de fondo (≥ 1280). El 3:2 queda
+          reservado (aspect-ratio y width/height), así que no hay CLS. Sin
+          animación. */}
+      <div className="relative xl:absolute xl:inset-y-0 xl:right-0 xl:left-[10%] xl:-z-10">
+        <picture>
+          <source media="(min-width: 640px)" srcSet={srcGrande} sizes={sizesGrande} />
+          <img
+            {...fotoMovil}
+            alt=""
+            srcSet={srcMovil}
+            className="block w-full h-auto aspect-[3/2] select-none pointer-events-none xl:h-full xl:aspect-auto xl:object-cover xl:object-[70%_60%]"
+          />
+        </picture>
+        {/* Fundido con el negro en el borde inferior (layout apilado): el
+            texto empieza sobre negro limpio. */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-1/3 pointer-events-none bg-[linear-gradient(180deg,#0A0A0A_0%,rgba(10,10,10,0)_100%)] xl:hidden"
+          className="absolute inset-x-0 bottom-0 h-[18%] pointer-events-none bg-[linear-gradient(0deg,#0A0A0A_0%,rgba(10,10,10,0)_100%)] xl:hidden"
         />
       </div>
       {/* Escritorio: oscuro detrás del texto (izquierda) y casi nada a la
@@ -71,7 +94,7 @@ export default function Hero() {
         style={{ background: "radial-gradient(ellipse at center, #4cfc0f 0%, transparent 70%)" }}
       />
 
-      <div className="relative w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div className="relative w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 mt-4 sm:mt-6 xl:mt-0">
         {/* ── Copy ── En escritorio cabe en ~40 % del ancho. */}
         <div className="max-w-xl xl:max-w-[30rem]">
           <span className="inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-[#8A8A8A] border border-[#252525] px-2.5 py-1.5">
