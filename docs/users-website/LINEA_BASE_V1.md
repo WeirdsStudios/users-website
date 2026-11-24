@@ -412,6 +412,9 @@ Mismo método, una sola tanda de medición. Commit medido: `57d6e8c`.
 ## 16. Slice B2: imágenes en las tarjetas de Capas y Niveles
 
 Mismo método, una sola tanda de medición, sobre el commit de B2.
+- **Decisión** (al revisar B2): se acepta el peso.
+  - Nuevos topes: peso total ≤ +100 KB frente a B1e y LCP real ≤ 1.6 s. Se acepta el LCP simulado de 3.54 s.
+  - Se probó `fetchPriority="low"` en las 6 fotos, sin JS. El LCP simulado quedó en 3.54 s (3.52–3.54), sin mejora, y se retiró.
 - **Qué cambia:** una imagen decorativa (alt="") arriba de cada tarjeta de `#como-funciona` (Capas) y de `#niveles` (Niveles).
   - Va a sangre, en 16:9 y con `next/image` lazy.
   - En móvil, como máximo 160 px de alto. En Niveles, con una sola columna (640–1023 px), como máximo 208 px y con encuadre al 20 % para no cortar caras.
@@ -420,20 +423,20 @@ Mismo método, una sola tanda de medición, sobre el commit de B2.
 
 | Home móvil | B1e (§15) | B2 | Tope del slice |
 |---|---|---|---|
-| LCP · A simulado | 3.24 s | **3.54 s** (3.54–3.54) | 3.5 s ✘ |
+| LCP · A simulado | 3.24 s | 3.54 s (3.54–3.54) | aceptado |
 | LCP · B aplicado | 1.90 s | 1.87 s | — |
 | LCP · C real | 1.30 s | 1.19–1.30 s | 1.6 s ✔ |
 | CLS (A, B y C) | 0 | 0 | 0 ✔ |
 | TBT · A / B | 15 / 17 ms | 15 / 18 ms | — |
 | INP · C mediana (máx.) | 64–80 ms (80) | 56–80 ms (80) | — |
-| Peso total · A | 418 KB | **508 KB** | B1e + 5 KB ✘ |
-| Peso total · B | 418 KB | **492 KB** | B1e + 5 KB ✘ |
+| Peso total · A | 418 KB | 508 KB (+90) | B1e + 100 KB ✔ |
+| Peso total · B | 418 KB | 492 KB (+74) | B1e + 100 KB ✔ |
 | Imágenes · A | 37 KB | 125 KB | — |
 
 **Por qué sube la carga inicial.** El lazy nativo de Chrome no espera al viewport: se adelanta unos 1250 px en 4G y unos 2500 px en conexiones lentas.
 - En Lighthouse (412 px, DPR 1.75) se descargan 5 de las 6 imágenes a los 65 ms, junto con la foto del Hero. Son 88 KB y retrasan el LCP simulado 0.3 s.
 - `content-visibility:auto` no ayuda: Chrome considera relevante el contenido a ~1100 px o más del viewport.
-- Evitarlo exige JS (un IntersectionObserver), y por ahora no se usa.
+- Evitarlo exige JS (un IntersectionObserver), y se decidió no usarlo.
 
 **Peso servido por imagen** (AVIF, q75):
 
