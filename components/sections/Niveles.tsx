@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Image from "next/image"
 import { siteConfig } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 
@@ -15,6 +16,9 @@ import { getWhatsAppLink } from "@/lib/whatsapp"
  * Web Activa va marcada como punto de entrada porque es donde empieza la
  * mayoría, no porque los otros dos sean "premium": el nivel correcto lo define
  * el problema del negocio, no el presupuesto.
+ *
+ * Imagen (PLAN_FOTOS_V1 · B2): decorativa (alt=""), arriba de cada tarjeta a
+ * sangre, 16:9; tope de alto en móvil/tablet (una columna). Bajo el pliegue: lazy.
  */
 export default function Niveles() {
   const [webActiva, plataforma, app] = siteConfig.offers
@@ -50,6 +54,15 @@ export default function Niveles() {
                 key={offer.id}
                 className={`flex flex-col p-5 sm:p-6 lg:p-7 ${entry ? "bg-[#0E0E0E]" : "bg-[#0A0A0A]"}`}
               >
+                <Image
+                  src={`/imgs/servicios/servicio-${offer.id}.webp`}
+                  alt=""
+                  width={1200}
+                  height={offer.id === "web-activa" ? 655 : 800}
+                  loading="lazy"
+                  sizes="(min-width: 1280px) 405px, (min-width: 1024px) 31vw, 100vw"
+                  className="block w-[calc(100%+2.5rem)] max-w-none h-auto aspect-[16/9] max-h-40 sm:max-h-52 lg:max-h-none object-cover object-[50%_20%] -mx-5 -mt-5 mb-5 sm:w-[calc(100%+3rem)] sm:-mx-6 sm:-mt-6 lg:w-[calc(100%+3.5rem)] lg:-mx-7 lg:-mt-7 lg:mb-6"
+                />
                 <div className="flex items-center justify-between gap-3">
                   <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#8A8A8A]">
                     0{i + 1}
