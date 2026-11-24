@@ -233,3 +233,44 @@ Mismo método. Commit medido: `2a48d01`. El Hero agrega detrás la foto `hero-ne
   - Se quedó `fetchPriority="low"` con `loading="eager"`.
 - **INP**: el peor caso es abrir el menú móvil. Dio 112 ms en 3 de 4 corridas, contra 96 ms en A5 (en A4 el máximo ya había sido 112). Pasar la foto a su propia capa (`transform-gpu`) no lo cambió de forma medible y se quitó. Sigue en "bueno" (< 200 ms).
 - **Contraste contra el fondo real** (píxel más claro detrás de cada línea): peor caso de 4.99:1 (insignia `#8A8A8A`, 390) y de 6.4:1 en el párrafo `#9E9E9E`. En A5 eran 5.26:1 y 6.76:1.
+
+## 12. Slice B1b: la foto del Hero se nota, y la frase central
+
+Mismo método. Commit medido: `f54c5c1`, sobre `b8c4874` (foto y overlay) y `6515737` (párrafo «Creamos sitios web que ayudan a vender más y operar mejor.»).
+
+| Home móvil | B1 (§11) | B1b | Cambio |
+|---|---|---|---|
+| LCP · A simulado | 3.09 s | 3.09 s (2.84–3.10) | Tope 3.15 s |
+| LCP · B aplicado | 1.71 s | 1.70 s | — |
+| LCP · C real | 0.92–0.97 s | 0.92–0.93 s | — |
+| CLS (A, B y C) | 0 | 0 | — |
+| TBT · A / B | 28 / 79 ms | 41 / 82 ms | — |
+| INP · C mediana (máx.) | 96–112 ms (112) | 112 ms (112) | Misma banda; peor caso: abrir el menú |
+| Peso total | 407 KB | 407 KB | +22 KB sobre A5 (tope +80) |
+| Imágenes | 23 KB | 23 KB | La foto móvil pesa 19.9 KB |
+| Elemento LCP | párrafo del Hero | `<h1>` | El párrafo nuevo es más corto |
+
+**Foto servida por tamaño** (optimizador de Next, q75):
+
+| Pantalla | Archivo | Peso |
+|---|---|---|
+| < 640 | `hero-artesanias-movil.webp` (250 px) | 19.9 KB |
+| 640–1023 | `hero-artesanias-tablet.webp` (550 px) | 49.7 KB |
+| ≥ 1024 | `hero-artesanias-escritorio.webp` (840 px, con reflejo) | 42.6 KB |
+
+**Contraste AA**, contra el píxel más claro real detrás de cada línea. Es el peor caso por grupo; el menú solo se ve en ≥ 1024.
+
+| Ancho | Insignia | Titular | Párrafo | Botones | Precio | StackVisual | Menú | Peor |
+|---|---|---|---|---|---|---|---|---|
+| 1440 | 5.23 | 12.49 | 6.79 | 15.24 | 4.81 | 5.40 | 7.28 | **4.81** |
+| 1024 | 4.99 | 11.53 | 6.74 | 15.24 | 5.01 | 5.41 | 7.91 | **4.99** |
+| 768 | 5.11 | 11.91 | 6.21 | 15.24 | 5.49 | 5.50 | — | **5.11** |
+| 390 | 4.90 | 12.17 | 6.34 | 15.24 | 5.02 | 5.63 | — | **4.90** |
+| 360 | 4.93 | 11.36 | 6.48 | 15.24 | 5.02 | 5.63 | — | **4.93** |
+
+- **Menú móvil abierto** (390 y 360): es un panel blanco sin foto detrás; su peor contraste es 5.33 («Central de Ayuda»).
+- **Sin scroll horizontal** en ninguno de los cinco anchos.
+- **LCP simulado y peso de la foto móvil.** Con la foto móvil de 330 px (~30 KB) el LCP · A daba 3.17 s.
+  - Se descartó, midiendo, que la causa fuera el párrafo nuevo, el halo con sombra o los srcSet en el HTML.
+  - A partir de ~21 KB de foto, el LCP · A salta de 3.09 a 3.17 s.
+  - Se redujo el recorte móvil a 250 px (WebP 55).
