@@ -76,12 +76,12 @@ export default function Hero() {
           </span>
 
           <h1 className="text-[1.85rem] leading-[1.12] sm:text-[2.6rem] lg:text-[3rem] xl:text-[3.4rem] font-bold text-white mt-5 lg:mt-6 text-balance tracking-tight">
-            Tecnología web que{" "}
-            <span className="text-[#4cfc0f]">trabaja para tu negocio</span>.
+            Tecnología para{" "}
+            <span className="text-[#4cfc0f]">vender más y operar mejor</span>
           </h1>
 
           <p className="text-[#9E9E9E] text-[15px] sm:text-base lg:text-lg mt-4 lg:mt-6 max-w-xl leading-relaxed">
-            Creamos sitios web que ayudan a vender más y operar mejor.
+            Sitios web y apps que trabajan para tu negocio.
           </p>
 
           {/* CTAs — a ancho completo en móvil. Sin cortes de línea: si no
