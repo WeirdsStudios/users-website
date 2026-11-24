@@ -28,6 +28,9 @@ export default function Footer() {
             <p className="text-[#8A8A8A] text-sm mt-4 leading-relaxed max-w-xs">
               {siteConfig.shortDescription}.
             </p>
+            <p className="font-mono text-[11px] text-[#4cfc0f] mt-3">
+              Siempre contigo, siempre creciendo.
+            </p>
             <p className="font-mono text-[11px] text-[#8A8A8A] mt-4 leading-relaxed">
               {siteConfig.contact.city}, México
               <br />

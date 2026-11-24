@@ -137,6 +137,11 @@ export default function FinalCTA() {
             {siteConfig.contact.email}
           </a>
         </p>
+
+        {/* Slogan aprobado (B4). */}
+        <p className="text-[#4cfc0f] text-lg lg:text-xl font-semibold tracking-tight mt-8">
+          Siempre contigo, siempre creciendo.
+        </p>
       </div>
     </section>
   )
