@@ -86,6 +86,10 @@ export default function Equipo() {
               interpreta. La persona que entiende tu negocio es la misma que
               define qué se construye y responde por la entrega.
             </p>
+            <p className="text-[#B0B0B0] text-[15px] lg:text-lg mt-3 leading-relaxed max-w-xl">
+              Trabajo con colaboradores especialistas en diseño, mercadotecnia y
+              desarrollo, según lo que necesite tu proyecto.
+            </p>
           </div>
 
           {/* ── La persona ──
