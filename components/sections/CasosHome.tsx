@@ -88,7 +88,10 @@ export default function CasosHome() {
                         alt={poster.alt}
                         width={960}
                         height={poster.alto}
-                        sizes="(min-width: 768px) 400px, 40vw"
+                        // object-cover agranda el póster: en móvil la caja es
+                        // estrecha y alta y se pinta a ~86vw de ancho; en
+                        // columnas, ~1.11 × la caja (póster 16:9 en caja 16:10).
+                        sizes="(min-width: 1280px) 440px, (min-width: 768px) 36vw, 90vw"
                         loading="lazy"
                         className="absolute inset-0 h-full w-full object-cover object-left-top"
                       />
