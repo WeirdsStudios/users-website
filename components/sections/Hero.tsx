@@ -10,10 +10,16 @@ import { getWhatsAppLink } from "@/lib/whatsapp"
  * Decorativa (alt=""): ilustra el tipo de trabajo; no es un cliente real.
  *
  * Dos layouts:
- *   · < 1280: la foto entera a todo el ancho, justo bajo el header, fundida
- *     con el negro por abajo; debajo, el texto sobre negro. En 1024 el texto
+ *   · < 1280: la foto a todo el ancho, justo bajo el header, fundida con el
+ *     negro por abajo; debajo, el texto sobre negro. En 1024 el texto
  *     necesitaría ~48 % del ancho para ir al lado de la foto, así que también
- *     se apila.
+ *     se apila. Altura máxima (QA fase D): en pantallas anchas y bajas
+ *     (1024×900, 1024×768) la foto 3:2 entera empujaba el H1 y los botones
+ *     fuera del primer pantallazo. Se limita a lo que deje libre el texto
+ *     (100svh − 26rem, ~el alto del bloque de texto y el header) y nunca a
+ *     más de 58svh ni a menos de 12rem; el recorte (object-cover) se centra
+ *     en la laptop y las tarjetas. En teléfonos en vertical y en 768×1024 el
+ *     tope no llega a actuar: la foto se ve entera, como antes.
  *   · ≥ 1280: la foto es el fondo, desde el 10 % izquierdo hasta el borde
  *     derecho, y un degradado oscurece solo el lado del texto. Empezar en el
  *     10 % deja la tarjeta «Cotiza tu proyecto» fuera del degradado.
@@ -61,7 +67,7 @@ export default function Hero() {
             {...fotoMovil}
             alt=""
             srcSet={srcMovil}
-            className="block w-full h-auto aspect-[3/2] select-none pointer-events-none xl:h-full xl:aspect-auto xl:object-cover xl:object-[70%_60%]"
+            className="block w-full h-auto aspect-[3/2] max-h-[max(12rem,min(58svh,calc(100svh_-_26rem)))] object-cover object-[50%_70%] select-none pointer-events-none xl:max-h-none xl:h-full xl:aspect-auto xl:object-[70%_60%]"
           />
         </picture>
         {/* Fundido con el negro en el borde inferior (layout apilado): el
