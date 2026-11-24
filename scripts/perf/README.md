@@ -10,7 +10,7 @@ scripts/perf/setup.sh                       # una vez
 # Build de producción local con Supabase FICTICIO (el home no lo consulta)
 NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:9 \
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_dummy_local_qa \
-SUPABASE_SECRET_KEY=sb_secret_dummy_local_qa \
+SUPABASE_SECRET_KEY=<valor-ficticio> \
   sh -c 'npx next build && npx next start -p 3117'
 
 scripts/perf/lighthouse.sh home http://localhost:3117/ 5 simulate   # A

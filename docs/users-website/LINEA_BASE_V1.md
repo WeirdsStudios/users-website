@@ -24,7 +24,7 @@ Se usó un build de producción local con variables de Supabase **ficticias en l
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321 \
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=local-preview \
-SUPABASE_SECRET_KEY=sb_secret_dummy_local_qa \
+SUPABASE_SECRET_KEY=<valor-ficticio> \
   sh -c 'npm run build && npm run start -- -p 3117'
 ```
 

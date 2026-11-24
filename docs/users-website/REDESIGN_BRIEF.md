@@ -256,7 +256,7 @@ conversión para este público, con qué técnica y con qué costo de rendimient
   pasar variables **ficticias** solo al proceso
   (`NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:9
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_dummy
-  SUPABASE_SECRET_KEY=sb_secret_dummy`; la última solo para `next build`).
+  SUPABASE_SECRET_KEY=<valor-ficticio>`; la última solo para `next build`).
   Puertos 3000–3002 y 543xx ocupados por otros proyectos (CotizaPRO,
   ACTIIVA): usar otro (p. ej. 3117). Nunca tocar esos stacks.
 - **Verificación visual obligatoria:** Playwright MCP (guarda capturas dentro
