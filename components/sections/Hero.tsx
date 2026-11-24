@@ -17,9 +17,13 @@ import { getWhatsAppLink } from "@/lib/whatsapp"
  *     derecho, y un degradado oscurece solo el lado del texto. Empezar en el
  *     10 % deja la tarjeta «Cotiza tu proyecto» fuera del degradado.
  *
- * Peso: calidad 60 y, en escritorio, sizes de 75vw (~1080 px) para quedar
- * cerca de 90 KB; la foto a 1536 px pesaría ~160 KB. fetchPriority "low"
- * para no quitarle ancho de banda al texto.
+ * Calidad (B1d): fuente original sin recomprimir, servida en AVIF a calidad
+ * 85 (el optimizador la pasa a ~53 de AVIF). En escritorio se pide siempre
+ * la de 1536 px, su ancho real: hasta pantallas de ~1700 px se muestra a
+ * 1536 px o menos (en 1440, a 1296), así que no se estira. WebP 80 a 1536 px
+ * pesaba 240 KB; AVIF 85, 135 KB con el mismo detalle. La foto es el
+ * elemento LCP: fetchPriority "high" (preload no se combina con
+ * fetchPriority, según la documentación de next/image).
  */
 export default function Hero() {
   return (
@@ -28,14 +32,14 @@ export default function Hero() {
           width/height reservan el 3:2, así que no hay CLS. Sin animación. */}
       <div className="relative order-last mt-10 sm:mt-12 xl:absolute xl:inset-y-0 xl:right-0 xl:left-[10%] xl:mt-0 xl:-z-10">
         <Image
-          src="/imgs/hero/hero-laptop-1536.webp"
+          src="/imgs/hero/hero-laptop-original.webp"
           alt=""
           width={1536}
           height={1024}
-          quality={60}
-          sizes="(min-width: 1280px) 75vw, 100vw"
+          quality={85}
+          sizes="(min-width: 1280px) 1536px, 100vw"
           loading="eager"
-          fetchPriority="low"
+          fetchPriority="high"
           className="block w-full h-auto select-none pointer-events-none xl:h-full xl:object-cover xl:object-[70%_60%]"
         />
         {/* Fundido con el negro en el borde superior (layout apilado) */}
