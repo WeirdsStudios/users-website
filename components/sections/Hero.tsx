@@ -93,8 +93,7 @@ export default function Hero() {
             </h1>
 
             <p className="text-[#9E9E9E] text-[15px] sm:text-base lg:text-lg mt-4 lg:mt-6 max-w-xl leading-relaxed">
-              No solo un sitio que se ve bien: una web que resuelve algo para
-              tus clientes y te deja un panel para administrarla.
+              Creamos sitios web que ayudan a vender más y operar mejor.
             </p>
 
             {/* CTAs — a ancho completo en móvil */}
