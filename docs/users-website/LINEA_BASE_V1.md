@@ -363,3 +363,48 @@ Mismo método, una sola tanda de medición.
 
 - **Menú móvil abierto:** su peor contraste es 5.33.
 - **Sin scroll horizontal** en ningún ancho.
+
+## 15. Slice B1e: foto arriba del texto en móvil y tablet
+
+Mismo método, una sola tanda de medición. Commit medido: `57d6e8c`.
+- **Topes nuevos** (decididos al aprobar B1d): LCP · A ≤ 3.5 s y LCP · C ≤ 1.6 s.
+- **Escritorio** (≥ 1280): sin cambios.
+
+| Home móvil | A5 (§10) | B1d (§14) | B1e | Tope |
+|---|---|---|---|---|
+| LCP · A simulado | 3.09 s | 3.39 s | 3.24 s (3.16–3.24) | 3.5 s ✔ |
+| LCP · B aplicado | 1.71 s | 1.96 s | 1.90 s | — |
+| LCP · C real | 0.94 s | 1.50 s | 1.30 s (1.30–1.30) | 1.6 s ✔ |
+| CLS (A, B y C) | 0 | 0 | 0 | 0 ✔ |
+| TBT · A / B | — | 35 / 77 ms | 15 / 17 ms | — |
+| INP · C mediana (máx.) | 96 ms (96) | 112 ms (112) | 64–80 ms (80) | — |
+| Peso total | 385 KB | 424 KB | 418 KB | 565 KB ✔ |
+| Imágenes | — | 44 KB | 37 KB | — |
+| Elemento LCP | párrafo | la foto | la foto | — |
+
+**Foto servida** (AVIF):
+
+| Caso | Ancho · calidad | Peso |
+|---|---|---|
+| Móvil DPR 1 (< 640 px) | 640 · 75 | 26.4 KB |
+| Móvil DPR ≥ 1.75 (tope de 750 px) | 750 · 75 | 34.8 KB |
+| Tablet 1024, DPR 1 | 1080 · 85 | 74.1 KB |
+| Tablet 768 con DPR 2, y escritorio | 1536 · 85 | 137.6 KB |
+
+**Contraste AA**, contra el píxel más claro real (peor caso por grupo):
+
+| Ancho | Insignia | Titular | Párrafo | Botones | Precio | Menú | Peor |
+|---|---|---|---|---|---|---|---|
+| 1440 | 5.02 | 12.11 | 6.28 | 15.24 | 4.80 | 5.83 | **4.80** |
+| 1024 | 5.73 | 14.37 | 7.39 | 15.24 | 5.73 | 17.77 | **5.73** |
+| 768 | 5.73 | 14.37 | 7.39 | 15.24 | 5.73 | — | **5.73** |
+| 390 | 5.68 | 14.37 | 7.39 | 15.24 | 5.73 | — | **5.68** |
+| 360 | 5.59 | 14.31 | 7.39 | 15.24 | 5.73 | — | **5.59** |
+
+- **Texto sobre negro.** En el layout apilado, el logo, el menú hamburguesa y todo el texto quedan sobre negro: la foto empieza bajo el header.
+- **Menú móvil abierto:** su peor contraste es 5.33.
+- **Sin scroll horizontal** en ningún ancho.
+- **AVIF en el resto del sitio.** Las imágenes que pasan por el optimizador son los posters de Casos (Greek Gym, Las Frescas, Llevelin) y las miniaturas del blog.
+  - En un recorte al 100 % no se distinguen de WebP, y pesan entre 15 y 45 % menos.
+  - Los posters de Greek Gym y Las Frescas tienen 1.4–1.8 dB menos de PSNR que en WebP, sin diferencia visible.
+  - Los logos son SVG y no pasan por el optimizador.
