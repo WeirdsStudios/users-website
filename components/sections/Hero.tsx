@@ -1,8 +1,37 @@
 import Link from "next/link"
-import Image from "next/image"
+import { getImageProps } from "next/image"
 import { siteConfig } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 import StackVisual from "@/components/sections/StackVisual"
+
+/**
+ * PLAN_FOTOS_V1 · B1/B1b (captura 1): foto de ambiente detrás del Hero.
+ * Decorativa (alt=""): da calidez de negocio local; no se presenta como
+ * proyecto ni cliente.
+ *
+ * La foto original (_staging/users-fotos/hero-negocio-local.webp) trae a la
+ * derecha la maqueta de un sitio ficticio que no debe leerse. Por eso se usan
+ * tres recortes de la parte izquierda, la de las artesanías, y ninguno incluye
+ * la maqueta:
+ *   · móvil (< 640): x 120–450, alto completo.
+ *   · tablet (640–1023): x 0–550, alto completo.
+ *   · escritorio (≥ 1024): x 0–420 unido a su reflejo (840×500). La zona de
+ *     artesanías es tan angosta que, estirada a 1440, se veía borrosa (×2.6);
+ *     con el reflejo la ampliación es ×1.7.
+ *
+ * fetchPriority "low": el LCP es el texto, no la foto; con prioridad alta le
+ * quitaba ancho de banda y el LCP simulado subía a 3.3 s.
+ */
+const FOTO = { alt: "", fill: true, sizes: "100vw", loading: "eager", fetchPriority: "low" } as const
+const {
+  props: { srcSet: srcEscritorio },
+} = getImageProps({ ...FOTO, src: "/imgs/hero/hero-artesanias-escritorio.webp" })
+const {
+  props: { srcSet: srcTablet },
+} = getImageProps({ ...FOTO, src: "/imgs/hero/hero-artesanias-tablet.webp" })
+const {
+  props: { srcSet: srcMovil, ...foto },
+} = getImageProps({ ...FOTO, src: "/imgs/hero/hero-artesanias-movil.webp" })
 
 /**
  * Mobile first: la columna de copy se diseña para 390px y se expande a dos
@@ -16,39 +45,21 @@ import StackVisual from "@/components/sections/StackVisual"
 export default function Hero() {
   return (
     <section className="relative bg-[#0A0A0A] overflow-hidden pt-24 pb-12 sm:pt-28 lg:pt-36 lg:pb-24">
-      {/* PLAN_FOTOS_V1 · B1 (captura 1): foto de ambiente, muy oscurecida.
-          Es decorativa (alt=""): da calidez de negocio local, no se presenta
-          como proyecto ni cliente. La foto trae a la derecha la maqueta de un
-          sitio ficticio (laptop, teléfono y tarjetas) que no debe leerse: en
-          móvil el encuadre al 25 % la deja fuera; en escritorio la foto se
-          amplía al 240 % del ancho anclada a la izquierda, así que solo se ven
-          las artesanías. Sin parallax ni animación.
-          El archivo es una versión de 960 px, con desenfoque leve y WebP 60
-          (25 KB), sacada del original de _staging: bajo el overlay no se
-          distingue del original de 1280 px (98 KB). Va con fetchPriority
-          "low" porque el LCP es el párrafo, no la foto: con prioridad alta
-          le quitaba ancho de banda al texto y el LCP simulado subía a 3.3 s. */}
-      <div aria-hidden="true" className="absolute inset-y-0 left-0 w-full lg:w-[240%] pointer-events-none">
-        <Image
-          src="/imgs/hero/hero-negocio-local.webp"
-          alt=""
-          fill
-          sizes="(min-width: 1024px) 240vw, 100vw"
-          loading="eager"
-          fetchPriority="low"
-          className="object-cover object-[25%_center] lg:object-left select-none"
-        />
-      </div>
-      {/* Overlay: parejo en móvil (el texto ocupa todo el ancho); en
-          escritorio más oscuro detrás del texto que del lado del visual. El
-          segundo degradado funde la foto con el negro en el borde inferior. */}
+      {/* Foto de ambiente (ver FOTO arriba). Sin parallax ni animación. */}
+      {/* getImageProps genera los mismos srcSet optimizados que <Image>; el
+          <img> va a mano porque <Image> no admite <picture>. */}
+      <picture className="pointer-events-none">
+        <source media="(min-width: 1024px)" srcSet={srcEscritorio} />
+        <source media="(min-width: 640px)" srcSet={srcTablet} />
+        <img {...foto} alt="" srcSet={srcMovil} className="object-cover object-top select-none" />
+      </picture>
+      {/* Overlay base: ligero para que la foto se note (≈ 55 % visible en
+          móvil y tablet; en escritorio de 40 % a 62 % de izquierda a derecha).
+          El oscurecimiento fuerte va anclado al texto, en las columnas de
+          abajo, y así sigue al contenido en cualquier ancho. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none bg-[#0A0A0A]/[0.88] lg:bg-transparent lg:bg-[linear-gradient(90deg,rgba(10,10,10,0.94)_0%,rgba(10,10,10,0.88)_42%,rgba(10,10,10,0.74)_100%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none bg-[linear-gradient(180deg,rgba(10,10,10,0)_55%,#0A0A0A_100%)]"
+        className="absolute inset-0 pointer-events-none bg-[#0A0A0A]/45 lg:bg-transparent lg:bg-[linear-gradient(90deg,rgba(10,10,10,0.6)_0%,rgba(10,10,10,0.4)_55%,rgba(10,10,10,0.38)_100%)]"
       />
       {/* Rejilla técnica, difuminada hacia abajo */}
       <div
@@ -68,8 +79,9 @@ export default function Hero() {
 
       <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <div className="lg:grid lg:grid-cols-12 lg:gap-10 xl:gap-14 lg:items-center">
-          {/* ── Copy ── */}
-          <div className="lg:col-span-5">
+          {/* ── Copy ── Halo oscuro detrás del texto (74 %, borde difuminado):
+              los grises pequeños necesitan un fondo casi negro para AA. */}
+          <div className="lg:col-span-5 relative isolate before:absolute before:-inset-x-4 before:-inset-y-7 before:-z-10 before:pointer-events-none before:bg-[#0A0A0A]/[0.74] before:shadow-[0_0_48px_32px_rgba(10,10,10,0.74)]">
             <span className="inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-[#8A8A8A] border border-[#252525] px-2.5 py-1.5">
               <span className="w-1.5 h-1.5 bg-[#4cfc0f]" aria-hidden="true" />
               Web, plataformas y apps · Negocios mexicanos
@@ -119,7 +131,10 @@ export default function Hero() {
           </div>
 
           {/* ── Stack digital ── */}
-          <div className="lg:col-span-7 mt-8 lg:mt-0">
+          {/* Fondo oscuro (90 %) para el bloque: sus paneles ya lo tenían, pero
+              etiquetas, chips y leyenda iban directo sobre el fondo del Hero
+              y con la foto visible no llegaban a AA. */}
+          <div className="lg:col-span-7 mt-8 lg:mt-0 relative isolate before:absolute before:-inset-2.5 before:-z-10 before:pointer-events-none before:bg-[#0A0A0A]/90 before:shadow-[0_0_32px_12px_rgba(10,10,10,0.55)]">
             <StackVisual />
           </div>
         </div>
