@@ -274,3 +274,45 @@ Mismo método. Commit medido: `f54c5c1`, sobre `b8c4874` (foto y overlay) y `651
   - Se descartó, midiendo, que la causa fuera el párrafo nuevo, el halo con sombra o los srcSet en el HTML.
   - A partir de ~21 KB de foto, el LCP · A salta de 3.09 a 3.17 s.
   - Se redujo el recorte móvil a 250 px (WebP 55).
+
+## 13. Slice B1c: la laptop con los módulos como foto del Hero
+
+Mismo método, una sola tanda de medición. Commit medido: `a244b5a` (más `5300e6d`, que habilita calidad 60 en el optimizador). Topes de B1c: LCP · A ≤ 3.3 s; LCP · C ≤ A5 + 0.3 s; peso ≤ A5 + 120 KB.
+
+| Home móvil | A5 (§10) | B1c | Tope |
+|---|---|---|---|
+| LCP · A simulado | 3.09 s | 3.16 s (3.10–3.16) | 3.3 s ✔ |
+| LCP · B aplicado | 1.71 s | 3.49 s | — |
+| LCP · C real | 0.94 s | 2.22 s (2.22–2.23) | 1.24 s ✘ |
+| CLS (A, B y C) | 0 | 0 | 0 ✔ |
+| TBT · A / B | — | 14 / 16 ms | — |
+| INP · C mediana (máx.) | 96 ms (96) | 64 ms (88) | — |
+| Peso total | 385 KB | 436 KB | 505 KB ✔ |
+| Imágenes | — | 56 KB | — |
+| Elemento LCP | párrafo del Hero | la foto (`<img>`, fetchPriority low) | — |
+
+- **Por qué sube el LCP real.** La foto pasó a ser el elemento más grande del primer viewport y, con `fetchPriority="low"` (como se pidió), se descarga después de lo crítico. El texto sigue pintándose igual de pronto; lo que llega más tarde es la foto.
+- **JS:** mismo peso (239 KB). Cambian los hashes de los chunks porque `StackVisual` salió de la home.
+
+**Foto servida** (calidad 60, `sizes="(min-width: 1280px) 75vw, 100vw"`):
+
+| Caso | Ancho pedido | Peso |
+|---|---|---|
+| Móvil de Lighthouse (412 px, DPR 1.75) | 750 | 53.9 KB |
+| Móvil 390 px, DPR 2 | 828 | 62.5 KB |
+| Móvil DPR 3 | 1200 | 102 KB |
+| Escritorio 1440, DPR 1 | 1080 | 91.8 KB |
+| Tablet 768, DPR 2 / escritorio DPR 2 | 1536 (original) | 167 KB |
+
+**Contraste AA**, contra el píxel más claro real detrás de cada línea (peor caso por grupo; el menú horizontal solo existe en ≥ 1024):
+
+| Ancho | Layout | Insignia | Titular | Párrafo | Botones | Precio | Menú | Peor |
+|---|---|---|---|---|---|---|---|---|
+| 1440 | foto de fondo | 5.08 | 11.98 | 6.14 | 15.24 | 4.70 | 6.16 | **4.70** |
+| 1024 | apilado | 5.49 | 13.18 | 7.16 | 15.24 | 5.65 | 17.77 | **5.49** |
+| 768 | apilado | 5.46 | 13.39 | 6.99 | 15.24 | 5.62 | — | **5.46** |
+| 390 | apilado | 5.42 | 13.39 | 7.17 | 15.24 | 5.73 | — | **5.42** |
+| 360 | apilado | 5.42 | 13.41 | 7.11 | 15.24 | 5.73 | — | **5.42** |
+
+- **Menú móvil abierto** (390 y 360): su peor contraste es 5.33.
+- **Sin scroll horizontal** en ningún ancho.
