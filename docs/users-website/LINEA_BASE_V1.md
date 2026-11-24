@@ -408,3 +408,48 @@ Mismo método, una sola tanda de medición. Commit medido: `57d6e8c`.
   - En un recorte al 100 % no se distinguen de WebP, y pesan entre 15 y 45 % menos.
   - Los posters de Greek Gym y Las Frescas tienen 1.4–1.8 dB menos de PSNR que en WebP, sin diferencia visible.
   - Los logos son SVG y no pasan por el optimizador.
+
+## 16. Slice B2: imágenes en las tarjetas de Capas y Niveles
+
+Mismo método, una sola tanda de medición, sobre el commit de B2.
+- **Qué cambia:** una imagen decorativa (alt="") arriba de cada tarjeta de `#como-funciona` (Capas) y de `#niveles` (Niveles).
+  - Va a sangre, en 16:9 y con `next/image` lazy.
+  - En móvil, como máximo 160 px de alto. En Niveles, con una sola columna (640–1023 px), como máximo 208 px y con encuadre al 20 % para no cortar caras.
+- **Imágenes:** stock con licencia, copiadas tal cual.
+  - El usuario aprobó usarlas aunque muestran caras y marcas (Nike, iMin, la tienda del editor).
+
+| Home móvil | B1e (§15) | B2 | Tope del slice |
+|---|---|---|---|
+| LCP · A simulado | 3.24 s | **3.54 s** (3.54–3.54) | 3.5 s ✘ |
+| LCP · B aplicado | 1.90 s | 1.87 s | — |
+| LCP · C real | 1.30 s | 1.19–1.30 s | 1.6 s ✔ |
+| CLS (A, B y C) | 0 | 0 | 0 ✔ |
+| TBT · A / B | 15 / 17 ms | 15 / 18 ms | — |
+| INP · C mediana (máx.) | 64–80 ms (80) | 56–80 ms (80) | — |
+| Peso total · A | 418 KB | **508 KB** | B1e + 5 KB ✘ |
+| Peso total · B | 418 KB | **492 KB** | B1e + 5 KB ✘ |
+| Imágenes · A | 37 KB | 125 KB | — |
+
+**Por qué sube la carga inicial.** El lazy nativo de Chrome no espera al viewport: se adelanta unos 1250 px en 4G y unos 2500 px en conexiones lentas.
+- En Lighthouse (412 px, DPR 1.75) se descargan 5 de las 6 imágenes a los 65 ms, junto con la foto del Hero. Son 88 KB y retrasan el LCP simulado 0.3 s.
+- `content-visibility:auto` no ayuda: Chrome considera relevante el contenido a ~1100 px o más del viewport.
+- Evitarlo exige JS (un IntersectionObserver), y por ahora no se usa.
+
+**Peso servido por imagen** (AVIF, q75):
+
+| Caso | Ancho | Rango |
+|---|---|---|
+| Móvil 390, DPR 1 | 640 | 7.6–15.5 KB |
+| Móvil 390, DPR 2 | 828 | 10.8–22.4 KB (tope 25 ✔) |
+| Escritorio 1440, DPR 1 | 640 | 7.6–15.5 KB |
+| Escritorio 1440, DPR 2 | 828 | 10.8–22.4 KB (tope 45 ✔) |
+| Tablet 768, DPR 2 (Niveles, una columna) | 1200 | 16.7–39.9 KB |
+
+**Bajando hasta las dos secciones:**
+- Móvil 390, DPR 2: 91.9 KB de imágenes en la carga inicial (Hero y 3 de Capas) y 50 KB más al bajar (Niveles).
+- Escritorio 1440, DPR 2: las 6 imágenes bajan en la carga inicial (109 KB) y al bajar solo entran los posters de Casos (47.5 KB, igual que en B1e).
+
+**Layout:**
+- En 390, Capas pasa de 1284 a 1764 px de alto y Niveles de 2504 a 2984 px.
+- En 1440 hay 3 columnas, con imágenes de 404 × 227 px.
+- No hay scroll horizontal en 390, 768 ni 1440.
