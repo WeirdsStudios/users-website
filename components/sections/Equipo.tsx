@@ -111,9 +111,11 @@ export default function Equipo() {
                   completa vive en /nosotros. No se duplica aquí. */}
               <Link
                 href="/nosotros"
-                className="inline-flex items-center gap-2 mt-5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#4cfc0f] hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
+                className="inline-block mt-5 font-mono text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.12em] text-[#4cfc0f] hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
               >
-                Cómo trabajamos y en qué condiciones
+                {/* En una línea desde 390; si no cabe (360), la flecha se queda
+                    pegada a la última palabra en vez de irse sola a la derecha. */}
+                Cómo trabajamos y en qué condiciones{"\u00a0"}
                 <span aria-hidden="true">→</span>
               </Link>
             </article>
