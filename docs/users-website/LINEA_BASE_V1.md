@@ -316,3 +316,50 @@ Mismo método, una sola tanda de medición. Commit medido: `a244b5a` (más `5300
 
 - **Menú móvil abierto** (390 y 360): su peor contraste es 5.33.
 - **Sin scroll horizontal** en ningún ancho.
+
+## 14. Slice B1d: texto nuevo y foto del Hero en calidad alta
+
+Mismo método, una sola tanda de medición.
+- **Commits medidos:** `adca8b7` (texto) y `ed688ca` (foto).
+- **Foto:** fuente original sin recomprimir, servida en AVIF a calidad 85 (WebP de respaldo), sin estirar en escritorio y con `fetchPriority="high"`.
+- **Topes de B1d:**
+  - LCP · A ≤ 3.3 s;
+  - LCP · C ≤ 1.3 s;
+  - peso ≤ A5 + 180 KB.
+
+| Home móvil | A5 (§10) | B1c (§13) | B1d | Tope |
+|---|---|---|---|---|
+| LCP · A simulado | 3.09 s | 3.16 s | 3.39 s (3.32–3.39) | 3.3 s ✘ |
+| LCP · B aplicado | 1.71 s | 3.49 s | 1.96 s | — |
+| LCP · C real | 0.94 s | 2.22 s | 1.50 s (1.49–1.50) | 1.3 s ✘ |
+| CLS (A, B y C) | 0 | 0 | 0 | 0 ✔ |
+| TBT · A / B | — | 14 / 16 ms | 35 / 77 ms | — |
+| INP · C mediana (máx.) | 96 ms (96) | 64 ms (88) | 112 ms (112) | — |
+| Peso total | 385 KB | 436 KB | 424 KB | 565 KB ✔ |
+| Imágenes | — | 56 KB | 44 KB | — |
+| Elemento LCP | párrafo | la foto | la foto | — |
+
+**Foto servida** (calidad 85; el ancho real de la fuente es 1536 px):
+
+| Caso | Ancho | AVIF | WebP (respaldo) |
+|---|---|---|---|
+| Móvil 390, DPR 1 | 640 | 31.8 KB | 77.3 KB |
+| Móvil de Lighthouse (412, DPR 1.75) | 750 | 41.7 KB | 98.9 KB |
+| Móvil 390, DPR 2 | 828 | 49.2 KB | 116.5 KB |
+| Escritorio 1440, DPR 1 y 2 | 1536 | 137.6 KB | 318.2 KB |
+
+- **Comparación de formatos.** En un recorte al 100 % de la laptop, WebP 80 y AVIF 85 se ven iguales. A 1536 px, WebP 80 pesa 240 KB y AVIF 85, 135 KB.
+- **AVIF para todo el sitio.** `formats` de Next es global, así que también las demás imágenes se sirven en AVIF.
+
+**Contraste AA**, contra el píxel más claro real detrás de cada línea (peor caso por grupo):
+
+| Ancho | Insignia | Titular | Párrafo | Botones | Precio | Menú | Peor |
+|---|---|---|---|---|---|---|---|
+| 1440 | 5.02 | 12.11 | 6.28 | 15.24 | 4.80 | 5.83 | **4.80** |
+| 1024 | 5.49 | 13.18 | 7.20 | 15.24 | 5.65 | 17.77 | **5.49** |
+| 768 | 5.46 | 13.30 | 6.99 | 15.24 | 5.62 | — | **5.46** |
+| 390 | 5.42 | 13.48 | 7.21 | 15.24 | 5.73 | — | **5.42** |
+| 360 | 5.42 | 13.39 | 7.11 | 15.24 | 5.73 | — | **5.42** |
+
+- **Menú móvil abierto:** su peor contraste es 5.33.
+- **Sin scroll horizontal** en ningún ancho.
