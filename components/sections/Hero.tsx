@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Image from "next/image"
 import { siteConfig } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 import StackVisual from "@/components/sections/StackVisual"
@@ -15,6 +16,40 @@ import StackVisual from "@/components/sections/StackVisual"
 export default function Hero() {
   return (
     <section className="relative bg-[#0A0A0A] overflow-hidden pt-24 pb-12 sm:pt-28 lg:pt-36 lg:pb-24">
+      {/* PLAN_FOTOS_V1 · B1 (captura 1): foto de ambiente, muy oscurecida.
+          Es decorativa (alt=""): da calidez de negocio local, no se presenta
+          como proyecto ni cliente. La foto trae a la derecha la maqueta de un
+          sitio ficticio (laptop, teléfono y tarjetas) que no debe leerse: en
+          móvil el encuadre al 25 % la deja fuera; en escritorio la foto se
+          amplía al 240 % del ancho anclada a la izquierda, así que solo se ven
+          las artesanías. Sin parallax ni animación.
+          El archivo es una versión de 960 px, con desenfoque leve y WebP 60
+          (25 KB), sacada del original de _staging: bajo el overlay no se
+          distingue del original de 1280 px (98 KB). Va con fetchPriority
+          "low" porque el LCP es el párrafo, no la foto: con prioridad alta
+          le quitaba ancho de banda al texto y el LCP simulado subía a 3.3 s. */}
+      <div aria-hidden="true" className="absolute inset-y-0 left-0 w-full lg:w-[240%] pointer-events-none">
+        <Image
+          src="/imgs/hero/hero-negocio-local.webp"
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 240vw, 100vw"
+          loading="eager"
+          fetchPriority="low"
+          className="object-cover object-[25%_center] lg:object-left select-none"
+        />
+      </div>
+      {/* Overlay: parejo en móvil (el texto ocupa todo el ancho); en
+          escritorio más oscuro detrás del texto que del lado del visual. El
+          segundo degradado funde la foto con el negro en el borde inferior. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none bg-[#0A0A0A]/[0.88] lg:bg-transparent lg:bg-[linear-gradient(90deg,rgba(10,10,10,0.94)_0%,rgba(10,10,10,0.88)_42%,rgba(10,10,10,0.74)_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none bg-[linear-gradient(180deg,rgba(10,10,10,0)_55%,#0A0A0A_100%)]"
+      />
       {/* Rejilla técnica, difuminada hacia abajo */}
       <div
         aria-hidden="true"
