@@ -224,3 +224,50 @@ El preview sirve para decidir con el sitio real delante:
   - el subrayado de los enlaces en texto (#4).
 - **Mediciones:** volver a medir el LCP en el preview, con h2 y CDN, para compararlo de verdad con producción.
 - **Historial:** decidir qué hacer con la clave ficticia en el historial local (#15 de §6) antes de publicar la rama.
+
+## 8. Correcciones (tras la aprobación de la fase D)
+
+Decisiones de Haza:
+- La fase D queda aprobada.
+- Los botones flotantes se quedan como están; con ellos se cierran también los hallazgos #1, #5 y #6.
+- El historial no se reescribe: la clave es un valor inventado (#15).
+- Todo lo demás se corrige, un commit por punto, sin borrar imágenes ni componentes sin uso.
+
+| # | Hallazgo | Corrección | Commit |
+|---|---|---|---|
+| 2 | Hero en 1024×900: el H1 y los CTAs quedaban bajo el pliegue | En el layout apilado (< 1280) la foto tiene altura máxima: `max(12rem, min(58svh, 100svh − 26rem))`, con `object-cover` centrado en la laptop (`50% 70%`). En teléfonos en vertical y en 768×1024 el tope no actúa. | `4638e42` |
+| 3 | Etiquetas `#0A0A0A/50` a 3.66:1 | Pasan a `/60`: 5.14:1 sobre #F7F7F5 y 5.25:1 sobre blanco. Mismo cambio en los 6 componentes que las usan. | `a1ddbfd` |
+| 4 | Enlaces en texto, solo con color | Subrayado permanente con `underline-offset-[3px]` y decoración verde al 50 %, completa al pasar el cursor. Solo enlaces dentro de párrafos: Niveles, `/nosotros`, `/contacto` y las 5 soluciones. Menús, botones y tarjetas no cambian. | `23cfcba` |
+| 7 | La ubicación de Casos se cortaba con «…» | Se quita `truncate`. Si no cabe, «· Ciudad de México» baja entera a la línea siguiente. | `039221d` |
+| 8 | Capas a 768: celda vacía | Entre 640 y 1023 px la última tarjeta impar ocupa las 2 columnas, con la foto en 21:9 y su `sizes` al doble de ancho. | `158bb88` |
+| 9 | `/soluciones` a 390: «MXN» solo en una línea | La etiqueta de precio va en un `span` con `whitespace-nowrap`. El texto y los precios no cambian. | `49d0117` |
+| 10 | `/nosotros` con el avatar «HM» | La figura de la home (imagen, alt «Ilustración de Haza Munguía…» y pie «Imágenes generadas con IA») se extrae a `QuienRespondeFoto` en `Equipo.tsx` y se reutiliza en `/nosotros`, encima de la tarjeta. | `8cfe12b` |
+| 11 | `/ayuda`: «Ver productos USERS →» | `AyudaClient` deja de pintar los enlaces relacionados que van a `/productos`: eran 3, dos «Ver productos USERS» y un «Productos USERS». La base de conocimiento del chat (`lib/knowledge-base.ts`) no cambia, y la categoría «Productos USERS» con sus 3 respuestas sigue en `/ayuda`, como contenido pendiente de la decisión sobre `/productos`. | `1c3f0d1` |
+
+**Verificación** (una tanda, sobre el build de producción local):
+- **Lint y build** en verde.
+- **Hero.** Fin de los CTAs dentro del primer pantallazo en todos los tamaños pedidos:
+
+  | Pantalla | Foto | Fin de los CTAs | Pantallazo |
+  |---|---|---|---|
+  | 390×844 | 260 px, entera | 658 px | 844 |
+  | 768×1024 | 512 px, entera | 866 px | 1024 |
+  | 1024×768 | 352 px | 760 px | 768 |
+  | 1024×900 | 484 px | 892 px | 900 |
+
+  En 1440 y 1280 no cambia (foto de fondo).
+  - **1024×900:** la laptop y las tarjetas se ven completas.
+  - **1024×768:** el recorte de 352 px no alcanza para la laptop entera. Se pierden el borde superior de la pantalla y el pie de las tarjetas. Es el precio de que entren el H1 y los botones.
+  - **Fuera de lo pedido:** en pantallas muy bajas (360×640, móvil en horizontal) el bloque de texto ya no cabía antes del cambio, y sigue sin caber.
+- **axe** (WCAG 2.x A/AA + best-practice) en 390 y 1440, en `/`, `/nosotros`, `/proyectos`, `/soluciones`, `/contacto`, `/ayuda` y las 5 soluciones:
+  - solo queda `region` ×1, el botón flotante de WhatsApp, que se mantiene por decisión;
+  - `color-contrast` y `link-in-text-block` pasan a 0.
+- **Consola:** 0 errores y 0 avisos en esas páginas. No hay scroll horizontal.
+- **Teclado:** el recorrido de foco sigue igual: 60 paradas en 1440 y 56 en 390.
+- **Precios:** ninguna cifra «$N,NNN MXN» partida en `/soluciones` en 360 ni en 390. El detector sí encuentra los dos casos en producción.
+- **Capturas** (fuera del repo, `capturas/corr-final/`):
+  - `hero-<ancho>x<alto>`;
+  - `capas-{390,768,1440}`, `casos-{390,768,1024,1440}`, `niveles-*`;
+  - `nosotros-quien-*`, `soluciones-*`, `contacto-enlaces-*` y `ayuda-productos-*`.
+
+**Pendientes que siguen abiertos:** del §6 siguen los puntos 1–8, 14 y 16.
