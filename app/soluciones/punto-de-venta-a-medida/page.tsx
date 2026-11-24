@@ -66,7 +66,7 @@ export default function PuntoDeVentaPage() {
               Caso en operación ·{" "}
               <Link
                 href="/proyectos/llevelin"
-                className="text-[#4cfc0f] hover:underline underline-offset-4 py-1.5 inline-block"
+                className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f] py-1.5 inline-block"
               >
                 PDV de cajas, autocobro e islas para el supermercado Llevelín
               </Link>
@@ -188,7 +188,7 @@ export default function PuntoDeVentaPage() {
                   Sí, y es justamente el escenario para el que este tipo de
                   desarrollo tiene más sentido: el mismo sistema cambia lo que
                   muestra y lo que permite según quién lo esté operando. En{" "}
-                  <Link href="/proyectos/llevelin" className="text-[#4cfc0f] hover:underline underline-offset-4">
+                  <Link href="/proyectos/llevelin" className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]">
                     Llevelín
                   </Link>{" "}
                   convive en cajas, en autocobro y en las islas de atención.
@@ -208,7 +208,7 @@ export default function PuntoDeVentaPage() {
                   lo que buscas es el panel completo de gestión, eso es{" "}
                   <Link
                     href="/soluciones/software-a-medida"
-                    className="text-[#4cfc0f] hover:underline underline-offset-4"
+                    className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]"
                   >
                     software a medida
                   </Link>

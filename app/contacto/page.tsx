@@ -254,7 +254,7 @@ export default function ContactoPage() {
                   Web Activa desde {siteConfig.pricing.offerLabel("web-activa")}.{" "}
                   <Link
                     href="/#niveles"
-                    className="text-[#4cfc0f] hover:underline underline-offset-4"
+                    className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]"
                   >
                     Ver los tres niveles
                   </Link>
@@ -267,7 +267,7 @@ export default function ContactoPage() {
                   Con quien construye el proyecto, no con un intermediario —{" "}
                   <Link
                     href="/nosotros"
-                    className="text-[#4cfc0f] hover:underline underline-offset-4"
+                    className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]"
                   >
                     quiénes somos
                   </Link>
@@ -280,7 +280,7 @@ export default function ContactoPage() {
               ¿Ya eres cliente y necesitas ayuda con un proyecto existente? El{" "}
               <Link
                 href="/centro-de-atencion"
-                className="text-[#4cfc0f] hover:underline underline-offset-4"
+                className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]"
               >
                 Centro de Atención
               </Link>{" "}

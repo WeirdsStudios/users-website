@@ -65,7 +65,7 @@ export default function CotizadoresPage() {
               En operación ·{" "}
               <Link
                 href="/proyectos/las-frescas"
-                className="text-[#4cfc0f] hover:underline underline-offset-4 py-1.5 inline-block"
+                className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f] py-1.5 inline-block"
               >
                 cotizador de Las Frescas
               </Link>
@@ -225,7 +225,7 @@ export default function CotizadoresPage() {
                   sitio actual ya no funciona, conviene revisarlo junto con el{" "}
                   <Link
                     href="/soluciones/desarrollo-web"
-                    className="text-[#4cfc0f] hover:underline underline-offset-4"
+                    className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]"
                   >
                     desarrollo web
                   </Link>

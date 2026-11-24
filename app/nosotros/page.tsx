@@ -175,7 +175,7 @@ export default function NosotrosPage() {
             <p className="text-[#8A8A8A] text-sm mt-6 max-w-2xl leading-relaxed">
               Las tres están en todo proyecto. Lo que cambia entre niveles es
               hasta dónde llegan las dos últimas —{" "}
-              <Link href="/#niveles" className="text-[#4cfc0f] hover:underline underline-offset-4">
+              <Link href="/#niveles" className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]">
                 así se reparten en Web Activa, Plataforma y App a medida
               </Link>
               .
@@ -356,7 +356,7 @@ export default function NosotrosPage() {
                   opcionales y se pueden cancelar —{" "}
                   <Link
                     href="/#soporte"
-                    className="text-[#4cfc0f] hover:underline underline-offset-4"
+                    className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]"
                   >
                     así funciona el seguimiento
                   </Link>

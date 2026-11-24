@@ -114,7 +114,7 @@ export default function Niveles() {
                     Alcance comparable:{" "}
                     <Link
                       href={`/proyectos/${offer.comparableCase.slug}`}
-                      className="text-[#4cfc0f] hover:underline underline-offset-4"
+                      className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]"
                     >
                       {offer.comparableCase.name}
                     </Link>

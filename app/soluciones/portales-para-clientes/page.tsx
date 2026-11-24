@@ -105,7 +105,7 @@ export default function PortalesPage() {
               Interacción cliente–negocio en operación ·{" "}
               <Link
                 href="/proyectos/greek-gym"
-                className="text-[#4cfc0f] hover:underline underline-offset-4 py-1.5 inline-block"
+                className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f] py-1.5 inline-block"
               >
                 caso Greek Gym
               </Link>
@@ -237,7 +237,7 @@ export default function PortalesPage() {
                   cliente; el{" "}
                   <Link
                     href="/soluciones/software-a-medida"
-                    className="text-[#4cfc0f] hover:underline underline-offset-4"
+                    className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]"
                   >
                     sistema administrativo
                   </Link>{" "}

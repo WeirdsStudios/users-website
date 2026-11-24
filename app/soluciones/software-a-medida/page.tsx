@@ -69,7 +69,7 @@ export default function SoftwareAMedidaPage() {
               · construido y entregado ·{" "}
               <Link
                 href="/proyectos/greek-gym"
-                className="text-[#4cfc0f] hover:underline underline-offset-4 py-1.5 inline-block"
+                className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f] py-1.5 inline-block"
               >
                 sistema con 3 roles para Greek Gym
               </Link>
@@ -225,7 +225,7 @@ export default function SoftwareAMedidaPage() {
                   sitio más que una aplicación construida desde tu proceso, el
                   nivel de Plataforma empieza en{" "}
                   {siteConfig.pricing.offerLabel("plataforma")}. El{" "}
-                  <Link href="/analisis" className="text-[#4cfc0f] hover:underline underline-offset-4">
+                  <Link href="/analisis" className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]">
                     Motor de Análisis
                   </Link>{" "}
                   te dice qué conviene construir primero y desde dónde parte la
@@ -246,7 +246,7 @@ export default function SoftwareAMedidaPage() {
                   respaldos, actualizaciones y ajustes conforme el negocio
                   cambia. Incluimos soporte el primer mes y después es opcional
                   —{" "}
-                  <Link href="/#soporte" className="text-[#4cfc0f] hover:underline underline-offset-4">
+                  <Link href="/#soporte" className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]">
                     puedes ver los planes de seguimiento
                   </Link>
                   . {siteConfig.infrastructure.platformNote}

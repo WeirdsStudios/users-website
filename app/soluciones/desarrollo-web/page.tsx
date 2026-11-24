@@ -83,7 +83,7 @@ export default function DesarrolloWebPage() {
               · Greek Gym y Las Frescas empezaron aquí ·{" "}
               <Link
                 href="/proyectos"
-                className="text-[#4cfc0f] hover:underline underline-offset-4 py-1.5 inline-block"
+                className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f] py-1.5 inline-block"
               >
                 ver los casos
               </Link>
@@ -263,7 +263,7 @@ export default function DesarrolloWebPage() {
 
               <p className="text-[#8A8A8A] text-sm mt-5 leading-relaxed max-w-prose">
                 El{" "}
-                <Link href="/analisis" className="text-[#4cfc0f] hover:underline underline-offset-4">
+                <Link href="/analisis" className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]">
                   Motor de Análisis
                 </Link>{" "}
                 te dice por dónde conviene empezar con tus datos, en unos
@@ -290,7 +290,7 @@ export default function DesarrolloWebPage() {
                   hay que sostener, el paso siguiente es una{" "}
                   <Link
                     href="/soluciones/software-a-medida"
-                    className="text-[#4cfc0f] hover:underline underline-offset-4"
+                    className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]"
                   >
                     app a medida
                   </Link>
