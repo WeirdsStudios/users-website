@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Image from "next/image"
 import { getSolution } from "@/lib/solutions"
 
 /**
@@ -18,6 +19,9 @@ import { getSolution } from "@/lib/solutions"
  *
  * Los enlaces a /soluciones se conservan: cada capa lleva a las páginas que
  * responden esa intención de búsqueda.
+ *
+ * Imagen (PLAN_FOTOS_V1 · B2): decorativa (alt=""), arriba de cada tarjeta a
+ * sangre, 16:9 y máx. 160 px de alto en móvil. Va bajo el pliegue: lazy.
  */
 const capas = [
   {
@@ -72,6 +76,15 @@ export default function Capas() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#E2E2DE] border border-[#E2E2DE] mt-8 lg:mt-12">
           {capas.map((capa) => (
             <article key={capa.id} className="bg-[#F7F7F5] p-5 sm:p-6 lg:p-7 flex flex-col">
+              <Image
+                src={`/imgs/cards/card-${capa.id}.webp`}
+                alt=""
+                width={1200}
+                height={800}
+                loading="lazy"
+                sizes="(min-width: 1280px) 405px, (min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
+                className="block w-[calc(100%+2.5rem)] max-w-none h-auto aspect-[16/9] max-h-40 sm:max-h-none object-cover -mx-5 -mt-5 mb-5 sm:w-[calc(100%+3rem)] sm:-mx-6 sm:-mt-6 lg:w-[calc(100%+3.5rem)] lg:-mx-7 lg:-mt-7 lg:mb-6"
+              />
               <div className="flex items-center gap-3">
                 <span className="font-mono text-[11px] tracking-[0.18em] text-[#1F7A00]">
                   {capa.number}
