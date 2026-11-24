@@ -9,8 +9,9 @@ const nextConfig: NextConfig = {
 
   /**
    * Optimizador de imágenes.
-   * - Calidades aceptadas: 75 es la de siempre; 85 la usa la foto del Hero
-   *   (B1d), donde la calidad es prioridad.
+   * - Calidades aceptadas: 75 es la de siempre; 85 la usan las fotos donde
+   *   la calidad es prioridad: el Hero (B1d) y, desde B5, tarjetas, servicios,
+   *   «Quién responde» y los círculos del cierre.
    * - AVIF primero (con WebP de respaldo): a igual detalle pesa ~45 % menos.
    *   Next no permite elegir formato por imagen, así que aplica a todas.
    */

@@ -60,6 +60,7 @@ export default function Niveles() {
                   width={1200}
                   height={offer.id === "web-activa" ? 655 : 800}
                   loading="lazy"
+                  quality={85}
                   sizes="(min-width: 1280px) 405px, (min-width: 1024px) 31vw, 100vw"
                   className="block w-[calc(100%+2.5rem)] max-w-none h-auto aspect-[16/9] max-h-40 sm:max-h-52 lg:max-h-none object-cover object-[50%_20%] -mx-5 -mt-5 mb-5 sm:w-[calc(100%+3rem)] sm:-mx-6 sm:-mt-6 lg:w-[calc(100%+3.5rem)] lg:-mx-7 lg:-mt-7 lg:mb-6"
                 />

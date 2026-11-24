@@ -19,7 +19,18 @@ import { getWhatsAppLink } from "@/lib/whatsapp"
  * Los 4 de escritorio van en display:none por debajo de 1280: una imagen lazy
  * sin caja no se descarga. Flotación solo con CSS (.flotar en globals.css).
  * circulo-06 queda fuera: es una imagen de IA con una persona.
+ *
+ * NITIDEZ (B5)
+ * Las fotos son horizontales y object-cover las agranda hasta cubrir el
+ * cuadrado: la imagen pintada mide diámetro × proporción de ancho (3:2 → 1.5).
+ * `sizes` declara ese ancho pintado, no el diámetro; si no, el navegador pide
+ * un archivo 1.5 veces más estrecho de lo que necesita y el círculo se ve
+ * blando. quality 85: aquí la calidad manda sobre los KB.
  */
+
+/** Ancho ÷ alto de cada foto: 02 es 1000×714 y 09 es vertical (cubre a lo ancho). */
+const PROPORCION: Record<string, number> = { "02": 1.4, "09": 1 }
+const pintado = (c: Circulo, d: number) => Math.ceil(d * (PROPORCION[c.n] ?? 1.5))
 
 type Circulo = {
   n: string
@@ -66,7 +77,8 @@ export default function FinalCTA() {
               alt=""
               fill
               loading="lazy"
-              sizes={c.movil ? `(min-width: 1280px) ${c.escritorio}px, ${c.movil}px` : `${c.escritorio}px`}
+              quality={85}
+              sizes={c.movil ? `(min-width: 1280px) ${pintado(c, c.escritorio)}px, ${pintado(c, c.movil)}px` : `${pintado(c, c.escritorio)}px`}
               className="object-cover"
               style={c.pos ? { objectPosition: c.pos } : undefined}
             />

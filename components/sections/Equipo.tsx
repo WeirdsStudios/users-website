@@ -62,6 +62,7 @@ export default function Equipo() {
               width={1536}
               height={1024}
               loading="lazy"
+              quality={85}
               sizes="(min-width: 1280px) 480px, (min-width: 1024px) 40vw, 100vw"
               className="block w-full h-auto lg:border lg:border-[#1F1F1F]"
             />

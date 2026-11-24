@@ -82,6 +82,7 @@ export default function Capas() {
                 width={1200}
                 height={800}
                 loading="lazy"
+                quality={85}
                 sizes="(min-width: 1280px) 405px, (min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
                 className="block w-[calc(100%+2.5rem)] max-w-none h-auto aspect-[16/9] max-h-40 sm:max-h-none object-cover -mx-5 -mt-5 mb-5 sm:w-[calc(100%+3rem)] sm:-mx-6 sm:-mt-6 lg:w-[calc(100%+3.5rem)] lg:-mx-7 lg:-mt-7 lg:mb-6"
               />
