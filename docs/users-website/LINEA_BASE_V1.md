@@ -208,3 +208,28 @@ Mismo método. Commit medido: `bff7a00`. `MotorCTA` pasa a tener un titular veri
 - **Alto de la sección**: 1 024 → 531 px en 390 y 790 → 431 px en 1440.
 - **La captura `motor-analisis.webp` ya no se pide** al bajar hasta la sección. Ya era diferida, así que no cambia el peso inicial. Al bajar se ahorran unos 60–90 KB, según el ancho.
 - **`/analisis`** (referencia, sin cambios de código): LCP · C 1.86 s; INP · C 144 ms de mediana y máx. 208 ms.
+
+## 11. Slice B1: foto de ambiente en el Hero
+
+Mismo método. Commit medido: `2a48d01`. El Hero agrega detrás la foto `hero-negocio-local`, oscurecida con un overlay CSS. El resto del Hero no cambia.
+
+| Home móvil | A5 (§10) | B1 | Cambio |
+|---|---|---|---|
+| LCP · A simulado | 3.09 s (2.92–3.10) | 3.09 s (3.09–3.10) | +3 ms, dentro del ruido |
+| LCP · B aplicado | 1.71 s | 1.71 s | — |
+| LCP · C real | 0.94 s | 0.92–0.97 s (4 corridas) | Dentro de +0.2 s |
+| CLS (A, B y C) | 0 | 0 | — |
+| TBT · A / B | 35 / 76 ms | 28 / 79 ms | — |
+| INP · C mediana (máx.) | 96 ms (96) | 96–112 ms (112) | Ver nota |
+| Peso total | 385 KB | 407 KB | +22 KB |
+| JS / imágenes / fuentes / CSS / HTML | 239 / 3 / 68 / 15 / 31 KB | 239 / 23 / 68 / 15 / 31 KB | Mismos archivos JS |
+| Elemento LCP | párrafo del Hero | igual | — |
+
+- **La foto que se sirve**: 21 KB en 750 px, 23 KB en 828 px y 26 KB en escritorio. El archivo del repo es de 960 px, con desenfoque leve y WebP 60 (25 KB).
+- **Intentos que no pasaron el presupuesto**:
+  - Con el original de 1280 px y `fetchPriority="high"`: +62 KB en móvil, 111 KB en escritorio y LCP · A de 3.34 s.
+  - Con la versión ligera y prioridad alta: LCP · A de 3.31 s.
+  - Sin prioridad: 3.17 s.
+  - Se quedó `fetchPriority="low"` con `loading="eager"`.
+- **INP**: el peor caso es abrir el menú móvil. Dio 112 ms en 3 de 4 corridas, contra 96 ms en A5 (en A4 el máximo ya había sido 112). Pasar la foto a su propia capa (`transform-gpu`) no lo cambió de forma medible y se quitó. Sigue en "bueno" (< 200 ms).
+- **Contraste contra el fondo real** (píxel más claro detrás de cada línea): peor caso de 4.99:1 (insignia `#8A8A8A`, 390) y de 6.4:1 en el párrafo `#9E9E9E`. En A5 eran 5.26:1 y 6.76:1.
