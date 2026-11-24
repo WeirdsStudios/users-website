@@ -456,3 +456,47 @@ Mismo método, una sola tanda de medición, sobre el commit de B2.
 - En 390, Capas pasa de 1284 a 1764 px de alto y Niveles de 2504 a 2984 px.
 - En 1440 hay 3 columnas, con imágenes de 404 × 227 px.
 - No hay scroll horizontal en 390, 768 ni 1440.
+
+## 17. Slice B3: «Quién responde por tu proyecto» con la ilustración de Haza
+
+Una sola tanda de medición. Commits medidos: `779ecd6` y `0f4533e`.
+
+**Qué cambia en `components/sections/Equipo.tsx`** (solo la home):
+- El avatar «HM» se sustituye por `quien-responde-haza.webp`, un collage generado con IA de 1536×1024, sin recorte. Debajo lleva el pie visible «Imágenes generadas con IA» y el alt es «Ilustración de Haza Munguía, fundador de USERS, trabajando con negocios».
+- Se agrega la línea «Trabajo con colaboradores especialistas en diseño, mercadotecnia y desarrollo, según lo que necesite tu proyecto.»
+- El titular, el párrafo y el CTA no cambian.
+- En móvil y tablet, la foto va primero, a todo el ancho. En escritorio, el texto queda a la izquierda y la foto con la tarjeta a la derecha.
+
+**Marcas en la imagen:**
+- USERS (en una pantalla), «ACTIVA» (una app en pantalla), Greek Gym, «Mi Chulita · Salsas artesanales», la manzana de Apple y un soporte de POS tipo Square.
+- Mi Chulita figuraba en `REDESIGN_BRIEF.md` como «No usar sin nueva autorización». El usuario la autorizó para esta imagen al aprobar el plan de B3.
+
+**`/nosotros`** no usa este componente: tiene un bloque propio y no se tocó. Contiene «USERS trabaja hoy con esta estructura. Cuando crezca, lo diremos aquí», que queda pendiente de revisar junto a la línea de colaboradores.
+
+| Home móvil | B2 (§16) | B3 | Tope |
+|---|---|---|---|
+| LCP · A simulado | 3.54 s | 3.54 s (3.54–3.54) | aceptado en B2 |
+| LCP · B aplicado | 1.87 s | 1.86 s | — |
+| LCP · C real | 1.19–1.30 s | 1.30–1.31 s | 1.6 s ✔ |
+| CLS (A, B y C) | 0 | 0 | 0 ✔ |
+| TBT · A / B | 15 / 18 ms | 15 / 18 ms | — |
+| INP · C (máx.) | 80 ms | 80 ms | — |
+| Peso total · A / B | 508 / 492 KB | 509 / 493 KB (+1 KB de HTML) | B2 + 5 KB ✔ |
+
+La foto no entra en la carga inicial en ningún ancho, porque la sección está muy abajo.
+
+**Peso servido de la foto** (AVIF, q75, al bajar):
+
+| Caso | Ancho | Peso | Tope |
+|---|---|---|---|
+| Móvil 390, DPR 1 | 640 | 19.2 KB | 50 KB ✔ |
+| Móvil 390, DPR 2 | 828 | 27.3 KB | 50 KB ✔ |
+| Escritorio 1440, DPR 1 | 640 | 19.2 KB | 90 KB ✔ |
+| Escritorio 1440, DPR 2 | 1080 | 39.3 KB | 90 KB ✔ |
+| Tablet 768, DPR 2 | 1536 | 66.2 KB | — |
+
+**Accesibilidad:**
+- El pie (#B0B0B0 sobre #0A0A0A, 11 px) tiene un contraste de 9.13:1.
+- El enlace de la tarjeta muestra un foco visible con teclado: contorno sólido de 2 px en #4cfc0f.
+- La sección no tiene animaciones.
+- No hay scroll horizontal en 390, 768 ni 1440.
