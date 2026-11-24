@@ -215,6 +215,10 @@ export default function NosotrosPage() {
                 evita que el contexto se pierda entre personas y que lo acordado
                 en una junta llegue distinto a quien programa.
               </p>
+              <p className="text-[#B0B0B0] text-[15px] lg:text-base mt-3 leading-relaxed">
+                Trabajo con colaboradores especialistas en diseño, mercadotecnia y
+                desarrollo, según lo que necesite tu proyecto.
+              </p>
               <p className="text-[#8A8A8A] text-sm mt-4 leading-relaxed">
                 USERS trabaja hoy con esta estructura. Cuando crezca, lo diremos
                 aquí — no antes.
