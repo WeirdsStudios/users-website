@@ -8,6 +8,14 @@ const nextConfig: NextConfig = {
   },
 
   /**
+   * Calidades que el optimizador de imágenes acepta. 75 es la de siempre;
+   * 60 la usa la foto del Hero (B1c), que a 75 pesaba ~20 % más.
+   */
+  images: {
+    qualities: [60, 75],
+  },
+
+  /**
    * Redirecciones permanentes de URLs que cambiaron de slug.
    *
    * El artículo de ACTIIVA se renombró en la Fase 6: el título anterior
