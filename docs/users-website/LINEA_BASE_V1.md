@@ -541,3 +541,95 @@ Tope: 12 KB por círculo ✔.
 **Ajustes de B3 incluidos en este turno:**
 - `c6fdcea`: el enlace de la tarjeta de Haza cabe en una línea en 390. En 360 baja a dos líneas, pero la flecha sigue pegada a la última palabra.
 - `a31a6b4`: `/nosotros` suma la línea de colaboradores y conserva «USERS trabaja hoy con esta estructura…», por decisión del usuario.
+
+## 19. Slice B5: calidad de imágenes
+
+Una sola tanda de medición. Commits medidos: `22b740b`, `7d04eb1` y `f4b48ab`.
+
+**Qué cambia:**
+- **Fuentes nuevas.** Las fuentes de tarjetas, servicios, «Quién responde» y círculos se sustituyen, con los mismos nombres, por las de `_staging/users-fotos-hq/`. Son copias byte a byte.
+  - Tarjetas y servicios: 1600 px (antes 1200).
+  - «Quién responde»: 1536 px.
+  - Círculos: 1000 px (antes 640); `circulo-09` mide 800 px y es vertical.
+  - Las proporciones no cambian, así que `width`/`height` siguen valiendo y CLS sigue en 0.
+  - `circulo-06` sigue fuera y el Hero no se toca.
+- **`quality={85}`** en esas cuatro familias. 85 ya estaba admitida en `images.qualities`, así que no se agrega nada; el formato sigue siendo AVIF.
+- **`sizes` de los círculos.** `object-cover` pinta la foto a diámetro × proporción (3:2 → 1.5), y `sizes` ahora declara ese ancho pintado. Antes declaraba el diámetro: un círculo de 140 px recibía 384 px en DPR 2 para 420 pintados.
+- **`sizes` de los pósters de casos** (`CasosHome.tsx`). En móvil la caja es estrecha y alta y el póster se pinta a unos 86vw, pero `sizes` pedía 40vw: en DPR 2 llegaban 384 px para 664 necesarios. Ahora es `(min-width: 1280px) 440px, (min-width: 768px) 36vw, 90vw`. Su calidad no cambia (75).
+
+**Auditoría de las imágenes de la home** (después de B5):
+- **Mostrado:** caja en px CSS. Entre paréntesis va el ancho pintado cuando `object-cover` lo agranda.
+- **Servido:** px reales que llegan, es decir, el `w` pedido limitado al original.
+- **✗:** el ancho servido queda por debajo de mostrado × DPR.
+
+| Imagen | Mostrado 390 (pintado) | Servido 390 · DPR 1/2/3 | Mostrado 1440 (pintado) | Servido 1440 · DPR 1/2/3 | KB DPR 2 · 390/1440 | ≥ mostrado × DPR |
+|---|---|---|---|---|---|---|
+| imagotipo_user_black.svg | 38×28 (SVG) | vector / vector / vector | 43×32 (SVG) | vector / vector / vector | 4.3 / 4.3 | ✔ |
+| hero-laptop-original | 390×260 | 640 / 750 / 750 | 1296×820 | 1536 / 1536 / 1536 | 34 / 134.4 | ✗ 390·DPR2, 390·DPR3, 1440·DPR2, 1440·DPR3 |
+| card-presencia | 348×160 | 640 / 828 / 1200 | 404×227 | 640 / 828 / 1600 | 17.9 / 17.9 | ✔ |
+| card-funcion | 348×160 | 640 / 828 / 1200 | 404×227 | 640 / 828 / 1600 | 27.2 / 27.2 | ✔ |
+| card-control | 348×160 | 640 / 828 / 1200 | 404×227 | 640 / 828 / 1600 | 26 / 26 | ✔ |
+| servicio-web-activa | 348×160 | 640 / 828 / 1200 | 404×227 (418) | 640 / 828 / 1600 | 28 / 28 | ✗ 1440·DPR2 |
+| servicio-plataforma | 348×160 | 640 / 828 / 1200 | 404×227 | 640 / 828 / 1600 | 20.7 / 20.7 | ✔ |
+| servicio-app-a-medida | 348×160 | 640 / 828 / 1200 | 404×227 | 640 / 828 / 1600 | 12.5 / 12.5 | ✔ |
+| greekgym-poster | 131×187 (332) | 384 / 750 / 960 | 387×241 (429) | 640 / 960 / 960 | 14.4 / 25.1 | ✗ 390·DPR3, 1440·DPR3 |
+| lasfrescas-poster | 131×151 (268) | 384 / 750 / 960 | 387×241 (429) | 640 / 960 / 960 | 11.5 / 20.7 | ✗ 1440·DPR3 |
+| preview-poster | 131×169 (268) | 384 / 750 / 960 | 387×241 | 640 / 960 / 960 | 15.7 / 23.8 | ✗ 1440·DPR3 |
+| quien-responde-haza | 390×260 | 640 / 828 / 1200 | 474×317 | 640 / 1080 / 1536 | 32 / 46 | ✔ |
+| circulo-04 | 72×72 (110) | 128 / 256 / 384 | 140×140 (209) | 256 / 640 / 640 | 5.1 / 16.2 | ✔ |
+| circulo-07 | 80×80 (121) | 128 / 256 / 384 | 112×112 (168) | 256 / 384 / 640 | 4.9 / 8.3 | ✔ |
+| circulo-01 | 60×60 (91) | 96 / 256 / 384 | 96×96 (144) | 256 / 384 / 640 | 5 / 9.1 | ✔ |
+| circulo-05 | 64×64 (96) | 96 / 256 / 384 | 80×80 (121) | 128 / 256 / 384 | 4.4 / 4.4 | ✔ |
+| circulo-03 | 76×76 (116) | 128 / 256 / 384 | 120×120 (180) | 256 / 384 / 640 | 5.1 / 8.3 | ✔ |
+| imagotipo_user.svg | 43×32 (SVG) | vector / vector / vector | 43×32 (SVG) | vector / vector / vector | 4.2 / 4.2 | ✔ |
+| circulo-02 | — | — | 72×72 (102) | 128 / 256 / 384 | — / 4.9 | ✔ |
+| circulo-08 | — | — | 64×64 (96) | 96 / 256 / 384 | — / 3.2 | ✔ |
+| circulo-09 | — | — | 88×88 | 96 / 256 / 384 | — / 6.4 | ✔ |
+| circulo-10 | — | — | 104×104 (156) | 256 / 384 / 640 | — / 4.3 | ✔ |
+
+**Favicons:**
+- `favicon.svg` es vectorial y pesa 0.6 KB.
+- `favicon.ico` y `apple-icon` no los pide la página.
+
+**Lectura de la auditoría.** Con el criterio del slice (en DPR 2 y 3, servido ≥ 2× lo pintado) cumplen todas las imágenes salvo el Hero:
+- **`servicio-web-activa` en 1440 · DPR 2:** recibe 828 de 830 px, el 99.8 %; no se nota.
+- **Pósters en DPR 3:** quedan limitados por su original de 960 px, pero cumplen ≥ 2×.
+- **Hero (sin tocar, por instrucción):** en 1440 · DPR 2 recibe 1536 px para 2592; está limitado por el original de 1536 px y es la única que puede verse blanda en pantallas retina de escritorio. En 390 · DPR 2 recibe 750 para 780 (96 %). Necesitaría un original más grande; queda fuera de B5.
+
+**Antes y después** (DPR 2; el «antes» con quality 75 y fuentes de 640/1200 px):
+
+| | Antes | Después | Tope |
+|---|---|---|---|
+| Círculo de 140 px (1440) | 384 px · 6.9 KB | 640 px · 16.2 KB | ≤ 25 KB ✔ |
+| Círculos de 390 | 128–256 px · 1.5–4.4 KB | 256 px · 4.4–5.1 KB | ≤ 25 KB ✔ |
+| Tarjetas y servicios | 828 px · 10.8–22.4 KB | 828 px · 12.5–28.0 KB | ≤ 60 KB ✔ |
+| «Quién responde» (1440) | 1080 px · 39.3 KB | 1080 px · 46.0 KB | ≤ 110 KB ✔ |
+| Pósters (390) | 384 px · 4.6–6.5 KB | 750 px · 11.5–15.7 KB | — |
+
+**Medición** (home móvil):
+
+| | B4 (§18) | B5 | Tope |
+|---|---|---|---|
+| Peso total · A / B | 512 / 496 KB | 531 / 512 KB (+19 / +16 KB) | B4 + 5 KB ✗ |
+| Imágenes en la carga · A | 122.6 KB | 141.6 KB | — |
+| LCP · A simulado | 3.54 s | 3.62 s (3.25–3.63) | ver nota |
+| LCP · B aplicado | 1.84 s | 1.90 s | — |
+| LCP · C real | 1.29–1.32 s | 1.18–1.20 s | 1.6 s ✔ |
+| CLS (A, B y C) | 0 | 0 | 0 ✔ |
+| TBT · A / B | 15 / 20 ms | 34 / 74 ms | ver nota |
+| INP · C (máx.) | 72 ms | 88–96 ms | — |
+
+- **`/analisis`** (referencia, sin cambios de código): LCP · C 1.86 s; INP · C 136–144 ms de mediana y máx. 200 ms, igual que antes.
+
+**Peso: el tope de +5 KB no se cumple.**
+- Lighthouse emula una conexión lenta y, con ella, Chrome descarga desde el inicio las imágenes lazy que están a menos de unos 2500 px del viewport. En la home móvil eso incluye las 3 tarjetas y 2 de los servicios.
+- Con quality 85 y las fuentes nuevas, esas 5 imágenes pasan de 88.0 a 107.0 KB (+19 KB). Los pósters y los círculos no entran en esa carga.
+- En un navegador real a 390 · DPR 2, las imágenes de la carga inicial suben de 96.8 a 109.9 KB.
+- Queda pendiente de decisión entre dos opciones:
+  - aceptar el peso, porque la calidad es la prioridad;
+  - volver a quality 75 en tarjetas y servicios conservando las fuentes nuevas.
+
+**TBT y LCP simulado: no son comparables con B4.**
+- El `benchmarkIndex` de Lighthouse en esta tanda es 1892, frente a unos 3080 en B3 y B4: la máquina rindió un 38 % menos de CPU.
+- Las tareas largas son las mismas, en los mismos chunks de JS, que no cambiaron (`0xxb57l4aplbq.js` pasa de 70–86 a 110–122 ms), y no aparece trabajo de decodificación de imágenes en el hilo principal.
+- Por regla de una sola tanda, no se repite la medición.
