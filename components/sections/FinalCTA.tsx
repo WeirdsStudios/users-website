@@ -1,4 +1,6 @@
 import Link from "next/link"
+import Image from "next/image"
+import type { CSSProperties } from "react"
 import { siteConfig } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 
@@ -6,11 +8,73 @@ import { getWhatsAppLink } from "@/lib/whatsapp"
  * Cierre. Responde "ya entendí qué hacen, ¿qué hago ahora?" con dos rutas
  * según qué tan definido tenga el visitante lo que necesita — sin copy
  * genérico de transformación digital.
+ *
+ * CÍRCULOS (PLAN_FOTOS_V1 · B4)
+ * Fotos de negocios reales en círculos que flotan alrededor del bloque, nunca
+ * detrás del texto ni de los botones. Decorativos (alt="", aria-hidden).
+ *   · < 1280: 5 círculos pequeños en dos franjas (sobre el titular y bajo el
+ *     cierre), dentro del padding de la sección.
+ *   · ≥ 1280: 9 círculos en la franja libre a la derecha del bloque, que mide
+ *     max-w-3xl; se posicionan desde el centro de la sección (50% + N px).
+ * Los 4 de escritorio van en display:none por debajo de 1280: una imagen lazy
+ * sin caja no se descarga. Flotación solo con CSS (.flotar en globals.css).
+ * circulo-06 queda fuera: es una imagen de IA con una persona.
  */
+
+type Circulo = {
+  n: string
+  /** Posición y diámetro por breakpoint (relativos a la sección). */
+  cls: string
+  /** Diámetro en móvil/tablet y en escritorio, para `sizes`. */
+  movil?: number
+  escritorio: number
+  /** Encuadre dentro del círculo. */
+  pos?: string
+  dur: number
+  delay: number
+}
+
+const CIRCULOS: Circulo[] = [
+  // Visibles en todos los anchos (franjas en móvil/tablet).
+  { n: "04", movil: 72, escritorio: 140, dur: 11, delay: -2, cls: "top-[40px] left-[6%] size-[72px] xl:top-[120px] xl:left-[calc(50%+200px)] xl:size-[140px]" },
+  { n: "07", movil: 80, escritorio: 112, dur: 9, delay: -5, cls: "top-[24px] left-[42%] size-[80px] xl:top-[56px] xl:left-[calc(50%+420px)] xl:size-[112px]" },
+  { n: "01", movil: 60, escritorio: 96, dur: 13, delay: -1, cls: "top-[64px] right-[6%] size-[60px] xl:top-[230px] xl:right-auto xl:left-[calc(50%+356px)] xl:size-[96px]" },
+  { n: "05", movil: 64, escritorio: 80, pos: "60% 50%", dur: 10, delay: -7, cls: "bottom-[40px] left-[14%] size-[64px] xl:bottom-auto xl:top-[250px] xl:left-[calc(50%+500px)] xl:size-[80px]" },
+  { n: "03", movil: 76, escritorio: 120, pos: "35% 50%", dur: 12, delay: -4, cls: "bottom-[24px] right-[14%] size-[76px] xl:bottom-auto xl:right-auto xl:top-[340px] xl:left-[calc(50%+226px)] xl:size-[120px]" },
+  // Solo escritorio.
+  { n: "02", escritorio: 72, pos: "60% 50%", dur: 8, delay: -3, cls: "hidden xl:block top-[384px] left-[calc(50%+400px)] size-[72px]" },
+  { n: "08", escritorio: 64, dur: 14, delay: -6, cls: "hidden xl:block top-[432px] left-[calc(50%+520px)] size-[64px]" },
+  { n: "09", escritorio: 88, dur: 10, delay: -8, cls: "hidden xl:block top-[500px] left-[calc(50%+296px)] size-[88px]" },
+  { n: "10", escritorio: 104, pos: "40% 50%", dur: 12, delay: -9, cls: "hidden xl:block top-[520px] left-[calc(50%+440px)] size-[104px]" },
+]
+
 export default function FinalCTA() {
   return (
-    <section id="contacto" className="bg-[#0A0A0A] text-white py-14 lg:py-28 border-t border-[#1A1A1A]">
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+    <section
+      id="contacto"
+      className="relative overflow-x-clip bg-[#0A0A0A] text-white pt-36 pb-32 sm:pt-40 sm:pb-36 xl:py-28 border-t border-[#1A1A1A]"
+    >
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
+        {CIRCULOS.map((c) => (
+          <span
+            key={c.n}
+            className={`flotar absolute rounded-full overflow-hidden bg-[#111] ring-1 ring-white/10 ${c.cls}`}
+            style={{ "--flotar-dur": `${c.dur}s`, "--flotar-delay": `${c.delay}s` } as CSSProperties}
+          >
+            <Image
+              src={`/imgs/circulos/circulo-${c.n}.webp`}
+              alt=""
+              fill
+              loading="lazy"
+              sizes={c.movil ? `(min-width: 1280px) ${c.escritorio}px, ${c.movil}px` : `${c.escritorio}px`}
+              className="object-cover"
+              style={c.pos ? { objectPosition: c.pos } : undefined}
+            />
+          </span>
+        ))}
+      </div>
+
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <h2 className="text-[1.75rem] sm:text-3xl lg:text-5xl font-bold leading-[1.1] max-w-2xl text-balance tracking-tight">
           ¿Empezamos?
         </h2>
