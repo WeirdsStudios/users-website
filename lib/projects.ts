@@ -57,6 +57,12 @@ export interface ProjectCard {
   /** Una línea para la tarjeta de la home (COPY_DECK_V2 §2.8). */
   lineaHome: string
   /**
+   * Alcance: qué hicimos, en etiquetas cortas y en lenguaje natural (C8b).
+   * Se muestra bajo el nombre en la Home, en /proyectos y en la página del
+   * caso. Sin nombres de personas.
+   */
+  scope: string[]
+  /**
    * Demo pública que se puede probar sin iniciar sesión. `null` mientras no
    * esté confirmada: «Probar la demo ↗» solo aparece cuando hay URL.
    */
@@ -72,8 +78,6 @@ export interface Project extends ProjectCard {
   built: string
   /** Una línea: qué problema se digitalizó. */
   summary: string
-  /** Etiquetas de alcance. */
-  scope: string[]
   externalUrl?: string
   externalLabel?: string
 
@@ -113,7 +117,7 @@ export const PROJECTS: Project[] = [
     built: "Sitio público + experiencia del socio + sistema administrativo",
     summary:
       "Un gimnasio con tres sucursales necesitaba que su sitio, sus socios y su caja dejaran de ser tres mundos separados.",
-    scope: ["Sitio web", "Reservas", "Punto de venta", "Roles y permisos", "Multisucursal"],
+    scope: ["Sitio web", "Reserva de clases", "Software a la medida", "3 sucursales"],
     externalUrl: "https://greekgym.mx",
     externalLabel: "greekgym.mx",
 
@@ -172,7 +176,7 @@ export const PROJECTS: Project[] = [
     built: "Punto de venta para cajas, autocobro e islas de atención",
     summary:
       "Un supermercado no cobra en un solo lugar ni de una sola forma. Construimos un punto de venta que funciona igual en la caja, en el autocobro y en los mostradores donde se despacha y se pesa.",
-    scope: ["Punto de venta", "Autocobro", "Islas de atención", "Venta por peso", "Retail"],
+    scope: ["Punto de venta a la medida"],
 
     context:
       "Llevelín es un supermercado nuevo en México. Vende en piso como cualquier supermercado y además tiene su propia app de delivery. USERS desarrolló su sistema de punto de venta.",
@@ -265,7 +269,7 @@ export const PROJECTS: Project[] = [
     built: "Sitio web + cotizador digital",
     summary:
       "Cada cotización empezaba con una conversación manual por WhatsApp. Ahora el cliente arma lo que necesita antes de escribir.",
-    scope: ["Sitio web", "Cotizador", "Catálogo"],
+    scope: ["Logo", "Identidad", "Estrategia", "Plataforma", "Sitio con cotizador"],
     externalUrl: "https://lasfrescas.vercel.app",
     externalLabel: "lasfrescas.vercel.app",
 
@@ -321,6 +325,7 @@ export const DEMOS_SIN_PAGINA: ProjectCard[] = [
     status: "demo",
     nivel: "sitio-funcional",
     lineaHome: "El cliente arma su cotización a su medida y paga en línea.",
+    scope: ["Sitio web de cotización", "Panel de gestión", "Seguimiento"],
     demoUrl: null,
   },
   {
@@ -331,6 +336,15 @@ export const DEMOS_SIN_PAGINA: ProjectCard[] = [
     nivel: "plataforma",
     lineaHome:
       "Las clientas reservan su cita, tienen su perfil y el estudio administra todo desde un panel.",
+    scope: [
+      "Logo",
+      "Identidad",
+      "Estrategia",
+      "Plataforma",
+      "Reserva de citas",
+      "Perfil de clienta",
+      "Panel del estudio",
+    ],
     demoUrl: null,
   },
 ]
