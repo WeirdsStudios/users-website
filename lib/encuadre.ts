@@ -53,3 +53,70 @@ export function estiloCara(src: string) {
     ...(zoom !== 1 ? { transform: `scale(${zoom})`, transformOrigin: foco } : {}),
   }
 }
+
+/**
+ * Fotos de equipo para los bloques «quién te atiende» fuera de la Home (C7).
+ * La Home conserva el collage «Quién responde».
+ *
+ *   · equipo-*: stock de Unsplash, sin crédito visible (créditos en
+ *     docs/users-website/PLAN_FOTOS_V1.md).
+ *   · haza-*: retratos generados con IA; llevan «Imágenes generadas con IA».
+ *
+ * Regla: más fotos de equipo que retratos, y nunca dos retratos en la misma
+ * página. haza-01 es solo de reserva.
+ *
+ * `foco` es el punto que se conserva si un marco recorta la foto (rostros y
+ * pantallas completos); en su proporción original no se recorta nada.
+ */
+export type FotoEquipoId =
+  | "equipo-01-reunion"
+  | "equipo-02-codigo"
+  | "equipo-03-pizarron"
+  | "haza-01"
+  | "haza-02"
+
+export const FOTOS_EQUIPO: Record<
+  FotoEquipoId,
+  { src: string; width: number; height: number; alt: string; foco: string; ia: boolean }
+> = {
+  "equipo-01-reunion": {
+    src: "/imgs/team/equipo-01-reunion.webp",
+    width: 1600,
+    height: 1066,
+    alt: "Dos personas en una mesa de trabajo revisando un proyecto en sus laptops",
+    foco: "65% 40%",
+    ia: false,
+  },
+  "equipo-02-codigo": {
+    src: "/imgs/team/equipo-02-codigo.webp",
+    width: 1600,
+    height: 1066,
+    alt: "Desarrollador frente a una pantalla con código",
+    foco: "45% 50%",
+    ia: false,
+  },
+  "equipo-03-pizarron": {
+    src: "/imgs/team/equipo-03-pizarron.webp",
+    width: 1600,
+    height: 1067,
+    alt: "Dos personas trazando wireframes y notas en un pizarrón",
+    foco: "65% 40%",
+    ia: false,
+  },
+  "haza-01": {
+    src: "/imgs/team/haza-01.webp",
+    width: 1200,
+    height: 1200,
+    alt: "Ilustración de un experto de USERS sonriendo en una oficina",
+    foco: "50% 30%",
+    ia: true,
+  },
+  "haza-02": {
+    src: "/imgs/team/haza-02.webp",
+    width: 1024,
+    height: 1024,
+    alt: "Ilustración de un experto de USERS trabajando con su laptop y una tablet",
+    foco: "45% 30%",
+    ia: true,
+  },
+}
