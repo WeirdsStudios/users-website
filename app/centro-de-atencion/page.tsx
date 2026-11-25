@@ -6,6 +6,7 @@ import SupportChat from "@/components/support/SupportChat"
 import { siteConfig, defaultOgImage } from "@/lib/site-config"
 import { KB_CATEGORIES, KB_ENTRIES } from "@/lib/knowledge-base"
 import { getWhatsAppLink } from "@/lib/whatsapp"
+import { CTA } from "@/lib/cta"
 
 /**
  * Centro de Atención — experiencia principal de soporte.
@@ -154,7 +155,7 @@ export default function CentroDeAtencionPage() {
                       rel="noopener noreferrer"
                       className="flex items-center justify-between gap-3 text-sm text-white border border-[#2A2A2A] px-3.5 py-3 transition-colors hover:border-[#4cfc0f] hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
                     >
-                      WhatsApp
+                      {CTA.whatsapp}
                       <span aria-hidden="true">→</span>
                     </a>
                   </li>
@@ -204,7 +205,7 @@ export default function CentroDeAtencionPage() {
                   href="/analisis"
                   className="inline-flex items-center gap-2 mt-4 text-sm font-semibold text-white border-b-2 border-[#4cfc0f] pb-2 pt-2 transition-colors hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4cfc0f]"
                 >
-                  Analizar mi proyecto
+                  {CTA.analizar}
                   <span aria-hidden="true">→</span>
                 </Link>
               </div>
