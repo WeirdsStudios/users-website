@@ -1,6 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
-import { siteConfig } from "@/lib/site-config"
+import { siteConfig, type OfferId } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 import { CTA } from "@/lib/cta"
 
@@ -21,6 +21,19 @@ import { CTA } from "@/lib/cta"
  * Imagen (PLAN_FOTOS_V1 · B2): decorativa (alt=""), arriba de cada tarjeta a
  * sangre, 16:9; tope de alto en móvil/tablet (una columna). Bajo el pliegue: lazy.
  */
+
+/**
+ * Imagen por nivel. Mapa explícito y no `servicio-${id}`: el archivo de
+ * Sitio Funcional conserva su nombre anterior (servicio-web-activa.webp)
+ * hasta que se renombre junto con ASSET_MANIFEST (COPY_DECK_V2 §9). Armar la
+ * ruta con el id nuevo la dejó rota desde 999a24a.
+ */
+const IMAGEN: Record<OfferId, string> = {
+  "sitio-funcional": "/imgs/servicios/servicio-web-activa.webp",
+  plataforma: "/imgs/servicios/servicio-plataforma.webp",
+  "app-a-medida": "/imgs/servicios/servicio-app-a-medida.webp",
+}
+
 export default function Niveles() {
   const [sitioFuncional, plataforma, app] = siteConfig.offers
 
@@ -56,7 +69,7 @@ export default function Niveles() {
                 className={`flex flex-col p-5 sm:p-6 lg:p-7 ${entry ? "bg-[#0E0E0E]" : "bg-[#0A0A0A]"}`}
               >
                 <Image
-                  src={`/imgs/servicios/servicio-${offer.id}.webp`}
+                  src={IMAGEN[offer.id]}
                   alt=""
                   width={1200}
                   height={offer.id === "sitio-funcional" ? 655 : 800}
