@@ -404,14 +404,31 @@ export const siteConfig = {
   /**
    * Extras del Sitio Funcional (CATALOGO_SERVICIOS_V2 §8), con IVA incluido.
    *
-   * Solo está lo que hoy cita alguna superficie del sitio: el Motor menciona
-   * la segunda función cuando la persona pide dos. El resto del menú se sube
-   * aquí cuando una página lo publique.
+   * `segundaFuncion` la cita el Motor cuando la persona pide dos funciones.
+   * `menu` es el menú completo aprobado (2026-11-25); desde C11 lo publican
+   * la Central de Ayuda y el chat. `precio: null` = no es un monto fijo
+   * (la entrega exprés es un porcentaje: va en `etiqueta`).
    */
   extras: {
     segundaFuncion: 3500,
     get segundaFuncionLabel() {
       return ivaLabel(this.segundaFuncion)
+    },
+    get menu(): { nombre: string; precio: number | null; etiqueta?: string; regla: string }[] {
+      return [
+        { nombre: "Página adicional", precio: 690, regla: "Informativa, con diseño y contenido" },
+        {
+          nombre: "Segunda función ligera (por ejemplo, cotizador además de catálogo)",
+          precio: this.segundaFuncion,
+          regla: "Sin cuentas de usuario; si las necesita, ya es Plataforma",
+        },
+        { nombre: "Cobro con Mercado Pago en un sitio que no es tienda", precio: 1900, regla: "Para cobros simples, como anticipos o servicios" },
+        { nombre: "Carga de productos con fotos (por cada 25)", precio: 590, regla: "La hacemos nosotros" },
+        { nombre: "Correo profesional (@tunegocio.mx)", precio: 790, regla: "Configuración inicial" },
+        { nombre: "Identidad básica (logo, colores y tipografía)", precio: 2900, regla: "Para quien no tiene marca" },
+        { nombre: "Entrega exprés", precio: null, etiqueta: "+30 %", regla: "Solo si la agenda lo permite" },
+        { nombre: "Hora adicional fuera de las 3 revisiones", precio: 600, regla: "Siempre cotizada antes de hacerla" },
+      ]
     },
   },
 

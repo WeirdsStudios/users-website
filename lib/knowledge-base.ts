@@ -1,4 +1,4 @@
-import { siteConfig } from "@/lib/site-config"
+import { siteConfig, ivaLabel, A_COTIZAR, CONSULTORIA } from "@/lib/site-config"
 import { CTA } from "@/lib/cta"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 
@@ -6,9 +6,8 @@ import { getWhatsAppLink } from "@/lib/whatsapp"
  * Base de conocimiento pública de USERS — `usersKnowledgeBase`.
  *
  * ALCANCE: atiende ÚNICAMENTE a clientes de USERS, proyectos a medida de USERS
- * y dudas comerciales de USERS. ACTIIVA tendrá su propia
- * base de conocimiento y su propio Centro de Atención — no mezclar respuestas,
- * productos ni soporte entre ellos.
+ * y dudas comerciales de USERS. Los productos propios no se mencionan aquí
+ * (C11): tendrán su propia base y su propio canal.
  *
  * Es la fuente de verdad de /ayuda y, en la Fase 7, del Centro de Atención.
  * Por eso vive como datos y no dentro de un componente: el chatbot tiene que
@@ -20,7 +19,9 @@ import { getWhatsAppLink } from "@/lib/whatsapp"
  *    arquitectura sensible ni datos de clientes.
  *  · Ninguna política inventada. Si algo no está definido comercialmente, se
  *    marca con `needsPolicy` y la respuesta lo dice sin comprometer plazos.
- *  · Los precios se leen de siteConfig — nunca se escriben a mano.
+ *  · Los precios se leen de siteConfig — nunca se escriben a mano. Todos
+ *    incluyen IVA y se dicen así.
+ *  · Sin tiempos de respuesta: no hay uno definido (C11).
  */
 
 /** Qué tanto puede resolver el Centro de Atención por sí solo. */
@@ -36,7 +37,7 @@ export type KbCategoryId =
   | "empezar"
   | "durante"
   | "despues"
-  | "productos"
+  | "consultoria"
   | "ajustes"
 
 export interface KbCategory {
@@ -81,9 +82,9 @@ export const KB_CATEGORIES: KbCategory[] = [
     description: "Seguimiento, hosting, dominio, respaldos y ajustes.",
   },
   {
-    id: "productos",
-    label: "Productos USERS",
-    description: "ACTIIVA: qué es y en qué punto está.",
+    id: "consultoria",
+    label: "Consultoría",
+    description: "Sesiones para ordenar tu negocio: servicios, precios y cómo se reservan.",
   },
   {
     id: "ajustes",
@@ -93,10 +94,24 @@ export const KB_CATEGORIES: KbCategory[] = [
 ]
 
 const TERMS = siteConfig.terms
-const SITIO_FUNCIONAL = siteConfig.pricing.offerLabel("sitio-funcional")
-const PLATAFORMA = siteConfig.pricing.offerLabel("plataforma")
+/** "$8,900 MXN, IVA incluido". */
+const SITIO_FUNCIONAL = siteConfig.pricing.offerLabelIva("sitio-funcional")
+const PLATAFORMA = siteConfig.pricing.offerLabelIva("plataforma")
+/** "a cotizar tras un diagnóstico de tu proceso", para ir a media frase. */
+const APP_A_COTIZAR = A_COTIZAR.charAt(0).toLowerCase() + A_COTIZAR.slice(1)
 const SITE_PLAN = siteConfig.maintenancePlans.find((p) => p.id === "sitio")!
 const SYS_PLAN = siteConfig.maintenancePlans.find((p) => p.id === "sistemas")!
+/** "$399 MXN/mes, IVA incluido". */
+const SITE_PLAN_PRECIO = ivaLabel(SITE_PLAN.price, true)
+const SYS_PLAN_PRECIO = ivaLabel(SYS_PLAN.price, true)
+const T_SF = TERMS.timelines["sitio-funcional"]
+const T_PL = TERMS.timelines.plataforma
+const minuscula = (t: string) => t.charAt(0).toLowerCase() + t.slice(1)
+/** «Diagnóstico con un experto ($1,490 MXN, IVA incluido)», etc. */
+const CONSULTORIA_LISTA = CONSULTORIA.map((c) => `${c.nombre} (${siteConfig.consultoria.label(c.id)})`).join("; ")
+const EXTRAS_LISTA = siteConfig.extras.menu
+  .map((e) => `${e.nombre}: ${e.precio === null ? e.etiqueta : ivaLabel(e.precio)} (${minuscula(e.regla)})`)
+  .join("; ")
 
 export const KB_ENTRIES: KbEntry[] = [
   // ── EMPEZAR ────────────────────────────────────────────────────────────────
@@ -150,12 +165,12 @@ export const KB_ENTRIES: KbEntry[] = [
     id: "cuanto-cuesta-proyecto",
     category: "empezar",
     question: "¿Cuánto cuesta un proyecto?",
-    answer: `Depende del nivel. Un Sitio Funcional —sitio, una herramienta funcional y tu panel para administrarla— parte de ${SITIO_FUNCIONAL}. Una Plataforma, cuando además hace falta una capa privada con cuentas para tu equipo o tus clientes, parte de ${PLATAFORMA}. Una App a medida, construida alrededor de tu proceso, se cotiza después de un diagnóstico de tu proceso. Son puntos de partida, no paquetes cerrados: el alcance define la cotización.`,
+    answer: `Depende del nivel. Un Sitio Funcional —sitio, una herramienta funcional y tu panel para administrarla— parte de ${SITIO_FUNCIONAL}. Una Plataforma, cuando además hace falta una capa privada con cuentas para tu equipo o tus clientes, parte de ${PLATAFORMA}. App a medida, construida alrededor de tu proceso: ${APP_A_COTIZAR}. Son puntos de partida, no paquetes cerrados: el alcance define la cotización.`,
     mode: "GUIDED",
     tags: ["precio", "costo", "cuánto cuesta", "presupuesto", "tarifa", "página web", "sitio web", "web activa", "plataforma", "app a medida", "niveles"],
     related: [
-      { label: "Obtener un estimado", href: "/analisis" },
-      { label: "Desarrollo web", href: "/soluciones/desarrollo-web" },
+      { label: CTA.analizar, href: "/analisis" },
+      { label: "Ver los tres niveles", href: "/#niveles" },
     ],
   },
   {
@@ -163,12 +178,12 @@ export const KB_ENTRIES: KbEntry[] = [
     category: "empezar",
     question: "¿Cómo se cotiza un software a medida?",
     answer:
-      "Por alcance, no por lista. Descomponemos el sistema en módulos —usuarios y permisos, cobros, inventario, reportes, integraciones— y cada uno tiene su propio esfuerzo. Por eso no publicamos un precio fijo: sería inexacto en casi todos los casos.",
+      `Por alcance, no por lista (App a medida: ${APP_A_COTIZAR}). Descomponemos el sistema en módulos —usuarios y permisos, cobros, inventario, reportes, integraciones— y cada uno tiene su propio esfuerzo. Por eso no publicamos un precio fijo: sería inexacto en casi todos los casos.`,
     mode: "SPECIALIST",
     tags: ["software a medida", "cotizar sistema", "precio software", "alcance"],
     related: [
       { label: "Software a medida", href: "/soluciones/software-a-medida" },
-      { label: "Obtener un estimado", href: "/analisis" },
+      { label: CTA.analizar, href: "/analisis" },
     ],
   },
   {
@@ -176,7 +191,7 @@ export const KB_ENTRIES: KbEntry[] = [
     category: "empezar",
     question: "¿Cuánto tarda un proyecto?",
     answer:
-      "Un sitio informativo suele tomar entre 3 y 5 semanas. Un proyecto con reservas, cotizador, portal o panel administrativo puede tomar entre 6 y 14 semanas. El plazo exacto se define en la propuesta, después del análisis.",
+      `Un Sitio Funcional suele tomar entre ${T_SF.min} y ${T_SF.max} semanas y una Plataforma entre ${T_PL.min} y ${T_PL.max}. En una App a medida el plazo depende del proceso y se define tras el diagnóstico. En todos los casos el plazo exacto queda por escrito en la propuesta.`,
     mode: "INFO",
     tags: ["tiempo", "plazo", "cuánto tarda", "entrega", "semanas"],
     related: [{ label: "Cómo trabajamos", href: "/#proceso" }],
@@ -274,7 +289,7 @@ export const KB_ENTRIES: KbEntry[] = [
     id: "plan-sitio",
     category: "despues",
     question: "¿Qué incluye el plan Sitio?",
-    answer: `${SITE_PLAN.forWhat}. Cuesta $${SITE_PLAN.price.toLocaleString("en-US")} ${SITE_PLAN.priceNote} e incluye: ${SITE_PLAN.features.join(", ").toLowerCase()}.`,
+    answer: `${SITE_PLAN.forWhat}. Cuesta ${SITE_PLAN_PRECIO}, e incluye: ${SITE_PLAN.features.map(minuscula).join(", ")}.`,
     mode: "INFO",
     tags: ["plan sitio", "mantenimiento web", "399", "hosting"],
     related: [{ label: "Ver planes", href: "/#soporte" }],
@@ -283,7 +298,7 @@ export const KB_ENTRIES: KbEntry[] = [
     id: "plan-sistemas",
     category: "despues",
     question: "¿Qué incluye el plan Sistemas?",
-    answer: `${SYS_PLAN.forWhat}. Empieza desde $${SYS_PLAN.price.toLocaleString("en-US")} ${SYS_PLAN.priceNote}, dependiendo de las necesidades del proyecto. Según el alcance puede incluir: ${SYS_PLAN.features.join(", ").toLowerCase()}. El costo final depende de la infraestructura, el alcance y el nivel de soporte.`,
+    answer: `${SYS_PLAN.forWhat}. Empieza desde ${SYS_PLAN_PRECIO}, dependiendo de las necesidades del proyecto. Según el alcance puede incluir: ${SYS_PLAN.features.map(minuscula).join(", ")}. El costo final depende de la infraestructura, el alcance y el nivel de soporte.`,
     mode: "SPECIALIST",
     tags: ["plan sistemas", "mantenimiento software", "mantener sistema", "costo mensual", "1290", "monitoreo"],
     // Un plan de seguimiento se platica: el Motor diagnostica proyectos
@@ -305,7 +320,7 @@ export const KB_ENTRIES: KbEntry[] = [
     category: "despues",
     question: "¿Quién paga el hosting y el dominio?",
     answer:
-      `Tu Sitio Funcional incluye dominio y hosting el primer año. Después eliges: seguir con el plan ${SITE_PLAN.name} (${SITE_PLAN.price.toLocaleString("en-US")} ${SITE_PLAN.priceNote}) y que USERS se encargue, o poner el dominio y el hosting a tu nombre y pagarlos directo. El sitio no se apaga por no contratar el plan: solo alguien tiene que cubrir esa infraestructura.`,
+      `Tu Sitio Funcional incluye dominio y hosting el primer año. Después eliges: seguir con el plan ${SITE_PLAN.name} (${SITE_PLAN_PRECIO}) y que USERS se encargue, o poner el dominio y el hosting a tu nombre y pagarlos directo. El sitio no se apaga por no contratar el plan: solo alguien tiene que cubrir esa infraestructura.`,
     mode: "GUIDED",
     tags: ["hosting", "dominio", "renovación", "quién paga", "anual", "primer año", "infraestructura", "a mi nombre", "queda", "propiedad", "de quién es"],
     related: [{ label: "Ver planes", href: "/#soporte" }],
@@ -329,20 +344,6 @@ export const KB_ENTRIES: KbEntry[] = [
     tags: ["respaldo", "backup", "copia de seguridad", "datos"],
   },
 
-  // ── PRODUCTOS ──────────────────────────────────────────────────────────────
-  {
-    id: "que-es-actiiva",
-    category: "productos",
-    question: "¿Qué es ACTIIVA?",
-    answer:
-      "Un producto propio de USERS para negocios fitness —gimnasios boutique, estudios y entrenadores— con membresías, reservas y cobros en un solo lugar. Está en desarrollo: todavía no está disponible al público ni tiene precio publicado. Si tienes un gimnasio y necesitas resolver algo ahora, el camino es desarrollo a la medida.",
-    mode: "INFO",
-    tags: ["actiiva", "gimnasio", "fitness", "producto propio", "plataforma"],
-    related: [
-      { label: "Ver productos USERS", href: "/productos" },
-      { label: "Caso Greek Gym", href: "/proyectos/greek-gym" },
-    ],
-  },
   {
     /**
      * La objeción más frecuente de una PyME y la que más veces decide la
@@ -382,28 +383,41 @@ export const KB_ENTRIES: KbEntry[] = [
       { label: "Ver planes de seguimiento", href: "/#soporte" },
     ],
   },
+  // ── CONSULTORÍA (C11) ──────────────────────────────────────────────────────
   {
-    id: "diferencia-producto-y-medida",
-    category: "productos",
-    question: "¿Cuál es la diferencia entre un producto USERS y un desarrollo a la medida?",
-    answer:
-      "Un desarrollo a la medida se construye alrededor de tu negocio y es la mayor parte de lo que hacemos. Un producto USERS es software que desarrollamos para un sector completo: si tu operación encaja, sale más rápido; si no, conviene el desarrollo propio.",
+    id: "que-es-la-consultoria",
+    category: "consultoria",
+    question: "¿Qué es la consultoría de USERS y cuánto cuesta?",
+    answer: `Sesiones con un experto de USERS para decidir qué vender, a cuánto, cómo promoverlo y qué sí vale la pena construir. Siempre sales con un plan por escrito. Servicios: ${CONSULTORIA_LISTA}.`,
     mode: "INFO",
-    tags: ["diferencia", "producto vs medida", "cuál elijo", "saas"],
+    tags: ["consultoría", "consultoria", "asesoría", "sesión", "diagnóstico con un experto", "precio y oferta", "plan de marketing", "revisión de sitio", "acompañamiento", "experto"],
     related: [
-      { label: "Productos USERS", href: "/productos" },
-      { label: "Soluciones a medida", href: "/soluciones" },
+      { label: "Ver la consultoría", href: "/consultoria" },
+      { label: CTA.reservar, href: getWhatsAppLink("consultoriaPagina") },
     ],
   },
   {
-    id: "avisar-cuando-este-lista",
-    category: "productos",
-    question: "¿Me pueden avisar cuando ACTIIVA esté disponible?",
-    answer:
-      "Sí. Escríbenos por WhatsApp y te avisamos en cuanto abramos acceso.",
+    id: "como-reservo-consultoria",
+    category: "consultoria",
+    question: "¿Cómo reservo una sesión de consultoría y cómo se paga?",
+    answer: `Escríbenos por WhatsApp y agendamos. Pagas el 100% al reservar. El acompañamiento mensual se cobra por adelantado cada mes y puedes cancelar antes del siguiente cobro. Si después contratas un Sitio Funcional o una Plataforma dentro de los ${siteConfig.consultoria.abonoDias} días siguientes, lo que pagaste de consultoría se descuenta del proyecto.`,
     mode: "GUIDED",
-    tags: ["avisar", "lista de espera", "cuándo sale", "disponible", "lanzamiento"],
-    related: [{ label: "Ver productos USERS", href: "/productos" }],
+    tags: ["reservar", "agendar", "sesión", "pago consultoría", "abono", "descuento", "cancelar acompañamiento"],
+    related: [
+      { label: CTA.reservar, href: getWhatsAppLink("consultoriaPagina") },
+      { label: "Ver la consultoría", href: "/consultoria" },
+    ],
+  },
+
+  // ── EXTRAS (C11) ───────────────────────────────────────────────────────────
+  {
+    id: "extras-sitio-funcional",
+    category: "empezar",
+    question: "¿Qué extras puedo sumar a un Sitio Funcional?",
+    answer: `${EXTRAS_LISTA}.`,
+    mode: "INFO",
+    tags: ["extras", "adicional", "página adicional", "segunda función", "mercado pago", "carga de productos", "correo profesional", "identidad", "logo", "exprés", "hora adicional"],
+    related: [{ label: "Ver los tres niveles", href: "/#niveles" }],
   },
 
   // ── AJUSTES Y SOPORTE ──────────────────────────────────────────────────────
@@ -519,9 +533,9 @@ export const KB_ENTRIES: KbEntry[] = [
     category: "empezar",
     question: "¿Cómo son los pagos? ¿Hay anticipo?",
     answer:
-      `Trabajamos con esquema ${TERMS.payment.upfront}/${TERMS.payment.onDelivery}: ${TERMS.payment.upfront}% al iniciar el proyecto y ${TERMS.payment.onDelivery}% al entregarlo. ${TERMS.payment.note}`,
+      `En los proyectos, ${TERMS.payment.upfront}% al iniciar y ${TERMS.payment.onDelivery}% al aprobar el resultado: el pago final no se libera hasta que lo apruebas. La consultoría se paga 100% al reservar.`,
     mode: "INFO",
-    tags: ["pago", "anticipo", "60/40", "cómo se paga", "forma de pago", "depósito"],
+    tags: ["pago", "anticipo", "60/40", "cómo se paga", "forma de pago", "depósito", "pago consultoría"],
   },
   {
     id: "facturacion",
@@ -715,6 +729,6 @@ export function searchEntries(query: string): KbEntry[] {
 /**
  * Alias con nombre explícito. El Centro de Atención de la Fase 7B debe
  * consumir `usersKnowledgeBase` para que quede claro de qué base habla cuando
- * exista la de ACTIIVA.
+ * existan otras.
  */
 export const usersKnowledgeBase = KB_ENTRIES
