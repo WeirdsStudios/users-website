@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import { siteConfig } from "@/lib/site-config"
 
 /**
@@ -91,7 +92,11 @@ const disciplinas = [
   "SEO y medición",
 ]
 
-export default function ComoTrabajamos() {
+/**
+ * `foto` (opcional): imagen junto al título. /nosotros pasa una foto de
+ * equipo (C7); la Home no pasa nada y se ve igual que antes.
+ */
+export default function ComoTrabajamos({ foto }: { foto?: ReactNode } = {}) {
   return (
     <section
       id="proceso"
@@ -99,6 +104,7 @@ export default function ComoTrabajamos() {
       className="bg-white py-12 lg:py-20"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div className={foto ? "lg:flex lg:items-center lg:justify-between lg:gap-12" : undefined}>
         <div className="max-w-2xl">
           <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-[#0A0A0A]/60">
             Cómo trabajamos
@@ -109,6 +115,8 @@ export default function ComoTrabajamos() {
           >
             Así es trabajar con nosotros
           </h2>
+        </div>
+        {foto && <div className="mt-6 lg:mt-0 lg:w-[400px] lg:shrink-0">{foto}</div>}
         </div>
 
         <ol className="mt-8 lg:mt-12 grid grid-cols-1 lg:grid-cols-5 lg:gap-6">

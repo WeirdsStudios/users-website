@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import Header from "@/components/site/Header"
 import Footer from "@/components/site/Footer"
 import ComoTrabajamos from "@/components/sections/ComoTrabajamos"
-import { QuienRespondeFoto } from "@/components/sections/Equipo"
+import FotoEquipo from "@/components/sections/FotoEquipo"
 import { siteConfig, defaultOgImage } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 import { PROJECTS } from "@/lib/projects"
@@ -187,7 +187,14 @@ export default function NosotrosPage() {
 
         {/* ── Cómo trabajamos: se reutiliza el componente de la home ── */}
         <div className="border-t border-[#1A1A1A]">
-          <ComoTrabajamos />
+          <ComoTrabajamos
+            foto={
+              <FotoEquipo
+                id="equipo-02-codigo"
+                sizes="(min-width: 1024px) 400px, 92vw"
+              />
+            }
+          />
         </div>
 
         {/* ── Quién responde ── */}
@@ -228,9 +235,13 @@ export default function NosotrosPage() {
             </div>
 
             <div className="lg:col-span-5 mt-8 lg:mt-0">
-              {/* La misma ilustración de «Quién responde» de la home, con su
-                  pie, en lugar del avatar de iniciales (QA fase D). */}
-              <QuienRespondeFoto className="mb-6" />
+              {/* C7: foto de equipo propia de esta página (la Home usa el
+                  collage «Quién responde»). Stock, sin crédito visible. */}
+              <FotoEquipo
+                id="equipo-01-reunion"
+                sizes="(min-width: 1280px) 480px, (min-width: 1024px) 40vw, 92vw"
+                className="mb-6"
+              />
               <article className="bg-[#0E0E0E] border border-[#1F1F1F] p-5 sm:p-6">
                 <h3 className="text-lg font-bold leading-tight">{founder.name}</h3>
                 <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#4cfc0f] mt-2">
