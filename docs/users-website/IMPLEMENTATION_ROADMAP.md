@@ -41,12 +41,15 @@ Hallazgos que bloquean slices posteriores — ver detalle en
 
 ## D3.1 — Hero
 
-**Estado: `TODO`**
+**Estado: `REVIEW`**
 
-Implementar headline, subcopy y CTAs de `CONTENT_ARCHITECTURE.md` §01.
-Hoy `components/sections/Hero.tsx` usa un headline distinto ("Tecnología
-web que trabaja para tu negocio") — este slice decide y ejecuta el
-reemplazo, no D0.1.
+Implementado: headline, subcopy y CTAs de `CONTENT_ARCHITECTURE.md` §01 en
+`components/sections/Hero.tsx`. Asset real usado como evidencia:
+`public/imgs/video/greekgym-admin-still.webp` (APPROVED en
+`ASSET_MANIFEST.md`), ya existente en el repo — no se creó ningún derivado
+nuevo. Pendiente de aprobación humana antes de pasar a D3.2. Detalle
+completo en el reporte de la tarea (archivos tocados, QA, decisiones
+pendientes).
 
 ## D3.2 — Proof
 
