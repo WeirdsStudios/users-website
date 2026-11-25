@@ -45,18 +45,15 @@ type Circulo = {
   delay: number
 }
 
+/**
+ * C8: solo 04 y 09. Las demás fotos de círculo ya salen en la Home
+ * (¿Qué necesitas?, Acordamos, teaser de consultoría, «¿Otra duda?») y una
+ * foto no se repite dentro de una página. Siete huecos en escritorio y tres
+ * en móvil hasta tener fotos nuevas.
+ */
 const CIRCULOS: Circulo[] = [
-  // Visibles en todos los anchos (franjas en móvil/tablet).
   { n: "04", movil: 72, escritorio: 140, dur: 11, delay: -2, cls: "top-[40px] left-[6%] size-[72px] xl:top-[120px] xl:left-[calc(50%+200px)] xl:size-[140px]" },
-  { n: "07", movil: 80, escritorio: 112, dur: 9, delay: -5, cls: "top-[24px] left-[42%] size-[80px] xl:top-[56px] xl:left-[calc(50%+420px)] xl:size-[112px]" },
-  { n: "01", movil: 60, escritorio: 96, dur: 13, delay: -1, cls: "top-[64px] right-[6%] size-[60px] xl:top-[230px] xl:right-auto xl:left-[calc(50%+356px)] xl:size-[96px]" },
-  { n: "05", movil: 64, escritorio: 80, dur: 10, delay: -7, cls: "bottom-[40px] left-[14%] size-[64px] xl:bottom-auto xl:top-[250px] xl:left-[calc(50%+500px)] xl:size-[80px]" },
-  { n: "03", movil: 76, escritorio: 120, dur: 12, delay: -4, cls: "bottom-[24px] right-[14%] size-[76px] xl:bottom-auto xl:right-auto xl:top-[340px] xl:left-[calc(50%+226px)] xl:size-[120px]" },
-  // Solo escritorio.
-  { n: "02", escritorio: 72, dur: 8, delay: -3, cls: "hidden xl:block top-[384px] left-[calc(50%+400px)] size-[72px]" },
-  { n: "08", escritorio: 64, dur: 14, delay: -6, cls: "hidden xl:block top-[432px] left-[calc(50%+520px)] size-[64px]" },
-  { n: "09", escritorio: 88, dur: 10, delay: -8, cls: "hidden xl:block top-[500px] left-[calc(50%+296px)] size-[88px]" },
-  { n: "10", escritorio: 104, dur: 12, delay: -9, cls: "hidden xl:block top-[520px] left-[calc(50%+440px)] size-[104px]" },
+  { n: "09", movil: 76, escritorio: 120, dur: 12, delay: -4, cls: "bottom-[24px] right-[14%] size-[76px] xl:bottom-auto xl:right-auto xl:top-[340px] xl:left-[calc(50%+300px)] xl:size-[120px]" },
 ]
 
 export default function FinalCTA() {
