@@ -1,4 +1,18 @@
+import Image from "next/image"
+import {
+  DollarSign,
+  CreditCard,
+  Clock,
+  Globe,
+  HelpCircle,
+  ShoppingCart,
+  FileText,
+  LifeBuoy,
+  type LucideIcon,
+} from "lucide-react"
 import { siteConfig, getOffer, monto, priceLabel } from "@/lib/site-config"
+import { getWhatsAppLink } from "@/lib/whatsapp"
+import { CTA } from "@/lib/cta"
 
 /**
  * Preguntas frecuentes de la home (COPY_DECK_V2 §2.12).
@@ -9,6 +23,11 @@ import { siteConfig, getOffer, monto, priceLabel } from "@/lib/site-config"
  *
  * Cifras desde siteConfig: precios de entrada, porcentajes de pago, tiempos y
  * planes de seguimiento.
+ *
+ * VISUAL (C4): icono pequeño por pregunta (decorativo) y, en la columna del
+ * título, la tarjeta «¿Otra duda?» con foto en círculo y el botón de
+ * WhatsApp. En móvil la tarjeta va después de las preguntas (orden del DOM);
+ * desde lg ocupa el hueco bajo el título.
  */
 const { pricing, terms, maintenancePlans } = siteConfig
 const plan = (id: string) => maintenancePlans.find((p) => p.id === id)!.price
@@ -49,6 +68,9 @@ export const PREGUNTAS: { q: string; a: string }[] = [
   },
 ]
 
+/** Un icono por pregunta, en el mismo orden que PREGUNTAS. */
+const ICONOS: LucideIcon[] = [DollarSign, CreditCard, Clock, Globe, HelpCircle, ShoppingCart, FileText, LifeBuoy]
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -71,8 +93,8 @@ export default function PreguntasFrecuentes() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="lg:grid lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4">
+        <div className="lg:grid lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12">
+          <div className="lg:col-span-4 lg:row-start-1">
             <h2
               id="preguntas-titulo"
               className="text-[1.6rem] sm:text-3xl lg:text-[2.5rem] font-bold text-[#0A0A0A] leading-[1.15] text-balance tracking-tight"
@@ -81,11 +103,16 @@ export default function PreguntasFrecuentes() {
             </h2>
           </div>
 
-          <div className="lg:col-span-8 mt-6 lg:mt-0 border-t border-[#D8D8D2]">
-            {PREGUNTAS.map(({ q, a }) => (
+          <div className="lg:col-span-8 lg:col-start-5 lg:row-start-1 lg:row-span-2 mt-6 lg:mt-0 border-t border-[#D8D8D2]">
+            {PREGUNTAS.map(({ q, a }, i) => {
+              const Icono = ICONOS[i] ?? HelpCircle
+              return (
               <details key={q} className="group border-b border-[#D8D8D2]">
                 <summary className="flex items-center justify-between gap-4 py-4 lg:py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-[15px] lg:text-base font-semibold text-[#0A0A0A] hover:text-[#1F7A00] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F7A00]">
-                  {q}
+                  <span className="flex items-center gap-3">
+                    <Icono aria-hidden="true" className="size-4 shrink-0 text-[#1F7A00]" strokeWidth={2} />
+                    {q}
+                  </span>
                   <span
                     aria-hidden="true"
                     className="font-mono text-lg leading-none text-[#1F7A00] shrink-0 transition-transform group-open:rotate-45"
@@ -93,11 +120,41 @@ export default function PreguntasFrecuentes() {
                     +
                   </span>
                 </summary>
-                <p className="text-[#4A4A4A] text-sm lg:text-[15px] leading-relaxed pb-5 pr-8 max-w-prose">
+                <p className="text-[#4A4A4A] text-sm lg:text-[15px] leading-relaxed pb-5 pl-7 pr-8 max-w-prose">
                   {a}
                 </p>
               </details>
-            ))}
+              )
+            })}
+          </div>
+
+          {/* ¿Otra duda? */}
+          <div className="lg:col-span-4 lg:row-start-2 lg:self-start mt-8 bg-white border border-[#E2E2DE] p-5 lg:p-6 flex items-start gap-4">
+            <span className="relative block size-12 sm:size-16 shrink-0 rounded-full overflow-hidden bg-[#E2E2DE]">
+              <Image
+                src="/imgs/circulos/circulo-04.webp"
+                alt="Encargada de un café atendiendo una llamada con una tablet en la mano"
+                fill
+                loading="lazy"
+                sizes="(min-width: 640px) 96px, 72px"
+                className="object-cover"
+                style={{ objectPosition: "55% 40%" }}
+              />
+            </span>
+            <div className="min-w-0">
+              <p className="text-base font-bold text-[#0A0A0A]">¿Otra duda?</p>
+              <p className="text-[#4A4A4A] text-sm mt-1 leading-relaxed">
+                Si tu pregunta no está aquí, escríbenos y lo platicamos.
+              </p>
+              <a
+                href={getWhatsAppLink("faq")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 bg-[#0A0A0A] text-white font-semibold px-5 py-3 text-sm inline-flex items-center justify-center gap-2 transition-colors hover:bg-[#1F7A00] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F7A00]"
+              >
+                {CTA.whatsapp}
+              </a>
+            </div>
           </div>
         </div>
       </div>
