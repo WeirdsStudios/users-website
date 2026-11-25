@@ -70,8 +70,7 @@ export default function ProyectosPage() {
                   Sistemas y experiencias que ya construimos
                 </h1>
                 <p className="text-[#9E9E9E] text-[15px] lg:text-lg mt-4 lg:mt-5 max-w-2xl leading-relaxed">
-                  Tres negocios distintos, tres problemas distintos. Ninguno
-                  necesitaba lo mismo.
+                  Cinco negocios distintos, cinco problemas distintos.
                 </p>
               </div>
               <FotoEquipo
