@@ -32,17 +32,17 @@ export default function Niveles() {
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-[#4cfc0f]">
-            Por dónde entrar
+            Cómo empezamos
           </span>
           <h2
             id="niveles-titulo"
             className="text-[1.6rem] sm:text-3xl lg:text-[2.5rem] font-bold leading-[1.15] mt-3 text-balance tracking-tight"
           >
-            Tres niveles, según hasta dónde tenga que llegar
+            Tres puntos de inicio
           </h2>
           <p className="text-[#B0B0B0] text-[15px] lg:text-lg mt-4 leading-relaxed">
-            No son paquetes cerrados. Cada uno es un punto de partida: el precio
-            final sale del alcance que definimos contigo.
+            No son paquetes cerrados. Cada uno es un punto de partida que se
+            adapta a las necesidades de tu negocio.
           </p>
         </div>
 
