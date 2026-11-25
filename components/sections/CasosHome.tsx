@@ -38,26 +38,34 @@ const POSTER: Record<string, { alto: number; alt: string }> = {
 }
 
 /**
- * Logos de las demos sin captura (C4b), para su tarjeta tipográfica: un
- * recuadro oscuro con el logo arriba del nombre. Nunca hacen de captura.
- *   · Framestein: logo.png de 150 px, mostrado a 48/64 px.
- *   · PITAHAYA: logo horizontal crema (SVG, sin optimizar: next/image no
- *     procesa SVG). Su recuadro es apaisado porque el logo lo es.
+ * Casos sin captura (C6): la zona de imagen se rellena con el color de la
+ * marca y el logo va centrado con aire alrededor. El nombre ya no se repite
+ * ahí; queda solo en el texto de abajo. Nunca hacen de captura.
+ *   · Framestein: fondo #A3C21A (el verde del logo), logo.png de 150 px
+ *     mostrado a ~96 px con esquinas redondeadas (80 en móvil, donde la
+ *     zona mide ~130 px de ancho).
+ *   · PITAHAYA: fondo #EC6295 (su rosa), logo horizontal crema (SVG, sin
+ *     optimizar: next/image no procesa SVG) a 60 % del ancho, máx. 220 px.
  */
-const LOGO: Record<string, { src: string; alt: string; width: number; height: number; caja: string; svg?: boolean }> = {
+const LOGO: Record<
+  string,
+  { src: string; width: number; height: number; fondo: string; caja: string; sizes: string; svg?: boolean }
+> = {
   framestein: {
     src: "/imgs/projects/framestein/logo.png",
-    alt: "Logo de Framestein",
     width: 150,
     height: 150,
-    caja: "size-12 md:size-16",
+    fondo: "bg-[#A3C21A]",
+    caja: "size-20 md:size-24 rounded-[14px] overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.18)]",
+    sizes: "96px",
   },
   pitahaya: {
     src: "/imgs/projects/pitahaya/logo-horizontal-cream.svg",
-    alt: "Logo de PITAHAYA",
     width: 1352,
     height: 325,
-    caja: "w-24 md:w-36 px-2.5 py-2 md:px-3 md:py-2.5",
+    fondo: "bg-[#EC6295]",
+    caja: "w-[60%] max-w-[220px]",
+    sizes: "220px",
     svg: true,
   },
 }
@@ -110,31 +118,27 @@ export default function CasosHome() {
                   className={`relative h-full flex md:flex-col border border-[#252525] bg-[#0E0E0E]${conPagina ? " hover:border-[#4cfc0f] focus-within:border-[#4cfc0f] motion-safe:transition-colors" : ""}`}
                 >
                   <div className="relative w-[38%] shrink-0 overflow-hidden border-r border-[#252525] md:w-full md:aspect-[16/10] md:border-r-0 md:border-b">
-                    {/* Sin captura real: tarjeta tipográfica de marca. */}
+                    {/* Sin captura real: color de la marca y su logo. Decorativo:
+                        el nombre se lee en el texto de la tarjeta. */}
                     {!slot && (
                       <div
                         aria-hidden="true"
-                        className="grid-tech absolute inset-0 flex flex-col items-center justify-center gap-2 md:gap-3 p-3 bg-[#0A0A0A]"
+                        className={`absolute inset-0 flex items-center justify-center p-4 ${LOGO[project.slug]?.fondo ?? "grid-tech bg-[#0A0A0A]"}`}
                       >
                         {LOGO[project.slug] && (
-                          <span
-                            className={`relative block shrink-0 overflow-hidden bg-[#111] ring-1 ring-white/10 ${LOGO[project.slug].caja}`}
-                          >
+                          <span className={`block shrink-0 ${LOGO[project.slug].caja}`}>
                             <Image
                               src={LOGO[project.slug].src}
-                              alt={LOGO[project.slug].alt}
+                              alt=""
                               width={LOGO[project.slug].width}
                               height={LOGO[project.slug].height}
                               loading="lazy"
                               unoptimized={LOGO[project.slug].svg}
-                              sizes="(min-width: 768px) 64px, 48px"
+                              sizes={LOGO[project.slug].sizes}
                               className="block w-full h-auto"
                             />
                           </span>
                         )}
-                        <span className="font-bold text-base sm:text-xl md:text-2xl lg:text-3xl tracking-tight text-white text-center break-words">
-                          {project.name}
-                        </span>
                       </div>
                     )}
                     {slot?.video && poster && (
