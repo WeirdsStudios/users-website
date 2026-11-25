@@ -16,6 +16,19 @@ import Testimonials from "@/components/sections/Testimonials"
 import PreguntasFrecuentes from "@/components/sections/PreguntasFrecuentes"
 import FinalCTA from "@/components/sections/FinalCTA"
 import AuthHashRedirect from "@/components/auth/AuthHashRedirect"
+import type { Metadata } from "next"
+
+/** Title y description de la home (COPY_DECK_V2 §2.13). */
+const TITLE = "USERS — Sitios web y software para vender más y operar mejor"
+const DESCRIPTION =
+  "Sitios web, plataformas y apps para negocios mexicanos que quieren vender más y operar mejor. Precios con IVA incluido y propuesta por escrito antes de empezar."
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: { title: TITLE, description: DESCRIPTION },
+  twitter: { title: TITLE, description: DESCRIPTION },
+}
 
 /**
  * Orden de la home (COPY_DECK_V2 §2):
