@@ -6,6 +6,7 @@ import { getWhatsAppLink } from "@/lib/whatsapp"
 import { SOLUTIONS, type Solution } from "@/lib/solutions"
 import ViewTracker from "@/components/analytics/ViewTracker"
 import { CTA } from "@/lib/cta"
+import { tienePagina } from "@/lib/projects"
 
 /**
  * Carcasa común de las landing de solución: breadcrumb, encabezado, cierre y
@@ -110,7 +111,11 @@ export function SolutionHeader({
   )
 }
 
-/** Enlace a un caso, con el dato concreto que respalda la afirmación. */
+/**
+ * Enlace a un caso, con el dato concreto que respalda la afirmación. Si el
+ * caso todavía no tiene página (las demos de lib/projects · DEMOS_SIN_PAGINA)
+ * no se muestra: nunca se enlaza a un 404.
+ */
 export function EvidenceCard({
   slug,
   name,
@@ -122,6 +127,7 @@ export function EvidenceCard({
   claim: string
   detail: string
 }) {
+  if (!tienePagina(slug)) return null
   return (
     <Link
       href={`/proyectos/${slug}`}

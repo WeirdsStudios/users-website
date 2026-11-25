@@ -3,6 +3,7 @@ import Image from "next/image"
 import { siteConfig, type OfferId } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 import { CTA } from "@/lib/cta"
+import { tienePagina } from "@/lib/projects"
 
 /**
  * La escalera comercial: Sitio Funcional → Plataforma → App a medida.
@@ -126,7 +127,9 @@ export default function Niveles() {
                 {/* Referencia de tamaño con trabajo real. Dice "alcance
                     comparable", no "esto fue un X": estos proyectos se
                     entregaron antes de que existiera la escalera. */}
-                {offer.comparableCase && (
+                {/* Solo si el caso ya tiene página (mismo criterio que la
+                    franja y los casos de la home). */}
+                {offer.comparableCase && tienePagina(offer.comparableCase.slug) && (
                   <p className="font-mono text-[11px] text-[#8A8A8A] mt-3">
                     Alcance comparable:{" "}
                     <Link
