@@ -107,25 +107,28 @@ const TARJETAS: Tarjeta[] = [
   },
 ]
 
+/** El precio pesa más que el resto del pie (C5b). */
+const PRECIO = "whitespace-nowrap font-sans text-[15px] lg:text-base font-bold text-white"
+
 function Nivel({ t }: { t: Tarjeta }) {
   if ("nivel" in t) {
     const o = getOffer(t.nivel)
     return (
       <>
-        {o.name} · desde <span className="whitespace-nowrap">{monto(o.startingPrice)}</span>
+        {o.name} · desde <span className={PRECIO}>{monto(o.startingPrice)}</span>
       </>
     )
   }
   if ("consultoria" in t) {
     return (
       <>
-        Consultoría · desde <span className="whitespace-nowrap">{monto(DIAGNOSTICO.priceIncIva)}</span>
+        Consultoría · desde <span className={PRECIO}>{monto(DIAGNOSTICO.priceIncIva)}</span>
       </>
     )
   }
   return (
     <>
-      <span className="font-bold">{CTA.analizar}</span> (gratis)
+      <span className="text-[13px] font-bold">{CTA.analizar}</span> (gratis)
     </>
   )
 }
@@ -153,7 +156,11 @@ export default function QueNecesitas() {
           </p>
         </div>
 
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#1F1F1F] border border-[#1F1F1F] mt-8 lg:mt-12">
+        {/* C5b: cada tarjeta es una pieza propia (gap de 16 px, radio de 14 px,
+            fondo un poco más claro que la sección y borde tenue). El banner
+            hereda las esquinas superiores por el overflow-hidden de la
+            tarjeta. Hover/focus: sube 2 px y el borde pasa a verde. */}
+        <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8 lg:mt-12">
           {TARJETAS.map((t) => {
             const destacada = "motor" in t
             const contenido = (
@@ -193,7 +200,7 @@ export default function QueNecesitas() {
                     </span>
                   )}
                   <span
-                    className={`flex items-baseline justify-between gap-3 mt-auto pt-5 font-mono text-[11px] leading-relaxed ${destacada ? "text-[#4cfc0f]" : "text-[#D4D4D4]"}`}
+                    className={`flex items-baseline justify-between gap-3 mt-auto pt-5 font-mono text-[11px] leading-relaxed ${destacada ? "text-[#4cfc0f]" : "text-[#9A9A9A]"}`}
                   >
                     <span>
                       <Nivel t={t} />
@@ -207,13 +214,13 @@ export default function QueNecesitas() {
                 </span>
               </>
             )
-            const caja = `flex flex-col h-full ${destacada ? "bg-[#0E0E0E]" : "bg-[#0A0A0A]"}`
+            const caja = "flex flex-col h-full rounded-[14px] overflow-hidden border border-white/[0.08] bg-[#121212]"
             return (
               <li key={t.dice}>
                 {t.href ? (
                   <Link
                     href={t.href}
-                    className={`${caja} transition-colors hover:bg-[#111] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#4cfc0f]`}
+                    className={`${caja} motion-safe:transition-[transform,border-color] motion-safe:duration-200 hover:border-[#4cfc0f] motion-safe:hover:-translate-y-0.5 focus-visible:border-[#4cfc0f] motion-safe:focus-visible:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]`}
                   >
                     {contenido}
                   </Link>
