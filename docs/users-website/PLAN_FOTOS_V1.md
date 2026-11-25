@@ -76,3 +76,15 @@ Puntos que salieron durante la fase A y que se dejaron como estaban, a propósit
 - **Hero: foto de mayor resolución (2600–3000 px) para pantallas retina de escritorio.** La original mide 1536 px: en escritorio con DPR 2, y en pantallas de más de ~1700 px de ancho, se ve algo blanda. Se pide una original más grande (B1d).
 - **Fotos de stock con marcas de terceros visibles incidentales (DRI-FIT, iMin, tienda de editor web): decidir si se sustituyen o se dejan.** Aparecen en `card-funcion` (gorra DRI-FIT y terminal iMin) y en `card-presencia` (editor web con tienda «NOUS», «NATIVE», «DOUBLE MEANING»). Se usan tal cual por decisión de B2.
 - **Ilustración de "Quién responde": muestra una app "ACTIVA" (con una sola I), marcas de Apple y Square: valorar regenerarla sin esas pantallas.** Archivo: `public/imgs/team/quien-responde-haza.webp` (B3).
+
+## 7. Créditos de fotos de equipo (C7, 2026-11-25)
+
+Fotos de Unsplash, sin crédito visible en el sitio (misma regla de §2). Se usan en los bloques «quién te atiende» fuera de la Home; el reparto por página está en `lib/encuadre.ts` (`FOTOS_EQUIPO`).
+
+| Archivo en el repo | Autor | Original (Unsplash) |
+|---|---|---|
+| `public/imgs/team/equipo-01-reunion.webp` | Charles Deluvio | `charlesdeluvio-Lks7vei-eAg-unsplash.jpg` |
+| `public/imgs/team/equipo-02-codigo.webp` | Charles Deluvio | `charlesdeluvio-pjAH2Ax4uWk-unsplash.jpg` |
+| `public/imgs/team/equipo-03-pizarron.webp` | Kaleidico | `kaleidico-26MJGnCM0Wc-unsplash.jpg` |
+
+La correspondencia se comprobó comparando cada archivo con su original. Los retratos `haza-01.webp` y `haza-02.webp` son imágenes generadas con IA: donde aparecen llevan el pie «Imágenes generadas con IA».
