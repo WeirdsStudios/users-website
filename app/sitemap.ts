@@ -74,12 +74,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
-    {
-      url: `${url}/productos`,
-      lastModified: LAST_CONTENT_UPDATE,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
     ...projectUrls,
     {
       url: `${url}/blog`,

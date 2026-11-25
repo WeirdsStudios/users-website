@@ -19,16 +19,9 @@ import {
  * Sin acordeones: las respuestas son cortas y esconderlas detrás de un clic
  * añadiría fricción justo donde alguien llega con una duda concreta.
  */
-/**
- * Enlaces que la Central no muestra. Misma regla que PLAN_FOTOS_V1 · A1b
- * (QA fase D): fuera de /productos no se promueve /productos. Se filtra aquí,
- * al pintar, para no tocar la base de conocimiento que comparte el chat del
- * Centro de Atención; el destino de /productos sigue pendiente de decisión.
- */
-const SIN_CTA = new Set(["/productos"])
 
 function EntryCard({ entry }: { entry: KbEntry }) {
-  const related = entry.related?.filter((link) => !SIN_CTA.has(link.href)) ?? []
+  const related = entry.related ?? []
   return (
     <article id={entry.id} className="border-b border-[#1F1F1F] py-6 scroll-mt-24">
       <h3 className="text-[15px] lg:text-base font-bold text-white">{entry.question}</h3>

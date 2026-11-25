@@ -39,6 +39,14 @@ const nextConfig: NextConfig = {
         // cambio de URL de contenido.
         statusCode: 301,
       },
+      {
+        // C11 (COPY_DECK_V2 §8): /productos se retira del sitio. La página
+        // sigue en app/productos pero ya no se alcanza: next.config resuelve
+        // las redirecciones antes que las rutas.
+        source: "/productos",
+        destination: "/soluciones",
+        statusCode: 301,
+      },
     ];
   },
 

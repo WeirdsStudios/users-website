@@ -207,18 +207,19 @@ const FRUSTRATION =
  */
 const INTENT_OVERRIDE_CONFIDENCE = 0.35
 
-/** El Centro de USERS no da soporte de producto: orienta y lo dice. */
-function otherProductReply(product: "ACTIIVA"): Message {
-  const entry = getEntry("que-es-actiiva")
+/**
+ * El Centro de USERS no da soporte de producto: orienta y lo dice.
+ * C11: el sitio ya no menciona productos propios. La respuesta no nombra el
+ * producto, no enlaza a /productos (redirige a /soluciones) y no ofrece
+ * «Quiero probar…».
+ */
+function otherProductReply(): Message {
   return msg(
-    `Este Centro atiende proyectos y servicios de USERS, no el soporte de ${product} — cuando esté disponible tendrá su propio canal de atención.\n\nLo que sí te puedo decir: ${entry?.answer ?? ""}`,
+    "Este Centro atiende proyectos y servicios de USERS, no el soporte de otros productos: ese soporte tendrá su propio canal de atención.\n\nSi lo que necesitas es un sitio, una plataforma o un sistema para tu negocio, aquí te ayudo.",
     {
       decision: "INFO",
-      links: [{ label: `Ver ${product}`, href: "/productos" }],
-      actions: [
-        { id: "probar", label: `Quiero probar ${product}`, kind: "escalate" },
-        HELP_ACTION,
-      ],
+      links: [{ label: "Ver soluciones", href: "/soluciones" }],
+      actions: [HELP_ACTION],
     }
   )
 }
@@ -283,7 +284,7 @@ export function respond(state: ConversationState, userText: string): EngineResul
   const otherProduct = isOtherProductSupport(text)
   if (otherProduct) {
     next.intent = "producto"
-    return { reply: otherProductReply(otherProduct), state: next }
+    return { reply: otherProductReply(), state: next }
   }
 
   const { intent, strength } = classifyIntent(text)

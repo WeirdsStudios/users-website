@@ -9,7 +9,7 @@ import { CTA } from "@/lib/cta"
 /**
  * Navegación mínima: cuatro destinos que corresponden al recorrido real del
  * sitio. Ayuda y Blog viven en el footer — no compiten aquí. "Productos" salió
- * del menú en PLAN_FOTOS_V1 · A1; la ruta /productos sigue existiendo.
+ * del menú en PLAN_FOTOS_V1 · A1 y desde C11 /productos redirige a /soluciones.
  *
  * "Contacto" apuntaba a `/#contacto`, un ancla de la home: desde cualquier
  * otra página obligaba a volver al inicio y bajar. Ahora es una ruta propia,
@@ -164,7 +164,7 @@ export default function Header() {
               className="border border-[#0A0A0A] text-[#0A0A0A] text-center font-semibold px-5 py-4 mt-3 text-base"
               onClick={() => setMenuOpen(false)}
             >
-              Hablar por WhatsApp
+              {CTA.whatsapp}
             </a>
 
             {/* Secundario: lo que no está en la navegación principal.
