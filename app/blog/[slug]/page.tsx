@@ -16,6 +16,7 @@ import { getProject } from "@/lib/projects"
 import { siteConfig } from "@/lib/site-config"
 import ViewTracker from "@/components/analytics/ViewTracker"
 import { CTA } from "@/lib/cta"
+import { getWhatsAppLink } from "@/lib/whatsapp"
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((p) => ({ slug: p.slug }))
@@ -236,15 +237,17 @@ export default async function BlogPostPage({
               </aside>
             )}
 
-            {/* CTA — depende del artículo */}
+            {/* CTA (C11, COPY_DECK_V2 §8): «Analizar mi negocio» y «Platicarlo
+                por WhatsApp» en los cuatro artículos. La solución relacionada
+                queda como enlace de texto debajo. */}
             <div className="mt-10 border border-[#4cfc0f]/40 bg-[#0E0E0E] p-6 lg:p-7 relative corner-marks">
               <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4cfc0f]">
                 Siguiente paso
               </p>
               <p className="text-[#B0B0B0] text-[15px] mt-3 leading-relaxed max-w-prose">
-                {solution
-                  ? `Si lo que leíste se parece a tu situación, el análisis te dice qué necesitas y cuánto costaría — o puedes ir directo a ${solution.name.toLowerCase()}.`
-                  : "Si quieres saber qué necesita tu negocio y cuánto costaría, el análisis te lo dice en unos minutos."}
+                Si lo que leíste se parece a tu situación, el análisis te dice qué
+                necesita tu negocio y desde dónde parte la inversión. Si prefieres
+                contarnos tu caso, platícalo con nosotros por WhatsApp.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 mt-5">
                 <Link
@@ -254,15 +257,26 @@ export default async function BlogPostPage({
                   {CTA.analizar}
                   <span aria-hidden="true">→</span>
                 </Link>
-                {solution && (
+                <a
+                  href={getWhatsAppLink("default")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="border border-[#2E2E2E] text-white font-semibold px-6 py-3.5 text-sm inline-flex items-center justify-center gap-2.5 transition-colors hover:border-[#4cfc0f] hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
+                >
+                  {CTA.whatsapp}
+                </a>
+              </div>
+              {solution && (
+                <p className="text-sm text-[#8A8A8A] mt-4">
+                  Relacionado:{" "}
                   <Link
                     href={`/soluciones/${solution.slug}`}
-                    className="border border-[#2E2E2E] text-white font-semibold px-6 py-3.5 text-sm inline-flex items-center justify-center gap-2.5 transition-colors hover:border-[#4cfc0f] hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
+                    className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]"
                   >
-                    Ver {solution.name.toLowerCase()}
+                    {solution.name}
                   </Link>
-                )}
-              </div>
+                </p>
+              )}
             </div>
           </div>
         </article>
