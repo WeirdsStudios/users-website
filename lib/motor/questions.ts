@@ -33,6 +33,11 @@ export interface Question {
   options?: Option[]
   /** Dimensiones que esta respuesta alimenta. Vacío no es válido. */
   feeds: readonly DimensionId[]
+  /**
+   * Solo se muestra si devuelve true. Una pregunta oculta no es obligatoria,
+   * no se envía y no entra en el diagnóstico (ver `pruneHidden`).
+   */
+  showIf?: (a: Answers) => boolean
 }
 
 export const STEPS = [
@@ -72,6 +77,8 @@ export const QUESTIONS: Question[] = [
       { value: "salud", label: "Consultorio o clínica" },
       { value: "eventos", label: "Eventos o banquetes" },
       { value: "b2b", label: "Venta a otras empresas" },
+      { value: "belleza", label: "Belleza y bienestar" },
+      { value: "educacion", label: "Educación y academias" },
       { value: "otro", label: "Otro" },
     ],
   },
@@ -201,11 +208,57 @@ export const QUESTIONS: Question[] = [
       { value: "estado", label: "Cómo va su pedido o su cuenta" },
       { value: "catalogo", label: "Qué tienen o qué servicios dan" },
       { value: "horarios", label: "Horarios y ubicación" },
+      { value: "pago", label: "Quieren pagar o apartar en línea" },
       { value: "pocas", label: "Casi no preguntan, ya está claro" },
+    ],
+  },
+  {
+    id: "siteDoes",
+    step: 4,
+    kind: "multi",
+    label: "¿Qué quieres que haga tu sitio por ti?",
+    why: "Lo que elijas define qué tan grande es el proyecto: una sola función cabe en un sitio; varias, o cuentas de usuario, piden una plataforma.",
+    required: true,
+    feeds: ["presencia", "clientes", "operacion"],
+    options: [
+      { value: "informar", label: "Que me encuentren y me contacten" },
+      { value: "cotizar", label: "Que el cliente cotice solo" },
+      { value: "vender", label: "Vender y cobrar en línea" },
+      { value: "citas", label: "Recibir solicitudes de cita" },
+      { value: "reservar", label: "Reservas con calendario y recordatorios" },
+      { value: "cuentas_clientes", label: "Que mis clientes entren con su cuenta" },
+      { value: "panel_equipo", label: "Que mi equipo administre con permisos por puesto" },
+    ],
+  },
+  {
+    id: "catalogSize",
+    step: 4,
+    kind: "single",
+    label: "Más o menos, ¿cuántos productos venderías?",
+    required: true,
+    feeds: ["clientes", "escalabilidad"],
+    showIf: (a) => asList(a.siteDoes).includes("vender"),
+    options: [
+      { value: "hasta50", label: "Hasta 50" },
+      { value: "mas50", label: "Más de 50" },
     ],
   },
 
   // ── 5. Prioridad ─────────────────────────────────────────────────────────
+  {
+    id: "pricingClarity",
+    step: 5,
+    kind: "single",
+    label: "¿Qué tan claro tienes cuánto cobrar y qué ofrecer?",
+    why: "A veces el primer paso no es construir nada, sino ordenar precios y oferta.",
+    required: true,
+    feeds: ["adquisicion", "escalabilidad"],
+    options: [
+      { value: "claro", label: "Lo tengo claro" },
+      { value: "duda", label: "Dudo de mis precios o de mis paquetes" },
+      { value: "margen", label: "No sé cuánto me deja cada venta" },
+    ],
+  },
   {
     id: "priority",
     step: 5,
@@ -219,6 +272,7 @@ export const QUESTIONS: Question[] = [
       { value: "atender-mejor", label: "Que mis clientes resuelvan solos" },
       { value: "ordenar", label: "Tener el negocio ordenado y medido" },
       { value: "crecer", label: "Poder crecer sin que se caiga todo" },
+      { value: "no-se", label: "No sé por dónde empezar" },
     ],
   },
   {
@@ -236,16 +290,38 @@ export const QUESTIONS: Question[] = [
   },
 ]
 
-export const questionsForStep = (step: number) => QUESTIONS.filter((q) => q.step === step)
-
-/** Preguntas obligatorias de un paso. Sirve para validar antes de avanzar. */
-export const requiredForStep = (step: number) =>
-  questionsForStep(step).filter((q) => q.required)
-
 export type Answers = Record<string, string | string[] | undefined>
 
+function asList(v: string | string[] | undefined): string[] {
+  return Array.isArray(v) ? v : v ? [v] : []
+}
+
+/** ¿Se muestra esta pregunta con las respuestas actuales? */
+export const isVisible = (q: Question, answers: Answers) => !q.showIf || q.showIf(answers)
+
+/** Preguntas visibles de un paso, en orden. */
+export const questionsForStep = (step: number, answers: Answers = {}) =>
+  QUESTIONS.filter((q) => q.step === step && isVisible(q, answers))
+
+/** Preguntas obligatorias y visibles de un paso. Sirve para validar antes de avanzar. */
+export const requiredForStep = (step: number, answers: Answers = {}) =>
+  questionsForStep(step, answers).filter((q) => q.required)
+
+/**
+ * Quita las respuestas de preguntas ocultas.
+ *
+ * Si alguien eligió «Vender», contestó cuántos productos y luego quitó
+ * «Vender», la respuesta de productos sigue en memoria. No debe enviarse ni
+ * pesar en el diagnóstico: la pregunta ya no existe para esa persona.
+ */
+export function pruneHidden(answers: Answers): Answers {
+  const out: Answers = { ...answers }
+  for (const q of QUESTIONS) if (!isVisible(q, answers)) delete out[q.id]
+  return out
+}
+
 export function isStepComplete(step: number, answers: Answers): boolean {
-  return requiredForStep(step).every((q) => {
+  return requiredForStep(step, answers).every((q) => {
     const v = answers[q.id]
     if (Array.isArray(v)) return v.length > 0
     return typeof v === "string" && v.trim().length > 0
