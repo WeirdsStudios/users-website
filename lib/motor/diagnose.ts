@@ -537,8 +537,14 @@ function buildRecommendation(
   // ── No hay nada que construir ──
   const todoOrdenado =
     !notable("operacion") && !notable("tecnologia") && manual.length <= 1
+  /**
+   * Lo pedido explícitamente gana (§4.1, V1.2): quien pidió algo concreto a su
+   * sitio —cuentas, vender, reservas, cotizar, citas— recibe el nivel de eso,
+   * nunca «nada que construir».
+   */
+  const pidioAlgo = p.funciones.length > 0
 
-  if (todoOrdenado && !notable("presencia") && !notable("clientes")) {
+  if (todoOrdenado && !pidioAlgo && !notable("presencia") && !notable("clientes")) {
     return {
       category: "no_custom",
       offer: null,
@@ -572,12 +578,13 @@ function buildRecommendation(
   const operacionInequivoca =
     manual.filter((m) => (OPERACION_PERSISTENTE as readonly string[]).includes(m)).length >= 2
   /**
-   * Y la otra excepción (§4.1): las cuentas explícitas ganan. Quien pidió que
-   * sus clientes o su equipo entren con su cuenta lo pidió; empezar por un
-   * sitio sin cuentas sería contestarle otra cosa.
+   * Y la otra excepción (§4.1, V1.2): lo pedido explícitamente gana. Cuentas,
+   * más de 50 productos o tres funciones o más no caben en un Sitio
+   * Funcional; empezar por uno sería contestarle otra cosa a quien lo pidió,
+   * aunque todavía no tenga sitio.
    */
   const presenciaPrimero =
-    !p.cuentas &&
+    !(p.cuentas || p.muchos || p.funciones.length >= 3) &&
     sinPresenciaReal &&
     !operacionInequivoca &&
     STATE_RANK[byId.presencia.state] <= STATE_RANK[byId.operacion.state]

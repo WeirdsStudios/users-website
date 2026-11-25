@@ -95,6 +95,12 @@ const PERFILES: Record<string, Answers> = {
     closeProcess: "automatizado", manualWork: ["ninguno"], tools: "sistema",
     customerAsks: ["pocas"], siteDoes: ["informar"], priority: "crecer",
   }),
+  // El negocio de la prueba 11, que además pide que sus clientes entren con su cuenta.
+  "13 · Negocio ordenado que pide cuentas": perfil({
+    industry: "servicios", hasWebsite: "si", acquisition: ["google", "recomendacion", "redes"],
+    closeProcess: "automatizado", manualWork: ["ninguno"], tools: "sistema",
+    customerAsks: ["pocas"], siteDoes: ["cuentas_clientes"], priority: "crecer",
+  }),
 }
 
 const dx = (nombre: string) => diagnose(PERFILES[nombre], "TEST")
@@ -209,6 +215,12 @@ test("12 · Lead viejo: normalizeOfferId('web-activa') → 'sitio-funcional'", (
   assert.equal(normalizeOfferId("plataforma"), "plataforma")
   assert.equal(normalizeOfferId("otra-cosa"), null)
   assert.equal(normalizeOfferId(null), null)
+})
+
+test("13 · Negocio ordenado que pide cuentas → no no_custom; Plataforma", () => {
+  const r = dx("13 · Negocio ordenado que pide cuentas").recomendacion
+  assert.notEqual(r.category, "no_custom")
+  assert.equal(r.offer, "plataforma", `salió ${r.offer} · ${r.funcion ?? r.variante} · «${r.title}»`)
 })
 
 // ── Reglas transversales del spec ────────────────────────────────────────────
