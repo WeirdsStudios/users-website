@@ -3,6 +3,7 @@ import Image from "next/image"
 import { Sparkles } from "lucide-react"
 import { siteConfig, getOffer, getConsultoria, monto, type OfferId } from "@/lib/site-config"
 import { CTA } from "@/lib/cta"
+import { focoBanner } from "@/lib/encuadre"
 
 /**
  * «¿Qué necesitas?» (COPY_DECK_V2 §2.3): ocho tarjetas escritas como lo dice
@@ -13,32 +14,29 @@ import { CTA } from "@/lib/cta"
  * enlaza solo cuando /consultoria exista (siteConfig.consultoria.pagina); la
  * última va al Motor.
  *
- * FOTOS (C4b): banner a todo el ancho arriba de cada tarjeta, 72 px de alto
- * en móvil y 88 desde lg, con un degradado negro abajo. Las tarjetas no
- * tienen radio, así que el banner tampoco. La del Motor es un banner verde
+ * FOTOS (C4b, C5b): banner a todo el ancho arriba de cada tarjeta, 112 px
+ * de alto en móvil y 140 desde lg (~2:1), con un degradado negro abajo y
+ * las esquinas superiores de la tarjeta. La del Motor es un banner verde
  * con Sparkles. Fotos de stock ya aprobadas en public/imgs, sin crédito
  * visible (misma convención que los círculos del cierre). Bajo el pliegue:
  * lazy. En una franja tan ancha object-cover ajusta la foto al ancho de la
  * tarjeta, así que `sizes` es el ancho de la tarjeta; el alto fijo evita
  * cualquier salto de layout.
  */
+/** El encuadre de cada foto vive en lib/encuadre (FOCO_BANNER). */
 type Foto = {
   src: string
   alt: string
-  width: number
-  height: number
-  /** Encuadre dentro de la franja. */
-  pos?: string
 }
 
 /**
  * Ancho de la tarjeta: 1 columna, 2 desde sm, 4 desde lg (máx. 1216/4).
- * En móvil se declara 60vw y no el ancho real (~92vw), con calidad 50: las
- * franjas quedan dentro del umbral de carga diferida de Chrome y se bajan con
- * la página, y a tamaño real sumaban +108 KB a la home (medición C4b). Solo
- * se ve una banda de 72 px con degradado, así que la diferencia no se nota.
+ * En móvil se declaran 320 px (un poco menos que el ancho real) y calidad
+ * 50: las franjas quedan dentro del umbral de carga diferida de Chrome y se
+ * bajan con la página; a tamaño y calidad completos sumaban +108 KB a la
+ * home (medición C4b).
  */
-const SIZES = "(min-width: 1280px) 304px, (min-width: 1024px) 24vw, (min-width: 640px) 48vw, 60vw"
+const SIZES = "(min-width: 1024px) 304px, (min-width: 640px) 48vw, 320px"
 
 type Tarjeta = {
   dice: string
@@ -52,49 +50,49 @@ const DIAGNOSTICO = getConsultoria("diagnostico-experto")
 const TARJETAS: Tarjeta[] = [
   {
     dice: "Quiero que me encuentren y me escriban",
-    foto: { src: "/imgs/circulos/circulo-03.webp", alt: "Dueña de una cafetería sonriendo en su local", width: 1000, height: 667, pos: "40% 30%" },
+    foto: { src: "/imgs/circulos/circulo-03.webp", alt: "Dueña de una cafetería sonriendo en su local" },
     ejemplo: "Consultorio, taller, despacho",
     nivel: "sitio-funcional",
     href: "/soluciones/desarrollo-web",
   },
   {
     dice: "Quiero vender mis productos en línea",
-    foto: { src: "/imgs/cards/card-presencia.webp", alt: "Persona revisando en su laptop la tienda en línea de su negocio", width: 1600, height: 1067, pos: "50% 40%" },
+    foto: { src: "/imgs/cards/card-presencia.webp", alt: "Persona revisando en su laptop la tienda en línea de su negocio" },
     ejemplo: "Tienda de ropa, repostería (hasta 50 productos)",
     nivel: "sitio-funcional",
     href: "/soluciones/desarrollo-web",
   },
   {
     dice: "Quiero dejar de cotizar por mensaje",
-    foto: { src: "/imgs/circulos/circulo-08.webp", alt: "Persona revisando un pedido en su celular frente a la computadora", width: 1000, height: 667, pos: "50% 50%" },
+    foto: { src: "/imgs/circulos/circulo-08.webp", alt: "Persona revisando un pedido en su celular frente a la computadora" },
     ejemplo: "Imprenta, eventos, instalaciones",
     nivel: "sitio-funcional",
     href: "/soluciones/cotizadores-digitales",
   },
   {
     dice: "Quiero administrar socios, accesos y cobros",
-    foto: { src: "/imgs/circulos/circulo-01.webp", alt: "Recepcionista atendiendo a una clienta en la recepción de un estudio", width: 1000, height: 667, pos: "55% 35%" },
+    foto: { src: "/imgs/circulos/circulo-01.webp", alt: "Recepcionista atendiendo a una clienta en la recepción de un estudio" },
     ejemplo: "Gimnasio, club, academia",
     nivel: "plataforma",
     href: "/soluciones/portales-para-clientes",
   },
   {
     dice: "Quiero que mis clientes reserven o consulten lo suyo",
-    foto: { src: "/imgs/circulos/circulo-05.webp", alt: "Cosmetóloga atendiendo a una clienta en su cabina", width: 1000, height: 667, pos: "65% 14%" },
+    foto: { src: "/imgs/circulos/circulo-05.webp", alt: "Cosmetóloga atendiendo a una clienta en su cabina" },
     ejemplo: "Salón, clínica, distribuidor",
     nivel: "plataforma",
     href: "/soluciones/portales-para-clientes",
   },
   {
     dice: "Quiero un sistema que funcione como mi negocio",
-    foto: { src: "/imgs/circulos/circulo-09.webp", alt: "Arquitecto revisando una maqueta en su estudio", width: 800, height: 1132, pos: "50% 22%" },
+    foto: { src: "/imgs/cards/card-funcion.webp", alt: "Persona registrando un pedido en la pantalla táctil del punto de venta de un café" },
     ejemplo: "Producción, punto de venta propio",
     nivel: "app-a-medida",
     href: "/soluciones/software-a-medida",
   },
   {
     dice: "Quiero ordenar mi negocio antes de invertir",
-    foto: { src: "/imgs/cards/card-control.webp", alt: "Dueña de una tienda de ropa trabajando en su laptop", width: 1600, height: 1069, pos: "60% 50%" },
+    foto: { src: "/imgs/cards/card-control.webp", alt: "Dueña de una tienda de ropa trabajando en su laptop" },
     ejemplo: "Cualquier negocio",
     consultoria: true,
     href: siteConfig.consultoria.pagina,
@@ -191,7 +189,7 @@ export default function QueNecesitas() {
             const contenido = (
               <>
                 {t.foto ? (
-                  <span className="relative block h-[72px] lg:h-[88px] shrink-0 overflow-hidden bg-[#111]">
+                  <span className="relative block h-[112px] lg:h-[140px] shrink-0 overflow-hidden bg-[#111]">
                     <Image
                       src={t.foto.src}
                       alt={t.foto.alt}
@@ -200,7 +198,7 @@ export default function QueNecesitas() {
                       sizes={SIZES}
                       quality={50}
                       className="object-cover"
-                      style={t.foto.pos ? { objectPosition: t.foto.pos } : undefined}
+                      style={{ objectPosition: focoBanner(t.foto.src) }}
                     />
                     <span
                       aria-hidden="true"
@@ -211,7 +209,7 @@ export default function QueNecesitas() {
                 ) : (
                   <span
                     aria-hidden="true"
-                    className="flex items-center justify-center h-[72px] lg:h-[88px] shrink-0 bg-[#4cfc0f] text-black"
+                    className="flex items-center justify-center h-[112px] lg:h-[140px] shrink-0 bg-[#4cfc0f] text-black"
                   >
                     <Sparkles className="size-7 lg:size-8" strokeWidth={1.75} />
                   </span>
