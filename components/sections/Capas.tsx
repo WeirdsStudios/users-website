@@ -65,11 +65,12 @@ export default function Capas() {
             id="capas-titulo"
             className="text-[1.6rem] sm:text-3xl lg:text-[2.5rem] font-bold leading-[1.15] mt-3 text-balance tracking-tight"
           >
-            Una web que se ve, hace y se administra
+            Sistemas web para pequeñas y medianas empresas
           </h2>
           <p className="text-[#4A4A4A] text-[15px] lg:text-lg mt-4 leading-relaxed">
-            Todo proyecto que entregamos tiene estas tres capas. Lo que cambia
-            de un proyecto a otro es hasta dónde llegan las dos últimas.
+            Te ofrecemos tres niveles de soluciones. Analizamos tu empresa y te
+            orientamos para que sepas cuál le aporta más a tu negocio según la
+            etapa en la que esté.
           </p>
         </div>
 
