@@ -22,3 +22,9 @@ export const CTA = {
   reservar: "Reservar mi sesión",
   verCaso: "Ver el caso",
 } as const
+
+/**
+ * Enlace secundario de las demos en vivo (COPY_DECK_V2 §2.8 y §7). Externo:
+ * la flecha ↗ la pinta el componente. Solo aparece si la demo tiene URL.
+ */
+export const CTA_DEMO = "Probar la demo"

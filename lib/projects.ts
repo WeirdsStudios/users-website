@@ -14,9 +14,19 @@
  *
  * REGLA: nada de cifras de negocio (ingresos, transacciones, sucursales…) que
  * no podamos comprobar. Se describe alcance funcional, que sí es verificable.
+ *
+ * DOS LISTAS
+ *   · PROJECTS: casos con página de detalle. De aquí salen /proyectos/[slug],
+ *     el sitemap, llms.txt y el caso comparable del Motor.
+ *   · DEMOS_SIN_PAGINA: demos que ya se muestran en la home pero cuya página
+ *     todavía no existe (se crea en la fase de /proyectos). No enlazan a
+ *     ningún lado y no llevan captura hasta tenerla real. Cuando su página
+ *     exista, la entrada pasa a PROJECTS con su detalle completo.
+ *   · CASOS: las dos juntas, en el orden de la home (COPY_DECK_V2 §2.8).
  */
 
 import type { MediaSlot } from "@/lib/media"
+import type { OfferId } from "@/lib/site-config"
 
 /** @deprecated Usa MediaSlot. Se mantiene el alias para no romper imports. */
 export type ProjectAsset = MediaSlot
@@ -29,10 +39,24 @@ export const PROJECT_STATUS_LABEL: Record<ProjectStatus, string> = {
   demo: "Demo en vivo",
 }
 
-export interface Project {
+/** Lo que necesita una tarjeta de caso, tenga o no página de detalle. */
+export interface ProjectCard {
   slug: string
   name: string
   status: ProjectStatus
+  /** Nivel de la escalera como referencia de tamaño (COPY_DECK_V2 §7). */
+  nivel: OfferId
+  /** Una línea para la tarjeta de la home (COPY_DECK_V2 §2.8). */
+  lineaHome: string
+  /**
+   * Demo pública que se puede probar sin iniciar sesión. `null` mientras no
+   * esté confirmada: «Probar la demo ↗» solo aparece cuando hay URL.
+   */
+  demoUrl?: string | null
+  preview?: MediaSlot
+}
+
+export interface Project extends ProjectCard {
   /** Giro, para el índice y los breadcrumbs. */
   industry: string
   location?: string
@@ -74,6 +98,8 @@ export const PROJECTS: Project[] = [
     slug: "greek-gym",
     name: "Greek Gym",
     status: "operacion",
+    nivel: "plataforma",
+    lineaHome: "Su sitio, sus socios y su caja, en un solo sistema.",
     industry: "Gimnasio y fitness",
     location: "Puebla",
     built: "Sitio público + experiencia del socio + sistema administrativo",
@@ -132,6 +158,8 @@ export const PROJECTS: Project[] = [
     slug: "llevelin",
     name: "Llevelín",
     status: "operacion",
+    nivel: "app-a-medida",
+    lineaHome: "Un punto de venta que funciona igual en caja, autocobro y mostradores.",
     industry: "Supermercado",
     built: "Punto de venta para cajas, autocobro e islas de atención",
     summary:
@@ -222,6 +250,8 @@ export const PROJECTS: Project[] = [
     slug: "las-frescas",
     name: "Las Frescas",
     status: "operacion",
+    nivel: "sitio-funcional",
+    lineaHome: "El cliente arma su cotización antes de escribirles.",
     industry: "Servicios para eventos",
     location: "Ciudad de México",
     built: "Sitio web + cotizador digital",
@@ -271,6 +301,48 @@ export const PROJECTS: Project[] = [
   },
 ]
 
+/**
+ * Demos en vivo sin página de detalle todavía (COPY_DECK_V2 §7). Solo lo que
+ * el deck aprueba para la tarjeta; giro, URL pública y capturas siguen
+ * [PENDIENTE] (§11), así que no se escriben.
+ */
+export const DEMOS_SIN_PAGINA: ProjectCard[] = [
+  {
+    slug: "framestein",
+    name: "Framestein",
+    status: "demo",
+    nivel: "sitio-funcional",
+    lineaHome: "El cliente arma su cotización a su medida y paga en línea.",
+    demoUrl: null,
+  },
+  {
+    slug: "pitahaya",
+    name: "PITAHAYA",
+    status: "demo",
+    nivel: "plataforma",
+    lineaHome:
+      "Las clientas reservan su cita, tienen su perfil y el estudio administra todo desde un panel.",
+    demoUrl: null,
+  },
+]
+
+/** Orden de la home: primero los tres en operación, después las demos. */
+const ORDEN_HOME = ["greek-gym", "las-frescas", "llevelin", "framestein", "pitahaya"]
+const posHome = (slug: string) => {
+  const i = ORDEN_HOME.indexOf(slug)
+  return i === -1 ? ORDEN_HOME.length : i
+}
+
+/** Todos los casos que se muestran, con o sin página. */
+export const CASOS: ProjectCard[] = [...PROJECTS, ...DEMOS_SIN_PAGINA].sort(
+  (a, b) => posHome(a.slug) - posHome(b.slug),
+)
+
 export function getProject(slug: string): Project | undefined {
   return PROJECTS.find((p) => p.slug === slug)
+}
+
+/** ¿El caso tiene página de detalle? Solo entonces se enlaza. */
+export function tienePagina(slug: string): boolean {
+  return PROJECTS.some((p) => p.slug === slug)
 }
