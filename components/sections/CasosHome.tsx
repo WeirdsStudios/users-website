@@ -37,6 +37,30 @@ const POSTER: Record<string, { alto: number; alt: string }> = {
   },
 }
 
+/**
+ * Logos de las demos sin captura (C4b), para su tarjeta tipográfica: un
+ * recuadro oscuro con el logo arriba del nombre. Nunca hacen de captura.
+ *   · Framestein: logo.png de 150 px, mostrado a 48/64 px.
+ *   · PITAHAYA: logo horizontal crema (SVG, sin optimizar: next/image no
+ *     procesa SVG). Su recuadro es apaisado porque el logo lo es.
+ */
+const LOGO: Record<string, { src: string; alt: string; width: number; height: number; caja: string; svg?: boolean }> = {
+  framestein: {
+    src: "/imgs/projects/framestein/logo.png",
+    alt: "Logo de Framestein",
+    width: 150,
+    height: 150,
+    caja: "size-12 md:size-16",
+  },
+  pitahaya: {
+    src: "/imgs/projects/pitahaya/logo-horizontal-cream.svg",
+    alt: "Logo de PITAHAYA",
+    width: 1352,
+    height: 325,
+    caja: "w-24 md:w-36 px-2.5 py-2 md:px-3 md:py-2.5",
+    svg: true,
+  },
+}
 
 export default function CasosHome() {
   return (
@@ -87,8 +111,24 @@ export default function CasosHome() {
                     {!slot && (
                       <div
                         aria-hidden="true"
-                        className="grid-tech absolute inset-0 flex items-center justify-center p-3 bg-[#0A0A0A]"
+                        className="grid-tech absolute inset-0 flex flex-col items-center justify-center gap-2 md:gap-3 p-3 bg-[#0A0A0A]"
                       >
+                        {LOGO[project.slug] && (
+                          <span
+                            className={`relative block shrink-0 overflow-hidden bg-[#111] ring-1 ring-white/10 ${LOGO[project.slug].caja}`}
+                          >
+                            <Image
+                              src={LOGO[project.slug].src}
+                              alt={LOGO[project.slug].alt}
+                              width={LOGO[project.slug].width}
+                              height={LOGO[project.slug].height}
+                              loading="lazy"
+                              unoptimized={LOGO[project.slug].svg}
+                              sizes="(min-width: 768px) 64px, 48px"
+                              className="block w-full h-auto"
+                            />
+                          </span>
+                        )}
                         <span className="font-bold text-base sm:text-xl md:text-2xl lg:text-3xl tracking-tight text-white text-center break-words">
                           {project.name}
                         </span>
