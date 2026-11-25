@@ -16,6 +16,7 @@ export default async function CrmLeadsPage() {
               <div>
                 <h2 className="text-xl font-semibold">{lead.businessName}</h2>
                 <p className="mt-1 text-sm text-zinc-500">{[lead.contactName, lead.industry, lead.email].filter(Boolean).join(" · ")}</p>
+                <p className="mt-1 text-sm text-zinc-600">Nivel propuesto: {lead.offerName ?? "Ninguno"}</p>
               </div>
               <span className={`rounded-full px-3 py-1 text-xs font-medium ${lead.organizationId ? "bg-emerald-50 text-emerald-700" : "bg-[#ecffd9] text-[#3e6500]"}`}>{lead.organizationId ? "Cliente convertido" : "Listo para convertir"}</span>
             </div>

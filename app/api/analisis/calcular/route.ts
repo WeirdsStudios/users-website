@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server"
 import { rateLimited, tooManyRequests, readJsonBody, sanitizeText } from "@/lib/api-guard"
 import { createAdminClient } from "@/lib/supabase-admin"
+import { normalizeOfferId, offerDisplayName } from "@/lib/offer-id"
+import { CONSULTORIA, type ConsultoriaId } from "@/lib/site-config"
+import { getProject } from "@/lib/projects"
 
 /**
  * Registro del lead del Motor de Análisis.
@@ -19,8 +22,18 @@ import { createAdminClient } from "@/lib/supabase-admin"
 /** Campos de negocio que aceptamos. Cualquier otra clave se descarta. */
 const CAMPOS_NEGOCIO = [
   "businessName", "industry", "size", "revenue", "hasWebsite", "acquisition",
-  "closeProcess", "manualWork", "tools", "customerAsks", "priority", "timeline",
+  "closeProcess", "manualWork", "tools", "customerAsks", "siteDoes", "catalogSize",
+  "pricingClarity", "priority", "timeline",
 ] as const
+
+const CONSULTORIA_IDS = new Set<string>(CONSULTORIA.map((c) => c.id))
+
+/** Solo ids de consultoría que existen, sin repetir, máximo dos. */
+function limpiarConsultoria(raw: unknown): ConsultoriaId[] {
+  if (!Array.isArray(raw)) return []
+  const ids = raw.filter((x): x is ConsultoriaId => typeof x === "string" && CONSULTORIA_IDS.has(x))
+  return [...new Set(ids)].slice(0, 2)
+}
 
 /** Recorta y acota. Nunca se confía en lo que llega del cliente. */
 function limpiarRespuestas(raw: unknown): Record<string, string | string[]> {
@@ -44,6 +57,7 @@ function limpiarRespuestas(raw: unknown): Record<string, string | string[]> {
 
 async function notificar(d: {
   negocio: string; giro: string; prioridad: string; categoria: string; oferta: string | null
+  consultoria: ConsultoriaId[]; caso: string | null
   titular: string; ref: string; nombre: string; email: string; whatsapp: string
 }): Promise<string | null> {
   const key = process.env.RESEND_API_KEY
@@ -58,7 +72,13 @@ async function notificar(d: {
     <ul>
       <li>Prioridad: ${d.prioridad}</li>
       <li>Recomendación: ${d.categoria}</li>
-      <li>Nivel propuesto: ${d.oferta ?? "—"}</li>
+      <li>Nivel propuesto: ${offerDisplayName(d.oferta) ?? "Ninguno (nada que construir)"}</li>
+      <li>Consultoría sugerida: ${
+        d.consultoria.length
+          ? d.consultoria.map((id) => CONSULTORIA.find((c) => c.id === id)?.nombre ?? id).join(" · ")
+          : "Ninguna"
+      }</li>
+      <li>Caso comparable: ${(d.caso && getProject(d.caso)?.name) ?? "—"}</li>
     </ul>
     <h3>Contacto</h3>
     <ul><li>${d.nombre}</li><li>${d.email}</li><li>${d.whatsapp}</li></ul>
@@ -101,10 +121,14 @@ export async function POST(req: NextRequest) {
   const ref = sanitizeText(dx.ref, 20) ?? "SIN-REF"
   const prioridad = sanitizeText(dx.prioridad, 40) ?? "—"
   const categoria = sanitizeText(dx.categoria, 40) ?? "—"
-  const producto = sanitizeText(dx.producto, 20)
-  // Nivel comercial recomendado. Entra en el mismo JSONB que el resto del
-  // resumen, así que no requiere cambio de esquema.
-  const oferta = sanitizeText(dx.oferta, 20)
+  // Nivel comercial recomendado, consultoría sugerida y caso comparable.
+  // Entran en el mismo JSONB que el resto del resumen, así que no requieren
+  // cambio de esquema. El campo de la marca propia ya no se escribe: los
+  // leads viejos lo conservan tal como se guardaron.
+  const oferta = normalizeOfferId(sanitizeText(dx.oferta, 20))
+  const consultoria = limpiarConsultoria(dx.consultoria)
+  const casoSlug = sanitizeText(dx.caso, 40)
+  const caso = casoSlug && getProject(casoSlug) ? casoSlug : null
   const titular = sanitizeText(dx.titular, 300) ?? ""
 
   let dbError = false
@@ -115,7 +139,7 @@ export async function POST(req: NextRequest) {
       nombre_negocio: respuestas.businessName ?? null,
       giro: respuestas.industry ?? null,
       respuestas,
-      diagnostico: { ref, prioridad, categoria, oferta, producto, titular },
+      diagnostico: { ref, prioridad, categoria, oferta, consultoria, caso, titular },
       referencia: ref,
       nombre_contacto: nombre,
       email,
@@ -136,8 +160,10 @@ export async function POST(req: NextRequest) {
     negocio: String(respuestas.businessName ?? "—"),
     giro: String(respuestas.industry ?? "—"),
     prioridad,
-    categoria: producto ? `${categoria} (${producto})` : categoria,
+    categoria,
     oferta,
+    consultoria,
+    caso,
     titular, ref, nombre, email, whatsapp,
   })
   if (emailError) console.error("[calcular] Email:", emailError)
