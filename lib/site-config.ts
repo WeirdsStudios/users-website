@@ -118,6 +118,7 @@ export const COMMERCIAL_OFFERS = [
       "Contacto y WhatsApp",
       "Dominio y hosting el primer año",
       "Una herramienta funcional acotada",
+      "Tienda sencilla con cobro por Mercado Pago",
       "Tu panel para administrar lo anterior",
     ],
     notIncluded:

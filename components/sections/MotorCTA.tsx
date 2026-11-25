@@ -9,8 +9,8 @@ import { CTA } from "@/lib/cta"
  * PLAN_FOTOS_V1 · A5 (captura 10): titular verificable y la mitad de texto.
  *
  * Lo que el titular promete y por qué es verdad:
- *   · "5 pasos": STEPS en lib/motor/questions.ts tiene 5 entradas, con 12
- *     preguntas (solo `businessName` es texto libre; `revenue` es opcional).
+ *   · "5 pasos": STEPS en lib/motor/questions.ts tiene 5 entradas. El número
+ *     de preguntas no se anuncia (cambia cuando el Motor se ajusta).
  *   · "un diagnóstico": es orientativo, calculado en el navegador a partir de
  *     las respuestas (lib/motor/diagnose.ts). No se dice "sabrás".
  *   · "qué le falta … y por dónde empezar": prioridades por dimensión, qué
@@ -86,8 +86,7 @@ export default function MotorCTA() {
               </span>
             </Link>
             <p className="text-xs text-[#8A8A8A] mt-3">
-              12 preguntas, todas menos una de opción múltiple · sin registro ni
-              tarjeta
+              Sin registro ni tarjeta
             </p>
           </div>
         </div>
