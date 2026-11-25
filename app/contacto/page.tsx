@@ -1,3 +1,4 @@
+import FotoEquipo from "@/components/sections/FotoEquipo"
 import Link from "next/link"
 import type { Metadata } from "next"
 import Header from "@/components/site/Header"
@@ -210,6 +211,13 @@ export default function ContactoPage() {
                 del centro de México. Fuera de ese horario tu mensaje queda
                 registrado y lo retomamos al abrir.
               </p>
+              {/* C7: retrato (IA, con su pie). Es el único retrato de la
+                  página: nunca dos en la misma. */}
+              <FotoEquipo
+                id="haza-02"
+                sizes="(min-width: 1280px) 380px, (min-width: 1024px) 30vw, 92vw"
+                className="mt-6 max-w-sm lg:max-w-none"
+              />
             </div>
 
             <ol className="lg:col-span-8 mt-6 lg:mt-0 border-t border-[#1F1F1F]">
