@@ -2,12 +2,18 @@ import Link from "next/link"
 import Image from "next/image"
 import { ClipboardCheck, Tag, Megaphone, ScanSearch, type LucideIcon } from "lucide-react"
 import { siteConfig, getConsultoria, monto } from "@/lib/site-config"
+import { getWhatsAppLink } from "@/lib/whatsapp"
+import { CTA } from "@/lib/cta"
 
 /**
  * Teaser de consultoría (COPY_DECK_V2 §2.6). El precio del chip sale de
  * siteConfig. «Ver la consultoría →» apunta a /consultoria y solo se pinta
  * cuando esa página existe (siteConfig.consultoria.pagina): mientras tanto no
  * se manda a nadie a un 404.
+ *
+ * BOTONES (C4b): sin página, el único botón es «Reservar mi sesión» hacia
+ * WhatsApp (mensaje `consultoria` de lib/whatsapp). Con página, «Ver la
+ * consultoría →» pasa a principal y «Reservar mi sesión» queda de secundario.
  *
  * VISUAL (C4): icono por chip y circulo-02 junto al H2 (48 px en móvil,
  * 64 desde sm, 80 desde lg). Bajo el pliegue: lazy. La foto es 1000×714
@@ -19,6 +25,11 @@ const CHIPS: { texto: string; icono: LucideIcon }[] = [
   { texto: "Plan de marketing", icono: Megaphone },
   { texto: "Revisión de tu sitio", icono: ScanSearch },
 ]
+
+const PRINCIPAL =
+  "whitespace-nowrap bg-[#4cfc0f] text-black font-bold px-6 py-4 text-[15px] inline-flex items-center justify-center gap-2.5 transition-all hover:shadow-[0_0_32px_rgba(76,252,15,0.4)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+const SECUNDARIO =
+  "whitespace-nowrap border border-[#0A0A0A]/25 text-[#0A0A0A] font-semibold px-6 py-4 text-[15px] inline-flex items-center justify-center gap-2.5 transition-colors hover:border-[#1F7A00] hover:text-[#1F7A00] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F7A00]"
 
 export default function ConsultoriaTeaser() {
   const pagina = siteConfig.consultoria.pagina
@@ -71,15 +82,25 @@ export default function ConsultoriaTeaser() {
                 </li>
               ))}
             </ul>
-            {pagina && (
-              <Link
-                href={pagina}
-                className="inline-flex items-center gap-2 mt-6 text-sm font-semibold text-[#0A0A0A] border-b border-[#0A0A0A]/25 pb-0.5 transition-colors hover:text-[#1F7A00] hover:border-[#1F7A00] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F7A00]"
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 mt-6">
+              {pagina && (
+                <Link
+                  href={pagina}
+                  className={`${PRINCIPAL} group`}
+                >
+                  Ver la consultoría
+                  <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+                </Link>
+              )}
+              <a
+                href={getWhatsAppLink("consultoria")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={pagina ? SECUNDARIO : PRINCIPAL}
               >
-                Ver la consultoría
-                <span aria-hidden="true">→</span>
-              </Link>
-            )}
+                {CTA.reservar}
+              </a>
+            </div>
           </div>
         </div>
       </div>
