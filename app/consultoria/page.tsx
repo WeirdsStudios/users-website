@@ -281,11 +281,16 @@ export default function ConsultoriaPage() {
               Cinco servicios
             </h2>
             <p className="text-[#B0B0B0] text-[15px] lg:text-lg mt-3">Todos con IVA incluido.</p>
-            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#1F1F1F] border border-[#1F1F1F] mt-8 lg:mt-12">
-              {SERVICIOS.map((s) => {
+            {/* Cinco tarjetas sin hueco: 3 + 2 en escritorio (rejilla de 6) y,
+                en dos columnas, la última a todo el ancho. */}
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-6 gap-px bg-[#1F1F1F] border border-[#1F1F1F] mt-8 lg:mt-12">
+              {SERVICIOS.map((s, i) => {
                 const c = getConsultoria(s.id)
                 return (
-                  <li key={s.id} className="bg-[#0A0A0A] p-5 sm:p-6 lg:p-7 flex flex-col">
+                  <li
+                    key={s.id}
+                    className={`bg-[#0A0A0A] p-5 sm:p-6 lg:p-7 flex flex-col ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"} ${i === SERVICIOS.length - 1 ? "sm:col-span-2" : ""}`}
+                  >
                     <span
                       aria-hidden="true"
                       className="flex items-center justify-center size-11 rounded-full border border-[#4cfc0f]/40 text-[#4cfc0f]"
