@@ -107,6 +107,31 @@ const TARJETAS: Tarjeta[] = [
   },
 ]
 
+/**
+ * Etiqueta de nivel sobre el banner (C5b), cuatro estilos distintos con los
+ * tokens del sitio. Los de contorno llevan un fondo oscuro translúcido para
+ * leerse sobre cualquier foto. El nivel ya no se repite en el pie.
+ */
+const CHIP: Record<OfferId | "consultoria", string> = {
+  "sitio-funcional": "bg-[#4cfc0f] text-black",
+  plataforma: "bg-[#F7F7F5] text-black",
+  "app-a-medida": "border border-[#4cfc0f] text-[#4cfc0f] bg-black/65",
+  consultoria: "border border-white text-white bg-black/65",
+}
+
+function Chip({ t }: { t: Tarjeta }) {
+  const clave = "nivel" in t ? t.nivel : "consultoria" in t ? "consultoria" : null
+  if (!clave) return null
+  const texto = clave === "consultoria" ? "Consultoría" : getOffer(clave).name
+  return (
+    <span
+      className={`absolute top-3 left-3 z-[1] font-mono text-[10px] font-bold uppercase tracking-[0.12em] leading-none px-2 py-1.5 rounded-[6px] ${CHIP[clave]}`}
+    >
+      {texto}
+    </span>
+  )
+}
+
 /** El precio pesa más que el resto del pie (C5b). */
 const PRECIO = "whitespace-nowrap font-sans text-[15px] lg:text-base font-bold text-white"
 
@@ -115,14 +140,14 @@ function Nivel({ t }: { t: Tarjeta }) {
     const o = getOffer(t.nivel)
     return (
       <>
-        {o.name} · desde <span className={PRECIO}>{monto(o.startingPrice)}</span>
+        desde <span className={PRECIO}>{monto(o.startingPrice)}</span>
       </>
     )
   }
   if ("consultoria" in t) {
     return (
       <>
-        Consultoría · desde <span className={PRECIO}>{monto(DIAGNOSTICO.priceIncIva)}</span>
+        desde <span className={PRECIO}>{monto(DIAGNOSTICO.priceIncIva)}</span>
       </>
     )
   }
@@ -181,6 +206,7 @@ export default function QueNecesitas() {
                       aria-hidden="true"
                       className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/70 to-transparent"
                     />
+                    <Chip t={t} />
                   </span>
                 ) : (
                   <span
