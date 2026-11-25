@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import Header from "@/components/site/Header"
 import Footer from "@/components/site/Footer"
 import MediaFrame from "@/components/ui/MediaFrame"
+import FotoEquipo from "@/components/sections/FotoEquipo"
 import { PROJECTS } from "@/lib/projects"
 import { siteConfig, defaultOgImage } from "@/lib/site-config"
 import { CTA } from "@/lib/cta"
@@ -58,13 +59,25 @@ export default function ProyectosPage() {
               <span className="text-[#9A9A9A]">Proyectos</span>
             </nav>
 
-            <h1 className="text-[1.85rem] sm:text-4xl lg:text-[3rem] font-bold leading-[1.12] mt-5 max-w-3xl text-balance tracking-tight">
-              Sistemas y experiencias que ya construimos
-            </h1>
-            <p className="text-[#9E9E9E] text-[15px] lg:text-lg mt-4 lg:mt-5 max-w-2xl leading-relaxed">
-              Tres negocios distintos, tres problemas distintos. Ninguno
-              necesitaba lo mismo.
-            </p>
+            {/* C7: foto de equipo a la derecha en escritorio; en móvil, bajo
+                el texto. Está en el primer pantallazo: carga prioritaria. */}
+            <div className="lg:grid lg:grid-cols-12 lg:gap-12 lg:items-center">
+              <div className="lg:col-span-7">
+                <h1 className="text-[1.85rem] sm:text-4xl lg:text-[3rem] font-bold leading-[1.12] mt-5 max-w-3xl text-balance tracking-tight">
+                  Sistemas y experiencias que ya construimos
+                </h1>
+                <p className="text-[#9E9E9E] text-[15px] lg:text-lg mt-4 lg:mt-5 max-w-2xl leading-relaxed">
+                  Tres negocios distintos, tres problemas distintos. Ninguno
+                  necesitaba lo mismo.
+                </p>
+              </div>
+              <FotoEquipo
+                id="equipo-02-codigo"
+                prioridad
+                sizes="(min-width: 1280px) 460px, (min-width: 1024px) 38vw, 92vw"
+                className="lg:col-span-5 mt-8 lg:mt-5"
+              />
+            </div>
           </div>
         </section>
 

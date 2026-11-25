@@ -2,6 +2,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import Header from "@/components/site/Header"
+import FotoEquipo from "@/components/sections/FotoEquipo"
 import Footer from "@/components/site/Footer"
 import MediaFrame from "@/components/ui/MediaFrame"
 import { PROJECTS, getProject } from "@/lib/projects"
@@ -235,7 +236,14 @@ export default async function ProyectoPage({
 
         {/* ── CTA ── */}
         <section aria-labelledby="cta-proyecto" className="py-12 lg:py-20 border-t border-[#1A1A1A]">
-          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+          {/* C7: foto de equipo a la derecha en escritorio, arriba en móvil. */}
+          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 lg:grid lg:grid-cols-12 lg:gap-12 lg:items-center">
+            <FotoEquipo
+              id="equipo-02-codigo"
+              sizes="(min-width: 1280px) 400px, (min-width: 1024px) 33vw, 92vw"
+              className="mb-8 lg:mb-0 lg:col-start-9 lg:col-span-4 lg:row-start-1"
+            />
+            <div className="lg:col-span-8 lg:row-start-1">
             <h2 id="cta-proyecto" className="text-[1.5rem] sm:text-2xl lg:text-3xl font-bold tracking-tight max-w-xl text-balance">
               ¿Tu negocio tiene un problema parecido?
             </h2>
@@ -266,6 +274,7 @@ export default async function ProyectoPage({
                   <span aria-hidden="true">↗</span>
                 </a>
               )}
+            </div>
             </div>
           </div>
         </section>
