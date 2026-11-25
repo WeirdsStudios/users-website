@@ -140,15 +140,18 @@ export default function Hero() {
 
           {/* El precio se queda en el primer viewport a propósito: para el
               negocio al que le hablamos, saber que se puede empezar con una
-              cifra entendible es una señal de acceso, no de barato. Lo que
-              sí tiene que quedar claro en la misma línea es que arriba de
-              Sitio Funcional el precio depende del alcance. */}
+              cifra entendible es una señal de acceso, no de barato. Junto al
+              precio, cómo se paga (COPY_DECK_V2 §2.1): monto y porcentajes
+              salen de siteConfig. */}
           <p className="text-[13px] sm:text-sm text-[#8A8A8A] mt-5 lg:mt-6 max-w-md leading-relaxed flex flex-wrap items-baseline gap-x-2">
             <span className="font-mono text-white text-[13px] sm:text-sm">
-              Sitio Funcional desde {siteConfig.pricing.startingPriceLabel}
+              Desde {siteConfig.pricing.offerLabelIva("sitio-funcional")}
             </span>
-            <span className="text-[#8A8A8A]" aria-hidden="true">|</span>
-            <span>plataformas y apps según alcance</span>
+            <span className="text-[#8A8A8A]" aria-hidden="true">·</span>
+            <span>
+              Pagas {siteConfig.terms.payment.upfront}% al iniciar y{" "}
+              {siteConfig.terms.payment.onDelivery}% cuando apruebas el resultado
+            </span>
           </p>
         </div>
       </div>
