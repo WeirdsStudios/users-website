@@ -2,6 +2,10 @@ import Image from "next/image"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 import { CTA } from "@/lib/cta"
 import { EQUIPO_EXPERIENCIA, EQUIPO_FORMULA, EXPERTOS } from "@/lib/expertos"
+import { Palette, Megaphone, Workflow, Layers, Server, type LucideIcon } from "lucide-react"
+
+/** Icono por especialidad, en el orden de EXPERTOS (C4). Decorativos. */
+const ICONOS_EXPERTOS: LucideIcon[] = [Palette, Megaphone, Workflow, Layers, Server]
 
 /**
  * Quién lo construye (COPY_DECK_V2 §2.10).
@@ -98,12 +102,21 @@ export default function Equipo() {
             {EQUIPO_EXPERIENCIA}
           </p>
           <ul className="grid sm:grid-cols-2 lg:grid-cols-5 gap-px bg-[#1F1F1F] border border-[#1F1F1F] mt-6">
-            {EXPERTOS.map((e) => (
-              <li key={e.especialidad} className="bg-[#0E0E0E] p-5 lg:p-6">
-                <p className="text-[15px] font-bold leading-snug text-white">{e.especialidad}</p>
-                <p className="text-[#B0B0B0] text-sm mt-2 leading-relaxed">{e.linea}</p>
-              </li>
-            ))}
+            {EXPERTOS.map((e, i) => {
+              const Icono = ICONOS_EXPERTOS[i] ?? Layers
+              return (
+                <li key={e.especialidad} className="bg-[#0E0E0E] p-5 lg:p-6">
+                  <span
+                    aria-hidden="true"
+                    className="flex items-center justify-center size-10 rounded-full border border-[#4cfc0f]/40 text-[#4cfc0f] mb-4"
+                  >
+                    <Icono className="size-[18px]" strokeWidth={1.75} />
+                  </span>
+                  <p className="text-[15px] font-bold leading-snug text-white">{e.especialidad}</p>
+                  <p className="text-[#B0B0B0] text-sm mt-2 leading-relaxed">{e.linea}</p>
+                </li>
+              )
+            })}
           </ul>
         </div>
       </div>
