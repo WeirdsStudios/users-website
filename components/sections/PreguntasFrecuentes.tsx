@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { focoCirculo } from "@/lib/encuadre"
+import { estiloCara } from "@/lib/encuadre"
 import {
   DollarSign,
   CreditCard,
@@ -33,6 +33,9 @@ import { CTA } from "@/lib/cta"
 const { pricing, terms, maintenancePlans } = siteConfig
 const plan = (id: string) => maintenancePlans.find((p) => p.id === id)!.price
 const t = terms.timelines
+
+/** «¿Otra duda?»: persona atendiendo por teléfono (C6), encuadrada en la cara. */
+const FOTO_DUDA = "/imgs/circulos/circulo-07.webp"
 
 export const PREGUNTAS: { q: string; a: string }[] = [
   {
@@ -148,13 +151,15 @@ export default function PreguntasFrecuentes({
           <div className="lg:col-span-4 lg:row-start-2 lg:self-start mt-8 bg-white border border-[#E2E2DE] p-5 lg:p-6 flex items-start gap-4">
             <span className="relative block size-12 sm:size-16 shrink-0 rounded-full overflow-hidden bg-[#E2E2DE]">
               <Image
-                src="/imgs/circulos/circulo-04.webp"
-                alt="Encargada de un café atendiendo una llamada con una tablet en la mano"
+                src={FOTO_DUDA}
+                alt="Hombre sonriendo mientras atiende una llamada frente a su laptop"
                 fill
                 loading="lazy"
-                sizes="(min-width: 640px) 96px, 72px"
+                // Foto 3:2 en un círculo, con acercamiento de 1.5 (ZOOM_CARA):
+                // se pinta a ~2.25 × el diámetro.
+                sizes="(min-width: 640px) 144px, 108px"
                 className="object-cover"
-                style={{ objectPosition: focoCirculo("/imgs/circulos/circulo-04.webp") }}
+                style={estiloCara(FOTO_DUDA)}
               />
             </span>
             <div className="min-w-0">

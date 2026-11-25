@@ -28,9 +28,28 @@ export const FOCO_CIRCULO: Record<string, string> = {
   "/imgs/circulos/circulo-03.webp": "40% 35%",
   "/imgs/circulos/circulo-04.webp": "55% 40%",
   "/imgs/circulos/circulo-05.webp": "65% 40%",
+  "/imgs/circulos/circulo-07.webp": "55% 32%",
   "/imgs/circulos/circulo-09.webp": "50% 25%",
   "/imgs/circulos/circulo-10.webp": "55% 60%",
 }
 
 export const focoBanner = (src: string) => FOCO_BANNER[src] ?? "50% 50%"
 export const focoCirculo = (src: string) => FOCO_CIRCULO[src] ?? "50% 50%"
+
+/**
+ * Avatares chicos (48–64 px) que deben leerse como una cara: además del
+ * punto focal, un acercamiento hacia ese punto. Solo object-position no
+ * basta: en un círculo así la persona entera queda diminuta.
+ */
+export const ZOOM_CARA: Record<string, number> = {
+  "/imgs/circulos/circulo-07.webp": 1.5,
+}
+
+export function estiloCara(src: string) {
+  const foco = focoCirculo(src)
+  const zoom = ZOOM_CARA[src] ?? 1
+  return {
+    objectPosition: foco,
+    ...(zoom !== 1 ? { transform: `scale(${zoom})`, transformOrigin: foco } : {}),
+  }
+}
