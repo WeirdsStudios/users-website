@@ -2,22 +2,48 @@ import Link from "next/link"
 import type { Metadata } from "next"
 import Header from "@/components/site/Header"
 import Footer from "@/components/site/Footer"
-import { AREAS, SOLUTIONS, solutionsByArea, type SolutionArea } from "@/lib/solutions"
+import { AREAS, solutionsByArea, type SolutionArea } from "@/lib/solutions"
 import { siteConfig, defaultOgImage } from "@/lib/site-config"
+import QueNecesitas from "@/components/sections/QueNecesitas"
+import { CASOS, tienePagina } from "@/lib/projects"
+
+/** COPY_DECK_V2 §3. La cifra sale de siteConfig. */
+const DESCRIPTION = `Sitios web, plataformas, apps a medida, cotizadores y consultoría para negocios mexicanos. Precios desde ${siteConfig.pricing.startingPriceLabel} con IVA incluido.`
 
 export const metadata: Metadata = {
   title: "Soluciones — qué podemos construir para tu negocio | USERS",
-  description:
-    "Desarrollo web, software a medida, puntos de venta, cotizadores y portales para clientes. Cinco formas de resolver un problema concreto de tu negocio.",
+  description: DESCRIPTION,
   alternates: { canonical: "/soluciones" },
   openGraph: {
-      images: [defaultOgImage],
+    images: [defaultOgImage],
     title: "Soluciones — qué podemos construir para tu negocio | USERS",
-    description:
-      "Desarrollo web, software a medida, puntos de venta, cotizadores y portales para clientes.",
+    description: DESCRIPTION,
     url: "/soluciones",
   },
 }
+
+/** «A, B y C». */
+function enLista(nombres: string[]): string {
+  return nombres.length < 2 ? nombres.join("") : `${nombres.slice(0, -1).join(", ")} y ${nombres.at(-1)}`
+}
+
+/**
+ * Bloque de respaldo (§3), armado desde lib/projects para que los nombres y
+ * el estado no se desincronicen. La mitad de las demos («puedes probar en
+ * vivo…») solo se dice de las demos que el visitante de verdad puede abrir:
+ * con URL pública o con página de caso. Hoy Framestein y PITAHAYA no tienen
+ * ninguna de las dos, así que esa mitad no se muestra todavía.
+ */
+const EN_OPERACION = CASOS.filter((c) => c.status === "operacion").map((c) => c.name)
+const DEMOS_ABIERTAS = CASOS.filter(
+  (c) => c.status === "demo" && (c.demoUrl || tienePagina(c.slug)),
+).map((c) => c.name)
+const RESPALDO =
+  `Lo que ofrecemos ya funciona: ${enLista(EN_OPERACION)} en operación` +
+  (DEMOS_ABIERTAS.length ? `, y puedes probar en vivo ${enLista(DEMOS_ABIERTAS)}.` : ".")
+
+/** Sexta tarjeta: solo cuando /consultoria exista (siteConfig.consultoria.pagina). */
+const CONSULTORIA_PAGINA = siteConfig.consultoria.pagina
 
 const ORDER: SolutionArea[] = ["presencia", "operacion", "clientes"]
 
@@ -82,11 +108,16 @@ export default function SolucionesPage() {
               ))}
             </ul>
             <p className="text-[#8A8A8A] text-[13px] mt-3 max-w-2xl leading-relaxed">
-              Puntos de partida, no paquetes cerrados: el alcance define la
-              cotización.
+              Todos con IVA incluido. Son puntos de partida, no paquetes
+              cerrados: el precio final depende de lo que tu negocio necesite.
             </p>
           </div>
         </header>
+
+        {/* Las mismas 8 tarjetas de la home (§2.3). */}
+        <div className="border-t border-[#1A1A1A]">
+          <QueNecesitas />
+        </div>
 
         {/* Soluciones por área */}
         {ORDER.map((area) => {
@@ -155,15 +186,53 @@ export default function SolucionesPage() {
           )
         })}
 
-        {/* Evidencia */}
+        {/* Sexta tarjeta (§3), con los textos del teaser de la home (§2.6). */}
+        {CONSULTORIA_PAGINA && (
+          <section aria-labelledby="area-consultoria" className="py-10 lg:py-14 border-t border-[#1A1A1A]">
+            <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 lg:grid lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-4">
+                <h2 id="area-consultoria" className="text-xl lg:text-2xl font-bold tracking-tight">
+                  Antes de invertir
+                </h2>
+                <p className="text-[#8A8A8A] text-sm mt-2 leading-relaxed max-w-xs">
+                  Ordena tu negocio antes de invertir en tecnología.
+                </p>
+              </div>
+              <div className="lg:col-span-8 mt-5 lg:mt-0">
+                <Link
+                  href={CONSULTORIA_PAGINA}
+                  className="group block border border-[#222] bg-[#0E0E0E] p-5 lg:p-6 transition-colors hover:border-[#4cfc0f]/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4cfc0f]"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <h3 className="text-lg font-bold group-hover:text-[#4cfc0f] transition-colors">
+                        Consultoría
+                      </h3>
+                      <p className="text-[#B0B0B0] text-sm mt-2.5 leading-relaxed max-w-xl">
+                        Sesiones con un experto para decidir qué vender, a cuánto y
+                        cómo promoverlo. Siempre sales con un plan por escrito.
+                      </p>
+                      <p className="font-mono text-[11px] text-[#8A8A8A] mt-3">
+                        Diagnóstico desde{" "}
+                        <span className="whitespace-nowrap">
+                          {siteConfig.consultoria.label("diagnostico-experto")}
+                        </span>
+                      </p>
+                    </div>
+                    <span className="text-[#4cfc0f] shrink-0 mt-1" aria-hidden="true">→</span>
+                  </div>
+                </Link>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Respaldo */}
         <section aria-labelledby="evidencia" className="py-12 lg:py-16 border-t border-[#1A1A1A]">
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-            <h2 id="evidencia" className="text-xl lg:text-2xl font-bold tracking-tight">
-              Cada solución está respaldada por trabajo entregado
+            <h2 id="evidencia" className="text-xl lg:text-2xl font-bold tracking-tight max-w-3xl text-balance">
+              {RESPALDO}
             </h2>
-            <p className="text-[#8A8A8A] text-sm mt-2">
-              {SOLUTIONS.length} soluciones · 3 casos de cliente
-            </p>
             <Link
               href="/proyectos"
               className="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-white border-b-2 border-[#4cfc0f] pb-2 pt-2 transition-colors hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4cfc0f]"
@@ -171,6 +240,20 @@ export default function SolucionesPage() {
               Ver los proyectos
               <span aria-hidden="true">→</span>
             </Link>
+          </div>
+        </section>
+
+        {/* Para quién es USERS (§3) */}
+        <section aria-labelledby="para-quien" className="py-12 lg:py-16 border-t border-[#1A1A1A]">
+          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+            <h2 id="para-quien" className="text-xl lg:text-2xl font-bold tracking-tight">
+              Para quién es USERS
+            </h2>
+            <p className="text-[#B0B0B0] text-[15px] lg:text-lg mt-3 max-w-2xl leading-relaxed">
+              Para negocios que ya venden y quieren que una parte de su operación
+              funcione mejor. Si apenas estás empezando, probablemente te
+              convenga algo más sencillo, y te lo diremos.
+            </p>
           </div>
         </section>
       </main>
