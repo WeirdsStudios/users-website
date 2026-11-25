@@ -71,17 +71,32 @@ export const PREGUNTAS: { q: string; a: string }[] = [
 /** Un icono por pregunta, en el mismo orden que PREGUNTAS. */
 const ICONOS: LucideIcon[] = [DollarSign, CreditCard, Clock, Globe, HelpCircle, ShoppingCart, FileText, LifeBuoy]
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: PREGUNTAS.map(({ q, a }) => ({
-    "@type": "Question",
-    name: q,
-    acceptedAnswer: { "@type": "Answer", text: a },
-  })),
+function faqJsonLd(preguntas: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: preguntas.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  }
 }
 
-export default function PreguntasFrecuentes() {
+/**
+ * Sin props, son las preguntas de la home. /consultoria (C5) pasa las suyas,
+ * sus iconos y el enlace de WhatsApp de «¿Otra duda?».
+ */
+export default function PreguntasFrecuentes({
+  preguntas = PREGUNTAS,
+  iconos = ICONOS,
+  whatsappHref = getWhatsAppLink("faq"),
+}: {
+  preguntas?: { q: string; a: string }[]
+  iconos?: LucideIcon[]
+  whatsappHref?: string
+} = {}) {
+  const jsonLd = faqJsonLd(preguntas)
   return (
     <section
       id="preguntas"
@@ -104,8 +119,8 @@ export default function PreguntasFrecuentes() {
           </div>
 
           <div className="lg:col-span-8 lg:col-start-5 lg:row-start-1 lg:row-span-2 mt-6 lg:mt-0 border-t border-[#D8D8D2]">
-            {PREGUNTAS.map(({ q, a }, i) => {
-              const Icono = ICONOS[i] ?? HelpCircle
+            {preguntas.map(({ q, a }, i) => {
+              const Icono = iconos[i] ?? HelpCircle
               return (
               <details key={q} className="group border-b border-[#D8D8D2]">
                 <summary className="flex items-center justify-between gap-4 py-4 lg:py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-[15px] lg:text-base font-semibold text-[#0A0A0A] hover:text-[#1F7A00] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F7A00]">
@@ -147,7 +162,7 @@ export default function PreguntasFrecuentes() {
                 Si tu pregunta no está aquí, escríbenos y lo platicamos.
               </p>
               <a
-                href={getWhatsAppLink("faq")}
+                href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 bg-[#0A0A0A] text-white font-semibold px-5 py-3 text-sm inline-flex items-center justify-center gap-2 transition-colors hover:bg-[#1F7A00] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F7A00]"
