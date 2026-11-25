@@ -3,7 +3,7 @@ import Link from "next/link"
 import type { Metadata } from "next"
 import Header from "@/components/site/Header"
 import Footer from "@/components/site/Footer"
-import { siteConfig, defaultOgImage } from "@/lib/site-config"
+import { siteConfig, defaultOgImage, A_COTIZAR } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 import { CTA } from "@/lib/cta"
 
@@ -15,8 +15,9 @@ import { CTA } from "@/lib/cta"
  * este comprador ya conversa—. Un formulario genérico de "nombre, empresa,
  * mensaje" no añade nada: pide más y devuelve menos.
  *
- * Las tres rutas están ordenadas por qué tan definido tiene el visitante lo
- * que necesita, no por lo que a nosotros nos conviene.
+ * Las cuatro rutas están ordenadas por qué tan definido tiene el visitante lo
+ * que necesita, no por lo que a nosotros nos conviene. La cuarta (C10) es
+ * reservar una sesión de consultoría.
  *
  * SIN PROMESAS DE TIEMPO. No hay ningún tiempo de respuesta documentado, así
  * que se muestra el horario de atención humana —que sí está definido en
@@ -26,7 +27,7 @@ import { CTA } from "@/lib/cta"
 
 const TITLE = "Contacto — hablemos de lo que necesitas"
 const DESCRIPTION =
-  "Tres formas de empezar con USERS: el análisis gratuito si todavía no tienes claro qué necesitas, WhatsApp si ya lo sabes, o correo. Desarrollo web, plataformas y aplicaciones en México."
+  "Cuatro formas de empezar con USERS: el análisis gratuito si todavía no tienes claro qué necesitas, WhatsApp si ya lo sabes, correo o una sesión de consultoría. Desarrollo web, plataformas y aplicaciones en México."
 
 export const metadata: Metadata = {
   title: `${TITLE} | USERS`,
@@ -114,14 +115,15 @@ export default function ContactoPage() {
           </div>
         </header>
 
-        {/* ── Las tres rutas ── */}
+        {/* ── Las cuatro rutas ── En 2 × 2 hasta xl: cuatro columnas en 1024
+            dejan cada tarjeta demasiado estrecha. */}
         <section aria-labelledby="rutas" className="py-10 lg:py-16 border-t border-[#1A1A1A]">
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
             <h2 id="rutas" className="sr-only">
               Formas de contactar a USERS
             </h2>
 
-            <ul className="grid lg:grid-cols-3 gap-px bg-[#1F1F1F] border border-[#1F1F1F]">
+            <ul className="grid sm:grid-cols-2 xl:grid-cols-4 gap-px bg-[#1F1F1F] border border-[#1F1F1F]">
               {/* A — todavía no sabe qué necesita */}
               <li className="bg-[#0E0E0E] p-5 sm:p-6 lg:p-7 flex flex-col relative corner-marks">
                 <div className="flex items-center justify-between gap-3">
@@ -158,7 +160,7 @@ export default function ContactoPage() {
                 <h3 className="text-xl font-bold mt-4 tracking-tight">Ya sé qué necesito</h3>
                 <p className="text-[#B0B0B0] text-sm mt-3 leading-relaxed flex-1">
                   Cuéntanos qué tienes en mente y te decimos si podemos ayudarte
-                  y cómo. Es el camino más rápido si ya tienes claro el problema.
+                  y cómo. Es el camino más directo si ya tienes claro el problema.
                 </p>
                 <a
                   href={getWhatsAppLink("contacto")}
@@ -191,6 +193,41 @@ export default function ContactoPage() {
                 </a>
                 <p className="font-mono text-[11px] text-[#8A8A8A] mt-3">{contact.city}, México</p>
               </li>
+
+              {/* D — consultoría (C10). Texto de la página /consultoria. */}
+              <li className="bg-[#0A0A0A] p-5 sm:p-6 lg:p-7 flex flex-col">
+                <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#8A8A8A]">
+                  04
+                </span>
+                <h3 className="text-xl font-bold mt-4 tracking-tight">
+                  Quiero una sesión de consultoría
+                </h3>
+                <p className="text-[#B0B0B0] text-sm mt-3 leading-relaxed flex-1">
+                  Sesiones con un experto de USERS para decidir qué vender, a
+                  cuánto, cómo promoverlo y qué sí vale la pena construir.
+                  Siempre sales con un plan por escrito.
+                </p>
+                <a
+                  href={getWhatsAppLink("consultoriaPagina")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="border border-[#2E2E2E] text-white font-semibold px-5 py-3.5 text-sm inline-flex items-center justify-center gap-2 mt-6 transition-colors hover:border-[#4cfc0f] hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
+                >
+                  {CTA.whatsapp}
+                </a>
+                <p className="font-mono text-[11px] text-[#8A8A8A] mt-3">
+                  {siteConfig.consultoria.pagina ? (
+                    <Link
+                      href={siteConfig.consultoria.pagina}
+                      className="hover:text-white underline decoration-[#333] underline-offset-[3px] transition-colors"
+                    >
+                      Ver las sesiones
+                    </Link>
+                  ) : (
+                    contact.whatsappDisplay
+                  )}
+                </p>
+              </li>
             </ul>
           </div>
         </section>
@@ -208,8 +245,8 @@ export default function ContactoPage() {
               <p className="text-[#8A8A8A] text-sm mt-4 leading-relaxed">
                 Atendemos {contact.supportDaysLabel.toLowerCase()} de{" "}
                 {contact.supportHours.from} a {contact.supportHours.to} h, hora
-                del centro de México. Fuera de ese horario tu mensaje queda
-                registrado y lo retomamos al abrir.
+                del centro de México. Fuera de ese horario, tu mensaje queda
+                registrado.
               </p>
               {/* C7: retrato (IA, con su pie). Es el único retrato de la
                   página: nunca dos en la misma. */}
@@ -241,7 +278,7 @@ export default function ContactoPage() {
 
         {/* ── Condiciones, resumidas ──
             Quien llega aquí está a un mensaje de escribir: las dudas que lo
-            frenan son estas tres. Todo sale de siteConfig.terms. */}
+            frenan son estas tres. Montos y porcentajes salen de siteConfig. */}
         <section aria-labelledby="condiciones-contacto" className="py-12 lg:py-16 border-t border-[#1A1A1A]">
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
             <h2
@@ -254,13 +291,16 @@ export default function ContactoPage() {
               <div className="bg-[#0A0A0A] p-5 lg:p-6">
                 <dt className="text-[15px] font-bold">¿Cómo se paga?</dt>
                 <dd className="text-[#B0B0B0] text-sm mt-2 leading-relaxed">
-                  {terms.payment.label}. {terms.payment.note}
+                  {terms.payment.upfront}% al iniciar y {terms.payment.onDelivery}% al
+                  aprobar el resultado. La consultoría se paga 100% al reservar.
                 </dd>
               </div>
               <div className="bg-[#0A0A0A] p-5 lg:p-6">
                 <dt className="text-[15px] font-bold">¿Desde cuánto?</dt>
                 <dd className="text-[#B0B0B0] text-sm mt-2 leading-relaxed">
-                  Sitio Funcional desde {siteConfig.pricing.offerLabel("sitio-funcional")}.{" "}
+                  Sitio Funcional desde {siteConfig.pricing.offerLabelIva("sitio-funcional")}.
+                  Plataforma desde {siteConfig.pricing.offerLabelIva("plataforma")}. App
+                  a medida: {A_COTIZAR.charAt(0).toLowerCase() + A_COTIZAR.slice(1)}.{" "}
                   <Link
                     href="/#niveles"
                     className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]"
@@ -273,14 +313,7 @@ export default function ContactoPage() {
               <div className="bg-[#0A0A0A] p-5 lg:p-6">
                 <dt className="text-[15px] font-bold">¿Con quién hablo?</dt>
                 <dd className="text-[#B0B0B0] text-sm mt-2 leading-relaxed">
-                  Con quien construye el proyecto, no con un intermediario —{" "}
-                  <Link
-                    href="/nosotros"
-                    className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]"
-                  >
-                    quiénes somos
-                  </Link>
-                  .
+                  Con quien construye el proyecto, no con un intermediario.
                 </dd>
               </div>
             </dl>
@@ -293,7 +326,7 @@ export default function ContactoPage() {
               >
                 Centro de Atención
               </Link>{" "}
-              responde a cualquier hora.
+              está disponible a cualquier hora.
             </p>
           </div>
         </section>
