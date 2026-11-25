@@ -222,6 +222,8 @@ export default function PortalesPage() {
           lead={`Plataforma desde ${siteConfig.pricing.offerLabelIva("plataforma")}.`}
         >
           Cuentas para tus clientes, historial, estado de pedidos y documentos.
+          Si necesitas un sistema construido alrededor de tu proceso, ya es App a
+          medida desde {siteConfig.pricing.offerLabelIva("app-a-medida")}.
         </SolutionPrice>
 
         <SolutionFaq

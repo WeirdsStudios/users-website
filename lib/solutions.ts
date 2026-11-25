@@ -111,8 +111,9 @@ export const SOLUTIONS: Solution[] = [
     whyItExists:
       "Especialización concreta de software a medida, con una intención de búsqueda propia y un caso dedicado (Llevelín). Quien busca «punto de venta» no busca «software a medida».",
     cases: ["llevelin"],
-    /** Sin `startsAt`: una caja sencilla y una operación como la de Llevelín
-     *  caen en niveles distintos. Insinuar uno solo sería inexacto. */
+    /** App a medida (COPY_DECK_V2 §4). La página aclara que un caso sencillo
+     *  —una caja y un inventario— puede resolverse dentro de una Plataforma. */
+    startsAt: "app-a-medida",
     metaTitle: "Desarrollo de punto de venta a medida | USERS",
     metaDescription: `Desarrollamos sistemas de punto de venta alrededor de la operación real del negocio, para modelos con reglas propias o varios puntos de atención. App a medida ${desdeConIva("app-a-medida")}.`,
   },
