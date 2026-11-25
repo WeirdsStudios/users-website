@@ -1,0 +1,258 @@
+/**
+ * Pruebas del Motor de Análisis — MOTOR_AUDITORIA_V1 §8.
+ *
+ *   npm test
+ *
+ * Runner: `node:test` ejecutado con `tsx` (resuelve TypeScript y el alias
+ * `@/`). No hay framework de pruebas en el proyecto y no hace falta uno.
+ *
+ * REGLA (§8): si una prueba no da lo esperado, NO se cambia la prueba para
+ * que pase. Se reporta el caso con sus respuestas y se propone el ajuste a la
+ * regla. Por eso cada perfil está escrito completo: las respuestas clave son
+ * las del spec y el resto es lo que ese negocio contestaría, decidido antes
+ * de correr las pruebas.
+ */
+import { test } from "node:test"
+import assert from "node:assert/strict"
+import { diagnose, casoComparableSlug } from "@/lib/motor/diagnose"
+import { QUESTIONS, isStepComplete, pruneHidden, questionsForStep, type Answers } from "@/lib/motor/questions"
+import { normalizeOfferId } from "@/lib/offer-id"
+import { getProject } from "@/lib/projects"
+import { siteConfig } from "@/lib/site-config"
+
+/** Defaults comunes del §8. */
+const BASE: Answers = {
+  businessName: "Negocio de prueba",
+  size: "2-5",
+  revenue: "prefiero-no",
+  timeline: "normal",
+  pricingClarity: "claro",
+}
+const perfil = (a: Answers): Answers => ({ ...BASE, ...a })
+
+const PERFILES: Record<string, Answers> = {
+  "1 · Tienda de ropa sin sitio": perfil({
+    industry: "retail", hasWebsite: "no", acquisition: ["redes", "whatsapp"],
+    closeProcess: "manual-todo", manualWork: ["inventario"], tools: "excel",
+    customerAsks: ["catalogo", "precios"], siteDoes: ["vender"], catalogSize: "hasta50",
+    priority: "vender-mas",
+  }),
+  // La misma tienda, con más de 50 productos: solo cambia catalogSize.
+  "2 · Tienda con muchos productos": perfil({
+    industry: "retail", hasWebsite: "no", acquisition: ["redes", "whatsapp"],
+    closeProcess: "manual-todo", manualWork: ["inventario"], tools: "excel",
+    customerAsks: ["catalogo", "precios"], siteDoes: ["vender"], catalogSize: "mas50",
+    priority: "vender-mas",
+  }),
+  "3 · Imprenta que cotiza a mano": perfil({
+    industry: "servicios", hasWebsite: "viejo", acquisition: ["recomendacion", "whatsapp"],
+    closeProcess: "manual-cotiza", manualWork: ["clientes"], tools: "excel",
+    customerAsks: ["precios"], siteDoes: ["cotizar"], priority: "vender-mas",
+  }),
+  // La misma imprenta, que además quiere cobrar en línea.
+  "4 · Cotizador con pago en línea": perfil({
+    industry: "servicios", hasWebsite: "viejo", acquisition: ["recomendacion", "whatsapp"],
+    closeProcess: "manual-cotiza", manualWork: ["clientes"], tools: "excel",
+    customerAsks: ["precios", "pago"], siteDoes: ["cotizar", "vender"], catalogSize: "hasta50",
+    priority: "vender-mas",
+  }),
+  "5 · Consultorio con solicitud de cita": perfil({
+    industry: "salud", hasWebsite: "redes", acquisition: ["recomendacion"],
+    closeProcess: "manual-todo", manualWork: ["agenda"], tools: "excel",
+    customerAsks: ["disponibilidad", "horarios"], siteDoes: ["citas"], priority: "atender-mejor",
+  }),
+  "6 · Gimnasio con socios, accesos y cobros": perfil({
+    industry: "fitness", hasWebsite: "redes", acquisition: ["redes", "recomendacion"],
+    closeProcess: "manual-todo", manualWork: ["cobros"], tools: "excel",
+    customerAsks: ["precios", "disponibilidad"], siteDoes: ["panel_equipo", "cuentas_clientes"],
+    priority: "menos-manual",
+  }),
+  "7 · Estudio de belleza con agenda y perfiles": perfil({
+    industry: "belleza", hasWebsite: "redes", acquisition: ["redes", "whatsapp"],
+    closeProcess: "manual-todo", manualWork: ["agenda", "recordatorios"], tools: "papel",
+    customerAsks: ["disponibilidad", "precios"], siteDoes: ["reservar", "cuentas_clientes"],
+    priority: "atender-mejor",
+  }),
+  "8 · Producción con 4+ procesos manuales": perfil({
+    industry: "b2b", size: "6-20", hasWebsite: "viejo", acquisition: ["recomendacion"],
+    closeProcess: "manual-cotiza", manualWork: ["cobros", "inventario", "reportes", "clientes"],
+    tools: "apps", customerAsks: ["estado", "precios"], siteDoes: ["informar"],
+    priority: "menos-manual",
+  }),
+  "9 · No sabe por dónde empezar": perfil({
+    industry: "otro", hasWebsite: "redes", acquisition: ["recomendacion", "redes"],
+    closeProcess: "manual-todo", manualWork: ["clientes"], tools: "excel",
+    customerAsks: ["precios", "horarios"], siteDoes: ["informar"], priority: "no-se",
+  }),
+  "10 · Dudas de precios": perfil({
+    industry: "servicios", hasWebsite: "viejo", acquisition: ["recomendacion", "redes"],
+    closeProcess: "manual-cotiza", manualWork: ["clientes"], tools: "excel",
+    customerAsks: ["precios"], siteDoes: ["cotizar"], pricingClarity: "duda",
+    priority: "vender-mas",
+  }),
+  "11 · Todo ordenado, quiere crecer": perfil({
+    industry: "servicios", hasWebsite: "si", acquisition: ["google", "recomendacion", "redes"],
+    closeProcess: "automatizado", manualWork: ["ninguno"], tools: "sistema",
+    customerAsks: ["pocas"], siteDoes: ["informar"], priority: "crecer",
+  }),
+}
+
+const dx = (nombre: string) => diagnose(PERFILES[nombre], "TEST")
+const consultoriaIds = (nombre: string) => dx(nombre).recomendacion.consultoria?.map((c) => c.id) ?? []
+const casoEsperado = (slug: string) => {
+  const p = getProject(slug)
+  return p ? { slug: p.slug, name: p.name, status: p.status } : undefined
+}
+
+// ── §8: tabla de perfiles ────────────────────────────────────────────────────
+
+test("1 · Tienda de ropa sin sitio → Sitio Funcional con tienda sencilla, sin caso", () => {
+  const r = dx("1 · Tienda de ropa sin sitio").recomendacion
+  assert.equal(r.offer, "sitio-funcional")
+  assert.equal(r.funcion, "tienda")
+  assert.equal(r.title, "Un sitio con tienda sencilla para vender desde ya")
+  assert.equal(r.caso, undefined)
+  assert.equal(casoComparableSlug(PERFILES["1 · Tienda de ropa sin sitio"], r), null)
+  assert.equal(dx("1 · Tienda de ropa sin sitio").inversion.detalle, "Hasta 50 productos.")
+})
+
+test("2 · Tienda con muchos productos → Plataforma (tienda completa)", () => {
+  const r = dx("2 · Tienda con muchos productos").recomendacion
+  assert.equal(r.offer, "plataforma", `salió ${r.offer} · ${r.funcion ?? r.variante} · «${r.title}»`)
+  assert.equal(r.variante, "tienda")
+  assert.equal(r.title, "Una tienda completa, con cuentas de clientes e inventario")
+})
+
+test("3 · Imprenta que cotiza a mano → Sitio Funcional con cotizador; caso las-frescas", () => {
+  const nombre = "3 · Imprenta que cotiza a mano"
+  const r = dx(nombre).recomendacion
+  assert.equal(r.offer, "sitio-funcional")
+  assert.equal(r.funcion, "cotizador")
+  assert.equal(casoComparableSlug(PERFILES[nombre], r), "las-frescas")
+  assert.deepEqual(r.caso, casoEsperado("las-frescas"))
+  assert.equal(r.caso?.status, "operacion")
+})
+
+test("4 · Cotizador con pago en línea → Sitio Funcional + segunda función; caso framestein", () => {
+  const nombre = "4 · Cotizador con pago en línea"
+  const r = dx(nombre).recomendacion
+  assert.equal(r.offer, "sitio-funcional")
+  assert.ok(
+    r.body.includes(`La segunda función se suma como extra (${siteConfig.extras.segundaFuncionLabel}).`),
+    `el cuerpo no menciona la segunda función: «${r.body}»`
+  )
+  assert.equal(casoComparableSlug(PERFILES[nombre], r), "framestein")
+  // framestein todavía no está en lib/projects.ts: la regla lo elige, pero el
+  // bloque no se muestra hasta que exista (no se inventan enlaces).
+  assert.deepEqual(r.caso, casoEsperado("framestein"))
+})
+
+test("5 · Consultorio con solicitud de cita → Sitio Funcional, solicitud de cita", () => {
+  const r = dx("5 · Consultorio con solicitud de cita").recomendacion
+  assert.equal(r.offer, "sitio-funcional")
+  assert.equal(r.funcion, "cita")
+})
+
+test("6 · Gimnasio → Plataforma (gimnasio); caso greek-gym; nunca ACTIIVA", () => {
+  const nombre = "6 · Gimnasio con socios, accesos y cobros"
+  const d = dx(nombre)
+  const r = d.recomendacion
+  assert.equal(r.offer, "plataforma")
+  assert.equal(r.variante, "gimnasio")
+  assert.equal(r.title, "Una plataforma para gestionar tu gimnasio")
+  assert.deepEqual(r.caso, casoEsperado("greek-gym"))
+  assert.doesNotMatch(JSON.stringify(d), /actiiva/i)
+})
+
+test("7 · Estudio de belleza con agenda y perfiles → Plataforma (reservas); caso pitahaya", () => {
+  const nombre = "7 · Estudio de belleza con agenda y perfiles"
+  const r = dx(nombre).recomendacion
+  assert.equal(r.offer, "plataforma")
+  assert.equal(r.variante, "reservas")
+  assert.equal(r.title, "Una plataforma de reservas con perfil de cliente y panel de gestión")
+  assert.equal(casoComparableSlug(PERFILES[nombre], r), "pitahaya")
+  assert.deepEqual(r.caso, casoEsperado("pitahaya"))
+})
+
+test("8 · Producción con 4+ procesos manuales → App a medida; caso llevelin", () => {
+  const d = dx("8 · Producción con 4+ procesos manuales")
+  assert.equal(d.recomendacion.offer, "app-a-medida")
+  assert.deepEqual(d.recomendacion.caso, casoEsperado("llevelin"))
+  assert.equal(d.inversion.detalle, "Tras un diagnóstico de tu proceso.")
+})
+
+test("9 · No sabe por dónde empezar → nivel coherente + «Diagnóstico con un experto»", () => {
+  const d = dx("9 · No sabe por dónde empezar")
+  const r = d.recomendacion
+  assert.ok(r.offer === null || siteConfig.offers.some((o) => o.id === r.offer))
+  assert.equal(r.consultoria?.[0]?.id, "diagnostico-experto")
+  assert.equal(r.consultoria?.[0]?.nombre, "Diagnóstico con un experto")
+})
+
+test("10 · Dudas de precios → «Pon precio y arma tu oferta»", () => {
+  const ids = consultoriaIds("10 · Dudas de precios")
+  assert.ok(ids.includes("precio-oferta"), `consultoría sugerida: ${ids.join(", ") || "ninguna"}`)
+  const s = dx("10 · Dudas de precios").recomendacion.consultoria!.find((c) => c.id === "precio-oferta")!
+  assert.equal(s.porQue, "Dijiste que dudas de tus precios.")
+})
+
+test("11 · Todo ordenado, quiere crecer → no_custom + «Acompañamiento mensual»", () => {
+  const d = dx("11 · Todo ordenado, quiere crecer")
+  assert.equal(d.recomendacion.category, "no_custom")
+  assert.equal(d.recomendacion.offer, null)
+  assert.ok(consultoriaIds("11 · Todo ordenado, quiere crecer").includes("acompanamiento"))
+})
+
+test("12 · Lead viejo: normalizeOfferId('web-activa') → 'sitio-funcional'", () => {
+  assert.equal(normalizeOfferId("web-activa"), "sitio-funcional")
+  assert.equal(normalizeOfferId("sitio-funcional"), "sitio-funcional")
+  assert.equal(normalizeOfferId("plataforma"), "plataforma")
+  assert.equal(normalizeOfferId("otra-cosa"), null)
+  assert.equal(normalizeOfferId(null), null)
+})
+
+// ── Reglas transversales del spec ────────────────────────────────────────────
+
+test("ningún diagnóstico menciona ACTIIVA, Web Activa ni un producto propio", () => {
+  for (const [nombre, a] of Object.entries(PERFILES)) {
+    assert.doesNotMatch(JSON.stringify(diagnose(a, "T")), /actiiva|mediica|web activa|web-activa/i, nombre)
+  }
+})
+
+test("los precios salen de siteConfig y dicen IVA incluido", () => {
+  for (const [nombre, a] of Object.entries(PERFILES)) {
+    const d = diagnose(a, "T")
+    const offer = d.recomendacion.offer
+    if (offer) assert.equal(d.inversion.desde, siteConfig.pricing.offerLabelIva(offer), nombre)
+    for (const c of d.recomendacion.consultoria ?? [])
+      assert.equal(c.precio, siteConfig.consultoria.label(c.id), nombre)
+  }
+})
+
+test("consultoría: como máximo dos y nunca un bloque vacío", () => {
+  for (const [nombre, a] of Object.entries(PERFILES)) {
+    const c = diagnose(a, "T").recomendacion.consultoria
+    assert.ok(c === undefined || (c.length >= 1 && c.length <= 2), nombre)
+  }
+})
+
+test("showIf: «cuántos productos» solo existe para quien vende", () => {
+  const sinVender: Answers = { siteDoes: ["cotizar"] }
+  const vende: Answers = { siteDoes: ["vender"] }
+  assert.ok(!questionsForStep(4, sinVender).some((q) => q.id === "catalogSize"))
+  assert.ok(questionsForStep(4, vende).some((q) => q.id === "catalogSize"))
+
+  // Oculta no es obligatoria; visible sí.
+  const paso4 = { customerAsks: ["precios"] }
+  assert.equal(isStepComplete(4, { ...paso4, siteDoes: ["cotizar"] }), true)
+  assert.equal(isStepComplete(4, { ...paso4, siteDoes: ["vender"] }), false)
+  assert.equal(isStepComplete(4, { ...paso4, siteDoes: ["vender"], catalogSize: "hasta50" }), true)
+
+  // Oculta no se envía ni pesa en el diagnóstico.
+  const quitoVender = { siteDoes: ["cotizar"], catalogSize: "mas50" }
+  assert.equal(pruneHidden(quitoVender).catalogSize, undefined)
+})
+
+test("cada pregunta declara a qué dimensión alimenta", () => {
+  for (const q of QUESTIONS) assert.ok(q.feeds.length > 0, q.id)
+})
