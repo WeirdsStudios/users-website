@@ -5,6 +5,7 @@ import Footer from "@/components/site/Footer"
 import MediaFrame from "@/components/ui/MediaFrame"
 import { PROJECTS } from "@/lib/projects"
 import { siteConfig, defaultOgImage } from "@/lib/site-config"
+import { CTA } from "@/lib/cta"
 
 export const metadata: Metadata = {
   title: "Proyectos — sistemas y experiencias que ya construimos | USERS",
@@ -105,7 +106,7 @@ export default function ProyectosPage() {
                       href={`/proyectos/${project.slug}`}
                       className="inline-flex items-center gap-2 mt-4 text-sm font-semibold text-white border-b-2 border-[#4cfc0f] pb-2 pt-2 self-start transition-colors hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4cfc0f]"
                     >
-                      Ver caso
+                      {CTA.verCaso}
                       <span aria-hidden="true">→</span>
                     </Link>
                   </article>

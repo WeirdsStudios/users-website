@@ -3,6 +3,7 @@ import Image from "next/image"
 import type { CSSProperties } from "react"
 import { siteConfig } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
+import { CTA } from "@/lib/cta"
 
 /**
  * Cierre. Responde "ya entendí qué hacen, ¿qué hago ahora?" con dos rutas
@@ -109,7 +110,7 @@ export default function FinalCTA() {
               href="/analisis"
               className="group bg-[#4cfc0f] text-black font-bold px-6 py-3.5 text-sm inline-flex items-center justify-center gap-2.5 mt-6 transition-all hover:shadow-[0_0_24px_rgba(76,252,15,0.35)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              Analizar mi negocio
+              {CTA.analizar}
               <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
             </Link>
           </div>
@@ -129,7 +130,7 @@ export default function FinalCTA() {
               rel="noopener noreferrer"
               className="border border-[#444] text-white font-semibold px-6 py-3.5 text-sm inline-flex items-center justify-center gap-2.5 mt-6 transition-colors hover:border-[#4cfc0f] hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
             >
-              Escribir por WhatsApp
+              {CTA.whatsapp}
             </a>
           </div>
         </div>

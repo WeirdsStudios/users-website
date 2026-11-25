@@ -2,6 +2,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { PROJECTS } from "@/lib/projects"
 import { mediaSources } from "@/lib/media"
+import { CTA } from "@/lib/cta"
 
 /**
  * Bloque de evidencia de la home.
@@ -125,7 +126,7 @@ export default function CasosHome() {
                       href={`/proyectos/${project.slug}`}
                       className="after:absolute after:inset-0 inline-flex items-center gap-2 min-h-11 mt-2 md:mt-3 text-sm font-semibold text-white border-b-2 border-[#4cfc0f] self-start hover:text-[#4cfc0f] motion-safe:transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4cfc0f]"
                     >
-                      Ver caso
+                      {CTA.verCaso}
                       <span className="sr-only"> de {project.name}</span>
                       <span aria-hidden="true">→</span>
                     </Link>

@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/site-config"
+import { CTA } from "@/lib/cta"
 
 /**
  * Base de conocimiento pública de USERS — `usersKnowledgeBase`.
@@ -121,7 +122,7 @@ export const KB_ENTRIES: KbEntry[] = [
     mode: "GUIDED",
     tags: ["empezar", "contratar", "primer paso", "contacto"],
     related: [
-      { label: "Analizar mi negocio", href: "/analisis" },
+      { label: CTA.analizar, href: "/analisis" },
       { label: "Central de Ayuda", href: "/ayuda" },
     ],
   },
@@ -143,7 +144,7 @@ export const KB_ENTRIES: KbEntry[] = [
       "No. Es normal llegar sabiendo qué duele pero no qué lo resuelve. Parte de nuestro trabajo es traducir eso: entender cómo operas hoy y proponer qué construir, incluso si la conclusión es que todavía no necesitas desarrollar nada.",
     mode: "INFO",
     tags: ["no sé", "asesoría", "orientación", "dudas"],
-    related: [{ label: "Analizar mi negocio", href: "/analisis" }],
+    related: [{ label: CTA.analizar, href: "/analisis" }],
   },
   {
     id: "cuanto-cuesta-proyecto",

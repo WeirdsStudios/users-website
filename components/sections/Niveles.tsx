@@ -2,6 +2,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { siteConfig } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
+import { CTA } from "@/lib/cta"
 
 /**
  * La escalera comercial: Sitio Funcional → Plataforma → App a medida.
@@ -130,7 +131,7 @@ export default function Niveles() {
             href="/analisis"
             className="group bg-[#4cfc0f] text-black font-bold px-6 py-4 text-[15px] inline-flex items-center justify-center gap-2.5 transition-all hover:shadow-[0_0_32px_rgba(76,252,15,0.4)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            Ver qué nivel necesito
+            {CTA.analizar}
             <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
           </Link>
           <a
@@ -139,7 +140,7 @@ export default function Niveles() {
             rel="noopener noreferrer"
             className="border border-[#2E2E2E] text-white font-semibold px-6 py-4 text-[15px] inline-flex items-center justify-center gap-2.5 transition-colors hover:border-[#4cfc0f] hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
           >
-            Contar mi caso por WhatsApp
+            {CTA.whatsapp}
           </a>
         </div>
 

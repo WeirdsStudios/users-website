@@ -4,6 +4,7 @@ import Header from "@/components/site/Header"
 import Footer from "@/components/site/Footer"
 import { siteConfig, defaultOgImage } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
+import { CTA } from "@/lib/cta"
 
 /**
  * Contacto, organizado por intención y no por formulario.
@@ -142,7 +143,7 @@ export default function ContactoPage() {
                   href="/analisis"
                   className="group bg-[#4cfc0f] text-black font-bold px-5 py-3.5 text-sm inline-flex items-center justify-center gap-2 mt-6 transition-all hover:shadow-[0_0_28px_rgba(76,252,15,0.35)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
-                  Analizar mi negocio
+                  {CTA.analizar}
                   <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
                 </Link>
                 <p className="font-mono text-[11px] text-[#8A8A8A] mt-3">Gratis · 12 preguntas</p>
@@ -164,7 +165,7 @@ export default function ContactoPage() {
                   rel="noopener noreferrer"
                   className="border border-[#2E2E2E] text-white font-semibold px-5 py-3.5 text-sm inline-flex items-center justify-center gap-2 mt-6 transition-colors hover:border-[#4cfc0f] hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
                 >
-                  Escribir por WhatsApp
+                  {CTA.whatsapp}
                 </a>
                 <p className="font-mono text-[11px] text-[#8A8A8A] mt-3">
                   {contact.whatsappDisplay}

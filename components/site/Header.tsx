@@ -4,6 +4,7 @@ import { useState, useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { getWhatsAppLink } from "@/lib/whatsapp"
+import { CTA } from "@/lib/cta"
 
 /**
  * Navegación mínima: cuatro destinos que corresponden al recorrido real del
@@ -97,7 +98,7 @@ export default function Header() {
               href="/analisis"
               className="bg-[#4cfc0f] text-black px-5 py-2.5 text-sm font-bold transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
             >
-              Analizar mi negocio
+              {CTA.analizar}
             </Link>
           </div>
 
@@ -153,7 +154,7 @@ export default function Header() {
               className="bg-[#4cfc0f] text-black text-center font-bold px-5 py-4 mt-6 text-base"
               onClick={() => setMenuOpen(false)}
             >
-              Analizar mi negocio
+              {CTA.analizar}
             </Link>
             <a
               href={getWhatsAppLink("hero")}

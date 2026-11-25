@@ -4,6 +4,7 @@ import Link from "next/link"
 import { STATE_LABEL, HORIZON_LABEL, type Diagnosis, type DimensionState } from "@/lib/motor/types"
 import { PROJECT_STATUS_LABEL } from "@/lib/projects"
 import { siteConfig } from "@/lib/site-config"
+import { CTA } from "@/lib/cta"
 
 /**
  * El diagnóstico, como lo ve la persona.
@@ -211,10 +212,10 @@ export default function DiagnosisView({
                     href={reservarUrl(c.nombre)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Reservar mi sesión: ${c.nombre} (WhatsApp)`}
+                    aria-label={`${CTA.reservar}: ${c.nombre} (WhatsApp)`}
                     className="inline-flex items-center justify-center border border-[#2E2E2E] text-white font-semibold px-4 py-2.5 text-[13px] mt-3 transition-colors hover:border-[#4cfc0f] hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
                   >
-                    Reservar mi sesión
+                    {CTA.reservar}
                   </a>
                 </li>
               ))}

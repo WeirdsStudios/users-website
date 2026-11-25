@@ -12,6 +12,7 @@ import {
 import MediaFrame from "@/components/ui/MediaFrame"
 import { getSolution } from "@/lib/solutions"
 import { getProject } from "@/lib/projects"
+import { CTA } from "@/lib/cta"
 
 const solution = getSolution("punto-de-venta-a-medida")!
 const llevelin = getProject("llevelin")!
@@ -163,7 +164,7 @@ export default function PuntoDeVentaPage() {
                   href="/proyectos/llevelin"
                   className="inline-flex items-center gap-2 mt-6 text-sm font-semibold text-white border-b-2 border-[#4cfc0f] pb-2 pt-2 transition-colors hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4cfc0f]"
                 >
-                  Ver el caso completo
+                  {CTA.verCaso}
                   <span aria-hidden="true">→</span>
                 </Link>
               </div>

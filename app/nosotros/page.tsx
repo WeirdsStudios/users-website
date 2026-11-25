@@ -7,6 +7,7 @@ import { QuienRespondeFoto } from "@/components/sections/Equipo"
 import { siteConfig, defaultOgImage } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 import { PROJECTS } from "@/lib/projects"
+import { CTA } from "@/lib/cta"
 
 /**
  * Quiénes somos, para alguien que está por gastar dinero con nosotros.
@@ -65,7 +66,7 @@ const WEB_FIRST = [
 
 export default function NosotrosPage() {
   const { terms, contact } = siteConfig
-  const founder = { name: "Haza Munguía", role: "Estrategia y desarrollo" }
+  const founder = { name: "Un experto", role: "Estrategia y desarrollo" }
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -388,15 +389,19 @@ export default function NosotrosPage() {
                 href="/analisis"
                 className="group bg-[#4cfc0f] text-black font-bold px-6 py-4 text-[15px] inline-flex items-center justify-center gap-2.5 transition-all hover:shadow-[0_0_32px_rgba(76,252,15,0.4)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                Analizar mi negocio
+                {CTA.analizar}
                 <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
               </Link>
-              <Link
-                href="/contacto"
+              {/* Antes «Hablar con USERS» → /contacto (⚠ del inventario: el
+                  mismo texto llevaba a WhatsApp en el resto del sitio). */}
+              <a
+                href={getWhatsAppLink("default")}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="border border-[#2E2E2E] text-white font-semibold px-6 py-4 text-[15px] inline-flex items-center justify-center gap-2.5 transition-colors hover:border-[#4cfc0f] hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
               >
-                Hablar con USERS
-              </Link>
+                {CTA.whatsapp}
+              </a>
             </div>
             <p className="text-[#8A8A8A] text-sm mt-6">
               {contact.hours} · {contact.city} ·{" "}

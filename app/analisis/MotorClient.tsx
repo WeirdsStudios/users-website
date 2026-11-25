@@ -17,6 +17,7 @@ import { trackEvent } from "@/lib/analytics/track"
 import { siteConfig } from "@/lib/site-config"
 import { normalizeOfferId } from "@/lib/offer-id"
 import type { Diagnosis } from "@/lib/motor/types"
+import { CTA } from "@/lib/cta"
 
 /** Ids de la consultoría sugerida para analítica: "a,b" o "ninguna". */
 const consultoriaMeta = (d: Diagnosis | null) =>
@@ -386,7 +387,7 @@ export default function MotorClient() {
             rel="noopener noreferrer"
             className="border border-[#2E2E2E] text-white font-semibold px-5 py-3 text-sm text-center transition-colors hover:border-[#4cfc0f] hover:text-[#4cfc0f]"
           >
-            Platicarlo por WhatsApp
+            {CTA.whatsapp}
           </a>
           <button
             type="button"

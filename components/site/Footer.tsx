@@ -5,6 +5,7 @@ import { siteConfig } from "@/lib/site-config"
 import { PROJECTS } from "@/lib/projects"
 import { SOLUTIONS } from "@/lib/solutions"
 import { BLOG_POSTS } from "@/lib/blog"
+import { CTA } from "@/lib/cta"
 
 /**
  * El footer absorbe lo que salió de la home en la Fase 4: equipo, blog y la
@@ -98,7 +99,7 @@ export default function Footer() {
                   { href: "/nosotros", label: "Nosotros" },
                   { href: "/contacto", label: "Contacto" },
                   { href: "/#proceso", label: "Cómo trabajamos" },
-                  { href: "/analisis", label: "Analizar mi negocio" },
+                  { href: "/analisis", label: CTA.analizar },
                   { href: "/ayuda", label: "Central de Ayuda" },
                 ].map((l) => (
                   <li key={l.href}>

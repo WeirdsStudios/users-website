@@ -5,6 +5,7 @@ import { siteConfig } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 import { SOLUTIONS, type Solution } from "@/lib/solutions"
 import ViewTracker from "@/components/analytics/ViewTracker"
+import { CTA } from "@/lib/cta"
 
 /**
  * Carcasa común de las landing de solución: breadcrumb, encabezado, cierre y
@@ -90,7 +91,7 @@ export function SolutionHeader({
             href="/analisis"
             className="group bg-[#4cfc0f] text-black font-bold px-6 py-4 text-[15px] inline-flex items-center justify-center gap-2.5 transition-all hover:shadow-[0_0_32px_rgba(76,252,15,0.4)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            Analizar mi negocio
+            {CTA.analizar}
             <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
           </Link>
           <a
@@ -99,7 +100,7 @@ export function SolutionHeader({
             rel="noopener noreferrer"
             className="border border-[#2E2E2E] text-white font-semibold px-6 py-4 text-[15px] inline-flex items-center justify-center gap-2.5 transition-colors hover:border-[#4cfc0f] hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
           >
-            Hablar con USERS
+            {CTA.whatsapp}
           </a>
         </div>
 
@@ -188,7 +189,7 @@ export function SolutionFooterNav({ current }: { current: string }) {
               href="/analisis"
               className="group bg-[#4cfc0f] text-black font-bold px-6 py-4 text-[15px] inline-flex items-center justify-center gap-2.5 transition-all hover:shadow-[0_0_32px_rgba(76,252,15,0.4)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              Analizar mi negocio
+              {CTA.analizar}
               <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
             </Link>
             <a
@@ -197,7 +198,7 @@ export function SolutionFooterNav({ current }: { current: string }) {
               rel="noopener noreferrer"
               className="border border-[#2E2E2E] text-white font-semibold px-6 py-4 text-[15px] inline-flex items-center justify-center gap-2.5 transition-colors hover:border-[#4cfc0f] hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
             >
-              Hablar con USERS
+              {CTA.whatsapp}
             </a>
           </div>
         </div>

@@ -15,6 +15,7 @@ import { getSolution } from "@/lib/solutions"
 import { getProject } from "@/lib/projects"
 import { siteConfig } from "@/lib/site-config"
 import ViewTracker from "@/components/analytics/ViewTracker"
+import { CTA } from "@/lib/cta"
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((p) => ({ slug: p.slug }))
@@ -250,7 +251,7 @@ export default async function BlogPostPage({
                   href="/analisis"
                   className="bg-[#4cfc0f] text-black font-bold px-6 py-3.5 text-sm inline-flex items-center justify-center gap-2.5 transition-all hover:shadow-[0_0_28px_rgba(76,252,15,0.35)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
-                  Analizar mi negocio
+                  {CTA.analizar}
                   <span aria-hidden="true">→</span>
                 </Link>
                 {solution && (

@@ -7,7 +7,7 @@ import Image from "next/image"
  * QUÉ PASÓ ANTES
  * Esta sección presentaba cinco personas y una promesa de varias disciplinas
  * sentadas en la misma mesa. El 8 de septiembre se editó tres veces seguidas:
- *   · 094b5c1 — dejó el roster en una sola persona (Haza Munguía).
+ *   · 094b5c1 — dejó el roster en una sola persona (el fundador).
  *   · aa99b5f — vació antetítulo, título y texto, porque hablaban de un equipo
  *               que ya no correspondía al roster de una persona.
  *   · 1e90298 — intentó comentar la sección entera para ocultarla. Los
@@ -31,7 +31,7 @@ import Image from "next/image"
  * PLAN_FOTOS_V1 · B3: sin "equipo", sin "empleados" y sin cifras de personas.
  *
  * IMAGEN (B3)
- * Ilustración generada con IA que muestra a Haza: lleva el pie visible
+ * Ilustración generada con IA que muestra al fundador: lleva el pie visible
  * «Imágenes generadas con IA» y un alt que no la presenta como fotografía.
  * Móvil/tablet: la foto primero, a todo el ancho y sin recorte (3:2); en
  * escritorio, a la derecha sobre la tarjeta. Bajo el pliegue: lazy.
@@ -48,7 +48,7 @@ export function QuienRespondeFoto({ className = "" }: { className?: string }) {
     <figure className={`-mx-5 sm:-mx-6 lg:mx-0 ${className}`}>
       <Image
         src="/imgs/team/quien-responde-haza.webp"
-        alt="Ilustración de Haza Munguía, fundador de USERS, trabajando con negocios"
+        alt="Ilustración de un experto de USERS trabajando con negocios"
         width={1536}
         height={1024}
         loading="lazy"
@@ -64,7 +64,7 @@ export function QuienRespondeFoto({ className = "" }: { className?: string }) {
 }
 
 const FOUNDER = {
-  name: "Haza Munguía",
+  name: "Un experto",
   role: "Estrategia y desarrollo",
   focus: "Traduce el problema del negocio en qué se construye y en qué orden.",
 }

@@ -5,6 +5,7 @@ import AyudaClient from "./AyudaClient"
 import { KB_CATEGORIES, KB_ENTRIES } from "@/lib/knowledge-base"
 import { siteConfig } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
+import { CTA } from "@/lib/cta"
 
 /**
  * Central de Ayuda. El contenido vive en lib/knowledge-base.ts para que la
@@ -79,7 +80,7 @@ export default function AyudaPage() {
                   rel="noopener noreferrer"
                   className="bg-[#4cfc0f] text-black font-bold px-6 py-4 text-[15px] inline-flex items-center justify-center gap-2.5 transition-all hover:shadow-[0_0_32px_rgba(76,252,15,0.4)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
-                  Escribir por WhatsApp
+                  {CTA.whatsapp}
                 </a>
                 <a
                   href={`mailto:${siteConfig.contact.email}`}

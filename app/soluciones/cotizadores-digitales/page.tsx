@@ -11,6 +11,7 @@ import {
 } from "@/components/solutions/SolutionShell"
 import BrowserFrame from "@/components/ui/BrowserFrame"
 import { getSolution } from "@/lib/solutions"
+import { CTA } from "@/lib/cta"
 
 const solution = getSolution("cotizadores-digitales")!
 
@@ -195,7 +196,7 @@ export default function CotizadoresPage() {
                 href="/proyectos/las-frescas"
                 className="inline-flex items-center gap-2 mt-6 text-sm font-semibold text-white border-b-2 border-[#4cfc0f] pb-2 pt-2 transition-colors hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4cfc0f]"
               >
-                Ver el caso completo
+                {CTA.verCaso}
                 <span aria-hidden="true">→</span>
               </Link>
             </div>

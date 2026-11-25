@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { CTA } from "@/lib/cta"
 
 /**
  * El Motor de Análisis es la puerta de entrada gratuita a trabajar con USERS,
@@ -76,7 +77,7 @@ export default function MotorCTA() {
               href="/analisis"
               className="group mt-7 w-full sm:w-auto bg-[#4cfc0f] text-black font-bold px-8 py-4 text-base inline-flex items-center justify-center gap-3 hover:shadow-[0_0_28px_rgba(76,252,15,0.35)] motion-safe:transition-shadow motion-safe:active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              Analizar mi negocio gratis
+              {CTA.analizarGratis}
               <span
                 className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
                 aria-hidden="true"
