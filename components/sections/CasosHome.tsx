@@ -94,12 +94,6 @@ export default function CasosHome() {
                         </span>
                       </div>
                     )}
-                    {/* Estado real, siempre visible (§7). */}
-                    <span
-                      className={`absolute top-0 left-0 z-[1] font-mono text-[9px] uppercase tracking-[0.14em] px-2 py-1 ${demo ? "bg-[#0A0A0A] text-[#4cfc0f] border-r border-b border-[#4cfc0f]/40" : "bg-[#0A0A0A]/85 text-white border-r border-b border-[#333]"}`}
-                    >
-                      {PROJECT_STATUS_LABEL[project.status]}
-                    </span>
                     {slot?.video && poster && (
                       <Image
                         src={mediaSources(slot).poster}
@@ -122,9 +116,17 @@ export default function CasosHome() {
                   </div>
 
                   <div className="flex flex-col flex-1 min-w-0 p-3.5 md:p-5">
-                    {/* Nivel como referencia de tamaño (§7). */}
-                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8A8A8A]">
-                      {offerDisplayName(project.nivel)}
+                    {/* Estado real, siempre visible (§7), y el nivel como
+                        referencia de tamaño. Va en la columna de texto y no
+                        sobre la captura, donde chocaba con su etiqueta en
+                        móvil. */}
+                    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-[0.12em]">
+                      <span
+                        className={`border px-1.5 py-0.5 ${demo ? "text-[#4cfc0f] border-[#4cfc0f]/40" : "text-white border-[#333]"}`}
+                      >
+                        {PROJECT_STATUS_LABEL[project.status]}
+                      </span>
+                      <span className="text-[#8A8A8A]">{offerDisplayName(project.nivel)}</span>
                     </p>
                     <h3 className="text-lg lg:text-xl font-bold mt-1">{project.name}</h3>
                     <p className="text-[13px] lg:text-sm font-semibold text-[#4cfc0f] mt-1.5 leading-snug flex-1">

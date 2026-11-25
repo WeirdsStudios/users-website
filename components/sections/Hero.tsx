@@ -147,7 +147,7 @@ export default function Hero() {
             <span className="font-mono text-white text-[13px] sm:text-sm">
               Desde {siteConfig.pricing.offerLabelIva("sitio-funcional")}
             </span>
-            <span className="text-[#8A8A8A]" aria-hidden="true">·</span>
+            <span className="hidden sm:inline text-[#8A8A8A]" aria-hidden="true">·</span>
             <span>
               Pagas {siteConfig.terms.payment.upfront}% al iniciar y{" "}
               {siteConfig.terms.payment.onDelivery}% cuando apruebas el resultado
