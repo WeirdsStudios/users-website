@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { usePathname } from "next/navigation"
 import { getWhatsAppLink } from "@/lib/whatsapp"
+import { CTA } from "@/lib/cta"
 
 const SESSION_KEY = "wa-entered"
 
@@ -42,7 +43,9 @@ export default function WhatsAppButton() {
       href={getWhatsAppLink("default")}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Contactar por WhatsApp"
+      /* Mismo texto en móvil (solo ícono: va en aria-label) y en escritorio
+         (etiqueta que se despliega). C11. */
+      aria-label={CTA.whatsapp}
       /* Circular y compacto en móvil: un cuadro grande fijo tapaba texto de las
          secciones. El área táctil sigue por encima de 44px. */
       /* El verde de marca de WhatsApp deja el texto blanco en 2.1:1. Al
@@ -68,7 +71,7 @@ export default function WhatsAppButton() {
 
       {/* Label — se despliega al hover, solo desktop */}
       <span className="hidden lg:block max-w-0 overflow-hidden whitespace-nowrap text-sm font-semibold transition-all duration-300 group-hover:max-w-[200px] pr-0 group-hover:pr-5">
-        Escríbenos por WhatsApp
+        {CTA.whatsapp}
       </span>
     </a>
   )

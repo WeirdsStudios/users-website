@@ -110,7 +110,7 @@ export default function ContactoPage() {
             </h1>
             <p className="text-[#B0B0B0] text-[15px] lg:text-lg mt-4 lg:mt-5 max-w-2xl leading-relaxed">
               Elige por dónde te acomoda empezar. No hay formulario largo ni
-              filtro de ventas: las tres rutas llegan a la misma persona.
+              filtro de ventas: todas las rutas llegan a la misma persona.
             </p>
           </div>
         </header>
