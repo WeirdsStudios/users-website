@@ -30,7 +30,7 @@ const capas = [
     name: "Presencia",
     claim: "Lo que ve tu cliente.",
     body:
-      "El lugar al que llega quien te buscó en Google, escaneó tu tarjeta o vio tu Instagram. Construido para explicar el negocio y generar contacto, no solo para verse bien.",
+      "Lo primero que ve quien te busca en Google, escanea tu tarjeta o llega desde tu Instagram. Explica bien tu negocio y lleva a la persona a contactarte, no solo se ve bonito.",
     solutions: ["desarrollo-web"],
   },
   {
@@ -39,7 +39,7 @@ const capas = [
     name: "Función",
     claim: "Algo útil que puede hacer ahí mismo.",
     body:
-      "Cotizar, reservar, pedir, consultar o dejar una solicitud completa. Es la parte que te devuelve el tiempo que hoy se va en contestar lo mismo por mensaje.",
+      "Algo útil que pasa ahí mismo: cotizar, reservar, pedir o dejar una solicitud completa. Es el tiempo que hoy se te va contestando lo mismo por mensaje.",
     solutions: ["cotizadores-digitales", "portales-para-clientes"],
   },
   {
@@ -48,7 +48,7 @@ const capas = [
     name: "Control",
     claim: "Lo que tú administras.",
     body:
-      "Tu panel: las solicitudes que entran, el contenido clave y la actividad del sitio. Sin depender de nosotros para cada cambio.",
+      "Tu panel: ves las solicitudes que entran y cambias lo importante sin depender de nadie.",
     solutions: ["software-a-medida", "punto-de-venta-a-medida"],
   },
 ]
@@ -68,9 +68,8 @@ export default function Capas() {
             Sistemas web para pequeñas y medianas empresas
           </h2>
           <p className="text-[#4A4A4A] text-[15px] lg:text-lg mt-4 leading-relaxed">
-            Te ofrecemos tres niveles de soluciones. Analizamos tu empresa y te
-            orientamos para que sepas cuál le aporta más a tu negocio según la
-            etapa en la que esté.
+            Todo proyecto combina estas tres cosas. Te orientamos para que sepas
+            hasta dónde llegar según la etapa de tu negocio.
           </p>
         </div>
 

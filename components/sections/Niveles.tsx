@@ -78,11 +78,14 @@ export default function Niveles() {
 
                 <h3 className="text-xl lg:text-2xl font-bold mt-4 tracking-tight">{offer.name}</h3>
 
-                <p className="flex items-baseline gap-1.5 mt-3">
+                {/* «Desde $8,900 MXN, IVA incluido» (deck §2.5): la cifra
+                    grande y el IVA a su lado, sin partir la cifra. */}
+                <p className="flex flex-wrap items-baseline gap-x-1.5 mt-3">
                   <span className="font-mono text-[11px] text-[#8A8A8A]">Desde</span>
-                  <span className="text-2xl lg:text-[1.75rem] font-bold tnum text-white">
-                    {siteConfig.pricing.offerLabel(offer.id)}
+                  <span className="text-2xl lg:text-[1.75rem] font-bold tnum text-white whitespace-nowrap">
+                    {siteConfig.pricing.offerLabel(offer.id)},
                   </span>
+                  <span className="font-mono text-[11px] text-[#B0B0B0] whitespace-nowrap">IVA incluido</span>
                 </p>
 
                 <p className="text-[#B0B0B0] text-sm mt-4 leading-relaxed">{offer.forWhom}</p>

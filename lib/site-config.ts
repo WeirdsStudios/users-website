@@ -109,9 +109,9 @@ export const COMMERCIAL_OFFERS = [
     name: "Sitio Funcional",
     startingPrice: 8900,
     forWhom:
-      "Negocios que ya venden y necesitan que su presencia digital deje de ser un folleto.",
+      "Para negocios que quieren verse profesionales y tener un beneficio concreto: que los encuentren, que pidan o que cobren en línea.",
     solves:
-      "Lo que hoy se resuelve contestando los mismos mensajes: precios, disponibilidad, catálogo, solicitudes.",
+      "Un sitio con una función útil que trabaja por ti: catálogo, tienda sencilla de hasta 50 productos, cotizador o solicitud de citas.",
     scope: [
       "Sitio responsivo, con estructura y contenido trabajados",
       "Base técnica de SEO y analítica",
@@ -129,12 +129,12 @@ export const COMMERCIAL_OFFERS = [
     name: "Plataforma",
     startingPrice: 24900,
     forWhom:
-      "Negocios con equipo, clientes recurrentes o varias sucursales que ya no caben en una hoja de cálculo.",
+      "Para negocios con equipo, clientes recurrentes o varias sucursales que ya no caben en una hoja de cálculo.",
     solves:
-      "Cuando además del sitio público hace falta una capa privada donde el equipo o los clientes entren y trabajen.",
+      "Sitio, panel y cuentas conectados: socios, accesos, cobros, reservas o ventas en un solo lugar.",
     scope: [
       "Todo lo de Sitio Funcional",
-      "Acceso con cuentas y perfiles",
+      "Cuentas y perfiles para tu equipo y tus clientes",
       "Portal de clientes o de socios",
       "Reservas, membresías o pedidos",
       "Inventario, caja o punto de venta",
@@ -149,14 +149,14 @@ export const COMMERCIAL_OFFERS = [
     name: "App a medida",
     startingPrice: 59900,
     forWhom:
-      "Negocios cuya operación no se parece a la de nadie más y no encaja en una herramienta de catálogo.",
+      "Para negocios que operan distinto y a los que ninguna herramienta de catálogo les queda.",
     solves:
-      "Cuando el proceso del negocio es el producto y el software tiene que construirse alrededor de él.",
+      "Una aplicación construida alrededor de tu proceso. Antes hacemos un diagnóstico.",
     scope: [
       "Aplicación web construida sobre tu proceso",
-      "Autenticación y roles",
-      "Flujos de trabajo propios",
-      "Base de datos y tableros",
+      "Cuentas y permisos por puesto",
+      "Procesos hechos a tu manera",
+      "Tus datos y tableros para decidir",
       "Automatizaciones e integraciones",
       "Instalable en el dispositivo (PWA)",
     ],

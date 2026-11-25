@@ -1,3 +1,5 @@
+import { siteConfig } from "@/lib/site-config"
+
 /**
  * Fusiona tres secciones que en la Fase 3 vivían separadas y repetían ideas:
  * Proceso (5 pasos), Diferenciadores (4 decisiones) y Capacidades (5
@@ -47,27 +49,27 @@ const pasos: { n: string; title: string; icon: string[]; linea: string; recibes?
     n: "01",
     title: "Entendemos",
     icon: ICONOS.entendemos,
-    linea: "Hablamos de tu negocio antes de proponer nada.",
+    linea: "Platicamos de tu negocio antes de proponer nada.",
   },
   {
     n: "02",
     title: "Diseñamos",
     icon: ICONOS.disenamos,
-    linea: "Te mostramos el diseño antes de programar.",
+    linea: `Ves el diseño antes de que se programe (${siteConfig.terms.revisionRounds} rondas incluidas).`,
     recibes: "estructura y flujo para revisar y ajustar.",
   },
   {
     n: "03",
     title: "Construimos",
     icon: ICONOS.construimos,
-    linea: "Desarrollamos por partes.",
+    linea: "Avanzamos por partes y ves cada avance.",
     recibes: "avances visibles del proyecto.",
   },
   {
     n: "04",
     title: "Lanzamos",
     icon: ICONOS.lanzamos,
-    linea: "Configuramos dominio y hosting. Apruebas antes del pago final.",
+    linea: "Publicamos con dominio y hosting; apruebas antes del pago final.",
     recibes: "el proyecto publicado y cómo usarlo.",
   },
   {
@@ -77,6 +79,8 @@ const pasos: { n: string; title: string; icon: string[]; linea: string; recibes?
     linea: "Medimos qué funciona y ajustamos.",
   },
 ]
+
+const T = siteConfig.terms.timelines
 
 const disciplinas = [
   "Estrategia de negocio",
@@ -103,7 +107,7 @@ export default function ComoTrabajamos() {
             id="proceso-titulo"
             className="text-[1.6rem] sm:text-3xl lg:text-[2.5rem] font-bold text-[#0A0A0A] leading-[1.15] mt-3 text-balance tracking-tight"
           >
-            Qué pasa si trabajas con nosotros
+            Así es trabajar con nosotros
           </h2>
         </div>
 
@@ -175,6 +179,12 @@ export default function ComoTrabajamos() {
             )
           })}
         </ol>
+
+        {/* Tiempos típicos (deck §2.9, confirmados), desde siteConfig. */}
+        <p className="text-[#555] text-sm mt-8 lg:mt-10 leading-relaxed">
+          Tiempos típicos: de {T["sitio-funcional"].min} a {T["sitio-funcional"].max} semanas un sitio
+          funcional; de {T.plataforma.min} a {T.plataforma.max} una plataforma.
+        </p>
 
         {/* Disciplinas: apoyo, no protagonista */}
         <div className="mt-8 lg:mt-12 max-w-4xl">
