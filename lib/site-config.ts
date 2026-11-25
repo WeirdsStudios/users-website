@@ -75,8 +75,13 @@ export interface Product {
 }
 
 /** "$8,900 MXN". Un solo formateador para toda cifra comercial. */
-function priceLabel(amount: number, currency = "MXN"): string {
-  return `$${amount.toLocaleString("en-US")} ${currency}`
+export function priceLabel(amount: number, currency = "MXN"): string {
+  return `${monto(amount)} ${currency}`
+}
+
+/** "$24,900": la cifra sola, para tarjetas y chips donde el copy omite la moneda. */
+export function monto(amount: number): string {
+  return `$${amount.toLocaleString("en-US")}`
 }
 
 /**
@@ -462,6 +467,11 @@ export const siteConfig = {
       "No se libera el pago final hasta que apruebes el proyecto. Si algo no cumple lo acordado, seguimos ajustando.",
     /** Rondas de revisión incluidas en el alcance acordado. */
     revisionRounds: 3,
+    /** Tiempos típicos en semanas (COPY_DECK_V2 §0, confirmados). */
+    timelines: {
+      "sitio-funcional": { min: 3, max: 5 },
+      plataforma: { min: 6, max: 8 },
+    },
     /** Soporte incluido después de publicar, antes de cualquier plan. */
     supportIncludedMonths: 1,
     /** Se escribe antes de arrancar. */

@@ -1,43 +1,36 @@
 import Header from "@/components/site/Header"
 import Footer from "@/components/site/Footer"
 import Hero from "@/components/sections/Hero"
+import FranjaPrueba from "@/components/sections/FranjaPrueba"
+import QueNecesitas from "@/components/sections/QueNecesitas"
 import Capas from "@/components/sections/Capas"
 import Niveles from "@/components/sections/Niveles"
+import ConsultoriaTeaser from "@/components/sections/ConsultoriaTeaser"
+import AcordamosPorEscrito from "@/components/sections/AcordamosPorEscrito"
 import CasosHome from "@/components/sections/CasosHome"
-import Equipo from "@/components/sections/Equipo"
 import ComoTrabajamos from "@/components/sections/ComoTrabajamos"
+import Equipo from "@/components/sections/Equipo"
 import CentroAtencion from "@/components/sections/CentroAtencion"
 import MotorCTA from "@/components/sections/MotorCTA"
 import Testimonials from "@/components/sections/Testimonials"
+import PreguntasFrecuentes from "@/components/sections/PreguntasFrecuentes"
 import FinalCTA from "@/components/sections/FinalCTA"
 import AuthHashRedirect from "@/components/auth/AuthHashRedirect"
 
 /**
- * Recorrido:
- *   qué construimos → cómo se compone → por dónde entrar y cuánto cuesta →
- *   evidencia → cómo trabajamos → quién responde → qué pasa después →
- *   cómo empezar → prueba social → cierre
+ * Orden de la home (COPY_DECK_V2 §2):
+ *   Hero · Franja de prueba · ¿Qué necesitas? · Cómo construimos (Capas) ·
+ *   Cómo empezamos (Niveles) · Consultoría · Lo acordamos por escrito ·
+ *   Casos · Así es trabajar con nosotros · Quién lo construye (Equipo) ·
+ *   Después de publicar (CentroAtencion) · Motor · Testimonios ·
+ *   Preguntas frecuentes · Cierre
  *
- * Capas y Niveles van juntos y temprano: primero el principio (una web se ve,
- * hace y se administra) y enseguida el precio de entrada. Para el negocio al
- * que le hablamos —ya vende, no es técnico, quiere saber si esto es para él—
- * esas dos respuestas son las que deciden si sigue leyendo.
+ * El recorrido va de lo que el cliente quiere lograr («¿Qué necesitas?») a
+ * cómo se construye, cuánto cuesta, qué queda por escrito y la prueba de que
+ * el trabajo existe; después, quién lo hace y qué pasa al terminar.
  *
- * Casos va antes que Equipo: primero la prueba de que el trabajo existe,
- * después quién lo hizo.
- *
- * Cambios de esta fase:
- *   · Soluciones ("tres frentes del mismo negocio digital") → sustituida por
- *     Capas. La división por áreas de negocio sigue viva como índice en
- *     /soluciones, que es donde sirve; en la home no decía lo que ahora es la
- *     posición comercial: que el nivel de entrada ya no es un sitio informativo.
- *   · Niveles → nueva. La escalera con precios no existía en el sitio.
- *   · ComoTrabajamos pasa antes que Equipo: el proceso responde "qué me va a
- *     pasar", y la rendición de cuentas personal cierra esa respuesta.
- *
- * PLAN_FOTOS_V1 · A1 (captura 5): ProductosUsers sale de la home (ACTIIVA,
- * MEDIICA, la cadena "Web Activa → … → Producto USERS" y "Ver productos").
- * El componente y la ruta /productos se conservan.
+ * ProductosUsers salió de la home en PLAN_FOTOS_V1 · A1; el componente se
+ * conserva.
  */
 export default function HomePage() {
   return (
@@ -46,14 +39,19 @@ export default function HomePage() {
       <Header />
       <main id="contenido">
         <Hero />
+        <FranjaPrueba />
+        <QueNecesitas />
         <Capas />
         <Niveles />
+        <ConsultoriaTeaser />
+        <AcordamosPorEscrito />
         <CasosHome />
         <ComoTrabajamos />
         <Equipo />
         <CentroAtencion />
         <MotorCTA />
         <Testimonials />
+        <PreguntasFrecuentes />
         <FinalCTA />
       </main>
       <Footer />
