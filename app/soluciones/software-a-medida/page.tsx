@@ -63,7 +63,6 @@ export default function SoftwareAMedidaPage() {
           lede="Cuando tu proceso es el producto y ninguna herramienta del mercado lo respeta sin adaptaciones incómodas. Desarrollo de software a medida: aplicaciones web con cuentas, roles y flujos propios, construidas alrededor de tu operación y no al revés."
           proof={
             <p className="font-mono text-[11px] text-[#8A8A8A] leading-relaxed">
-              Desde{" "}
               <span className="text-white">
                 {siteConfig.pricing.offerLabelIva("app-a-medida")}
               </span>{" "}
@@ -207,7 +206,7 @@ export default function SoftwareAMedidaPage() {
 
         <SolutionPrice
           id="precio-app"
-          lead={`App a medida desde ${siteConfig.pricing.offerLabelIva("app-a-medida")}, tras un diagnóstico de tu proceso.`}
+          lead="App a medida: a cotizar tras un diagnóstico de tu proceso."
         />
 
         <SolutionFaq
@@ -224,10 +223,9 @@ export default function SoftwareAMedidaPage() {
               q: "¿Cuánto cuesta una app a medida?",
               a: (
                 <>
-                  Parte de {siteConfig.pricing.offerLabelIva("app-a-medida")}, y ese
-                  es un punto de partida, no un precio de lista: un panel
-                  sencillo y una aplicación con roles, cobros e inventario no se
-                  parecen. Si lo que necesitas es una capa de operación sobre tu
+                  No tiene precio de lista: se cotiza tras un diagnóstico de tu
+                  proceso, porque un panel sencillo y una aplicación con roles,
+                  cobros e inventario no se parecen. Si lo que necesitas es una capa de operación sobre tu
                   sitio más que una aplicación construida desde tu proceso, el
                   nivel de Plataforma empieza en{" "}
                   {siteConfig.pricing.offerLabelIva("plataforma")}. El{" "}

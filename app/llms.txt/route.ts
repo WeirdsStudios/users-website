@@ -1,4 +1,4 @@
-import { siteConfig } from "@/lib/site-config"
+import { siteConfig, tienePrecio, A_COTIZAR } from "@/lib/site-config"
 import { SOLUTIONS } from "@/lib/solutions"
 import { PROJECTS } from "@/lib/projects"
 
@@ -29,7 +29,7 @@ function buildLlmsTxt(): string {
   const offerLines = offers
     .map(
       (o) =>
-        `- ${o.name} — desde ${pricing.offerLabel(o.id)}. ${o.forWhom} ${o.notIncluded}`
+        `- ${o.name} — ${tienePrecio(o.id) ? `desde ${pricing.offerLabel(o.id)}` : A_COTIZAR.toLowerCase()}. ${o.forWhom} ${o.notIncluded}`
     )
     .join("\n")
 

@@ -17,11 +17,16 @@
  * navegar el sitio, solo Google.
  */
 
-import { siteConfig, type OfferId } from "@/lib/site-config"
+import { siteConfig, tienePrecio, A_COTIZAR, type OfferId } from "@/lib/site-config"
 
-/** «desde $8,900 MXN con IVA incluido» (COPY_DECK_V2 §4), para metadescripciones. */
+/**
+ * «desde $8,900 MXN con IVA incluido» (COPY_DECK_V2 §4), para metadescripciones.
+ * Sin precio de lista (App a medida): «a cotizar tras un diagnóstico de tu proceso».
+ */
 function desdeConIva(id: OfferId): string {
-  return `desde ${siteConfig.pricing.offerLabel(id)} con IVA incluido`
+  return tienePrecio(id)
+    ? `desde ${siteConfig.pricing.offerLabel(id)} con IVA incluido`
+    : A_COTIZAR.toLowerCase()
 }
 
 export type SolutionArea = "presencia" | "operacion" | "clientes"

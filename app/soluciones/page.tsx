@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import Header from "@/components/site/Header"
 import Footer from "@/components/site/Footer"
 import { AREAS, solutionsByArea, type SolutionArea } from "@/lib/solutions"
-import { siteConfig, defaultOgImage } from "@/lib/site-config"
+import { siteConfig, defaultOgImage, tienePrecio } from "@/lib/site-config"
 import QueNecesitas from "@/components/sections/QueNecesitas"
 import { CASOS, tienePagina } from "@/lib/projects"
 
@@ -102,13 +102,19 @@ export default function SolucionesPage() {
                 >
                   <span className="text-sm font-semibold text-white">{offer.name}</span>
                   <span className="font-mono text-[11px] text-[#8A8A8A]">
-                    desde <span className="whitespace-nowrap">{siteConfig.pricing.offerLabel(offer.id)}</span>
+                    {tienePrecio(offer.id) ? (
+                      <>
+                        desde <span className="whitespace-nowrap">{siteConfig.pricing.offerLabel(offer.id)}</span>
+                      </>
+                    ) : (
+                      "a cotizar tras un diagnóstico"
+                    )}
                   </span>
                 </li>
               ))}
             </ul>
             <p className="text-[#8A8A8A] text-[13px] mt-3 max-w-2xl leading-relaxed">
-              Todos con IVA incluido. Son puntos de partida, no paquetes
+              Precios con IVA incluido. Son puntos de partida, no paquetes
               cerrados: el precio final depende de lo que tu negocio necesite.
             </p>
           </div>
@@ -166,12 +172,18 @@ export default function SolucionesPage() {
                                 <span className="text-white">
                                   {siteConfig.offers.find((o) => o.id === solution.startsAt)?.name}
                                 </span>
-                                , desde{" "}
-                                {/* La cifra y «MXN» no se separan entre líneas
-                                    (QA fase D: en 390 «MXN» quedaba solo). */}
-                                <span className="whitespace-nowrap">
-                                  {siteConfig.pricing.offerLabelIva(solution.startsAt)}
-                                </span>
+                                {tienePrecio(solution.startsAt) ? (
+                                  <>
+                                    , desde{" "}
+                                    {/* La cifra y «MXN» no se separan entre líneas
+                                        (QA fase D: en 390 «MXN» quedaba solo). */}
+                                    <span className="whitespace-nowrap">
+                                      {siteConfig.pricing.offerLabelIva(solution.startsAt)}
+                                    </span>
+                                  </>
+                                ) : (
+                                  ", a cotizar tras un diagnóstico"
+                                )}
                               </p>
                             )}
                           </div>

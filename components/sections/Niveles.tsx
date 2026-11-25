@@ -1,6 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
-import { siteConfig, type OfferId } from "@/lib/site-config"
+import { siteConfig, tienePrecio, type OfferId } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 import { CTA } from "@/lib/cta"
 import { tienePagina } from "@/lib/projects"
@@ -93,14 +93,21 @@ export default function Niveles() {
                 <h3 className="text-xl lg:text-2xl font-bold mt-4 tracking-tight">{offer.name}</h3>
 
                 {/* «Desde $8,900 MXN, IVA incluido» (deck §2.5): la cifra
-                    grande y el IVA a su lado, sin partir la cifra. */}
-                <p className="flex flex-wrap items-baseline gap-x-1.5 mt-3">
-                  <span className="font-mono text-[11px] text-[#8A8A8A]">Desde</span>
-                  <span className="text-2xl lg:text-[1.75rem] font-bold tnum text-white whitespace-nowrap">
-                    {siteConfig.pricing.offerLabel(offer.id)},
-                  </span>
-                  <span className="font-mono text-[11px] text-[#B0B0B0] whitespace-nowrap">IVA incluido</span>
-                </p>
+                    grande y el IVA a su lado, sin partir la cifra. App a
+                    medida no tiene precio de lista (§15). */}
+                {tienePrecio(offer.id) ? (
+                  <p className="flex flex-wrap items-baseline gap-x-1.5 mt-3">
+                    <span className="font-mono text-[11px] text-[#8A8A8A]">Desde</span>
+                    <span className="text-2xl lg:text-[1.75rem] font-bold tnum text-white whitespace-nowrap">
+                      {siteConfig.pricing.offerLabel(offer.id)},
+                    </span>
+                    <span className="font-mono text-[11px] text-[#B0B0B0] whitespace-nowrap">IVA incluido</span>
+                  </p>
+                ) : (
+                  <p className="text-2xl lg:text-[1.75rem] font-bold text-white mt-3 leading-tight">
+                    A cotizar, tras un diagnóstico
+                  </p>
+                )}
 
                 <p className="text-[#B0B0B0] text-sm mt-4 leading-relaxed">{offer.forWhom}</p>
                 <p className="text-[#8A8A8A] text-sm mt-2.5 leading-relaxed">{offer.solves}</p>

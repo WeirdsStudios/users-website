@@ -40,8 +40,12 @@ export type OfferId = "sitio-funcional" | "plataforma" | "app-a-medida"
 export interface CommercialOffer {
   id: OfferId
   name: string
-  /** Punto de partida. Nunca el precio de un proyecto concreto. */
-  startingPrice: number
+  /**
+   * Punto de partida. Nunca el precio de un proyecto concreto.
+   * null = sin precio de lista: se cotiza tras un diagnóstico (App a medida,
+   * decisión del 2026-11-25, COPY_DECK_V2 §15).
+   */
+  startingPrice: number | null
   /** Una línea: para quién es. */
   forWhom: string
   /** Una línea: qué problema resuelve. */
@@ -79,7 +83,7 @@ export function priceLabel(amount: number, currency = "MXN"): string {
   return `${monto(amount)} ${currency}`
 }
 
-/** "$24,900": la cifra sola, para tarjetas y chips donde el copy omite la moneda. */
+/** "$18,900": la cifra sola, para tarjetas y chips donde el copy omite la moneda. */
 export function monto(amount: number): string {
   return `$${amount.toLocaleString("en-US")}`
 }
@@ -128,7 +132,7 @@ export const COMMERCIAL_OFFERS = [
   {
     id: "plataforma",
     name: "Plataforma",
-    startingPrice: 24900,
+    startingPrice: 18900,
     forWhom:
       "Para negocios con equipo, clientes recurrentes o varias sucursales que ya no caben en una hoja de cálculo.",
     solves:
@@ -148,7 +152,7 @@ export const COMMERCIAL_OFFERS = [
   {
     id: "app-a-medida",
     name: "App a medida",
-    startingPrice: 59900,
+    startingPrice: null,
     forWhom:
       "Para negocios que operan distinto y a los que ninguna herramienta de catálogo les queda.",
     solves:
@@ -208,6 +212,22 @@ export function getOffer(id: OfferId): CommercialOffer {
   const offer = COMMERCIAL_OFFERS.find((o) => o.id === id)
   if (!offer) throw new Error(`Oferta desconocida: ${id}`)
   return offer
+}
+
+/** Niveles con precio de lista (hoy: Sitio Funcional y Plataforma). */
+export type PricedOfferId = Extract<(typeof COMMERCIAL_OFFERS)[number], { startingPrice: number }>["id"]
+
+/** Lo que se dice en lugar de un precio cuando el nivel no tiene precio de lista. */
+export const A_COTIZAR = "A cotizar tras un diagnóstico de tu proceso"
+
+/** true si el nivel tiene precio de lista. */
+export function tienePrecio(id: OfferId): id is PricedOfferId {
+  return getOffer(id).startingPrice !== null
+}
+
+/** "$18,900" de un nivel con precio de lista. */
+export function montoDe(id: PricedOfferId): string {
+  return monto(getOffer(id).startingPrice as number)
 }
 
 const DAY_NAMES = [
@@ -341,13 +361,18 @@ export const siteConfig = {
     get startingPriceLabel() {
       return priceLabel(this.startingPrice, this.currency)
     },
-    /** Etiqueta de cualquier nivel de la escalera. */
-    offerLabel(id: OfferId) {
-      return priceLabel(getOffer(id).startingPrice, this.currency)
+    /** "$18,900 MXN" de un nivel con precio de lista. */
+    offerLabel(id: PricedOfferId) {
+      return priceLabel(getOffer(id).startingPrice as number, this.currency)
     },
-    /** "$8,900 MXN, IVA incluido". El mismo monto, dicho como se cobra. */
+    /**
+     * "$8,900 MXN, IVA incluido". El mismo monto, dicho como se cobra. Sin
+     * precio de lista (App a medida): «A cotizar tras un diagnóstico de tu
+     * proceso». Quien lo use no antepone «desde» sin mirar `tienePrecio`.
+     */
     offerLabelIva(id: OfferId) {
-      return ivaLabel(getOffer(id).startingPrice, false, this.currency)
+      const precio = getOffer(id).startingPrice
+      return precio === null ? A_COTIZAR : ivaLabel(precio, false, this.currency)
     },
     maintenanceFrom: 399,
     get maintenanceFromLabel() {

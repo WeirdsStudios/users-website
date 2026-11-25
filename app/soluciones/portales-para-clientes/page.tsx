@@ -223,7 +223,7 @@ export default function PortalesPage() {
         >
           Cuentas para tus clientes, historial, estado de pedidos y documentos.
           Si necesitas un sistema construido alrededor de tu proceso, ya es App a
-          medida desde {siteConfig.pricing.offerLabelIva("app-a-medida")}.
+          medida, a cotizar tras un diagnóstico.
         </SolutionPrice>
 
         <SolutionFaq

@@ -175,7 +175,7 @@ export default function PuntoDeVentaPage() {
 
         <SolutionPrice
           id="precio-pdv"
-          lead={`App a medida desde ${siteConfig.pricing.offerLabelIva("app-a-medida")}, tras diagnóstico.`}
+          lead="App a medida: a cotizar tras un diagnóstico."
         >
           Si tu caso es sencillo (una caja y un inventario), se puede resolver
           dentro de una Plataforma.

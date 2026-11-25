@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { siteConfig, getOffer, monto, defaultOgImage } from "@/lib/site-config"
+import { siteConfig, montoDe, defaultOgImage } from "@/lib/site-config"
 import type { Metadata } from "next"
 import {
   Header,
@@ -209,7 +209,7 @@ export default function CotizadoresPage() {
           lead={`Un cotizador entra en el Sitio Funcional desde ${siteConfig.pricing.offerLabelIva("sitio-funcional")}.`}
         >
           Si además necesitas cuentas o panel de clientes, hablamos de Plataforma
-          desde {monto(getOffer("plataforma").startingPrice)}.
+          desde {montoDe("plataforma")}.
         </SolutionPrice>
 
         <SolutionFaq

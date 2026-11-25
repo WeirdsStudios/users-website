@@ -1,7 +1,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { Sparkles } from "lucide-react"
-import { siteConfig, getOffer, getConsultoria, monto, type OfferId } from "@/lib/site-config"
+import { siteConfig, getOffer, getConsultoria, monto, tienePrecio, montoDe, type OfferId } from "@/lib/site-config"
 import { CTA } from "@/lib/cta"
 import { focoBanner } from "@/lib/encuadre"
 
@@ -135,10 +135,11 @@ const PRECIO = "whitespace-nowrap font-sans text-[15px] lg:text-base font-bold t
 
 function Nivel({ t }: { t: Tarjeta }) {
   if ("nivel" in t) {
-    const o = getOffer(t.nivel)
+    // App a medida no tiene precio de lista (COPY_DECK_V2 §15).
+    if (!tienePrecio(t.nivel)) return <span className={PRECIO}>a cotizar</span>
     return (
       <>
-        desde <span className={PRECIO}>{monto(o.startingPrice)}</span>
+        desde <span className={PRECIO}>{montoDe(t.nivel)}</span>
       </>
     )
   }

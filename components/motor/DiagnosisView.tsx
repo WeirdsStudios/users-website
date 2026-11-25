@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { STATE_LABEL, HORIZON_LABEL, type Diagnosis, type DimensionState } from "@/lib/motor/types"
 import { PROJECT_STATUS_LABEL } from "@/lib/projects"
-import { siteConfig } from "@/lib/site-config"
+import { siteConfig, tienePrecio } from "@/lib/site-config"
 import { CTA } from "@/lib/cta"
 
 /**
@@ -251,10 +251,15 @@ export default function DiagnosisView({
               <p className="text-lg lg:text-xl font-bold text-white mt-1.5">
                 {d.inversion.nivel}
               </p>
-              <p className="flex flex-wrap items-baseline gap-x-1.5 mt-1">
-                <span className="font-mono text-[11px] text-[#8A8A8A]">Desde</span>
-                <span className="text-lg font-bold tnum text-white">{d.inversion.desde}</span>
-              </p>
+              {d.recomendacion.offer && tienePrecio(d.recomendacion.offer) ? (
+                <p className="flex flex-wrap items-baseline gap-x-1.5 mt-1">
+                  <span className="font-mono text-[11px] text-[#8A8A8A]">Desde</span>
+                  <span className="text-lg font-bold tnum text-white">{d.inversion.desde}</span>
+                </p>
+              ) : (
+                // Sin precio de lista (App a medida, COPY_DECK_V2 §15).
+                <p className="text-[15px] font-semibold text-white mt-1">{d.inversion.desde}.</p>
+              )}
               {d.inversion.detalle && (
                 <p className="text-[#B0B0B0] text-[13px] mt-1">{d.inversion.detalle}</p>
               )}

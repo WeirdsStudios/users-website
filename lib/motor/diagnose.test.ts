@@ -184,7 +184,9 @@ test("8 · Producción con 4+ procesos manuales → App a medida; caso llevelin"
   const d = dx("8 · Producción con 4+ procesos manuales")
   assert.equal(d.recomendacion.offer, "app-a-medida")
   assert.deepEqual(d.recomendacion.caso, casoEsperado("llevelin"))
-  assert.equal(d.inversion.detalle, "Tras un diagnóstico de tu proceso.")
+  // C6 (cambio de especificación autorizado): App a medida sin precio de lista.
+  assert.equal(d.inversion.desde, "A cotizar tras un diagnóstico de tu proceso")
+  assert.equal(d.inversion.detalle, null)
 })
 
 test("9 · No sabe por dónde empezar → nivel coherente + «Diagnóstico con un experto»", () => {

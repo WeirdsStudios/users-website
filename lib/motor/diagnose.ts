@@ -1,4 +1,4 @@
-import { siteConfig, getOffer, getConsultoria, type ConsultoriaId } from "@/lib/site-config"
+import { siteConfig, getOffer, getConsultoria, tienePrecio, type ConsultoriaId } from "@/lib/site-config"
 import { getProject } from "@/lib/projects"
 import { pruneHidden, type Answers } from "./questions"
 import {
@@ -963,14 +963,12 @@ export function diagnose(raw: Answers, ref = newRef()): Diagnosis {
     offer === "plataforma" || offer === "app-a-medida" || recomendacion.podriaEscalar === true
 
   // El nivel y su precio salen de siteConfig. Ninguna cifra vive aquí.
+  // App a medida no tiene precio de lista: `desde` trae «A cotizar tras un
+  // diagnóstico de tu proceso» (offerLabelIva) y ya no hace falta detalle.
   const nivel = offer ? getOffer(offer).name : null
   const desde = offer ? siteConfig.pricing.offerLabelIva(offer) : null
-  const detalle =
-    offer === "app-a-medida"
-      ? "Tras un diagnóstico de tu proceso."
-      : recomendacion.funcion === "tienda"
-        ? "Hasta 50 productos."
-        : null
+  const conPrecio = offer ? tienePrecio(offer) : false
+  const detalle = recomendacion.funcion === "tienda" ? "Hasta 50 productos." : null
 
   return {
     headline: buildHeadline(a, prioridad, recomendacion),
@@ -989,7 +987,12 @@ export function diagnose(raw: Answers, ref = newRef()): Diagnosis {
       nivel,
       desde,
       detalle,
-      entrada: nivel && desde ? `${nivel} desde ${desde}` : "Sin inversión recomendada por ahora",
+      entrada:
+        nivel && desde
+          ? conPrecio
+            ? `${nivel} desde ${desde}`
+            : `${nivel}: ${desde.charAt(0).toLowerCase()}${desde.slice(1)}`
+          : "Sin inversión recomendada por ahora",
       nota: !offer
         ? "No hay nada que cotizar ahora mismo, y eso también es un resultado."
         : (requiereCotizacion

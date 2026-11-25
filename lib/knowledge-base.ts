@@ -95,7 +95,6 @@ export const KB_CATEGORIES: KbCategory[] = [
 const TERMS = siteConfig.terms
 const SITIO_FUNCIONAL = siteConfig.pricing.offerLabel("sitio-funcional")
 const PLATAFORMA = siteConfig.pricing.offerLabel("plataforma")
-const APP = siteConfig.pricing.offerLabel("app-a-medida")
 const SITE_PLAN = siteConfig.maintenancePlans.find((p) => p.id === "sitio")!
 const SYS_PLAN = siteConfig.maintenancePlans.find((p) => p.id === "sistemas")!
 
@@ -151,7 +150,7 @@ export const KB_ENTRIES: KbEntry[] = [
     id: "cuanto-cuesta-proyecto",
     category: "empezar",
     question: "¿Cuánto cuesta un proyecto?",
-    answer: `Depende del nivel. Un Sitio Funcional —sitio, una herramienta funcional y tu panel para administrarla— parte de ${SITIO_FUNCIONAL}. Una Plataforma, cuando además hace falta una capa privada con cuentas para tu equipo o tus clientes, parte de ${PLATAFORMA}. Una App a medida, construida alrededor de tu proceso, parte de ${APP}. Son puntos de partida, no paquetes cerrados: el alcance define la cotización.`,
+    answer: `Depende del nivel. Un Sitio Funcional —sitio, una herramienta funcional y tu panel para administrarla— parte de ${SITIO_FUNCIONAL}. Una Plataforma, cuando además hace falta una capa privada con cuentas para tu equipo o tus clientes, parte de ${PLATAFORMA}. Una App a medida, construida alrededor de tu proceso, se cotiza después de un diagnóstico de tu proceso. Son puntos de partida, no paquetes cerrados: el alcance define la cotización.`,
     mode: "GUIDED",
     tags: ["precio", "costo", "cuánto cuesta", "presupuesto", "tarifa", "página web", "sitio web", "web activa", "plataforma", "app a medida", "niveles"],
     related: [
