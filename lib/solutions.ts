@@ -64,7 +64,7 @@ export const AREAS: Record<SolutionArea, { label: string; body: string }> = {
 export const SOLUTIONS: Solution[] = [
   {
     slug: "desarrollo-web",
-    name: "Desarrollo web",
+    name: "Sitio web que te consigue clientes",
     area: "presencia",
     intent: "Necesito una página web para mi negocio.",
     teaser:
@@ -74,7 +74,7 @@ export const SOLUTIONS: Solution[] = [
     cases: ["greek-gym", "las-frescas"],
     startsAt: "sitio-funcional",
     metaTitle: "Desarrollo web para PyMEs en México | USERS",
-    metaDescription: `Desarrollo web para negocios que necesitan que su sitio explique, genere contacto y pueda conectarse después con sus sistemas. Proyectos desde ${siteConfig.pricing.startingPriceLabel}.`,
+    metaDescription: `Desarrollo web para negocios que necesitan que su sitio explique, genere contacto y pueda conectarse después con sus sistemas. Proyectos desde ${siteConfig.pricing.offerLabelIva("sitio-funcional")}.`,
   },
   {
     slug: "software-a-medida",
@@ -84,7 +84,7 @@ export const SOLUTIONS: Solution[] = [
      * ("software a medida", "desarrollo web a medida") vive en metadata y en
      * el cuerpo de la página, donde sirve sin contradecir cómo vendemos.
      */
-    name: "App a medida",
+    name: "Sistema a tu medida",
     area: "operacion",
     intent: "Quiero dejar de operar con Excel y herramientas sueltas.",
     teaser:
@@ -99,7 +99,7 @@ export const SOLUTIONS: Solution[] = [
   },
   {
     slug: "punto-de-venta-a-medida",
-    name: "Punto de venta a medida",
+    name: "Punto de venta a tu manera",
     area: "operacion",
     intent: "Los puntos de venta que existen no encajan con cómo operamos.",
     teaser:
@@ -115,7 +115,7 @@ export const SOLUTIONS: Solution[] = [
   },
   {
     slug: "cotizadores-digitales",
-    name: "Cotizadores digitales",
+    name: "Cotizador en línea",
     area: "clientes",
     intent: "Pierdo mucho tiempo cotizando por WhatsApp.",
     teaser:
@@ -123,15 +123,17 @@ export const SOLUTIONS: Solution[] = [
     whyItExists:
       "Captura un dolor operativo muy específico —cotizar a mano, una y otra vez— que no aparece en ninguna otra página.",
     cases: ["las-frescas"],
-    /** Sin `startsAt`: un cotizador puede ser la herramienta incluida en un
-     *  Sitio Funcional o requerir una plataforma, según lo que tenga que calcular. */
+    /** Un cotizador es la función que incluye un Sitio Funcional
+     *  (CATALOGO_SERVICIOS_V2 §3); con cuentas o panel de clientes ya es
+     *  Plataforma, y eso lo dice la página. */
+    startsAt: "sitio-funcional",
     metaTitle: "Cotizadores digitales para negocios | USERS",
     metaDescription:
       "Cotizadores digitales que convierten una conversación repetitiva en un proceso: el cliente configura lo que necesita antes de contactarte.",
   },
   {
     slug: "portales-para-clientes",
-    name: "Portales para clientes",
+    name: "Portal para tus clientes",
     area: "clientes",
     intent: "Quiero que mis clientes resuelvan cosas sin escribirme.",
     teaser:

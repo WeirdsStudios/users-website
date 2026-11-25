@@ -139,7 +139,7 @@ export default function SolucionesPage() {
                                 {/* La cifra y «MXN» no se separan entre líneas
                                     (QA fase D: en 390 «MXN» quedaba solo). */}
                                 <span className="whitespace-nowrap">
-                                  {siteConfig.pricing.offerLabel(solution.startsAt)}
+                                  {siteConfig.pricing.offerLabelIva(solution.startsAt)}
                                 </span>
                               </p>
                             )}
