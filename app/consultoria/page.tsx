@@ -22,7 +22,7 @@ import {
 } from "lucide-react"
 import Header from "@/components/site/Header"
 import Footer from "@/components/site/Footer"
-import { QuienRespondeFoto } from "@/components/sections/Equipo"
+import FotoEquipo from "@/components/sections/FotoEquipo"
 import ExpertosFila from "@/components/sections/ExpertosFila"
 import PreguntasFrecuentes from "@/components/sections/PreguntasFrecuentes"
 import {
@@ -42,7 +42,7 @@ import { CTA } from "@/lib/cta"
  *
  * IMÁGENES: el hero usa circulos/circulo-10 (foto de stock, sin crédito
  * visible, igual que el resto del sitio) mientras no exista la imagen nueva
- * del §9. «Quién te atiende» usa la ilustración de IA con su pie.
+ * del §9. «Quién te atiende» usa equipo-03-pizarron (C7, stock).
  */
 const DIAGNOSTICO = getConsultoria("diagnostico-experto")
 const DESCRIPTION = `Sesiones para ordenar tu negocio: diagnóstico, precios y oferta, plan de marketing y revisión de tu sitio. Desde ${priceLabel(DIAGNOSTICO.priceIncIva)} con IVA incluido. Siempre con un plan por escrito.`
@@ -426,7 +426,13 @@ export default function ConsultoriaPage() {
         <section aria-labelledby="quien-atiende" className="py-12 lg:py-20 border-t border-[#1A1A1A]">
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
             <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-10 xl:gap-x-14">
-              <QuienRespondeFoto className="lg:col-start-8 lg:col-span-5 lg:row-start-1" />
+              {/* C7: foto de equipo propia de esta página (la Home usa el
+                  collage «Quién responde»). Stock, sin crédito visible. */}
+              <FotoEquipo
+                id="equipo-03-pizarron"
+                sizes="(min-width: 1280px) 480px, (min-width: 1024px) 40vw, 92vw"
+                className="lg:col-start-8 lg:col-span-5 lg:row-start-1 lg:self-center"
+              />
               <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:self-center">
                 <h2 id="quien-atiende" className={H2}>
                   Quién te atiende
