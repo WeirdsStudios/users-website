@@ -11,12 +11,14 @@ const nextConfig: NextConfig = {
    * Optimizador de imágenes.
    * - Calidades aceptadas: 75 es la de siempre; 85 la usan las fotos donde
    *   la calidad es prioridad: el Hero (B1d) y, desde B5, tarjetas, servicios,
-   *   «Quién responde» y los círculos del cierre.
+   *   «Quién responde» y los círculos del cierre. 50, desde C4b, las franjas
+   *   de «¿Qué necesitas?»: solo se ve una banda de 72–88 px de alto y
+   *   cargan con la página en móvil.
    * - AVIF primero (con WebP de respaldo): a igual detalle pesa ~45 % menos.
    *   Next no permite elegir formato por imagen, así que aplica a todas.
    */
   images: {
-    qualities: [75, 85],
+    qualities: [50, 75, 85],
     formats: ["image/avif", "image/webp"],
   },
 

@@ -31,8 +31,14 @@ type Foto = {
   pos?: string
 }
 
-/** Ancho de la tarjeta: 1 columna, 2 desde sm, 4 desde lg (máx. 1216/4). */
-const SIZES = "(min-width: 1280px) 304px, (min-width: 1024px) 24vw, (min-width: 640px) 48vw, 92vw"
+/**
+ * Ancho de la tarjeta: 1 columna, 2 desde sm, 4 desde lg (máx. 1216/4).
+ * En móvil se declara 60vw y no el ancho real (~92vw), con calidad 50: las
+ * franjas quedan dentro del umbral de carga diferida de Chrome y se bajan con
+ * la página, y a tamaño real sumaban +108 KB a la home (medición C4b). Solo
+ * se ve una banda de 72 px con degradado, así que la diferencia no se nota.
+ */
+const SIZES = "(min-width: 1280px) 304px, (min-width: 1024px) 24vw, (min-width: 640px) 48vw, 60vw"
 
 type Tarjeta = {
   dice: string
@@ -160,6 +166,7 @@ export default function QueNecesitas() {
                       fill
                       loading="lazy"
                       sizes={SIZES}
+                      quality={50}
                       className="object-cover"
                       style={t.foto.pos ? { objectPosition: t.foto.pos } : undefined}
                     />
