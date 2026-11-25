@@ -42,6 +42,11 @@ export default function FranjaPrueba() {
                     Demo
                   </span>
                 )}
+                {caso.status === "desarrollo" && (
+                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#B0B0B0] border border-dashed border-[#555] px-1.5 py-0.5">
+                    En desarrollo
+                  </span>
+                )}
               </span>
             </span>
           ))}

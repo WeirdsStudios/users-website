@@ -10,6 +10,8 @@
  *   · "demo" → funciona y se puede probar, pero todavía no lo opera un
  *     negocio. Sin testimonios, sin cifras y sin la palabra «cliente» hasta
  *     que exista uno. La etiqueta se muestra siempre; no se esconde.
+ *   · "desarrollo" → se está construyendo; todavía no se puede probar de
+ *     punta a punta (COPY_DECK_V2 §15). Nunca lleva «Probar la demo».
  * Los productos propios (siteConfig.products) no entran aquí.
  *
  * REGLA: nada de cifras de negocio (ingresos, transacciones, sucursales…) que
@@ -32,11 +34,17 @@ import type { OfferId } from "@/lib/site-config"
 export type ProjectAsset = MediaSlot
 
 /** Estado real del proyecto. Ver la regla al inicio del archivo. */
-export type ProjectStatus = "operacion" | "demo"
+export type ProjectStatus = "operacion" | "demo" | "desarrollo"
 
 export const PROJECT_STATUS_LABEL: Record<ProjectStatus, string> = {
   operacion: "En operación",
   demo: "Demo en vivo",
+  desarrollo: "En desarrollo",
+}
+
+/** URL de demo que se puede mostrar: solo si el caso es una demo y tiene URL. */
+export function demoPublica(c: ProjectCard): string | null {
+  return c.status === "demo" && c.demoUrl ? c.demoUrl : null
 }
 
 /** Lo que necesita una tarjeta de caso, tenga o no página de detalle. */
@@ -318,7 +326,8 @@ export const DEMOS_SIN_PAGINA: ProjectCard[] = [
   {
     slug: "pitahaya",
     name: "PITAHAYA",
-    status: "demo",
+    // En desarrollo hasta que su reserva funcione de punta a punta (§15).
+    status: "desarrollo",
     nivel: "plataforma",
     lineaHome:
       "Las clientas reservan su cita, tienen su perfil y el estudio administra todo desde un panel.",
@@ -326,7 +335,7 @@ export const DEMOS_SIN_PAGINA: ProjectCard[] = [
   },
 ]
 
-/** Orden de la home: primero los tres en operación, después las demos. */
+/** Orden de la home: primero los tres en operación, después demo y desarrollo. */
 const ORDEN_HOME = ["greek-gym", "las-frescas", "llevelin", "framestein", "pitahaya"]
 const posHome = (slug: string) => {
   const i = ORDEN_HOME.indexOf(slug)

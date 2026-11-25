@@ -1,6 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
-import { CASOS, PROJECT_STATUS_LABEL, getProject, tienePagina } from "@/lib/projects"
+import { CASOS, PROJECT_STATUS_LABEL, demoPublica, getProject, tienePagina } from "@/lib/projects"
 import { mediaSources } from "@/lib/media"
 import { offerDisplayName } from "@/lib/offer-id"
 import { CTA, CTA_DEMO } from "@/lib/cta"
@@ -98,6 +98,9 @@ export default function CasosHome() {
             const poster = POSTER[project.slug]
             const conPagina = tienePagina(project.slug)
             const demo = project.status === "demo"
+            const desarrollo = project.status === "desarrollo"
+            // «Probar la demo ↗» solo en demos con URL; nunca en desarrollo.
+            const demoUrl = demoPublica(project)
             return (
               <li key={project.slug}>
                 {/* Con página, toda la tarjeta es clicable con el ::after de
@@ -162,7 +165,7 @@ export default function CasosHome() {
                         móvil. */}
                     <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-[0.12em]">
                       <span
-                        className={`border px-1.5 py-0.5 ${demo ? "text-[#4cfc0f] border-[#4cfc0f]/40" : "text-white border-[#333]"}`}
+                        className={`border px-1.5 py-0.5 ${demo ? "text-[#4cfc0f] border-[#4cfc0f]/40" : desarrollo ? "text-[#B0B0B0] border-dashed border-[#555]" : "text-white border-[#333]"}`}
                       >
                         {PROJECT_STATUS_LABEL[project.status]}
                       </span>
@@ -173,7 +176,7 @@ export default function CasosHome() {
                       {project.lineaHome}
                     </p>
 
-                    {(conPagina || project.demoUrl) && (
+                    {(conPagina || demoUrl) && (
                       <div className="flex flex-wrap items-center gap-x-5 mt-2 md:mt-3">
                         {conPagina && (
                           <Link
@@ -185,9 +188,9 @@ export default function CasosHome() {
                             <span aria-hidden="true">→</span>
                           </Link>
                         )}
-                        {project.demoUrl && (
+                        {demoUrl && (
                           <a
-                            href={project.demoUrl}
+                            href={demoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="relative z-[1] inline-flex items-center gap-1.5 min-h-11 text-sm font-semibold text-[#9A9A9A] hover:text-white motion-safe:transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4cfc0f]"

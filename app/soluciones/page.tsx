@@ -5,7 +5,7 @@ import Footer from "@/components/site/Footer"
 import { AREAS, solutionsByArea, type SolutionArea } from "@/lib/solutions"
 import { siteConfig, defaultOgImage, tienePrecio } from "@/lib/site-config"
 import QueNecesitas from "@/components/sections/QueNecesitas"
-import { CASOS, tienePagina } from "@/lib/projects"
+import { CASOS, demoPublica } from "@/lib/projects"
 
 /** COPY_DECK_V2 §3. La cifra sale de siteConfig. */
 const DESCRIPTION = `Sitios web, plataformas, apps a medida, cotizadores y consultoría para negocios mexicanos. Precios desde ${siteConfig.pricing.startingPriceLabel} con IVA incluido.`
@@ -30,14 +30,12 @@ function enLista(nombres: string[]): string {
 /**
  * Bloque de respaldo (§3), armado desde lib/projects para que los nombres y
  * el estado no se desincronicen. La mitad de las demos («puedes probar en
- * vivo…») solo se dice de las demos que el visitante de verdad puede abrir:
- * con URL pública o con página de caso. Hoy Framestein y PITAHAYA no tienen
- * ninguna de las dos, así que esa mitad no se muestra todavía.
+ * vivo…») solo se dice de las demos con URL pública (demoPublica). Hoy
+ * Framestein no tiene URL confirmada y PITAHAYA está en desarrollo, así que
+ * esa mitad no se muestra todavía.
  */
 const EN_OPERACION = CASOS.filter((c) => c.status === "operacion").map((c) => c.name)
-const DEMOS_ABIERTAS = CASOS.filter(
-  (c) => c.status === "demo" && (c.demoUrl || tienePagina(c.slug)),
-).map((c) => c.name)
+const DEMOS_ABIERTAS = CASOS.filter((c) => demoPublica(c) !== null).map((c) => c.name)
 const RESPALDO =
   `Lo que ofrecemos ya funciona: ${enLista(EN_OPERACION)} en operación` +
   (DEMOS_ABIERTAS.length ? `, y puedes probar en vivo ${enLista(DEMOS_ABIERTAS)}.` : ".")
