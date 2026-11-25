@@ -1,5 +1,5 @@
 import Link from "next/link"
-import Image from "next/image"
+import { MonitorSmartphone, MousePointerClick, LayoutDashboard, type LucideIcon } from "lucide-react"
 import { getSolution } from "@/lib/solutions"
 
 /**
@@ -20,9 +20,15 @@ import { getSolution } from "@/lib/solutions"
  * Los enlaces a /soluciones se conservan: cada capa lleva a las páginas que
  * responden esa intención de búsqueda.
  *
- * Imagen (PLAN_FOTOS_V1 · B2): decorativa (alt=""), arriba de cada tarjeta a
- * sangre, 16:9 y máx. 160 px de alto en móvil. Va bajo el pliegue: lazy.
+ * Sin foto (C8): las tres card-*.webp ya las usa «¿Qué necesitas?» en la
+ * misma página y una foto no se repite dentro de una página. Cada capa
+ * lleva un ícono hasta tener fotos propias.
  */
+const ICONO: Record<string, LucideIcon> = {
+  presencia: MonitorSmartphone,
+  funcion: MousePointerClick,
+  control: LayoutDashboard,
+}
 const capas = [
   {
     id: "presencia",
@@ -76,24 +82,20 @@ export default function Capas() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#E2E2DE] border border-[#E2E2DE] mt-8 lg:mt-12">
           {capas.map((capa, i) => {
             // En 2 columnas (640–1023) la última tarjeta impar ocupa las dos:
-            // así no queda una celda vacía (QA fase D). Su foto se pinta al
-            // doble de ancho, en 21:9 para no crecer tanto en alto.
+            // así no queda una celda vacía (QA fase D).
             const ancha = i === capas.length - 1 && capas.length % 2 === 1
+            const Icono = ICONO[capa.id]
             return (
               <article
                 key={capa.id}
                 className={`bg-[#F7F7F5] p-5 sm:p-6 lg:p-7 flex flex-col${ancha ? " sm:col-span-2 lg:col-span-1" : ""}`}
               >
-                <Image
-                  src={`/imgs/cards/card-${capa.id}.webp`}
-                  alt=""
-                  width={1200}
-                  height={800}
-                  loading="lazy"
-                  quality={85}
-                  sizes={`(min-width: 1280px) 405px, (min-width: 1024px) 31vw, (min-width: 640px) ${ancha ? "96vw" : "48vw"}, 100vw`}
-                  className={`block w-[calc(100%+2.5rem)] max-w-none h-auto aspect-[16/9] max-h-40 sm:max-h-none object-cover -mx-5 -mt-5 mb-5 sm:w-[calc(100%+3rem)] sm:-mx-6 sm:-mt-6 lg:w-[calc(100%+3.5rem)] lg:-mx-7 lg:-mt-7 lg:mb-6${ancha ? " sm:aspect-[21/9] lg:aspect-[16/9]" : ""}`}
-                />
+                <span
+                  aria-hidden="true"
+                  className="flex items-center justify-center size-12 mb-5 rounded-full border border-[#1F7A00]/40 bg-white text-[#1F7A00]"
+                >
+                  <Icono className="size-6" strokeWidth={1.75} />
+                </span>
                 <div className="flex items-center gap-3">
                   <span className="font-mono text-[11px] tracking-[0.18em] text-[#1F7A00]">
                     {capa.number}
