@@ -51,6 +51,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...solutionUrls,
     {
+      url: `${url}/consultoria`,
+      lastModified: LAST_CONTENT_UPDATE,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${url}/proyectos`,
       lastModified: LAST_CONTENT_UPDATE,
       changeFrequency: "monthly",

@@ -369,7 +369,7 @@ export const siteConfig = {
      * cualquier otra superficie solo enlazan cuando aquí hay una URL, para no
      * mandar a nadie a un 404. Al publicar /consultoria, se pone "/consultoria".
      */
-    pagina: null as string | null,
+    pagina: "/consultoria" as string | null,
     label(id: ConsultoriaId) {
       const s = getConsultoria(id)
       return ivaLabel(s.priceIncIva, s.mensual)

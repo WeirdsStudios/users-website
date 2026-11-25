@@ -96,6 +96,7 @@ export default function Footer() {
               </h2>
               <ul className="mt-3 space-y-1">
                 {[
+                  { href: "/consultoria", label: "Consultoría" },
                   { href: "/nosotros", label: "Nosotros" },
                   { href: "/contacto", label: "Contacto" },
                   { href: "/#proceso", label: "Cómo trabajamos" },

@@ -161,10 +161,53 @@ const BOTON_SECUNDARIO =
 const EYEBROW = "font-mono text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-[#4cfc0f]"
 const H2 = "text-[1.6rem] sm:text-3xl lg:text-[2.5rem] font-bold leading-[1.15] mt-3 text-balance tracking-tight"
 
+/**
+ * JSON-LD: migas y un Service con los cinco servicios como Offer, precio en
+ * MXN con IVA incluido (el acompañamiento, por mes). Cifras de siteConfig.
+ */
+const JSON_LD = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: siteConfig.url },
+      { "@type": "ListItem", position: 2, name: "Consultoría", item: `${siteConfig.url}/consultoria` },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Consultoría para micro y pequeñas empresas",
+    serviceType: "Consultoría de negocio",
+    url: `${siteConfig.url}/consultoria`,
+    areaServed: { "@type": "Country", name: "México" },
+    provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Servicios de consultoría",
+      itemListElement: siteConfig.consultoria.services.map((s) => ({
+        "@type": "Offer",
+        name: s.nombre,
+        url: `${siteConfig.url}/consultoria`,
+        price: s.priceIncIva,
+        priceCurrency: "MXN",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: s.priceIncIva,
+          priceCurrency: "MXN",
+          valueAddedTaxIncluded: true,
+          ...(s.mensual ? { unitText: "MES", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" } } : {}),
+        },
+      })),
+    },
+  },
+]
+
 export default function ConsultoriaPage() {
   const reservar = getWhatsAppLink("consultoriaPagina")
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       <Header />
       <main id="contenido" className="bg-[#0A0A0A] text-white">
         {/* ── Hero ── */}

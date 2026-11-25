@@ -17,6 +17,7 @@ import { CTA } from "@/lib/cta"
  */
 const navLinks = [
   { label: "Soluciones", href: "/soluciones" },
+  { label: "Consultoría", href: "/consultoria" },
   { label: "Proyectos", href: "/proyectos" },
   { label: "Nosotros", href: "/nosotros" },
   { label: "Contacto", href: "/contacto" },
