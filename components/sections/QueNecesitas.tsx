@@ -13,24 +13,26 @@ import { CTA } from "@/lib/cta"
  * enlaza solo cuando /consultoria exista (siteConfig.consultoria.pagina); la
  * última va al Motor.
  *
- * FOTOS (C4): una foto en círculo arriba de cada tarjeta, 48 px en móvil y
- * 64 px desde sm; la del Motor es un icono en círculo verde. Fotos de stock
- * ya aprobadas en public/imgs, sin crédito visible (misma convención que los
- * círculos del cierre, PLAN_FOTOS_V1 §pendientes). Van bajo el pliegue: lazy.
- * `sizes` declara el ancho pintado, no el diámetro: object-cover agranda una
- * foto 3:2 hasta 1.5 × el diámetro (mismo criterio que FinalCTA, B5).
+ * FOTOS (C4b): banner a todo el ancho arriba de cada tarjeta, 72 px de alto
+ * en móvil y 88 desde lg, con un degradado negro abajo. Las tarjetas no
+ * tienen radio, así que el banner tampoco. La del Motor es un banner verde
+ * con Sparkles. Fotos de stock ya aprobadas en public/imgs, sin crédito
+ * visible (misma convención que los círculos del cierre). Bajo el pliegue:
+ * lazy. En una franja tan ancha object-cover ajusta la foto al ancho de la
+ * tarjeta, así que `sizes` es el ancho de la tarjeta; el alto fijo evita
+ * cualquier salto de layout.
  */
 type Foto = {
   src: string
   alt: string
   width: number
   height: number
-  /** Encuadre dentro del círculo. */
+  /** Encuadre dentro de la franja. */
   pos?: string
 }
 
-const SIZES_3x2 = "(min-width: 640px) 96px, 72px"
-const SIZES_VERTICAL = "(min-width: 640px) 64px, 48px"
+/** Ancho de la tarjeta: 1 columna, 2 desde sm, 4 desde lg (máx. 1216/4). */
+const SIZES = "(min-width: 1280px) 304px, (min-width: 1024px) 24vw, (min-width: 640px) 48vw, 92vw"
 
 type Tarjeta = {
   dice: string
@@ -44,42 +46,42 @@ const DIAGNOSTICO = getConsultoria("diagnostico-experto")
 const TARJETAS: Tarjeta[] = [
   {
     dice: "Quiero que me encuentren y me escriban",
-    foto: { src: "/imgs/circulos/circulo-03.webp", alt: "Dueña de una cafetería sonriendo en su local", width: 1000, height: 667, pos: "38% 40%" },
+    foto: { src: "/imgs/circulos/circulo-03.webp", alt: "Dueña de una cafetería sonriendo en su local", width: 1000, height: 667, pos: "40% 30%" },
     ejemplo: "Consultorio, taller, despacho",
     nivel: "sitio-funcional",
     href: "/soluciones/desarrollo-web",
   },
   {
     dice: "Quiero vender mis productos en línea",
-    foto: { src: "/imgs/cards/card-presencia.webp", alt: "Persona revisando en su laptop la tienda en línea de su negocio", width: 1600, height: 1067, pos: "55% 50%" },
+    foto: { src: "/imgs/cards/card-presencia.webp", alt: "Persona revisando en su laptop la tienda en línea de su negocio", width: 1600, height: 1067, pos: "50% 40%" },
     ejemplo: "Tienda de ropa, repostería (hasta 50 productos)",
     nivel: "sitio-funcional",
     href: "/soluciones/desarrollo-web",
   },
   {
     dice: "Quiero dejar de cotizar por mensaje",
-    foto: { src: "/imgs/circulos/circulo-08.webp", alt: "Persona revisando un pedido en su celular frente a la computadora", width: 1000, height: 667 },
+    foto: { src: "/imgs/circulos/circulo-08.webp", alt: "Persona revisando un pedido en su celular frente a la computadora", width: 1000, height: 667, pos: "50% 50%" },
     ejemplo: "Imprenta, eventos, instalaciones",
     nivel: "sitio-funcional",
     href: "/soluciones/cotizadores-digitales",
   },
   {
     dice: "Quiero administrar socios, accesos y cobros",
-    foto: { src: "/imgs/circulos/circulo-01.webp", alt: "Recepcionista atendiendo a una clienta en la recepción de un estudio", width: 1000, height: 667, pos: "60% 40%" },
+    foto: { src: "/imgs/circulos/circulo-01.webp", alt: "Recepcionista atendiendo a una clienta en la recepción de un estudio", width: 1000, height: 667, pos: "55% 35%" },
     ejemplo: "Gimnasio, club, academia",
     nivel: "plataforma",
     href: "/soluciones/portales-para-clientes",
   },
   {
     dice: "Quiero que mis clientes reserven o consulten lo suyo",
-    foto: { src: "/imgs/circulos/circulo-05.webp", alt: "Cosmetóloga atendiendo a una clienta en su cabina", width: 1000, height: 667, pos: "70% 40%" },
+    foto: { src: "/imgs/circulos/circulo-05.webp", alt: "Cosmetóloga atendiendo a una clienta en su cabina", width: 1000, height: 667, pos: "60% 50%" },
     ejemplo: "Salón, clínica, distribuidor",
     nivel: "plataforma",
     href: "/soluciones/portales-para-clientes",
   },
   {
     dice: "Quiero un sistema que funcione como mi negocio",
-    foto: { src: "/imgs/circulos/circulo-09.webp", alt: "Arquitecto revisando una maqueta en su estudio", width: 800, height: 1132, pos: "50% 30%" },
+    foto: { src: "/imgs/circulos/circulo-09.webp", alt: "Arquitecto revisando una maqueta en su estudio", width: 800, height: 1132, pos: "50% 22%" },
     ejemplo: "Producción, punto de venta propio",
     nivel: "app-a-medida",
     href: "/soluciones/software-a-medida",
@@ -151,48 +153,54 @@ export default function QueNecesitas() {
             const contenido = (
               <>
                 {t.foto ? (
-                  <span className="relative block size-12 sm:size-16 shrink-0 rounded-full overflow-hidden bg-[#111] ring-1 ring-white/10 mb-4">
+                  <span className="relative block h-[72px] lg:h-[88px] shrink-0 overflow-hidden bg-[#111]">
                     <Image
                       src={t.foto.src}
                       alt={t.foto.alt}
                       fill
                       loading="lazy"
-                      sizes={t.foto.height > t.foto.width ? SIZES_VERTICAL : SIZES_3x2}
+                      sizes={SIZES}
                       className="object-cover"
                       style={t.foto.pos ? { objectPosition: t.foto.pos } : undefined}
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/70 to-transparent"
                     />
                   </span>
                 ) : (
                   <span
                     aria-hidden="true"
-                    className="flex items-center justify-center size-12 sm:size-16 shrink-0 rounded-full bg-[#4cfc0f] text-black mb-4"
+                    className="flex items-center justify-center h-[72px] lg:h-[88px] shrink-0 bg-[#4cfc0f] text-black"
                   >
-                    <Sparkles className="size-5 sm:size-6" strokeWidth={2} />
+                    <Sparkles className="size-7 lg:size-8" strokeWidth={1.75} />
                   </span>
                 )}
-                <span className="text-[15px] lg:text-base font-bold leading-snug text-white">
-                  {t.dice}
-                </span>
-                {t.ejemplo && (
-                  <span className="block text-[#8A8A8A] text-[13px] mt-2 leading-relaxed">
-                    {t.ejemplo}
+                <span className="flex flex-col flex-1 p-5 lg:p-6">
+                  <span className="text-[15px] lg:text-base font-bold leading-snug text-white">
+                    {t.dice}
                   </span>
-                )}
-                <span
-                  className={`flex items-baseline justify-between gap-3 mt-auto pt-5 font-mono text-[11px] leading-relaxed ${destacada ? "text-[#4cfc0f]" : "text-[#D4D4D4]"}`}
-                >
-                  <span>
-                    <Nivel t={t} />
-                  </span>
-                  {t.href && (
-                    <span className="text-[#4cfc0f] shrink-0" aria-hidden="true">
-                      →
+                  {t.ejemplo && (
+                    <span className="block text-[#8A8A8A] text-[13px] mt-2 leading-relaxed">
+                      {t.ejemplo}
                     </span>
                   )}
+                  <span
+                    className={`flex items-baseline justify-between gap-3 mt-auto pt-5 font-mono text-[11px] leading-relaxed ${destacada ? "text-[#4cfc0f]" : "text-[#D4D4D4]"}`}
+                  >
+                    <span>
+                      <Nivel t={t} />
+                    </span>
+                    {t.href && (
+                      <span className="text-[#4cfc0f] shrink-0" aria-hidden="true">
+                        →
+                      </span>
+                    )}
+                  </span>
                 </span>
               </>
             )
-            const caja = `flex flex-col h-full min-h-[9.5rem] p-5 lg:p-6 ${destacada ? "bg-[#0E0E0E]" : "bg-[#0A0A0A]"}`
+            const caja = `flex flex-col h-full ${destacada ? "bg-[#0E0E0E]" : "bg-[#0A0A0A]"}`
             return (
               <li key={t.dice}>
                 {t.href ? (
