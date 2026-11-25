@@ -210,8 +210,8 @@ export default function DesarrolloWebPage() {
               <EvidenceCard
                 slug="greek-gym"
                 name="Greek Gym"
-                claim="Sitio público con dos sucursales"
-                detail="Disciplinas, coaches y planes de membresía de dos ubicaciones distintas, en un sitio que después se conectó con su sistema interno."
+                claim="Sitio público con tres sucursales"
+                detail="Disciplinas, coaches y planes de membresía de tres ubicaciones distintas, en un sitio que después se conectó con su sistema interno."
               />
               <EvidenceCard
                 slug="las-frescas"

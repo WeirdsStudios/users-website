@@ -112,19 +112,19 @@ export const PROJECTS: Project[] = [
     location: "Puebla",
     built: "Sitio público + experiencia del socio + sistema administrativo",
     summary:
-      "Un gimnasio con dos sucursales necesitaba que su sitio, sus socios y su caja dejaran de ser tres mundos separados.",
+      "Un gimnasio con tres sucursales necesitaba que su sitio, sus socios y su caja dejaran de ser tres mundos separados.",
     scope: ["Sitio web", "Reservas", "Punto de venta", "Roles y permisos", "Multisucursal"],
     externalUrl: "https://greekgym.mx",
     externalLabel: "greekgym.mx",
 
     context:
-      "Greek Gym opera dos sucursales en Puebla con disciplinas, coaches y planes de membresía distintos en cada una. Su presencia digital tenía que atraer socios nuevos, pero por dentro el equipo necesitaba una herramienta para cobrar, controlar inventario y llevar la caja del día.",
+      "Greek Gym opera tres sucursales en Puebla con disciplinas, coaches y planes de membresía distintos en cada una. Su presencia digital tenía que atraer socios nuevos, pero por dentro el equipo necesitaba una herramienta para cobrar, controlar inventario y llevar la caja del día.",
     challenge:
       "Casi todo negocio de servicios tiene dos caras digitales que suelen construirse por separado y nunca se hablan: la que ve el cliente y la que usa el equipo para operar. Cuando eso pasa, la información se duplica, se contradice y alguien termina capturándola dos veces a mano.",
     solution: [
       {
         label: "Presencia",
-        body: "Sitio público con las dos sucursales, las disciplinas, los coaches y los planes de membresía. Es lo que encuentra quien busca un gimnasio en Puebla.",
+        body: "Sitio público con las tres sucursales, las disciplinas, los coaches y los planes de membresía. Es lo que encuentra quien busca un gimnasio en Puebla.",
       },
       {
         label: "Clientes",
@@ -158,7 +158,7 @@ export const PROJECTS: Project[] = [
     solutions: ["desarrollo-web", "software-a-medida", "portales-para-clientes"],
     metaTitle: "Greek Gym — sitio web, reservas y sistema administrativo | USERS",
     metaDescription:
-      "Cómo construimos para Greek Gym el sitio público, las reservas por WhatsApp y el sistema administrativo con roles, punto de venta e inventario para sus dos sucursales en Puebla.",
+      "Cómo construimos para Greek Gym el sitio público, las reservas por WhatsApp y el sistema administrativo con roles, punto de venta e inventario para sus tres sucursales en Puebla.",
   },
 
   // ───────────────────────────────────────────────────────────────────────────

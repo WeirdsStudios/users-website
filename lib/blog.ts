@@ -128,7 +128,7 @@ Las respuestas fueron consistentes. El problema principal no era la tecnología:
       },
       {
         heading: "Lo que sí construimos y entregamos",
-        body: `Lo aprendido con Hot Legs Cardio se sumó después al trabajo con otros negocios del giro. El caso que podemos mostrar completo es Greek Gym, un gimnasio con dos sucursales en Puebla: sitio público, reservas por WhatsApp y un sistema administrativo con tres perfiles de acceso —Super Administrador, Administrador y Cajero—, punto de venta, catálogo, inventario y corte de caja.
+        body: `Lo aprendido con Hot Legs Cardio se sumó después al trabajo con otros negocios del giro. El caso que podemos mostrar completo es Greek Gym, un gimnasio con tres sucursales en Puebla: sitio público, reservas por WhatsApp y un sistema administrativo con tres perfiles de acceso —Super Administrador, Administrador y Cajero—, punto de venta, catálogo, inventario y corte de caja.
 
 Ahí quedó claro qué se repite entre negocios del mismo giro: el control de membresías, el cobro, la asistencia y la necesidad de que cada puesto vea solo lo que le corresponde.`,
       },

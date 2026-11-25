@@ -192,7 +192,7 @@ export default function SoftwareAMedidaPage() {
                 slug="greek-gym"
                 name="Greek Gym"
                 claim="Tres interfaces, un solo negocio"
-                detail="Construimos accesos distintos para Super Administrador, Administrador y Cajero, con punto de venta, inventario y corte de caja para dos sucursales."
+                detail="Construimos accesos distintos para Super Administrador, Administrador y Cajero, con punto de venta, inventario y corte de caja para tres sucursales."
               />
               <EvidenceCard
                 slug="llevelin"

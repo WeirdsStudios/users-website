@@ -14,7 +14,7 @@ const piezas = [
     n: "01",
     label: "Sitio público",
     detail:
-      "Dos sucursales, disciplinas, coaches y membresías. La cara que ve quien busca un gimnasio en Puebla.",
+      "Tres sucursales, disciplinas, coaches y membresías. La cara que ve quien busca un gimnasio en Puebla.",
     video: { name: "greekgym" },
     urlLabel: "greekgym.mx",
   },
@@ -40,11 +40,11 @@ export default function CasoDestacado() {
             De un sitio web a la operación completa de un gimnasio
           </h2>
           <p className="text-[#9A9A9A] text-[15px] lg:text-lg mt-4 lg:mt-5 leading-relaxed">
-            Un gimnasio con dos sucursales no necesitaba solo una página:
+            Un gimnasio con tres sucursales no necesitaba solo una página:
             necesitaba que el sitio, los socios y la caja hablaran entre sí.
           </p>
           <p className="font-mono text-[11px] text-[#8A8A8A] mt-4">
-            Greek Gym · Puebla · 2 sucursales
+            Greek Gym · Puebla · 3 sucursales
           </p>
         </div>
 
