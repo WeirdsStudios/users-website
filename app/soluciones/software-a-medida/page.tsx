@@ -9,6 +9,7 @@ import {
   EvidenceCard,
   SolutionFaq,
   SolutionFooterNav,
+  SolutionPrice,
 } from "@/components/solutions/SolutionShell"
 import { getSolution } from "@/lib/solutions"
 
@@ -64,7 +65,7 @@ export default function SoftwareAMedidaPage() {
             <p className="font-mono text-[11px] text-[#8A8A8A] leading-relaxed">
               Desde{" "}
               <span className="text-white">
-                {siteConfig.pricing.offerLabel("app-a-medida")}
+                {siteConfig.pricing.offerLabelIva("app-a-medida")}
               </span>{" "}
               · construido y entregado ·{" "}
               <Link
@@ -204,6 +205,11 @@ export default function SoftwareAMedidaPage() {
           </div>
         </section>
 
+        <SolutionPrice
+          id="precio-app"
+          lead={`App a medida desde ${siteConfig.pricing.offerLabelIva("app-a-medida")}, tras un diagnóstico de tu proceso.`}
+        />
+
         <SolutionFaq
           items={[
             {
@@ -218,13 +224,13 @@ export default function SoftwareAMedidaPage() {
               q: "¿Cuánto cuesta una app a medida?",
               a: (
                 <>
-                  Parte de {siteConfig.pricing.offerLabel("app-a-medida")}, y ese
+                  Parte de {siteConfig.pricing.offerLabelIva("app-a-medida")}, y ese
                   es un punto de partida, no un precio de lista: un panel
                   sencillo y una aplicación con roles, cobros e inventario no se
                   parecen. Si lo que necesitas es una capa de operación sobre tu
                   sitio más que una aplicación construida desde tu proceso, el
                   nivel de Plataforma empieza en{" "}
-                  {siteConfig.pricing.offerLabel("plataforma")}. El{" "}
+                  {siteConfig.pricing.offerLabelIva("plataforma")}. El{" "}
                   <Link href="/analisis" className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]">
                     Motor de Análisis
                   </Link>{" "}

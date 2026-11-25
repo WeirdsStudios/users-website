@@ -19,6 +19,11 @@
 
 import { siteConfig, type OfferId } from "@/lib/site-config"
 
+/** «desde $8,900 MXN con IVA incluido» (COPY_DECK_V2 §4), para metadescripciones. */
+function desdeConIva(id: OfferId): string {
+  return `desde ${siteConfig.pricing.offerLabel(id)} con IVA incluido`
+}
+
 export type SolutionArea = "presencia" | "operacion" | "clientes"
 
 export interface Solution {
@@ -74,7 +79,7 @@ export const SOLUTIONS: Solution[] = [
     cases: ["greek-gym", "las-frescas"],
     startsAt: "sitio-funcional",
     metaTitle: "Desarrollo web para PyMEs en México | USERS",
-    metaDescription: `Desarrollo web para negocios que necesitan que su sitio explique, genere contacto y pueda conectarse después con sus sistemas. Proyectos desde ${siteConfig.pricing.offerLabelIva("sitio-funcional")}.`,
+    metaDescription: `Desarrollo web para negocios que necesitan que su sitio explique, genere contacto y pueda conectarse después con sus sistemas. Proyectos ${desdeConIva("sitio-funcional")}.`,
   },
   {
     slug: "software-a-medida",
@@ -94,8 +99,7 @@ export const SOLUTIONS: Solution[] = [
     cases: ["greek-gym", "llevelin"],
     startsAt: "app-a-medida",
     metaTitle: "Software a medida para empresas y PyMEs | USERS",
-    metaDescription:
-      "Desarrollo de software a medida en México: sistemas administrativos, herramientas internas y automatizaciones construidas alrededor de la operación real de tu negocio.",
+    metaDescription: `Desarrollo de software a medida en México: sistemas administrativos, herramientas internas y automatizaciones construidas alrededor de la operación real de tu negocio. App a medida ${desdeConIva("app-a-medida")}.`,
   },
   {
     slug: "punto-de-venta-a-medida",
@@ -110,8 +114,7 @@ export const SOLUTIONS: Solution[] = [
     /** Sin `startsAt`: una caja sencilla y una operación como la de Llevelín
      *  caen en niveles distintos. Insinuar uno solo sería inexacto. */
     metaTitle: "Desarrollo de punto de venta a medida | USERS",
-    metaDescription:
-      "Desarrollamos sistemas de punto de venta alrededor de la operación real del negocio, para modelos con reglas propias o varios puntos de atención.",
+    metaDescription: `Desarrollamos sistemas de punto de venta alrededor de la operación real del negocio, para modelos con reglas propias o varios puntos de atención. App a medida ${desdeConIva("app-a-medida")}.`,
   },
   {
     slug: "cotizadores-digitales",
@@ -128,8 +131,7 @@ export const SOLUTIONS: Solution[] = [
      *  Plataforma, y eso lo dice la página. */
     startsAt: "sitio-funcional",
     metaTitle: "Cotizadores digitales para negocios | USERS",
-    metaDescription:
-      "Cotizadores digitales que convierten una conversación repetitiva en un proceso: el cliente configura lo que necesita antes de contactarte.",
+    metaDescription: `Cotizadores digitales que convierten una conversación repetitiva en un proceso: el cliente configura lo que necesita antes de contactarte. Proyectos ${desdeConIva("sitio-funcional")}.`,
   },
   {
     slug: "portales-para-clientes",
@@ -143,8 +145,7 @@ export const SOLUTIONS: Solution[] = [
     cases: ["greek-gym"],
     startsAt: "plataforma",
     metaTitle: "Portales para clientes y autoservicio | USERS",
-    metaDescription:
-      "Desarrollamos portales donde tus clientes consultan información, hacen solicitudes y gestionan su cuenta sin depender de WhatsApp.",
+    metaDescription: `Desarrollamos portales donde tus clientes consultan información, hacen solicitudes y gestionan su cuenta sin depender de WhatsApp. Plataforma ${desdeConIva("plataforma")}.`,
   },
 ]
 

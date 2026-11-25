@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { defaultOgImage } from "@/lib/site-config"
+import { siteConfig, defaultOgImage } from "@/lib/site-config"
 import type { Metadata } from "next"
 import {
   Header,
@@ -8,6 +8,7 @@ import {
   SolutionHeader,
   SolutionFaq,
   SolutionFooterNav,
+  SolutionPrice,
 } from "@/components/solutions/SolutionShell"
 import { getSolution } from "@/lib/solutions"
 import { CTA } from "@/lib/cta"
@@ -215,6 +216,13 @@ export default function PortalesPage() {
             </div>
           </div>
         </section>
+
+        <SolutionPrice
+          id="precio-portal"
+          lead={`Plataforma desde ${siteConfig.pricing.offerLabelIva("plataforma")}.`}
+        >
+          Cuentas para tus clientes, historial, estado de pedidos y documentos.
+        </SolutionPrice>
 
         <SolutionFaq
           items={[

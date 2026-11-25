@@ -8,6 +8,7 @@ import {
   EvidenceCard,
   SolutionFaq,
   SolutionFooterNav,
+  PriceLead,
 } from "@/components/solutions/SolutionShell"
 import { getSolution } from "@/lib/solutions"
 import { siteConfig, defaultOgImage } from "@/lib/site-config"
@@ -71,7 +72,7 @@ export default function DesarrolloWebPage() {
         <SolutionHeader
           solution={solution}
           eyebrow="Sitio Funcional"
-          h1="Desarrollo web para negocios que necesitan algo más que una página bonita"
+          h1="Sitios web que atienden a tus clientes y trabajan por ti"
           lede="Para negocios mexicanos que ya venden y necesitan que su sitio trabaje. Toda web que entregamos sale activa: explica el negocio, resuelve algo concreto para tu cliente y te deja un panel para administrarla."
           proof={
             /* Tráfico frío de campaña abandona cuando no sabe si el precio
@@ -79,7 +80,7 @@ export default function DesarrolloWebPage() {
                solo en la sección de precio que está a tres pantallas. */
             <p className="font-mono text-[11px] text-[#8A8A8A] leading-relaxed">
               Desde{" "}
-              <span className="text-white">{siteConfig.pricing.startingPriceLabel}</span>{" "}
+              <span className="text-white">{siteConfig.pricing.offerLabelIva("sitio-funcional")}</span>{" "}
               · Greek Gym y Las Frescas empezaron aquí ·{" "}
               <Link
                 href="/proyectos"
@@ -231,9 +232,20 @@ export default function DesarrolloWebPage() {
               </h2>
             </div>
             <div className="lg:col-span-8 mt-4 lg:mt-0">
-              <p className="text-2xl lg:text-3xl font-bold">
-                Sitio Funcional desde{" "}
-                <span className="text-[#4cfc0f]">{siteConfig.pricing.startingPriceLabel}</span>
+              {/* Bloque de precio (COPY_DECK_V2 §4). */}
+              <PriceLead lead={`Sitio Funcional desde ${siteConfig.pricing.offerLabelIva("sitio-funcional")}.`} />
+              <p className="text-[#B0B0B0] text-[15px] mt-3 leading-relaxed max-w-prose">
+                Incluye sitio, panel, dominio y hosting el primer año, y una
+                función útil: catálogo, tienda sencilla de hasta 50 productos con
+                Mercado Pago, cotizador o solicitud de citas. Si tu catálogo pasa
+                de 50 productos o necesitas cuentas de usuario, ya es{" "}
+                <Link
+                  href="/soluciones/portales-para-clientes"
+                  className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]"
+                >
+                  Plataforma
+                </Link>
+                .
               </p>
               <p className="text-[#B0B0B0] text-[15px] mt-3 leading-relaxed max-w-prose">
                 Ese es el punto de entrada, no el precio de cualquier sitio. El

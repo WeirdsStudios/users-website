@@ -167,6 +167,44 @@ export function SolutionFaq({
   )
 }
 
+/**
+ * Bloque de precio común (COPY_DECK_V2 §4): el nivel con «IVA incluido» en
+ * negritas y, cuando el deck lo da, el nivel que sigue. Los textos viven en
+ * cada página; las cifras, en siteConfig.
+ */
+export function SolutionPrice({
+  id,
+  lead,
+  children,
+}: {
+  id: string
+  lead: string
+  children?: React.ReactNode
+}) {
+  return (
+    <section aria-labelledby={id} className="py-12 lg:py-20 border-t border-[#1A1A1A]">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 lg:grid lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-4">
+          <h2 id={id} className="text-xl lg:text-2xl font-bold tracking-tight">
+            Cuánto cuesta
+          </h2>
+        </div>
+        <div className="lg:col-span-8 mt-4 lg:mt-0">
+          <PriceLead lead={lead} />
+          {children && (
+            <p className="text-[#B0B0B0] text-[15px] mt-3 leading-relaxed max-w-prose">{children}</p>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** La frase de precio del deck, en grande. */
+export function PriceLead({ lead }: { lead: string }) {
+  return <p className="text-xl lg:text-2xl font-bold leading-snug max-w-prose text-balance">{lead}</p>
+}
+
 /** Cierre común: otras soluciones + CTA. */
 export function SolutionFooterNav({ current }: { current: string }) {
   const others = SOLUTIONS.filter((s) => s.slug !== current)
@@ -201,6 +239,20 @@ export function SolutionFooterNav({ current }: { current: string }) {
               {CTA.whatsapp}
             </a>
           </div>
+
+          {/* §4: enlace cruzado a la consultoría, solo cuando la página
+              exista (siteConfig.consultoria.pagina). */}
+          {siteConfig.consultoria.pagina && (
+            <p className="text-[#B0B0B0] text-[15px] mt-8">
+              ¿No sabes cuál necesitas?{" "}
+              <Link
+                href={siteConfig.consultoria.pagina}
+                className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f] py-1.5 inline-block"
+              >
+                Empieza por la consultoría
+              </Link>
+            </p>
+          )}
         </div>
       </section>
 

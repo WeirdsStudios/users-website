@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { defaultOgImage } from "@/lib/site-config"
+import { siteConfig, defaultOgImage } from "@/lib/site-config"
 import type { Metadata } from "next"
 import {
   Header,
@@ -8,6 +8,7 @@ import {
   SolutionHeader,
   SolutionFaq,
   SolutionFooterNav,
+  SolutionPrice,
 } from "@/components/solutions/SolutionShell"
 import MediaFrame from "@/components/ui/MediaFrame"
 import { getSolution } from "@/lib/solutions"
@@ -60,7 +61,7 @@ export default function PuntoDeVentaPage() {
         <SolutionHeader
           solution={solution}
           eyebrow="Operación · especialidad"
-          h1="Desarrollo de puntos de venta a medida"
+          h1="Un punto de venta que funciona como tu operación"
           lede="No vendemos un punto de venta. Desarrollamos el que tu operación necesita cuando cobras en varios lugares, de varias formas, y las soluciones del mercado no contemplan cómo trabajas."
           proof={
             <p className="font-mono text-[11px] text-[#8A8A8A] leading-relaxed">
@@ -171,6 +172,14 @@ export default function PuntoDeVentaPage() {
             </div>
           </div>
         </section>
+
+        <SolutionPrice
+          id="precio-pdv"
+          lead={`App a medida desde ${siteConfig.pricing.offerLabelIva("app-a-medida")}, tras diagnóstico.`}
+        >
+          Si tu caso es sencillo (una caja y un inventario), se puede resolver
+          dentro de una Plataforma.
+        </SolutionPrice>
 
         <SolutionFaq
           items={[

@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { defaultOgImage } from "@/lib/site-config"
+import { siteConfig, getOffer, monto, defaultOgImage } from "@/lib/site-config"
 import type { Metadata } from "next"
 import {
   Header,
@@ -8,6 +8,7 @@ import {
   SolutionHeader,
   SolutionFaq,
   SolutionFooterNav,
+  SolutionPrice,
 } from "@/components/solutions/SolutionShell"
 import BrowserFrame from "@/components/ui/BrowserFrame"
 import { getSolution } from "@/lib/solutions"
@@ -59,7 +60,7 @@ export default function CotizadoresPage() {
         <SolutionHeader
           solution={solution}
           eyebrow="Clientes"
-          h1="Cotizadores digitales para convertir una conversación en un proceso"
+          h1="Un cotizador para dejar de contestar lo mismo por WhatsApp"
           lede="Si cada cotización empieza desde cero por WhatsApp, tu capacidad de vender está limitada por cuántos mensajes alcances a responder. Un cotizador cambia dónde empieza esa conversación."
           proof={
             <p className="font-mono text-[11px] text-[#8A8A8A] leading-relaxed">
@@ -202,6 +203,14 @@ export default function CotizadoresPage() {
             </div>
           </div>
         </section>
+
+        <SolutionPrice
+          id="precio-cotizador"
+          lead={`Un cotizador entra en el Sitio Funcional desde ${siteConfig.pricing.offerLabelIva("sitio-funcional")}.`}
+        >
+          Si además necesitas cuentas o panel de clientes, hablamos de Plataforma
+          desde {monto(getOffer("plataforma").startingPrice)}.
+        </SolutionPrice>
 
         <SolutionFaq
           items={[
