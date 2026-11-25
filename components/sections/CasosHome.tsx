@@ -1,6 +1,7 @@
 import Link from "next/link"
 import Image from "next/image"
-import { CASOS, PROJECT_STATUS_LABEL, demoPublica, getProject, tienePagina } from "@/lib/projects"
+import { CASOS, demoPublica, getProject, tienePagina } from "@/lib/projects"
+import EstadoCaso from "@/components/projects/EstadoCaso"
 import { mediaSources } from "@/lib/media"
 import { offerDisplayName } from "@/lib/offer-id"
 import MarcaCaso from "@/components/projects/MarcaCaso"
@@ -11,8 +12,8 @@ import { CTA, CTA_DEMO } from "@/lib/cta"
  * Bloque de evidencia de la home.
  *
  * COPY_DECK_V2 §2.8 y §7: cinco casos con el mismo tratamiento; lo único que
- * cambia es la etiqueta de estado, que siempre se ve («En operación» o «Demo
- * en vivo»). Cada tarjeta: nivel, nombre, una línea y enlace al caso. Las
+ * cambia es la etiqueta de estado, que siempre se ve (EstadoCaso, con el
+ * texto de lib/projects). Cada tarjeta: nivel, nombre, una línea y enlace al caso. Las
  * demos sin página (lib/projects · DEMOS_SIN_PAGINA) no enlazan todavía, y
  * sin captura real se muestra una tarjeta tipográfica con su nombre, nunca
  * una imagen inventada. «Probar la demo ↗» solo aparece si hay URL.
@@ -74,8 +75,6 @@ export default function CasosHome() {
             const slot = detalle ? (detalle.preview ?? detalle.assets[0]) : undefined
             const poster = POSTER[project.slug]
             const conPagina = tienePagina(project.slug)
-            const demo = project.status === "demo"
-            const desarrollo = project.status === "desarrollo"
             // «Probar la demo ↗» solo en demos con URL; nunca en desarrollo.
             const demoUrl = demoPublica(project)
             return (
@@ -117,11 +116,7 @@ export default function CasosHome() {
                         sobre la captura, donde chocaba con su etiqueta en
                         móvil. */}
                     <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-[0.12em]">
-                      <span
-                        className={`border px-1.5 py-0.5 ${demo ? "text-[#4cfc0f] border-[#4cfc0f]/40" : desarrollo ? "text-[#B0B0B0] border-dashed border-[#555]" : "text-white border-[#333]"}`}
-                      >
-                        {PROJECT_STATUS_LABEL[project.status]}
-                      </span>
+                      <EstadoCaso status={project.status} />
                       <span className="text-[#8A8A8A]">{offerDisplayName(project.nivel)}</span>
                     </p>
                     <h3 className="text-lg lg:text-xl font-bold mt-1">{project.name}</h3>

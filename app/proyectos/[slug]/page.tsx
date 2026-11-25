@@ -6,6 +6,7 @@ import FotoEquipo from "@/components/sections/FotoEquipo"
 import Footer from "@/components/site/Footer"
 import MediaFrame from "@/components/ui/MediaFrame"
 import { PROJECTS, getProject } from "@/lib/projects"
+import EstadoCaso from "@/components/projects/EstadoCaso"
 import { getSolution } from "@/lib/solutions"
 import { siteConfig, defaultOgImage } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
@@ -112,6 +113,15 @@ export default async function ProyectoPage({
             <p className="text-[#9E9E9E] text-[15px] lg:text-lg mt-3 max-w-2xl leading-relaxed">
               {project.summary}
             </p>
+
+            {/* Estado real (C11b), leído de lib/projects; y su aclaración si
+                la hay (Llevelín: por qué no tiene demo pública). */}
+            <p className="font-mono text-[10px] uppercase tracking-[0.12em] mt-5">
+              <EstadoCaso status={project.status} />
+            </p>
+            {project.notaEstado && (
+              <p className="text-[#B0B0B0] text-sm mt-3 max-w-2xl leading-relaxed">{project.notaEstado}</p>
+            )}
 
             <ul className="flex flex-wrap gap-2 mt-6">
               {project.scope.map((tag) => (

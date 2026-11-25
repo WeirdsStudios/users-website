@@ -185,7 +185,7 @@ export default function SoftwareAMedidaPage() {
         <section aria-labelledby="evidencia-sw" className="py-12 lg:py-20 border-t border-[#1A1A1A]">
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
             <h2 id="evidencia-sw" className="text-xl lg:text-2xl font-bold tracking-tight">
-              Sistemas que ya están en uso
+              Sistemas que ya construimos
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 mt-6">
               <EvidenceCard
@@ -197,8 +197,8 @@ export default function SoftwareAMedidaPage() {
               <EvidenceCard
                 slug="llevelin"
                 name="Llevelín"
-                claim="Software transaccional en operación física"
-                detail="El punto de venta de un supermercado, operando en cajas, en autocobro y en los mostradores donde se vende por peso — con reglas distintas en cada uno."
+                claim="Punto de venta de uso interno, ya en pruebas"
+                detail="El punto de venta de un supermercado para cajas, autocobro y los mostradores donde se vende por peso, con reglas distintas en cada uno."
               />
             </div>
           </div>

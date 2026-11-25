@@ -1,6 +1,6 @@
 import { siteConfig, tienePrecio, A_COTIZAR } from "@/lib/site-config"
 import { SOLUTIONS } from "@/lib/solutions"
-import { PROJECTS } from "@/lib/projects"
+import { PROJECTS, PROJECT_STATUS_LABEL } from "@/lib/projects"
 
 /**
  * llms.txt — contexto para asistentes de IA (ChatGPT, Perplexity, Gemini, Copilot).
@@ -23,7 +23,7 @@ function buildLlmsTxt(): string {
 
   const caseLines = PROJECTS.map((p) => {
     const where = p.location ? `, ${p.location}` : ""
-    return `- ${p.name} (${url}/proyectos/${p.slug}) — ${p.industry}${where}. ${p.built}. ${p.summary}`
+    return `- ${p.name} (${url}/proyectos/${p.slug}) — ${p.industry}${where}. ${p.built}. ${p.summary} Estado: ${PROJECT_STATUS_LABEL[p.status]}.`
   }).join("\n")
 
   const offerLines = offers

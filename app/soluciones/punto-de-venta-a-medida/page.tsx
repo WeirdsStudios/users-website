@@ -12,7 +12,7 @@ import {
 } from "@/components/solutions/SolutionShell"
 import MediaFrame from "@/components/ui/MediaFrame"
 import { getSolution } from "@/lib/solutions"
-import { getProject } from "@/lib/projects"
+import { PROJECT_STATUS_LABEL, getProject } from "@/lib/projects"
 import { CTA } from "@/lib/cta"
 
 const solution = getSolution("punto-de-venta-a-medida")!
@@ -65,7 +65,7 @@ export default function PuntoDeVentaPage() {
           lede="No vendemos un punto de venta. Desarrollamos el que tu operación necesita cuando cobras en varios lugares, de varias formas, y las soluciones del mercado no contemplan cómo trabajas."
           proof={
             <p className="font-mono text-[11px] text-[#8A8A8A] leading-relaxed">
-              Caso en operación ·{" "}
+              Caso · {PROJECT_STATUS_LABEL[llevelin.status]} ·{" "}
               <Link
                 href="/proyectos/llevelin"
                 className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f] py-1.5 inline-block"
@@ -138,7 +138,7 @@ export default function PuntoDeVentaPage() {
               Caso · {llevelin.industry}
             </p>
             <h2 id="caso-llevelin" className="text-xl lg:text-2xl font-bold tracking-tight mt-3 max-w-2xl">
-              Llevelín: un mismo sistema cobrando de tres formas distintas
+              Llevelín: un mismo sistema para cobrar de tres formas distintas
             </h2>
 
             <div className="lg:grid lg:grid-cols-12 lg:gap-12 mt-6 lg:mt-10">
@@ -200,8 +200,9 @@ export default function PuntoDeVentaPage() {
                   muestra y lo que permite según quién lo esté operando. En{" "}
                   <Link href="/proyectos/llevelin" className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]">
                     Llevelín
-                  </Link>{" "}
-                  convive en cajas, en autocobro y en las islas de atención.
+                  </Link>
+                  , un punto de venta de uso interno ya en pruebas, el mismo
+                  sistema contempla cajas, autocobro e islas de atención.
                 </>
               ),
             },

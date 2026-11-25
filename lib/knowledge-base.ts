@@ -648,7 +648,7 @@ export const KB_ENTRIES: KbEntry[] = [
     category: "empezar",
     question: "¿Puedo ver proyectos que hayan hecho?",
     answer:
-      "Sí. Publicamos nuestros casos con lo que construimos en cada uno: Greek Gym (sitio, reservas y sistema administrativo), Llevelín (punto de venta para un supermercado) y Las Frescas (sitio y cotizador).",
+      "Sí. Publicamos nuestros casos con lo que construimos en cada uno: Greek Gym (sitio, reservas y sistema administrativo), Llevelín (punto de venta de uso interno para un supermercado, ya en pruebas) y Las Frescas (sitio y cotizador).",
     mode: "INFO",
     tags: ["referencias", "portafolio", "casos", "clientes", "ejemplos", "trabajos previos"],
     related: [{ label: "Ver proyectos", href: "/proyectos" }],

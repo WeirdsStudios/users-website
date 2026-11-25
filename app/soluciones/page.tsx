@@ -5,7 +5,7 @@ import Footer from "@/components/site/Footer"
 import { AREAS, solutionsByArea, type SolutionArea } from "@/lib/solutions"
 import { siteConfig, defaultOgImage, tienePrecio } from "@/lib/site-config"
 import QueNecesitas from "@/components/sections/QueNecesitas"
-import { CASOS, demoPublica } from "@/lib/projects"
+import { CASOS, PROJECT_STATUS_FRASE, demoPublica } from "@/lib/projects"
 
 /** COPY_DECK_V2 §3. La cifra sale de siteConfig. */
 const DESCRIPTION = `Sitios web, plataformas, apps a medida, cotizadores y consultoría para negocios mexicanos. Precios desde ${siteConfig.pricing.startingPriceLabel} con IVA incluido.`
@@ -35,9 +35,14 @@ function enLista(nombres: string[]): string {
  * esa mitad no se muestra todavía.
  */
 const EN_OPERACION = CASOS.filter((c) => c.status === "operacion").map((c) => c.name)
+// C11b: lo que está en pruebas se dice aparte, nunca «en operación».
+const EN_PRUEBAS = CASOS.filter((c) => c.status === "pruebas").map((c) => c.name)
 const DEMOS_ABIERTAS = CASOS.filter((c) => demoPublica(c) !== null).map((c) => c.name)
 const RESPALDO =
   `Lo que ofrecemos ya funciona: ${enLista(EN_OPERACION)} en operación` +
+  (EN_PRUEBAS.length
+    ? `; ${enLista(EN_PRUEBAS)}: ${PROJECT_STATUS_FRASE.pruebas.charAt(0).toLowerCase()}${PROJECT_STATUS_FRASE.pruebas.slice(1)}`
+    : "") +
   (DEMOS_ABIERTAS.length ? `, y puedes probar en vivo ${enLista(DEMOS_ABIERTAS)}.` : ".")
 
 /** Sexta tarjeta: solo cuando /consultoria exista (siteConfig.consultoria.pagina). */

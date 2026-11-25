@@ -4,7 +4,8 @@ import Header from "@/components/site/Header"
 import Footer from "@/components/site/Footer"
 import MediaFrame from "@/components/ui/MediaFrame"
 import FotoEquipo from "@/components/sections/FotoEquipo"
-import { CASOS, PROJECT_STATUS_LABEL, demoPublica, getProject, tienePagina } from "@/lib/projects"
+import { CASOS, demoPublica, getProject, tienePagina } from "@/lib/projects"
+import EstadoCaso from "@/components/projects/EstadoCaso"
 import { offerDisplayName } from "@/lib/offer-id"
 import MarcaCaso from "@/components/projects/MarcaCaso"
 import AlcanceCaso from "@/components/projects/AlcanceCaso"
@@ -98,8 +99,6 @@ export default function ProyectosPage() {
                 const slot = project ? (project.preview ?? project.assets[0]) : undefined
                 const conPagina = tienePagina(caso.slug)
                 const demoUrl = demoPublica(caso)
-                const demo = caso.status === "demo"
-                const desarrollo = caso.status === "desarrollo"
                 return (
                   <li key={caso.slug}>
                     <article className="h-full flex flex-col">
@@ -130,11 +129,7 @@ export default function ProyectosPage() {
                       {/* Estado real, siempre visible (§7), y el nivel como
                           referencia de tamaño: igual que en la Home. */}
                       <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-[0.12em] mt-4">
-                        <span
-                          className={`border px-1.5 py-0.5 ${demo ? "text-[#4cfc0f] border-[#4cfc0f]/40" : desarrollo ? "text-[#B0B0B0] border-dashed border-[#555]" : "text-white border-[#333]"}`}
-                        >
-                          {PROJECT_STATUS_LABEL[caso.status]}
-                        </span>
+                        <EstadoCaso status={caso.status} />
                         <span className="text-[#8A8A8A]">{offerDisplayName(caso.nivel)}</span>
                       </p>
 

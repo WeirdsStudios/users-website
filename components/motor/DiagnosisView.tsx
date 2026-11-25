@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { STATE_LABEL, HORIZON_LABEL, type Diagnosis, type DimensionState } from "@/lib/motor/types"
-import { PROJECT_STATUS_LABEL } from "@/lib/projects"
+import { PROJECT_STATUS_FRASE, PROJECT_STATUS_LABEL } from "@/lib/projects"
 import { siteConfig, tienePrecio } from "@/lib/site-config"
 import { CTA } from "@/lib/cta"
 
@@ -304,8 +304,12 @@ export default function DiagnosisView({
               href={`/proyectos/${rec.caso.slug}`}
               className="text-white underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]"
             >
-              {rec.caso.name} ({PROJECT_STATUS_LABEL[rec.caso.status]})
+              {rec.caso.status === "pruebas"
+                ? rec.caso.name
+                : `${rec.caso.name} (${PROJECT_STATUS_LABEL[rec.caso.status]})`}
             </Link>
+            {/* C11b: un caso en pruebas nunca se presenta «en operación». */}
+            {rec.caso.status === "pruebas" && `. ${PROJECT_STATUS_FRASE.pruebas}.`}
           </p>
         )}
         <button

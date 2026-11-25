@@ -7,6 +7,9 @@
  * y cada proyecto declara su estado real en `status` (COPY_DECK_V2 §7):
  *   · "operacion" → lo usa un negocio hoy. Puede llevar testimonio y lo que
  *     cambió para el negocio.
+ *   · "pruebas" → software de uso interno de la empresa, ya en pruebas, sin
+ *     versión pública (C11b: Llevelín). Nunca se dice «en operación» ni
+ *     lleva demo.
  *   · "demo" → funciona y se puede probar, pero todavía no lo opera un
  *     negocio. Sin testimonios, sin cifras y sin la palabra «cliente» hasta
  *     que exista uno. La etiqueta se muestra siempre; no se esconde.
@@ -34,12 +37,33 @@ import type { OfferId } from "@/lib/site-config"
 export type ProjectAsset = MediaSlot
 
 /** Estado real del proyecto. Ver la regla al inicio del archivo. */
-export type ProjectStatus = "operacion" | "demo" | "desarrollo"
+export type ProjectStatus = "operacion" | "pruebas" | "demo" | "desarrollo"
 
+/** Etiqueta del chip de estado (Home, /proyectos, caso, Motor). */
 export const PROJECT_STATUS_LABEL: Record<ProjectStatus, string> = {
   operacion: "En operación",
+  pruebas: "En pruebas · uso interno",
   demo: "Demo en vivo",
   desarrollo: "En desarrollo",
+}
+
+/** Marca corta de la franja «Hecho por USERS»; null = sin marca. */
+export const PROJECT_STATUS_CORTO: Record<ProjectStatus, string | null> = {
+  operacion: null,
+  pruebas: "En pruebas",
+  demo: "Demo",
+  desarrollo: "En desarrollo",
+}
+
+/**
+ * El estado dicho en una frase, donde una etiqueta entre paréntesis no
+ * alcanza (Motor, respaldo de /soluciones).
+ */
+export const PROJECT_STATUS_FRASE: Record<ProjectStatus, string> = {
+  operacion: "Un proyecto en operación",
+  pruebas: "Un proyecto de uso interno, ya en pruebas",
+  demo: "Una demo en vivo",
+  desarrollo: "Un proyecto en desarrollo",
 }
 
 /** URL de demo que se puede mostrar: solo si el caso es una demo y tiene URL. */
@@ -78,6 +102,8 @@ export interface Project extends ProjectCard {
   built: string
   /** Una línea: qué problema se digitalizó. */
   summary: string
+  /** Aclaración del estado en la página del caso (p. ej. por qué no hay demo). */
+  notaEstado?: string
   externalUrl?: string
   externalLabel?: string
 
@@ -169,13 +195,16 @@ export const PROJECTS: Project[] = [
   {
     slug: "llevelin",
     name: "Llevelín",
-    status: "operacion",
+    // C11b: punto de venta de uso interno, ya en pruebas; nunca tendrá
+    // versión pública.
+    status: "pruebas",
     nivel: "app-a-medida",
     lineaHome: "Un punto de venta que funciona igual en caja, autocobro y mostradores.",
     industry: "Supermercado",
     built: "Punto de venta para cajas, autocobro e islas de atención",
     summary:
-      "Un supermercado no cobra en un solo lugar ni de una sola forma. Construimos un punto de venta que funciona igual en la caja, en el autocobro y en los mostradores donde se despacha y se pesa.",
+      "Un supermercado no cobra en un solo lugar ni de una sola forma. Construimos un punto de venta de uso interno, ya en pruebas, para la caja, el autocobro y los mostradores donde se despacha y se pesa.",
+    notaEstado: "Es un software interno, por eso no tiene demo pública.",
     scope: ["Punto de venta a la medida"],
 
     context:
@@ -202,7 +231,7 @@ export const PROJECTS: Project[] = [
       "El desarrollo se organiza alrededor de cómo vende el negocio, incluso cuando vende de varias formas a la vez.",
     ],
     /**
-     * Material real, grabado sobre el sistema en uso.
+     * Material real, grabado sobre el sistema en pruebas.
      *
      * Los tres clips salen de una misma sesión de 2:08 y se cortaron por
      * escena: venta, inventario y reporte. Ninguno se etiqueta como autocobro
@@ -254,7 +283,7 @@ export const PROJECTS: Project[] = [
     solutions: ["punto-de-venta-a-medida", "software-a-medida"],
     metaTitle: "Llevelín — punto de venta para cajas, autocobro e islas | USERS",
     metaDescription:
-      "Punto de venta desarrollado por USERS para el supermercado Llevelín: un mismo sistema operando en cajas, en autocobro y en islas de atención con venta por peso.",
+      "Punto de venta de uso interno, ya en pruebas, que USERS desarrolló para el supermercado Llevelín: un mismo sistema para cajas, autocobro e islas de atención con venta por peso.",
   },
 
   // ───────────────────────────────────────────────────────────────────────────
@@ -349,7 +378,7 @@ export const DEMOS_SIN_PAGINA: ProjectCard[] = [
   },
 ]
 
-/** Orden de la home: primero los tres en operación, después demo y desarrollo. */
+/** Orden de la home: los dos en operación, Llevelín (en pruebas), después demo y desarrollo. */
 const ORDEN_HOME = ["greek-gym", "las-frescas", "llevelin", "framestein", "pitahaya"]
 const posHome = (slug: string) => {
   const i = ORDEN_HOME.indexOf(slug)

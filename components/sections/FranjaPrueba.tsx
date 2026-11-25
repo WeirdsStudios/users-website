@@ -1,12 +1,13 @@
 import Link from "next/link"
-import { CASOS, tienePagina } from "@/lib/projects"
+import { CASOS, PROJECT_STATUS_CORTO, tienePagina } from "@/lib/projects"
 
 /**
  * Franja de prueba bajo el Hero (COPY_DECK_V2 §2.2).
  *
  * «Hecho por USERS» y los cinco nombres. Cada nombre enlaza a su caso solo si
- * la página existe (lib/projects · tienePagina); las demos llevan la marca
- * «Demo» y no dicen «en operación», porque no lo están.
+ * la página existe (lib/projects · tienePagina). Lo que no está en operación
+ * lleva su marca corta (PROJECT_STATUS_CORTO: «En pruebas», «Demo», «En
+ * desarrollo»), leída de lib/projects.
  */
 export default function FranjaPrueba() {
   return (
@@ -37,14 +38,11 @@ export default function FranjaPrueba() {
                 ) : (
                   <span className="font-semibold text-white">{caso.name}</span>
                 )}
-                {caso.status === "demo" && (
-                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#4cfc0f] border border-[#4cfc0f]/40 px-1.5 py-0.5">
-                    Demo
-                  </span>
-                )}
-                {caso.status === "desarrollo" && (
-                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#B0B0B0] border border-dashed border-[#555] px-1.5 py-0.5">
-                    En desarrollo
+                {PROJECT_STATUS_CORTO[caso.status] && (
+                  <span
+                    className={`font-mono text-[9px] uppercase tracking-[0.14em] border px-1.5 py-0.5 ${caso.status === "demo" ? "text-[#4cfc0f] border-[#4cfc0f]/40" : caso.status === "desarrollo" ? "text-[#B0B0B0] border-dashed border-[#555]" : "text-[#D4D4D4] border-[#555]"}`}
+                  >
+                    {PROJECT_STATUS_CORTO[caso.status]}
                   </span>
                 )}
               </span>
