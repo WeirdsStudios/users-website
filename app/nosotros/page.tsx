@@ -235,10 +235,11 @@ export default function NosotrosPage() {
             </div>
 
             <div className="lg:col-span-5 mt-8 lg:mt-0">
-              {/* C7: foto de equipo propia de esta página (la Home usa el
-                  collage «Quién responde»). Stock, sin crédito visible. */}
+              {/* C7/C8b: foto de equipo (la Home usa el collage «Quién
+                  responde»). equipo-01-reunion salió por el reflejo con logo
+                  de Apple sobre una cara. Stock, sin crédito visible. */}
               <FotoEquipo
-                id="equipo-01-reunion"
+                id="equipo-03-pizarron"
                 sizes="(min-width: 1280px) 480px, (min-width: 1024px) 40vw, 92vw"
                 className="mb-6"
               />
