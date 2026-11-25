@@ -92,7 +92,9 @@ export const FOTOS_EQUIPO: Record<
     width: 1600,
     height: 1066,
     alt: "Desarrollador frente a una pantalla con código",
-    foco: "45% 50%",
+    // Hero de /nosotros (C9): el código a la izquierda y la cabeza a la
+    // derecha; si un marco la recorta, se conservan los dos.
+    foco: "60% 45%",
     ia: false,
   },
   "equipo-03-pizarron": {

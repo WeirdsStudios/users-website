@@ -4,6 +4,7 @@ import Header from "@/components/site/Header"
 import Footer from "@/components/site/Footer"
 import ComoTrabajamos from "@/components/sections/ComoTrabajamos"
 import FotoEquipo from "@/components/sections/FotoEquipo"
+import { QuienRespondeFoto } from "@/components/sections/Equipo"
 import { siteConfig, defaultOgImage } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 import { PROJECTS } from "@/lib/projects"
@@ -116,15 +117,27 @@ export default function NosotrosPage() {
               <span className="text-[#9E9E9E]">Nosotros</span>
             </nav>
 
-            <h1 className="text-[1.85rem] sm:text-4xl lg:text-[3rem] font-bold leading-[1.12] mt-5 max-w-3xl text-balance tracking-tight">
-              Construimos tecnología web que hace algo por tu negocio
-            </h1>
-            <p className="text-[#B0B0B0] text-[15px] lg:text-lg mt-4 lg:mt-5 max-w-2xl leading-relaxed">
-              USERS es un estudio mexicano de desarrollo. Trabajamos con negocios
-              que ya venden y necesitan profesionalizar una parte concreta de su
-              operación: lo que ve el cliente, lo que el equipo usa por dentro, o
-              las dos cosas.
-            </p>
+            {/* C9: dos columnas desde lg (texto a la izquierda, foto a la
+                derecha); en móvil la foto va bajo el título. Orden del DOM:
+                título, foto, párrafo; la rejilla los acomoda en escritorio.
+                La foto puede ser el LCP: carga prioritaria. */}
+            <div className="lg:grid lg:grid-cols-12 lg:gap-x-12 lg:items-center">
+              <h1 className="lg:col-span-7 lg:row-start-1 lg:self-end text-[1.85rem] sm:text-4xl lg:text-[3rem] font-bold leading-[1.12] mt-5 max-w-3xl text-balance tracking-tight">
+                Construimos tecnología web que hace algo por tu negocio
+              </h1>
+              <FotoEquipo
+                id="equipo-02-codigo"
+                prioridad
+                sizes="(min-width: 1280px) 480px, (min-width: 1024px) 38vw, 92vw"
+                className="mt-6 lg:mt-5 lg:col-start-8 lg:col-span-5 lg:row-start-1 lg:row-span-2"
+              />
+              <p className="lg:col-span-7 lg:row-start-2 lg:self-start text-[#B0B0B0] text-[15px] lg:text-lg mt-5 max-w-2xl leading-relaxed">
+                USERS es un estudio mexicano de desarrollo. Trabajamos con negocios
+                que ya venden y necesitan profesionalizar una parte concreta de su
+                operación: lo que ve el cliente, lo que el equipo usa por dentro, o
+                las dos cosas.
+              </p>
+            </div>
           </div>
         </header>
 
@@ -190,7 +203,7 @@ export default function NosotrosPage() {
           <ComoTrabajamos
             foto={
               <FotoEquipo
-                id="equipo-02-codigo"
+                id="equipo-03-pizarron"
                 sizes="(min-width: 1024px) 400px, 92vw"
               />
             }
@@ -235,14 +248,10 @@ export default function NosotrosPage() {
             </div>
 
             <div className="lg:col-span-5 mt-8 lg:mt-0">
-              {/* C7/C8b: foto de equipo (la Home usa el collage «Quién
-                  responde»). equipo-01-reunion salió por el reflejo con logo
-                  de Apple sobre una cara. Stock, sin crédito visible. */}
-              <FotoEquipo
-                id="equipo-03-pizarron"
-                sizes="(min-width: 1280px) 480px, (min-width: 1024px) 40vw, 92vw"
-                className="mb-6"
-              />
+              {/* C9: el collage «Quién responde» completo, sin recorte, con
+                  su pie «Imágenes generadas con IA» (también está en la Home;
+                  entre páginas distintas se permite). */}
+              <QuienRespondeFoto className="mb-6" />
               <article className="bg-[#0E0E0E] border border-[#1F1F1F] p-5 sm:p-6">
                 <h3 className="text-lg font-bold leading-tight">{founder.name}</h3>
                 <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#4cfc0f] mt-2">
