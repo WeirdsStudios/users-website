@@ -1,10 +1,16 @@
 /**
- * Casos reales de cliente. Fuente única para /proyectos, /proyectos/[slug],
- * el bloque de casos de la home y el sitemap.
+ * Proyectos construidos por USERS. Fuente única para /proyectos,
+ * /proyectos/[slug], el bloque de casos de la home, el sitemap y el caso
+ * comparable del Motor de Análisis.
  *
- * REGLA: aquí solo entra trabajo hecho PARA UN CLIENTE. ACTIIVA es
- * productos propios de USERS y viven en siteConfig.products — mezclarlos aquí
- * haría parecer que son clientes.
+ * REGLA: aquí entra trabajo construido por USERS que se puede ver funcionando,
+ * y cada proyecto declara su estado real en `status` (COPY_DECK_V2 §7):
+ *   · "operacion" → lo usa un negocio hoy. Puede llevar testimonio y lo que
+ *     cambió para el negocio.
+ *   · "demo" → funciona y se puede probar, pero todavía no lo opera un
+ *     negocio. Sin testimonios, sin cifras y sin la palabra «cliente» hasta
+ *     que exista uno. La etiqueta se muestra siempre; no se esconde.
+ * Los productos propios (siteConfig.products) no entran aquí.
  *
  * REGLA: nada de cifras de negocio (ingresos, transacciones, sucursales…) que
  * no podamos comprobar. Se describe alcance funcional, que sí es verificable.
@@ -15,9 +21,18 @@ import type { MediaSlot } from "@/lib/media"
 /** @deprecated Usa MediaSlot. Se mantiene el alias para no romper imports. */
 export type ProjectAsset = MediaSlot
 
+/** Estado real del proyecto. Ver la regla al inicio del archivo. */
+export type ProjectStatus = "operacion" | "demo"
+
+export const PROJECT_STATUS_LABEL: Record<ProjectStatus, string> = {
+  operacion: "En operación",
+  demo: "Demo en vivo",
+}
+
 export interface Project {
   slug: string
   name: string
+  status: ProjectStatus
   /** Giro, para el índice y los breadcrumbs. */
   industry: string
   location?: string
@@ -58,6 +73,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "greek-gym",
     name: "Greek Gym",
+    status: "operacion",
     industry: "Gimnasio y fitness",
     location: "Puebla",
     built: "Sitio público + experiencia del socio + sistema administrativo",
@@ -115,6 +131,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "llevelin",
     name: "Llevelín",
+    status: "operacion",
     industry: "Supermercado",
     built: "Punto de venta para cajas, autocobro e islas de atención",
     summary:
@@ -204,6 +221,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "las-frescas",
     name: "Las Frescas",
+    status: "operacion",
     industry: "Servicios para eventos",
     location: "Ciudad de México",
     built: "Sitio web + cotizador digital",
