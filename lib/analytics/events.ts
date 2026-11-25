@@ -73,6 +73,11 @@ export interface EventMeta {
    * que proponemos vender coinciden.
    */
   offer?: string
+  /**
+   * Consultoría que sugirió el Motor: ids separados por coma
+   * ("precio-oferta,marketing-90") o "ninguna". Nunca texto de la persona.
+   */
+  consultoria?: string
   /** Slug del artículo. */
   article?: string
   /** Origen de la campaña. */

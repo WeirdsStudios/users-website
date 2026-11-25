@@ -7,6 +7,7 @@ import {
   QUESTIONS,
   STEPS,
   isStepComplete,
+  pruneHidden,
   questionsForStep,
   type Answers,
   type Question,
@@ -14,7 +15,12 @@ import {
 import DiagnosisView from "@/components/motor/DiagnosisView"
 import { trackEvent } from "@/lib/analytics/track"
 import { siteConfig } from "@/lib/site-config"
+import { normalizeOfferId } from "@/lib/offer-id"
 import type { Diagnosis } from "@/lib/motor/types"
+
+/** Ids de la consultoría sugerida para analítica: "a,b" o "ninguna". */
+const consultoriaMeta = (d: Diagnosis | null) =>
+  d?.recomendacion.consultoria?.map((c) => c.id).join(",") || "ninguna"
 
 /**
  * Motor de Análisis.
@@ -30,7 +36,7 @@ import type { Diagnosis } from "@/lib/motor/types"
  * nada a ningún lado hasta que la persona decide contactarnos.
  */
 
-const DRAFT_KEY = "users-motor-v2"
+const DRAFT_KEY = "users-motor-v3"
 
 function Progress({ step }: { step: number }) {
   const pct = (step / STEPS.length) * 100
@@ -160,6 +166,8 @@ export default function MotorClient() {
   const started = useRef(false)
 
   // Borrador: solo las respuestas del negocio, nunca los datos de contacto.
+  // La clave cambió a v3 con las preguntas nuevas: un borrador v2 podía dejar
+  // a alguien en el paso 5 sin haber visto las preguntas nuevas del paso 4.
   useEffect(() => {
     try {
       const raw = sessionStorage.getItem(DRAFT_KEY)
@@ -207,7 +215,8 @@ export default function MotorClient() {
       category: d.recomendacion.category,
       // Nivel comercial recomendado. Se manda aparte de `category`: una mide
       // qué se diagnosticó, la otra qué se propuso vender.
-      offer: d.recomendacion.offer ?? "ninguna",
+      offer: normalizeOfferId(d.recomendacion.offer) ?? "ninguna",
+      consultoria: consultoriaMeta(d),
     })
     topRef.current?.scrollIntoView({ block: "start" })
   }
@@ -225,7 +234,7 @@ export default function MotorClient() {
       diagnosis.inversion.nivel ? `Punto de partida: ${diagnosis.inversion.entrada}` : "",
       `Referencia: ${diagnosis.ref}`,
       "",
-      "Quiero revisar este diagnóstico con ustedes.",
+      "Quiero platicar este diagnóstico con un experto.",
     ]
       .filter(Boolean)
       .join("\n")
@@ -241,16 +250,18 @@ export default function MotorClient() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          answers,
+          // Las respuestas a preguntas ocultas no se envían.
+          answers: pruneHidden(answers),
           diagnosis: diagnosis
             ? {
                 ref: diagnosis.ref,
                 prioridad: diagnosis.prioridad.id,
                 categoria: diagnosis.recomendacion.category,
-                // Campo nuevo dentro del MISMO JSONB `diagnostico`: no hace
-                // falta migración, y los leads viejos simplemente no lo traen.
+                // Campos dentro del MISMO JSONB `diagnostico`: no hace falta
+                // migración, y los leads viejos simplemente no los traen.
                 oferta: diagnosis.recomendacion.offer ?? null,
-                producto: diagnosis.recomendacion.product ?? null,
+                consultoria: diagnosis.recomendacion.consultoria?.map((c) => c.id) ?? [],
+                caso: diagnosis.recomendacion.caso?.slug ?? null,
                 titular: diagnosis.headline,
               }
             : null,
@@ -261,7 +272,8 @@ export default function MotorClient() {
       setSent(true)
       trackEvent("analysis_contact_clicked", {
         category: diagnosis?.recomendacion.category,
-        offer: diagnosis?.recomendacion.offer ?? "ninguna",
+        offer: normalizeOfferId(diagnosis?.recomendacion.offer) ?? "ninguna",
+        consultoria: consultoriaMeta(diagnosis),
       })
       try {
         sessionStorage.removeItem(DRAFT_KEY)
@@ -374,7 +386,7 @@ export default function MotorClient() {
             rel="noopener noreferrer"
             className="border border-[#2E2E2E] text-white font-semibold px-5 py-3 text-sm text-center transition-colors hover:border-[#4cfc0f] hover:text-[#4cfc0f]"
           >
-            Mandarlo por WhatsApp
+            Platicarlo por WhatsApp
           </a>
           <button
             type="button"
@@ -406,7 +418,7 @@ export default function MotorClient() {
         </h1>
 
         <div className="mt-8">
-          {questionsForStep(step).map((q) => (
+          {questionsForStep(step, answers).map((q) => (
             <Field key={q.id} q={q} value={answers[q.id]} onChange={(v) => update(q.id, v)} />
           ))}
         </div>

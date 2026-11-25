@@ -7,7 +7,7 @@ const perfiles: [string, Answers][] = [
   ["B · Con sitio, operación manual", { businessName:"Ferretería", industry:"retail", size:"6-20", revenue:"150k-500k",
     hasWebsite:"si", acquisition:["google","local"], closeProcess:"parcial",
     manualWork:["inventario","cobros","reportes","clientes"], tools:"excel", customerAsks:["precios"], priority:"menos-manual", timeline:"urgente" }],
-  ["C · Fitness compatible con ACTIIVA", { businessName:"Estudio", industry:"fitness", size:"2-5", revenue:"50k-150k",
+  ["C · Fitness pequeño", { businessName:"Estudio", industry:"fitness", size:"2-5", revenue:"50k-150k",
     hasWebsite:"redes", acquisition:["redes"], closeProcess:"manual-todo",
     manualWork:["agenda","cobros","recordatorios"], tools:"papel", customerAsks:["disponibilidad","precios"], priority:"menos-manual", timeline:"urgente" }],
   ["D · Salud (sin producto propio)", { businessName:"Consultorio", industry:"salud", size:"solo", revenue:"50k-150k",
@@ -21,7 +21,7 @@ for (const [n,a] of perfiles) {
   const d = diagnose(a,"DEMO")
   console.log(`\n${"═".repeat(72)}\n${n}`)
   console.log(`TITULAR: ${d.headline}`)
-  console.log(`PRIORIDAD: ${d.prioridad.label} · CATEGORÍA: ${d.recomendacion.category}${d.recomendacion.product?` (${d.recomendacion.product})`:""}`)
+  console.log(`PRIORIDAD: ${d.prioridad.label} · CATEGORÍA: ${d.recomendacion.category}${d.recomendacion.funcion ?? d.recomendacion.variante ? ` (${d.recomendacion.funcion ?? d.recomendacion.variante})` : ""}`)
   console.log(`MAPA: ${d.dimensions.map(x=>`${x.label}=${x.state}`).join(" · ")}`)
   console.log(`RECOMENDACIÓN: ${d.recomendacion.title}`)
   console.log(`FASE INICIAL: ${d.recomendacion.fase_inicial.join(" | ")}`)

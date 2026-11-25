@@ -36,6 +36,10 @@ const ALLOWED_KEYS = new Set<keyof EventMeta>([
   "solution",
   "project",
   "product",
+  // `offer` estaba en EventMeta pero faltaba aquí, así que se descartaba al
+  // enviar: el nivel recomendado por el Motor nunca llegaba a analítica.
+  "offer",
+  "consultoria",
   "article",
   "source",
   "medium",

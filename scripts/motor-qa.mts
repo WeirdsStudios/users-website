@@ -178,7 +178,8 @@ const resultados = perfiles.map((p) => ({ ...p, d: diagnose(p.a, "TEST") }))
 for (const { nombre, d } of resultados) {
   console.log(`\n${nombre}`)
   console.log(`  prioridad: ${d.prioridad.label} (${STATE_LABEL[d.prioridad.state]})`)
-  console.log(`  categoría: ${d.recomendacion.category}${d.recomendacion.product ? ` · ${d.recomendacion.product}` : ""}`)
+  const tipo = d.recomendacion.funcion ?? d.recomendacion.variante
+  console.log(`  categoría: ${d.recomendacion.category}${tipo ? ` · ${tipo}` : ""}`)
   console.log(`  titular:   ${d.headline.slice(0, 110)}`)
 }
 
@@ -188,16 +189,17 @@ for (const { nombre, d } of resultados) {
  */
 console.log("\n── MATRIZ COMERCIAL ──")
 console.log(
-  "PERFIL".padEnd(34) + "PRIORIDAD".padEnd(16) + "CAT".padEnd(11) + "NIVEL".padEnd(14) + "DESDE"
+  "PERFIL".padEnd(34) + "PRIORIDAD".padEnd(16) + "CAT".padEnd(11) + "NIVEL".padEnd(17) + "DESDE"
 )
 for (const { nombre, d } of resultados) {
+  const tipo = d.recomendacion.funcion ?? d.recomendacion.variante
   console.log(
     nombre.padEnd(34) +
       d.prioridad.label.padEnd(16) +
       d.recomendacion.category.padEnd(11) +
-      (d.inversion.nivel ?? "—").padEnd(14) +
+      (d.inversion.nivel ?? "—").padEnd(17) +
       (d.inversion.desde ?? "—") +
-      (d.recomendacion.product ? `  +${d.recomendacion.product}` : "") +
+      (tipo ? `  · ${tipo}` : "") +
       (d.recomendacion.podriaEscalar ? "  (conservador)" : "")
   )
 }
@@ -251,18 +253,17 @@ console.log("\n── PUEDE DECIR QUE NO ──")
 
 console.log("\n── PRODUCTOS PROPIOS ──")
 {
-  const actiiva = resultados.filter((r) => r.d.recomendacion.product === "ACTIIVA")
-  check(`ACTIIVA solo aparece en fitness (${actiiva.length})`,
-    actiiva.every((r) => r.a.industry === "fitness"))
-  check("ACTIIVA se presenta como en desarrollo",
-    actiiva.every((r) => /desarrollo|todavía|no podemos prometer|etapa temprana/i.test(r.d.recomendacion.body)))
+  // MOTOR_AUDITORIA_V1 §4.3: los productos propios salieron de users.mx. Ni
+  // ACTIIVA ni MEDIICA aparecen en ningún diagnóstico, de ningún giro.
+  const conProducto = resultados.filter((r) => /actiiva|mediica/i.test(JSON.stringify(r.d)))
+  check(`ningún diagnóstico menciona un producto propio (${resultados.length} perfiles)`,
+    conProducto.length === 0, conProducto.map((r) => r.nombre).join(", "))
+  const fitness = resultados.filter((r) => r.a.industry === "fitness")
+  check(`fitness recibe un nivel accionable hoy (${fitness.length} perfiles)`,
+    fitness.every((r) => r.d.recomendacion.offer !== null && r.d.inversion.desde !== null),
+    fitness.map((r) => `${r.nombre}: ${r.d.recomendacion.offer}`).join(", "))
 
-  // MEDIICA salió de la oferta pública: ningún consultorio ni clínica puede
-  // recibirla, y ningún diagnóstico debe mencionarla.
   const salud = resultados.filter((r) => r.a.industry === "salud")
-  check(`ningún perfil de salud recibe un producto propio (${salud.length} perfiles)`,
-    salud.every((r) => !r.d.recomendacion.product),
-    salud.map((r) => `${r.nombre}: ${r.d.recomendacion.product}`).join(", "))
   check("los perfiles de salud sí reciben diagnóstico útil",
     salud.every((r) => r.d.observaciones.length > 0 && r.d.recomendacion.title.length > 0))
   check("USERS no se presenta como especialista en regulación sanitaria",
@@ -302,13 +303,16 @@ console.log("\n── CADA PREGUNTA ALIMENTA ALGO ──")
   check(`las ${QUESTIONS.length} preguntas declaran dimensión`, sinDimension.length === 0,
     sinDimension.map((q) => q.id).join(", "))
 
-  // Cambiar cada respuesta debe poder cambiar algo del diagnóstico.
+  // Cambiar cada respuesta debe poder cambiar algo del diagnóstico. Una
+  // pregunta condicional (`showIf`) se prueba donde se muestra: cuántos
+  // productos solo existe para quien eligió vender.
   const base = perfiles[0].a
   const inertes: string[] = []
   for (const q of QUESTIONS) {
     if (!q.options || q.options.length < 2) continue
+    const donde: Answers = q.id === "catalogSize" ? { ...base, siteDoes: ["vender"] } : base
     const variantes = q.options.map((o) =>
-      JSON.stringify(diagnose({ ...base, [q.id]: q.kind === "multi" ? [o.value] : o.value }, "T"))
+      JSON.stringify(diagnose({ ...donde, [q.id]: q.kind === "multi" ? [o.value] : o.value }, "T"))
     )
     if (new Set(variantes).size === 1) inertes.push(q.id)
   }
@@ -376,31 +380,27 @@ console.log("\n── RECOMENDACIÓN COMERCIAL ──")
       !/\$/.test(r.d.inversion.entrada)),
     noCustom.map((r) => `${r.nombre}: ${r.d.inversion.entrada}`).join(" | "))
 
-  // 9. ACTIIVA: en desarrollo, sin precio de producto, con algo accionable hoy
-  const actiiva = resultados.filter((r) => r.d.recomendacion.product === "ACTIIVA")
-  check(`ACTIIVA sigue en desarrollo (${actiiva.length} perfiles)`,
-    actiiva.length > 0 && actiiva.every((r) =>
-      /desarrollo|todavía|no podemos prometer/i.test(r.d.recomendacion.body)))
-  check("ACTIIVA no lleva precio de producto",
-    actiiva.every((r) => !/ACTIIVA[^.]{0,60}\$/.test(r.d.recomendacion.body)))
-  check("ACTIIVA ofrece además un nivel accionable hoy",
-    actiiva.every((r) => r.d.recomendacion.offer !== null && r.d.inversion.desde !== null),
-    actiiva.map((r) => `${r.nombre}: ${r.d.recomendacion.offer}`).join(", "))
+  // 9. Fitness con Plataforma: textos de gestión de gimnasios, nunca ACTIIVA (§4.3)
+  const gymPlataforma = resultados.filter(
+    (r) => r.a.industry === "fitness" && r.d.recomendacion.offer === "plataforma")
+  check(`fitness con Plataforma recibe gestión de gimnasios (${gymPlataforma.length} perfiles)`,
+    gymPlataforma.every((r) => r.d.recomendacion.variante === "gimnasio"),
+    gymPlataforma.map((r) => `${r.nombre}: ${r.d.recomendacion.variante}`).join(", "))
 
-  // 10. El precio mostrado corresponde SIEMPRE al nivel recomendado
+  // 10. El precio mostrado corresponde SIEMPRE al nivel recomendado, con IVA (§5.5)
   const conNivel = resultados.filter((r) => r.d.recomendacion.offer !== null)
   check(`el precio corresponde al nivel recomendado (${conNivel.length} perfiles)`,
     conNivel.every((r) => {
       const id = r.d.recomendacion.offer as OfferId
       return (
-        r.d.inversion.desde === siteConfig.pricing.offerLabel(id) &&
+        r.d.inversion.desde === siteConfig.pricing.offerLabelIva(id) &&
         r.d.inversion.nivel === getOffer(id).name
       )
     }),
     conNivel.map((r) => `${r.nombre}: ${r.d.inversion.nivel}/${r.d.inversion.desde}`).join(" | "))
   check("ningún precio se escribe fuera de siteConfig",
     conNivel.every((r) =>
-      siteConfig.offers.some((o) => r.d.inversion.desde === siteConfig.pricing.offerLabel(o.id))))
+      siteConfig.offers.some((o) => r.d.inversion.desde === siteConfig.pricing.offerLabelIva(o.id))))
 
   // 11. Los ingresos ajustan alcance, no saltan de nivel
   const baseOp: Answers = {

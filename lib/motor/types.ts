@@ -1,4 +1,5 @@
-import type { OfferId } from "@/lib/site-config"
+import type { ConsultoriaId, OfferId } from "@/lib/site-config"
+import type { ProjectStatus } from "@/lib/projects"
 
 /**
  * Motor de Análisis — modelo del diagnóstico.
@@ -120,13 +121,50 @@ export interface Opportunity {
  *
  * Lo que cambia es que ya no se usa como sustituto del precio: para eso
  * está `offer`.
+ *
+ * Los leads anteriores a la V1.1 pueden traer otra categoría (la que
+ * recomendaba una marca propia). Ya no se genera: esas marcas salieron de users.mx.
  */
 export type RecommendationCategory =
   | "web"
   | "web_plus"
   | "software"
-  | "product"
   | "no_custom"
+
+/** La función que incluye un Sitio Funcional (MOTOR_AUDITORIA_V1 §4.2). */
+export type FuncionId = "tienda" | "cotizador" | "cita" | "catalogo" | "captacion"
+
+/**
+ * Por qué una Plataforma, en el orden en que se eligen sus textos (§5.2 y
+ * §5.3). Las variantes que salen de algo que la persona pidió explícitamente
+ * van primero; "operacion" es la que se infiere de cómo trabaja hoy.
+ */
+export type PlataformaVariante =
+  | "gimnasio"
+  | "reservas"
+  | "tienda"
+  | "cuentas"
+  | "estado"
+  | "varias"
+  | "operacion"
+
+/** Proyecto parecido, solo si existe en `lib/projects.ts`. */
+export interface CasoComparable {
+  slug: string
+  name: string
+  status: ProjectStatus
+}
+
+/** Servicio de consultoría sugerido. Nombre y precio salen de siteConfig. */
+export interface ConsultoriaSugerida {
+  id: ConsultoriaId
+  nombre: string
+  /** "$1,490 MXN, IVA incluido" · "$2,490 MXN/mes, IVA incluido". */
+  precio: string
+  esMensual: boolean
+  /** Una línea con la evidencia: «Dijiste que dudas de tus precios.» */
+  porQue: string
+}
 
 export interface Recommendation {
   category: RecommendationCategory
@@ -134,7 +172,7 @@ export interface Recommendation {
    * Nivel comercial desde el que parte la propuesta.
    *
    * SEPARADO DEL DIAGNÓSTICO A PROPÓSITO. Antes el precio salía de una
-   * constante global y decía "proyectos desde $12,900" incluso cuando la
+   * constante global y decía "proyectos desde" el piso de entrada incluso cuando la
    * recomendación era una operación completa: un piso tres veces menor al
    * nivel que acababa de recomendar.
    *
@@ -144,13 +182,21 @@ export interface Recommendation {
   offer: OfferId | null
   title: string
   body: string
+  /** Solo con Sitio Funcional: la función que incluye. */
+  funcion?: FuncionId
+  /** Solo con Plataforma: qué la justifica y qué textos lleva. */
+  variante?: PlataformaVariante
   /**
-   * Producto propio cuando el giro y las necesidades encajan.
-   *
-   * Convive con `offer`: el producto es un camino futuro sin fecha, y `offer`
-   * es lo que sí se puede resolver hoy. Nunca lleva precio.
+   * Proyecto parecido que se puede ver. Ausente cuando no hay uno que
+   * corresponda o cuando su slug todavía no existe en `lib/projects.ts`:
+   * no se inventan enlaces.
    */
-  product?: "ACTIIVA"
+  caso?: CasoComparable
+  /**
+   * Hasta dos servicios de consultoría (§6). Ausente cuando ninguna regla se
+   * cumple: el bloque nunca se rellena.
+   */
+  consultoria?: ConsultoriaSugerida[]
   /** Qué construiríamos primero. */
   fase_inicial: string[]
   /** Qué puede esperar a una segunda etapa. */
@@ -176,10 +222,12 @@ export interface Diagnosis {
   razones: string[]
   /** Contexto de inversión. Nunca una cifra cerrada del proyecto. */
   inversion: {
-    /** Nombre del nivel, p. ej. "Web Activa". Vacío cuando no hay proyecto. */
+    /** Nombre del nivel, p. ej. "Sitio Funcional". Vacío cuando no hay proyecto. */
     nivel: string | null
-    /** "$12,900 MXN" del nivel recomendado. Vacío cuando no hay proyecto. */
+    /** "$8,900 MXN, IVA incluido" del nivel recomendado. Vacío cuando no hay proyecto. */
     desde: string | null
+    /** Precisión bajo el precio: «Tras un diagnóstico de tu proceso.», «Hasta 50 productos.» */
+    detalle: string | null
     /** Frase completa ya armada, para superficies que solo quieren una línea. */
     entrada: string
     nota: string

@@ -1,14 +1,19 @@
-import { siteConfig, getOffer } from "@/lib/site-config"
-import type { Answers } from "./questions"
+import { siteConfig, getOffer, getConsultoria, type ConsultoriaId } from "@/lib/site-config"
+import { getProject } from "@/lib/projects"
+import { pruneHidden, type Answers } from "./questions"
 import {
   DIMENSIONS,
   STATE_RANK,
+  type CasoComparable,
+  type ConsultoriaSugerida,
   type Diagnosis,
   type DimensionId,
   type DimensionResult,
   type DimensionState,
+  type FuncionId,
   type Horizon,
   type Opportunity,
+  type PlataformaVariante,
   type Recommendation,
 } from "./types"
 
@@ -32,6 +37,9 @@ import {
  * oportunidades, nunca en qué se diagnostica. Dos negocios con el mismo
  * problema reciben el mismo problema; lo que cambia es por dónde se propone
  * empezar. Y "prefiero no decirlo" no penaliza nada.
+ *
+ * ESPECIFICACIÓN: docs/users-website/MOTOR_AUDITORIA_V1.md (V1.1). Las
+ * secciones citadas abajo (§3, §4.1…) son de ese documento.
  */
 
 type Signal = { dim: DimensionId; weight: number; evidence: string }
@@ -40,6 +48,26 @@ const asArray = (v: string | string[] | undefined): string[] =>
   Array.isArray(v) ? v : v ? [v] : []
 
 const has = (v: string | string[] | undefined, value: string) => asArray(v).includes(value)
+
+/**
+ * Lo que la persona pidió que haga su sitio (§4.1).
+ *
+ * `funciones` excluye «informar»: que te encuentren y te contacten lo hace
+ * cualquier sitio, no es una función que sume alcance.
+ */
+function pedido(a: Answers) {
+  const funciones = asArray(a.siteDoes).filter((x) => x !== "informar")
+  return {
+    funciones,
+    /** Cuentas de usuario explícitas: de clientes, de equipo o para reservar. */
+    cuentas:
+      has(a.siteDoes, "cuentas_clientes") ||
+      has(a.siteDoes, "panel_equipo") ||
+      has(a.siteDoes, "reservar"),
+    /** Más productos de los que caben en una tienda sencilla. */
+    muchos: a.catalogSize === "mas50",
+  }
+}
 
 function collectSignals(a: Answers): Signal[] {
   const s: Signal[] = []
@@ -77,6 +105,16 @@ function collectSignals(a: Answers): Signal[] {
   if (cierre === "automatizado")
     push("adquisicion", -2, "Tus clientes ya pueden avanzar sin que intervengas.")
 
+  // Precios y oferta (§3, P-C).
+  const claridad = a.pricingClarity as string
+  if (claridad === "duda")
+    push("adquisicion", 2, "Dudas de tus precios o de tus paquetes, y eso frena que cierres ventas con seguridad.")
+  if (claridad === "margen") {
+    const frase = "No sabes cuánto te deja cada venta, así que crecer a ciegas es un riesgo."
+    push("adquisicion", 2, frase)
+    push("escalabilidad", 2, frase)
+  }
+
   // ── Operación ──
   const manual = asArray(a.manualWork).filter((x) => x !== "ninguno")
   if (has(a.manualWork, "ninguno"))
@@ -106,6 +144,12 @@ function collectSignals(a: Answers): Signal[] {
     push("clientes", 1, "La disponibilidad se consulta contigo en vez de verse sola.")
   if (has(a.customerAsks, "estado"))
     push("clientes", 2, "Tus clientes dependen de ti para saber cómo va lo suyo.")
+  if (has(a.customerAsks, "pago"))
+    push("clientes", 1, "Tus clientes quieren pagar o apartar sin pedirte datos por mensaje.")
+
+  // Lo que pidió que haga su sitio (§3, P-A).
+  if (pedido(a).funciones.length >= 2)
+    push("clientes", 1, "Quieres que tu sitio haga varias cosas a la vez.")
 
   // ── Tecnología ──
   if (tools === "papel") push("tecnologia", 3, "No hay herramientas digitales que sostengan la operación.")
@@ -127,6 +171,7 @@ function collectSignals(a: Answers): Signal[] {
 
   // La prioridad declarada pesa sobre su dimensión: es lo que la persona dijo
   // que le duele, y ninguna inferencia nuestra debería ganarle.
+  // «No sé por dónde empezar» no pesa en ninguna: solo sugiere consultoría (§6).
   const prio = a.priority as string
   if (prio === "vender-mas") {
     push("presencia", 2, "Dijiste que lo que más te importa es que te encuentren y te compren.")
@@ -191,6 +236,8 @@ const GIRO_LABEL: Record<string, string> = {
   salud: "consultorio",
   eventos: "negocio de eventos",
   b2b: "negocio B2B",
+  belleza: "negocio de belleza",
+  educacion: "negocio educativo",
   otro: "negocio",
 }
 
@@ -202,6 +249,10 @@ const GIRO_LABEL: Record<string, string> = {
  * estaban colapsadas: la categoría de diagnóstico se usaba como si fuera el
  * nivel comercial, y el precio salía de una constante global.
  *
+ * La regla del catálogo (CATALOGO_SERVICIOS_V2 §1): un beneficio = Sitio
+ * Funcional; varios beneficios conectados o cuentas de usuario = Plataforma;
+ * una forma de operar que no se parece a la de nadie = App a medida.
+ *
  * Las reglas de abajo se apoyan SOLO en evidencia del cuestionario. No se
  * infiere "tu proceso es único" de que el negocio sea grande o facture bien.
  */
@@ -210,12 +261,12 @@ const GIRO_LABEL: Record<string, string> = {
 const OPERACION_PERSISTENTE = ["inventario", "cobros", "recordatorios"] as const
 
 /**
- * ¿Hace falta una capa privada además del sitio público?
+ * ¿Hace falta una capa privada además del sitio público? (§4.1)
  *
- * La distinción que importa: "pedir una cita" cabe en una Web Activa; "entrar,
- * ver mis citas y administrar disponibilidad" ya es Plataforma. Por eso
- * `estado` —el cliente necesita consultar cómo va lo suyo— pesa por sí solo:
- * implica cuentas y registros que persisten entre visitas.
+ * La distinción que importa: "pedir una cita" cabe en un Sitio Funcional;
+ * "entrar, ver mis citas y administrar disponibilidad" ya es Plataforma. Por
+ * eso `estado` —el cliente necesita consultar cómo va lo suyo— pesa por sí
+ * solo: implica cuentas y registros que persisten entre visitas.
  */
 function necesitaCapaPrivada(a: Answers, byId: Record<DimensionId, DimensionResult>): boolean {
   const manual = asArray(a.manualWork).filter((x) => x !== "ninguno")
@@ -223,6 +274,11 @@ function necesitaCapaPrivada(a: Answers, byId: Record<DimensionId, DimensionResu
   const persistentes = manual.filter((m) =>
     (OPERACION_PERSISTENTE as readonly string[]).includes(m)
   )
+  const p = pedido(a)
+
+  // Lo que la persona pidió explícitamente: cuentas, una tienda que no cabe
+  // en la sencilla, o tres funciones o más.
+  if (p.cuentas || p.muchos || p.funciones.length >= 3) return true
 
   // Señal inequívoca: el cliente necesita entrar a consultar lo suyo. Eso no
   // se resuelve con un formulario, necesita cuenta y registro persistente.
@@ -231,7 +287,7 @@ function necesitaCapaPrivada(a: Answers, byId: Record<DimensionId, DimensionResu
   /**
    * Un solo proceso persistente NO basta. Casi todo negocio pequeño registra
    * cobros a mano; tomar eso como prueba de que necesita una plataforma es
-   * cómo se acaba ofreciendo $24,900 a quien pidió una página.
+   * cómo se acaba ofreciendo una Plataforma a quien pidió una página.
    */
   if (persistentes.length >= 2) return true
   if (persistentes.length >= 1 && byId.operacion.state === "prioridad" && manual.length >= 3)
@@ -248,8 +304,8 @@ function necesitaCapaPrivada(a: Answers, byId: Record<DimensionId, DimensionResu
  * ¿Hay evidencia suficiente para una app a medida?
  *
  * CONSERVADOR A PROPÓSITO. Facturar bien o tener equipo grande NO son
- * señales: un negocio de veinte personas puede necesitar una Web Activa. Lo
- * que justifica construir alrededor del proceso es que el proceso esté
+ * señales: un negocio de veinte personas puede necesitar un Sitio Funcional.
+ * Lo que justifica construir alrededor del proceso es que el proceso esté
  * repartido en varios frentes manuales Y que las herramientas actuales no se
  * hablen entre sí. Sin las dos cosas, Plataforma alcanza.
  */
@@ -272,47 +328,59 @@ function evidenciaDeApp(a: Answers, byId: Record<DimensionId, DimensionResult>):
   return variosProcesos && operacionCritica && tecnologiaNotable && herramientasSinConectar && hayEquipo
 }
 
+type Funcion = { id: FuncionId; corta: string; larga: string }
+
 /**
- * La función acotada que incluye una Web Activa, elegida por evidencia.
+ * La función que incluye un Sitio Funcional, elegida por evidencia (§4.2).
  *
- * No todas las Web Activa son iguales: la herramienta sale de lo que el
- * cliente pregunta hoy. Cuando no hay señal específica NO se inventa un
- * cotizador ni una agenda — se ofrece captación estructurada, que es honesta
- * y sirve a cualquier giro.
+ * No todos los Sitios Funcionales son iguales: la herramienta sale de lo que
+ * la persona pidió y de lo que el cliente pregunta hoy. Cuando no hay señal
+ * específica NO se inventa un cotizador ni una agenda — se ofrece captación
+ * estructurada, que es honesta y sirve a cualquier giro.
  */
-function funcionAcotada(a: Answers): { corta: string; larga: string } {
+function funcionAcotada(a: Answers): Funcion {
   const cierre = a.closeProcess as string
 
-  if (has(a.customerAsks, "precios") || cierre === "manual-cotiza")
+  if (has(a.siteDoes, "vender") && a.catalogSize !== "mas50")
     return {
+      id: "tienda",
+      corta: "Tienda sencilla con Mercado Pago",
+      larga: "una tienda sencilla de hasta 50 productos con cobro por Mercado Pago",
+    }
+  if (has(a.siteDoes, "cotizar") || has(a.customerAsks, "precios") || cierre === "manual-cotiza")
+    return {
+      id: "cotizador",
       corta: "Un cotizador acotado",
       larga: "un cotizador que arme la propuesta antes de que te escriban",
     }
-  if (has(a.customerAsks, "disponibilidad"))
+  if (has(a.siteDoes, "citas") || has(a.customerAsks, "disponibilidad"))
     return {
+      id: "cita",
       corta: "Solicitud de cita o reserva",
       larga: "una solicitud de cita o reserva que te llegue ya ordenada",
     }
   if (has(a.customerAsks, "catalogo"))
     return {
+      id: "catalogo",
       corta: "Catálogo administrable",
       larga: "un catálogo que puedas actualizar tú sin pedirnos nada",
     }
   return {
+    id: "captacion",
     corta: "Captación y calificación de solicitudes",
     larga: "un formulario que califique la solicitud antes de que llegue a tu teléfono",
   }
 }
 
 /**
- * Fases de una Web Activa según la capacidad.
+ * Fases de un Sitio Funcional según la capacidad.
  *
  * Los ingresos NO mueven el nivel —eso lo decide la evidencia— pero sí el
  * tamaño de la primera etapa. Sin esto, responder ingresos no cambiaba nada
  * en los niveles de entrada, y una pregunta que no se usa no debería estar en
  * el cuestionario.
  */
-function fasesWebActiva(cap: Capacidad, tool: { corta: string }, sitio: string): string[] {
+function fasesSitioFuncional(cap: Capacidad, tool: { corta: string }, sitio: string): string[] {
   const base = [
     cap === "acotada" ? `${sitio}, enfocado en lo que más se pregunta` : sitio,
     tool.corta,
@@ -320,6 +388,128 @@ function fasesWebActiva(cap: Capacidad, tool: { corta: string }, sitio: string):
   ]
   if (cap === "amplia") base.push("Estructura de contenido para crecer sin rehacer")
   return base
+}
+
+/**
+ * Qué textos lleva una Plataforma (§5.2 y §5.3).
+ *
+ * Primero lo que la persona pidió con sus palabras en «¿Qué quieres que haga
+ * tu sitio?»; "operacion" queda para cuando la Plataforma sale de cómo
+ * trabaja hoy y no de algo que pidió. Un gimnasio siempre recibe los textos de
+ * gestión de gimnasios (§4.3).
+ *
+ * Cuando la Plataforma sale de la operación pesada, solo un pedido explícito
+ * cambia los textos: la consulta de estado o la suma de funciones son
+ * señales, no la razón de esa Plataforma, y sus textos de operación (que
+ * ajustan la fase inicial a la capacidad) se conservan (§5.2).
+ */
+function varianteDePlataforma(a: Answers, desdeOperacion: boolean): PlataformaVariante {
+  const p = pedido(a)
+  if (a.industry === "fitness") return "gimnasio"
+  if (has(a.siteDoes, "reservar") || (has(a.siteDoes, "citas") && has(a.siteDoes, "cuentas_clientes")))
+    return "reservas"
+  if (p.muchos) return "tienda"
+  if (has(a.siteDoes, "cuentas_clientes") || has(a.siteDoes, "panel_equipo")) return "cuentas"
+  if (desdeOperacion) return "operacion"
+  if (has(a.customerAsks, "estado")) return "estado"
+  if (p.funciones.length >= 3) return "varias"
+  return "operacion"
+}
+
+type Textos = Pick<Recommendation, "title" | "body" | "fase_inicial" | "evolucion">
+
+function textosPlataforma(v: PlataformaVariante, a: Answers, cap: Capacidad): Textos {
+  const acotado = cap === "acotada"
+  switch (v) {
+    case "gimnasio":
+      return {
+        title: "Una plataforma para gestionar tu gimnasio",
+        body: "Socios, accesos, cobros y ventas en un solo lugar, con un sitio que atrae a los nuevos. Es el tipo de proyecto que ya resolvimos con Greek Gym.",
+        fase_inicial: ["Acceso para socios y equipo", "Membresías, cobros y ventas", "Sitio público conectado"],
+        evolucion: ["Varias sucursales", "Tableros y reportes"],
+      }
+    case "reservas":
+      return {
+        title: "Una plataforma de reservas con perfil de cliente y panel de gestión",
+        body: "Reservas con calendario, un perfil para cada cliente y un panel para administrar la agenda.",
+        fase_inicial: [
+          "Reservas con calendario y recordatorios",
+          "Perfil para cada cliente",
+          "Panel para administrar la agenda",
+        ],
+        evolucion: ["Cobro o anticipo en línea", "Reportes de tu agenda"],
+      }
+    case "tienda":
+      return {
+        title: "Una tienda completa, con cuentas de clientes e inventario",
+        body: "Con más de 50 productos conviene una tienda con cuentas de clientes, historial de compras e inventario, no una tienda sencilla.",
+        fase_inicial: [
+          "Tienda con carrito y cobro con Mercado Pago",
+          "Cuentas de clientes con historial de compras",
+          "Inventario y panel de pedidos",
+        ],
+        evolucion: ["Roles y permisos para tu equipo", "Varias sucursales"],
+      }
+    case "cuentas":
+      return {
+        title: "Una plataforma donde tu cliente entre y resuelva solo",
+        body: "Pediste que tus clientes o tu equipo entren con su cuenta, y eso ya no cabe en un sitio con una sola función: necesita cuentas, permisos y un registro que siga ahí cada vez que entren.",
+        fase_inicial: [
+          has(a.siteDoes, "cuentas_clientes")
+            ? "Acceso para que tu cliente consulte su información"
+            : "Acceso para tu equipo, con permisos por puesto",
+          "Presencia pública que explique el negocio",
+        ],
+        evolucion: ["Que el equipo administre desde el mismo lugar", "Reportes y seguimiento"],
+      }
+    case "estado":
+      return {
+        title: "Una plataforma donde tu cliente entre y resuelva solo",
+        body: "Lo que te están pidiendo no se resuelve con un formulario: necesitan consultar cómo va lo suyo, y eso implica una cuenta y un registro que siga ahí la próxima vez que entren.",
+        fase_inicial: [
+          "Acceso para que tu cliente consulte su información",
+          "Presencia pública que explique el negocio",
+        ],
+        evolucion: ["Que el equipo administre desde el mismo lugar", "Reportes y seguimiento"],
+      }
+    case "varias":
+      return {
+        title: "Una plataforma que junte lo que quieres que haga tu sitio",
+        body: "Pediste tres funciones o más a la vez, y eso ya no cabe en un sitio con una sola función: conviene una plataforma donde se conecten en un mismo lugar.",
+        fase_inicial: ["Las funciones que más se usan, conectadas", "Tu panel para administrarlas"],
+        evolucion: ["Sumar las demás funciones", "Reportes y seguimiento"],
+      }
+    case "operacion":
+      return {
+        title: acotado
+          ? "Una plataforma, empezando por lo que más te cuesta"
+          : "Una plataforma que sostenga la operación, por etapas",
+        body: acotado
+          ? "Lo que más te está costando es la operación diaria. Con el tamaño actual del negocio, construir todo de una vez sería sobredimensionado: conviene empezar por el proceso que más tiempo te quita y crecer desde ahí."
+          : "La operación es hoy el cuello de botella. Tiene sentido una plataforma propia, pero por etapas: primero lo que más duele, después el resto.",
+        fase_inicial: acotado
+          ? ["El proceso manual que más tiempo consume", "Presencia pública si todavía no existe"]
+          : ["La operación principal con cuentas y permisos", "Presencia pública conectada"],
+        evolucion: acotado
+          ? ["Sumar los demás procesos conforme se justifiquen", "Portal para que tus clientes consulten solos"]
+          : ["Roles y permisos por puesto", "Portal de clientes", "Reportes y control"],
+      }
+  }
+}
+
+/** Textos de la tienda sencilla (§5.1). */
+const TIENDA_SENCILLA: Textos = {
+  title: "Un sitio con tienda sencilla para vender desde ya",
+  body: "Quieres vender en línea y tu catálogo cabe en una tienda sencilla: hasta 50 productos, con cobro por Mercado Pago y un panel para administrar tus pedidos. Es una sola función, así que entra en el Sitio Funcional.",
+  fase_inicial: [
+    "Sitio con tu marca y tus productos",
+    "Carrito y cobro con Mercado Pago",
+    "Tu panel para pedidos y productos",
+  ],
+  evolucion: [
+    "Más de 50 productos o cuentas de clientes (pasaría a Plataforma)",
+    "Un cotizador o catálogo como segunda función",
+  ],
 }
 
 function buildRecommendation(
@@ -331,40 +521,17 @@ function buildRecommendation(
   const grave = (id: DimensionId) => byId[id].state === "prioridad"
   const notable = (id: DimensionId) => grave(id) || byId[id].state === "oportunidad"
 
-  const industry = a.industry as string
   const manual = asArray(a.manualWork).filter((x) => x !== "ninguno")
+  const p = pedido(a)
 
-  // ── Producto propio: solo cuando el giro Y la necesidad encajan ──
-  if (industry === "fitness" && (notable("operacion") || notable("clientes"))) {
-    // ACTIIVA no tiene fecha, así que la recomendación accionable de HOY es un
-    // nivel de la escalera vigente. Antes aquí se ofrecía "presencia pública",
-    // que es justo el producto que USERS dejó de vender.
-    const capaPrivada = necesitaCapaPrivada(a, byId)
-    const tool = funcionAcotada(a)
-    return {
-      category: "product",
-      product: "ACTIIVA",
-      offer: capaPrivada ? "plataforma" : "sitio-funcional",
-      title: "Un producto pensado para tu giro, y algo que ya puedes resolver hoy",
-      body: capaPrivada
-        ? "Por lo que nos cuentas, tu operación se parece mucho a la de los negocios para los que estamos construyendo ACTIIVA: membresías, reservas y cobros en un mismo lugar. Todavía está en desarrollo, así que no podemos prometerte fecha ni precio. Mientras tanto, la parte que ya te está costando —que socios y equipo entren y resuelvan sin pasar por ti— sí se puede construir desde ahora."
-        : `Por lo que nos cuentas, tu giro es el de los negocios para los que estamos construyendo ACTIIVA: membresías, reservas y cobros en un mismo lugar. Todavía está en desarrollo, así que no podemos prometerte fecha ni precio. Mientras tanto sí se puede resolver lo inmediato: una presencia que trabaje, con ${tool.larga}.`,
-      fase_inicial: capaPrivada
-        ? ["Acceso para socios y equipo con lo que hoy se pregunta y se cobra", "Presencia pública conectada a ese acceso"]
-        : fasesWebActiva(cap, tool, "Presencia que explique el negocio y capte contacto"),
-      evolucion: [
-        "Acceso anticipado a ACTIIVA cuando esté disponible",
-        "O seguir creciendo el desarrollo propio si prefieres no esperar",
-      ],
-    }
-  }
   /**
-   * Salud ya no tiene producto propio.
+   * Los productos propios ya no se recomiendan (§4.3). Un gimnasio pasa por
+   * las mismas reglas que cualquier giro; si le toca Plataforma, recibe los
+   * textos de gestión de gimnasios.
    *
-   * El diagnóstico de un consultorio sale de sus necesidades, como el de
-   * cualquier otro giro. Tampoco se presenta a USERS como especialista en
-   * regulación sanitaria: haber explorado el sector no nos vuelve expertos
-   * en sus permisos, y afirmarlo sería vender algo que no podemos sostener.
+   * Salud tampoco tiene una marca propia, ni se presenta a USERS como
+   * especialista en regulación sanitaria: haber explorado el sector no nos
+   * vuelve expertos en sus permisos.
    */
 
   // ── No hay nada que construir ──
@@ -387,21 +554,13 @@ function buildRecommendation(
   const tool = funcionAcotada(a)
 
   /**
-   * ── Operación pesada ──
-   *
-   * La operación tiene que ser al menos tan grave como la presencia para
-   * recomendar construir hacia adentro. Sin esta condición, un negocio sin
-   * sitio web y con un solo proceso manual recibía "construyamos un sistema":
-   * es venderle lo grande cuando su problema es lo básico.
-   */
-  /**
    * LA PRESENCIA NO SE PUEDE SALTAR.
    *
    * Sin presencia digital real —sin sitio, o solo redes— una capa privada no
    * tiene a quién servir todavía, y el dueño que dijo "quiero que me
    * encuentren" no está pidiendo una plataforma. Cuando la presencia pesa al
-   * menos tanto como la operación, se empieza por Web Activa y la operación
-   * queda en la evolución. No es vender menos: es el orden correcto.
+   * menos tanto como la operación, se empieza por Sitio Funcional y la
+   * operación queda en la evolución. No es vender menos: es el orden correcto.
    */
   const sinPresenciaReal = web === "no" || web === "redes"
   /**
@@ -412,11 +571,25 @@ function buildRecommendation(
    */
   const operacionInequivoca =
     manual.filter((m) => (OPERACION_PERSISTENTE as readonly string[]).includes(m)).length >= 2
+  /**
+   * Y la otra excepción (§4.1): las cuentas explícitas ganan. Quien pidió que
+   * sus clientes o su equipo entren con su cuenta lo pidió; empezar por un
+   * sitio sin cuentas sería contestarle otra cosa.
+   */
   const presenciaPrimero =
+    !p.cuentas &&
     sinPresenciaReal &&
     !operacionInequivoca &&
     STATE_RANK[byId.presencia.state] <= STATE_RANK[byId.operacion.state]
 
+  /**
+   * ── Operación pesada ──
+   *
+   * La operación tiene que ser al menos tan grave como la presencia para
+   * recomendar construir hacia adentro. Sin esta condición, un negocio sin
+   * sitio web y con un solo proceso manual recibía "construyamos un sistema":
+   * es venderle lo grande cuando su problema es lo básico.
+   */
   const operacionPesada =
     !presenciaPrimero &&
     (grave("operacion") || (notable("operacion") && grave("tecnologia"))) &&
@@ -450,74 +623,203 @@ function buildRecommendation(
       }
     }
 
+    const variante = varianteDePlataforma(a, true)
     return {
       category: "software",
       offer: "plataforma",
+      variante,
       /**
-       * Fallback conservador. Con 12 preguntas no siempre se puede distinguir
-       * "necesita una capa de operación" de "necesita una app construida
-       * sobre un proceso propio". Ante la duda se recomienda el nivel menor y
-       * se avisa de que el descubrimiento puede mover el alcance — nunca al
-       * revés, que sería vender de más sobre una suposición.
+       * Fallback conservador. Con estas preguntas no siempre se puede
+       * distinguir "necesita una capa de operación" de "necesita una app
+       * construida sobre un proceso propio". Ante la duda se recomienda el
+       * nivel menor y se avisa de que el descubrimiento puede mover el
+       * alcance — nunca al revés, que sería vender de más sobre una suposición.
        */
       podriaEscalar: true,
-      title: acotado
-        ? "Una plataforma, empezando por lo que más te cuesta"
-        : "Una plataforma que sostenga la operación, por etapas",
-      body: acotado
-        ? "Lo que más te está costando es la operación diaria. Con el tamaño actual del negocio, construir todo de una vez sería sobredimensionado: conviene empezar por el proceso que más tiempo te quita y crecer desde ahí."
-        : "La operación es hoy el cuello de botella. Tiene sentido una plataforma propia, pero por etapas: primero lo que más duele, después el resto.",
-      fase_inicial: acotado
-        ? ["El proceso manual que más tiempo consume", "Presencia pública si todavía no existe"]
-        : ["La operación principal con cuentas y permisos", "Presencia pública conectada"],
-      evolucion: acotado
-        ? ["Sumar los demás procesos conforme se justifiquen", "Portal para que tus clientes consulten solos"]
-        : ["Roles y permisos por puesto", "Portal de clientes", "Reportes y control"],
+      ...textosPlataforma(variante, a, cap),
     }
   }
 
-  // ── El cliente necesita entrar y consultar: capa privada ──
+  // ── Capa privada: cuentas, tienda grande, varias funciones o consulta de estado ──
   if (capaPrivadaBruta && !presenciaPrimero) {
+    const variante = varianteDePlataforma(a, false)
     return {
       category: "web_plus",
       offer: "plataforma",
+      variante,
       podriaEscalar: true,
-      title: "Una plataforma donde tu cliente entre y resuelva solo",
-      body: "Lo que te están pidiendo no se resuelve con un formulario: necesitan consultar cómo va lo suyo, y eso implica una cuenta y un registro que siga ahí la próxima vez que entren.",
-      fase_inicial: [
-        "Acceso para que tu cliente consulte su información",
-        "Presencia pública que explique el negocio",
-      ],
-      evolucion: ["Que el equipo administre desde el mismo lugar", "Reportes y seguimiento"],
+      ...textosPlataforma(variante, a, cap),
     }
   }
 
-  // ── Clientes preguntando de más: Web Activa con herramienta ──
+  // ── Sitio Funcional ──
+  /**
+   * Dos funciones sin cuentas y sin productos de más siguen siendo un Sitio
+   * Funcional: la segunda se suma como extra (§4.1). El precio sale de
+   * siteConfig, no de aquí.
+   */
+  const segunda =
+    p.funciones.length === 2
+      ? ` La segunda función se suma como extra (${siteConfig.extras.segundaFuncionLabel}).`
+      : ""
+  const conFuncion = (r: Recommendation): Recommendation =>
+    tool.id === "tienda"
+      ? { ...r, ...TIENDA_SENCILLA, body: TIENDA_SENCILLA.body + segunda, funcion: tool.id }
+      : { ...r, body: r.body + segunda, funcion: tool.id }
+
+  // ── Clientes preguntando de más: Sitio Funcional con herramienta ──
   if (notable("clientes") || notable("adquisicion")) {
-    return {
+    return conFuncion({
       category: "web_plus",
       offer: "sitio-funcional",
       title: "Una web que además haga trabajo, no solo que se vea bien",
       body: `Tu presencia no solo tiene que explicar el negocio: por lo que nos cuentas, conviene que incluya ${tool.larga}. Ahí es donde se recupera el tiempo que hoy se va en responder lo mismo.`,
-      fase_inicial: fasesWebActiva(cap, tool, "Sitio con la información que hoy se pregunta"),
+      fase_inicial: fasesSitioFuncional(cap, tool, "Sitio con la información que hoy se pregunta"),
       evolucion:
         cap === "acotada"
           ? ["Ampliar la herramienta cuando el volumen lo pida", "Conectar con tu operación interna"]
           : ["Conectar con tu operación interna", "Automatizar seguimientos"],
-    }
+    })
   }
 
-  // ── Por defecto: Web Activa ──
-  return {
+  // ── Por defecto: Sitio Funcional ──
+  return conFuncion({
     category: "web",
     offer: "sitio-funcional",
     title: "Empezar por una presencia que trabaje",
     body: `Por tus respuestas, el punto de mayor retorno hoy está en la presencia: que te encuentren, que entiendan qué haces y que puedan avanzar sin esperar a que contestes. Incluye ${tool.larga}, para que el sitio no se quede en explicar.`,
-    fase_inicial: fasesWebActiva(cap, tool, "Sitio que explique el negocio y capte contacto"),
+    fase_inicial: fasesSitioFuncional(cap, tool, "Sitio que explique el negocio y capte contacto"),
     evolucion:
       cap === "amplia"
         ? ["Sumar herramientas conforme el volumen lo pida", "Conectar con tu operación interna"]
         : ["Ampliar la herramienta cuando el volumen lo pida", "Conectar con tu operación interna"],
+  })
+}
+
+/**
+ * Proyecto parecido que corresponde a la recomendación (§4.4), como slug.
+ *
+ * Devuelve el slug que la regla elige aunque todavía no exista en
+ * `lib/projects.ts`; `diagnose` solo lo muestra si existe. Así la regla se
+ * puede probar hoy y el bloque aparece solo cuando se publique el caso.
+ */
+export function casoComparableSlug(a: Answers, rec: Recommendation): string | null {
+  if (rec.offer === "app-a-medida") return "llevelin"
+  if (rec.offer === "plataforma") {
+    if (rec.variante === "reservas") return "pitahaya"
+    if (rec.variante === "gimnasio" || rec.variante === "operacion") return "greek-gym"
+    return null
+  }
+  if (rec.offer === "sitio-funcional") {
+    const cotiza = rec.funcion === "cotizador" || has(a.siteDoes, "cotizar")
+    const cobra = has(a.siteDoes, "vender") || has(a.customerAsks, "pago")
+    if (cotiza && cobra) return "framestein"
+    if (rec.funcion === "cotizador") return "las-frescas"
+    // Tienda sencilla, cita, catálogo y captación: todavía no hay un caso
+    // publicado que se les parezca, y no se fuerza uno.
+    return null
+  }
+  return null
+}
+
+function resolverCaso(slug: string | null): CasoComparable | undefined {
+  if (!slug) return undefined
+  const p = getProject(slug)
+  return p ? { slug: p.slug, name: p.name, status: p.status } : undefined
+}
+
+/**
+ * Consultoría sugerida (§6). Máximo dos, en el orden de la tabla; si ninguna
+ * regla se cumple no hay bloque.
+ */
+function sugerirConsultoria(
+  a: Answers,
+  byId: Record<DimensionId, DimensionResult>,
+  rec: Recommendation
+): ConsultoriaSugerida[] | undefined {
+  const sinProyecto = rec.offer === null
+  const claridad = a.pricingClarity as string
+  const tieneSitio = a.hasWebsite === "si" || a.hasWebsite === "viejo"
+  const prioridad = (id: DimensionId) => byId[id].state === "prioridad"
+
+  const reglas: [ConsultoriaId, string | null][] = [
+    [
+      "diagnostico-experto",
+      a.priority === "no-se"
+        ? "Dijiste que no sabes por dónde empezar."
+        : sinProyecto && claridad && claridad !== "claro"
+          ? "No hace falta construir nada ahora, pero todavía no tienes claros tus precios o tu margen."
+          : null,
+    ],
+    [
+      "precio-oferta",
+      claridad === "duda"
+        ? "Dijiste que dudas de tus precios."
+        : claridad === "margen"
+          ? "Dijiste que no sabes cuánto te deja cada venta."
+          : null,
+    ],
+    [
+      "marketing-90",
+      prioridad("adquisicion") && (tieneSitio || has(a.acquisition, "publicidad"))
+        ? `Conseguir clientes es tu prioridad, y ${tieneSitio ? "ya tienes un sitio" : "ya inviertes en publicidad"}.`
+        : null,
+    ],
+    [
+      "revision-sitio",
+      tieneSitio && (prioridad("adquisicion") || prioridad("clientes"))
+        ? "Ya tienes un sitio, pero conseguir o atender clientes sigue siendo tu prioridad."
+        : null,
+    ],
+    [
+      "acompanamiento",
+      sinProyecto && (a.priority === "crecer" || a.priority === "ordenar")
+        ? a.priority === "crecer"
+          ? "No hace falta construir nada ahora, y quieres crecer con orden."
+          : "No hace falta construir nada ahora, y quieres tener el negocio ordenado y medido."
+        : null,
+    ],
+  ]
+
+  const sugeridas = reglas
+    .filter((r): r is [ConsultoriaId, string] => r[1] !== null)
+    .slice(0, 2)
+    .map(([id, porQue]) => {
+      const s = getConsultoria(id)
+      return {
+        id,
+        nombre: s.nombre,
+        precio: siteConfig.consultoria.label(id),
+        esMensual: s.mensual,
+        porQue,
+      }
+    })
+  return sugeridas.length ? sugeridas : undefined
+}
+
+/**
+ * Enlaces de «Por dónde empezar» (§4.5): según la dimensión Y el nivel
+ * recomendado, para que el enlace lleve a lo que se está proponiendo.
+ */
+function solucionPara(id: DimensionId, rec: Recommendation): string | undefined {
+  const offer = rec.offer
+  if (offer === null) return undefined
+  switch (id) {
+    case "presencia":
+      return "/soluciones/desarrollo-web"
+    case "adquisicion":
+      return "/soluciones/cotizadores-digitales"
+    case "clientes":
+      return offer === "plataforma" ? "/soluciones/portales-para-clientes" : "/soluciones/cotizadores-digitales"
+    case "operacion":
+    case "tecnologia":
+      return offer === "plataforma"
+        ? "/soluciones/portales-para-clientes"
+        : offer === "app-a-medida"
+          ? "/soluciones/software-a-medida"
+          : "/soluciones/desarrollo-web"
+    case "escalabilidad":
+      return undefined
   }
 }
 
@@ -525,31 +827,26 @@ function buildOpportunities(dims: DimensionResult[], rec: Recommendation): Oppor
   const ordered = [...dims].sort((a, b) => STATE_RANK[a.state] - STATE_RANK[b.state])
   const relevantes = ordered.filter((d) => d.state === "prioridad" || d.state === "oportunidad")
 
-  const COPY: Record<DimensionId, { title: string; body: string; solution?: string }> = {
+  const COPY: Record<DimensionId, { title: string; body: string }> = {
     presencia: {
       title: "Que tu presencia explique y capte",
       body: "Un lugar propio donde se entienda qué haces, para quién y cómo contratarte.",
-      solution: "/soluciones/desarrollo-web",
     },
     adquisicion: {
       title: "Acortar el camino entre interés y conversación",
       body: "Que quien se interesa pueda avanzar sin esperar a que contestes.",
-      solution: "/soluciones/cotizadores-digitales",
     },
     operacion: {
       title: "Quitar de encima el trabajo repetido",
       body: "Registrar una vez lo que hoy se anota en varios lados, con accesos por puesto.",
-      solution: "/soluciones/software-a-medida",
     },
     clientes: {
       title: "Que el cliente resuelva solo lo que hoy pregunta",
       body: "Consultar, reservar o cotizar sin que alguien tenga que contestar.",
-      solution: "/soluciones/portales-para-clientes",
     },
     tecnologia: {
       title: "Conectar lo que hoy vive separado",
       body: "Que la información deje de copiarse de una herramienta a otra.",
-      solution: "/soluciones/software-a-medida",
     },
     escalabilidad: {
       title: "Preparar el negocio para el siguiente escalón",
@@ -561,12 +858,19 @@ function buildOpportunities(dims: DimensionResult[], rec: Recommendation): Oppor
   // Cuando no hay nada urgente, no se inventan oportunidades para llenar.
   if (relevantes.length === 0) return []
 
+  /**
+   * Sin proyecto recomendado no se enlaza a vender nada. La única excepción
+   * es la página de consultoría cuando se sugiere alguna, y solo si ya existe
+   * (`siteConfig.consultoria.pagina`): no se enlaza a una página que no hay.
+   */
+  const consultoriaHref =
+    rec.offer === null && rec.consultoria?.length ? siteConfig.consultoria.pagina ?? undefined : undefined
+
   return relevantes.slice(0, 3).map((d, i) => ({
     horizon: horizontes[i] ?? "mas_adelante",
     title: COPY[d.id].title,
     body: COPY[d.id].body,
-    // Sin proyecto recomendado no se enlaza a vender nada.
-    solution: rec.offer === null ? undefined : COPY[d.id].solution,
+    solution: rec.offer === null ? (i === 0 ? consultoriaHref : undefined) : solucionPara(d.id, rec),
   }))
 }
 
@@ -574,8 +878,6 @@ function buildHeadline(a: Answers, prioridad: DimensionResult, rec: Recommendati
   const giro = GIRO_LABEL[a.industry as string] ?? "negocio"
   if (rec.offer === null)
     return `Por ahora tu ${giro} no necesita que construyamos nada: lo que tienes está funcionando.`
-  if (rec.category === "product")
-    return `Tu ${giro} encaja con un producto que ya estamos construyendo, y con algo que sí se puede resolver desde ahora.`
 
   switch (prioridad.id) {
     case "operacion":
@@ -600,7 +902,7 @@ function buildReasons(a: Answers, dims: DimensionResult[], rec: Recommendation):
     .sort((x, y) => STATE_RANK[x.state] - STATE_RANK[y.state])
 
   for (const d of conEvidencia.slice(0, 3)) {
-    razones.push(d.evidence[0])
+    if (!razones.includes(d.evidence[0])) razones.push(d.evidence[0])
   }
   if (rec.offer === null && razones.length === 0) {
     razones.push("Tus respuestas no muestran procesos manuales ni preguntas repetidas que justifiquen construir un sistema.")
@@ -612,28 +914,42 @@ function newRef(): string {
   return `DX-${Math.random().toString(36).slice(2, 7).toUpperCase()}`
 }
 
-export function diagnose(a: Answers, ref = newRef()): Diagnosis {
+export function diagnose(raw: Answers, ref = newRef()): Diagnosis {
+  // Una respuesta a una pregunta que ya no se muestra no cuenta.
+  const a = pruneHidden(raw)
   const signals = collectSignals(a)
   const dimensions = evaluateDimensions(signals)
   const cap = capacidad(a)
+  const byId = Object.fromEntries(dimensions.map((d) => [d.id, d])) as Record<DimensionId, DimensionResult>
 
   const ordered = [...dimensions].sort((x, y) => STATE_RANK[x.state] - STATE_RANK[y.state])
   const prioridad = ordered[0]
 
-  const recomendacion = buildRecommendation(a, dimensions, cap)
+  const base = buildRecommendation(a, dimensions, cap)
+  const caso = resolverCaso(casoComparableSlug(a, base))
+  const consultoria = sugerirConsultoria(a, byId, base)
+  const recomendacion: Recommendation = {
+    ...base,
+    ...(caso ? { caso } : {}),
+    ...(consultoria ? { consultoria } : {}),
+  }
   const oportunidades = buildOpportunities(dimensions, recomendacion)
 
-  const observaciones = dimensions
-    .filter((d) => d.state === "prioridad" || d.state === "oportunidad")
-    .flatMap((d) => d.evidence)
-    .slice(0, 5)
+  const observaciones = [
+    ...new Set(
+      dimensions
+        .filter((d) => d.state === "prioridad" || d.state === "oportunidad")
+        .flatMap((d) => d.evidence)
+    ),
+  ].slice(0, 5)
 
   /**
    * ¿Hay que cotizar en vez de dar un punto de partida y ya?
    *
    * Cualquier nivel por encima de la entrada depende demasiado del alcance
-   * como para insinuar que el "desde" alcanza. Y una Web Activa cuyo nivel se
-   * eligió de forma conservadora también: el descubrimiento puede moverlo.
+   * como para insinuar que el "desde" alcanza. Y un Sitio Funcional cuyo
+   * nivel se eligió de forma conservadora también: el descubrimiento puede
+   * moverlo.
    */
   const offer = recomendacion.offer
   const requiereCotizacion =
@@ -641,7 +957,13 @@ export function diagnose(a: Answers, ref = newRef()): Diagnosis {
 
   // El nivel y su precio salen de siteConfig. Ninguna cifra vive aquí.
   const nivel = offer ? getOffer(offer).name : null
-  const desde = offer ? siteConfig.pricing.offerLabel(offer) : null
+  const desde = offer ? siteConfig.pricing.offerLabelIva(offer) : null
+  const detalle =
+    offer === "app-a-medida"
+      ? "Tras un diagnóstico de tu proceso."
+      : recomendacion.funcion === "tienda"
+        ? "Hasta 50 productos."
+        : null
 
   return {
     headline: buildHeadline(a, prioridad, recomendacion),
@@ -654,18 +976,19 @@ export function diagnose(a: Answers, ref = newRef()): Diagnosis {
     inversion: {
       /**
        * El precio corresponde al NIVEL recomendado, no a un piso global.
-       * Antes decía "Proyectos desde $12,900" incluso al recomendar una
-       * operación completa: el piso de la entrada bajo una propuesta tres
-       * veces mayor.
+       * Antes decía "Proyectos desde" el piso de la entrada incluso al
+       * recomendar una operación completa.
        */
       nivel,
       desde,
+      detalle,
       entrada: nivel && desde ? `${nivel} desde ${desde}` : "Sin inversión recomendada por ahora",
       nota: !offer
         ? "No hay nada que cotizar ahora mismo, y eso también es un resultado."
-        : requiereCotizacion
-          ? "Es un punto de partida, no una cotización: el alcance exacto se define contigo después de revisar el caso."
-          : "Es un punto de partida. El precio final depende del contenido, de la herramienta que se incluya y de las integraciones.",
+        : (requiereCotizacion
+            ? "Es un punto de partida, no una cotización: el alcance exacto se define contigo después de revisar el caso."
+            : "Es un punto de partida. El precio final depende del contenido, de la herramienta que se incluya y de las integraciones.") +
+          " Todos los precios incluyen IVA.",
       requiereCotizacion,
     },
     ref,

@@ -358,6 +358,12 @@ export const siteConfig = {
   consultoria: {
     services: CONSULTORIA,
     abonoDias: 30,
+    /**
+     * Página de consultoría. `null` mientras no exista la ruta: el Motor y
+     * cualquier otra superficie solo enlazan cuando aquí hay una URL, para no
+     * mandar a nadie a un 404. Al publicar /consultoria, se pone "/consultoria".
+     */
+    pagina: null as string | null,
     label(id: ConsultoriaId) {
       const s = getConsultoria(id)
       return ivaLabel(s.priceIncIva, s.mensual)

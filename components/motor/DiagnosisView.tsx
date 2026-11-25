@@ -2,13 +2,16 @@
 
 import Link from "next/link"
 import { STATE_LABEL, HORIZON_LABEL, type Diagnosis, type DimensionState } from "@/lib/motor/types"
+import { PROJECT_STATUS_LABEL } from "@/lib/projects"
+import { siteConfig } from "@/lib/site-config"
 
 /**
  * El diagnóstico, como lo ve la persona.
  *
- * NUEVE BLOQUES, no un muro: resumen, qué vemos, mapa, oportunidades,
- * recomendación, alcance, inversión, por qué, siguiente paso. Cada uno cabe
- * en una pantalla de móvil.
+ * BLOQUES CORTOS, no un muro: resumen, qué vemos, mapa, oportunidades,
+ * recomendación y alcance, consultoría (solo si aplica), punto de partida,
+ * por qué, siguiente paso. Cada uno cabe en una pantalla de móvil. La
+ * numeración se calcula: si un bloque no aplica, los demás no dejan hueco.
  *
  * SIN LIBRERÍA DE GRÁFICAS. El mapa son cuatro estados con etiqueta de texto
  * y un indicador de posición: añadir una dependencia de charting para pintar
@@ -54,6 +57,15 @@ export default function DiagnosisView({
   onContact: () => void
 }) {
   const d = diagnosis
+  const rec = d.recomendacion
+  let bloque = 0
+  const num = () => String(++bloque).padStart(2, "0")
+
+  /** WhatsApp para reservar un servicio de consultoría, con la referencia. */
+  const reservarUrl = (nombre: string) =>
+    `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(
+      `Hola, vi la consultoría en users.mx y quiero reservar «${nombre}». Mi referencia del diagnóstico es ${d.ref}.`
+    )}`
 
   return (
     <div className="text-white">
@@ -78,7 +90,7 @@ export default function DiagnosisView({
       <div className="mt-8">
         {/* ── 2. Qué vemos ── */}
         {d.observaciones.length > 0 && (
-          <Block n="01" title="Qué vemos">
+          <Block n={num()} title="Qué vemos">
             <ul className="space-y-2.5">
               {d.observaciones.map((o) => (
                 <li key={o} className="flex items-start gap-2.5">
@@ -93,7 +105,7 @@ export default function DiagnosisView({
         )}
 
         {/* ── 3. Mapa del negocio ── */}
-        <Block n="02" title="Mapa de tu negocio">
+        <Block n={num()} title="Mapa de tu negocio">
           <ul className="space-y-2.5">
             {d.dimensions.map((dim) => {
               const st = STATE_STYLE[dim.state]
@@ -125,7 +137,7 @@ export default function DiagnosisView({
 
         {/* ── 4. Oportunidades ── */}
         {d.oportunidades.length > 0 && (
-          <Block n="03" title="Por dónde empezar">
+          <Block n={num()} title="Por dónde empezar">
             <ol className="space-y-3">
               {d.oportunidades.map((o) => (
                 <li key={o.title} className="border border-[#242424] bg-[#0E0E0E] p-4">
@@ -149,7 +161,7 @@ export default function DiagnosisView({
         )}
 
         {/* ── 5 + 6. Recomendación y alcance ── */}
-        <Block n="04" title="Nuestra recomendación inicial">
+        <Block n={num()} title="Nuestra recomendación inicial">
           <div className="border border-[#4cfc0f]/30 bg-[#0E0E0E] p-4 lg:p-5">
             <h3 className="text-base lg:text-lg font-bold text-white">{d.recomendacion.title}</h3>
             <p className="text-[#B0B0B0] text-sm mt-2.5 leading-relaxed">{d.recomendacion.body}</p>
@@ -180,22 +192,56 @@ export default function DiagnosisView({
                 </ul>
               </div>
             </div>
-
-            {d.recomendacion.product && (
-              <p className="font-mono text-[11px] text-[#8A8A8A] mt-4 pt-4 border-t border-[#1F1F1F] leading-relaxed">
-                {d.recomendacion.product} está en desarrollo: todavía no tiene fecha ni precio
-                publicado.
-              </p>
-            )}
           </div>
         </Block>
+
+        {/* ── Consultoría (§6) ──
+            Solo aparece si alguna regla se cumple; nunca se rellena. Va antes
+            del precio del proyecto porque es lo que conviene hacer antes de
+            construir. Nombres y precios salen de siteConfig. */}
+        {rec.consultoria && rec.consultoria.length > 0 && (
+          <Block n={num()} title="Si quieres ordenar antes de construir">
+            <ul className="space-y-3">
+              {rec.consultoria.map((c) => (
+                <li key={c.id} className="border border-[#242424] bg-[#0E0E0E] p-4">
+                  <p className="text-sm font-semibold text-white">{c.nombre}</p>
+                  <p className="font-mono text-[11px] text-[#4cfc0f] mt-1 tnum">{c.precio}</p>
+                  <p className="text-[#8A8A8A] text-[13px] mt-2 leading-relaxed">{c.porQue}</p>
+                  <a
+                    href={reservarUrl(c.nombre)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Reservar mi sesión: ${c.nombre} (WhatsApp)`}
+                    className="inline-flex items-center justify-center border border-[#2E2E2E] text-white font-semibold px-4 py-2.5 text-[13px] mt-3 transition-colors hover:border-[#4cfc0f] hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
+                  >
+                    Reservar mi sesión
+                  </a>
+                </li>
+              ))}
+            </ul>
+            {(rec.offer === "sitio-funcional" || rec.offer === "plataforma") && (
+              <p className="text-[#8A8A8A] text-[13px] mt-3 leading-relaxed">
+                Si después contratas el proyecto dentro de {siteConfig.consultoria.abonoDias} días,
+                lo que pagues de consultoría se descuenta.
+              </p>
+            )}
+            {siteConfig.consultoria.pagina && (
+              <Link
+                href={siteConfig.consultoria.pagina}
+                className="inline-block font-mono text-[10px] text-white border-b border-[#4cfc0f] mt-3 pb-0.5 hover:text-[#4cfc0f] transition-colors"
+              >
+                Conocer la consultoría →
+              </Link>
+            )}
+          </Block>
+        )}
 
         {/* ── 7. Punto de partida ──
             No se titula "Inversión" a secas: lo que se muestra es el nivel
             recomendado y desde dónde parte, no una cotización. El nivel va
             primero y el precio debajo, para que se lea como "esto es lo que
             te conviene" y no como "esto es lo que cuesta". */}
-        <Block n="05" title="Punto de partida">
+        <Block n={num()} title="Punto de partida">
           {d.inversion.nivel && d.inversion.desde ? (
             <>
               <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4cfc0f]">
@@ -204,10 +250,13 @@ export default function DiagnosisView({
               <p className="text-lg lg:text-xl font-bold text-white mt-1.5">
                 {d.inversion.nivel}
               </p>
-              <p className="flex items-baseline gap-1.5 mt-1">
+              <p className="flex flex-wrap items-baseline gap-x-1.5 mt-1">
                 <span className="font-mono text-[11px] text-[#8A8A8A]">Desde</span>
                 <span className="text-lg font-bold tnum text-white">{d.inversion.desde}</span>
               </p>
+              {d.inversion.detalle && (
+                <p className="text-[#B0B0B0] text-[13px] mt-1">{d.inversion.detalle}</p>
+              )}
             </>
           ) : (
             <p className="text-lg font-bold text-white">{d.inversion.entrada}</p>
@@ -223,7 +272,7 @@ export default function DiagnosisView({
 
         {/* ── 8. Por qué ── */}
         {d.razones.length > 0 && (
-          <Block n="06" title="Por qué esta recomendación">
+          <Block n={num()} title="Por qué esta recomendación">
             <ul className="space-y-2">
               {d.razones.map((r) => (
                 <li key={r} className="text-[#B0B0B0] text-sm leading-relaxed">
@@ -242,12 +291,23 @@ export default function DiagnosisView({
           Este diagnóstico sale de tus respuestas. La conversación es donde se
           aterriza: qué se construye primero, con qué alcance y en cuánto tiempo.
         </p>
+        {rec.caso && (
+          <p className="text-[#B0B0B0] text-[13px] mt-3 leading-relaxed">
+            Mira un proyecto parecido:{" "}
+            <Link
+              href={`/proyectos/${rec.caso.slug}`}
+              className="text-white underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]"
+            >
+              {rec.caso.name} ({PROJECT_STATUS_LABEL[rec.caso.status]})
+            </Link>
+          </p>
+        )}
         <button
           type="button"
           onClick={onContact}
           className="w-full sm:w-auto bg-[#4cfc0f] text-black font-bold px-6 py-3.5 text-sm inline-flex items-center justify-center gap-2.5 mt-5 transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
-          Revisar mi diagnóstico con USERS
+          Platicar mi diagnóstico con un experto
           <span aria-hidden="true">→</span>
         </button>
         <p className="font-mono text-[10px] text-[#8A8A8A] mt-3">
