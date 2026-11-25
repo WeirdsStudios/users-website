@@ -31,7 +31,7 @@ export interface ProductPresentation {
 export const PRODUCT_PRESENTATION: Record<string, ProductPresentation> = {
   ACTIIVA: {
     logo: "/logos/products/actiiva.svg",
-    whatsappOrigin: "actiiva",
+    whatsappOrigin: "default",
     media: {
       placeholder: true,
       dir: "products/actiiva",
