@@ -4,9 +4,12 @@ import Header from "@/components/site/Header"
 import Footer from "@/components/site/Footer"
 import MediaFrame from "@/components/ui/MediaFrame"
 import FotoEquipo from "@/components/sections/FotoEquipo"
-import { PROJECTS } from "@/lib/projects"
+import { CASOS, PROJECT_STATUS_LABEL, demoPublica, getProject, tienePagina } from "@/lib/projects"
+import { offerDisplayName } from "@/lib/offer-id"
+import MarcaCaso from "@/components/projects/MarcaCaso"
+import AlcanceCaso from "@/components/projects/AlcanceCaso"
 import { siteConfig, defaultOgImage } from "@/lib/site-config"
-import { CTA } from "@/lib/cta"
+import { CTA, CTA_DEMO } from "@/lib/cta"
 
 export const metadata: Metadata = {
   title: "Proyectos — sistemas y experiencias que ya construimos | USERS",
@@ -84,47 +87,110 @@ export default function ProyectosPage() {
         {/* Listado */}
         <section aria-label="Casos de cliente" className="pb-14 lg:pb-24">
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+            {/* C8b: los cinco casos, en el orden de la Home (CASOS). Los que
+                no tienen página ni captura (Framestein, PITAHAYA) muestran el
+                color de su marca en el mismo marco —espacio reservado para
+                sus capturas y video— y sin «Ver el caso»: el enlace aparece
+                solo cuando exista la ruta (tienePagina) o la URL de la demo
+                (demoPublica). */}
             <ul className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-              {PROJECTS.map((project, i) => (
-                <li key={project.slug}>
-                  <article className="h-full flex flex-col">
-                    {/* Mismo marco, misma barra y misma caja para los tres:
-                        lo que debe distinguirlos es el trabajo, no el formato
-                        del material disponible. */}
-                    <MediaFrame
-                      slot={project.preview ?? project.assets[0]}
-                      urlLabel={project.externalLabel ?? project.industry}
-                      uniform
-                    />
+              {CASOS.map((caso, i) => {
+                const project = getProject(caso.slug)
+                const slot = project ? (project.preview ?? project.assets[0]) : undefined
+                const conPagina = tienePagina(caso.slug)
+                const demoUrl = demoPublica(caso)
+                const demo = caso.status === "demo"
+                const desarrollo = caso.status === "desarrollo"
+                return (
+                  <li key={caso.slug}>
+                    <article className="h-full flex flex-col">
+                      {/* Mismo marco, misma barra y misma caja para todos:
+                          lo que debe distinguirlos es el trabajo, no el formato
+                          del material disponible. */}
+                      {slot ? (
+                        <MediaFrame
+                          slot={slot}
+                          urlLabel={project?.externalLabel ?? project?.industry}
+                          uniform
+                        />
+                      ) : (
+                        <figure>
+                          <div className="relative corner-marks border border-[#282828] bg-[#0D0D0D] overflow-hidden">
+                            <div className="bg-[#141414] px-3 py-2 flex items-center gap-2 border-b border-[#222]">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#3A3A3A]" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#3A3A3A]" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#3A3A3A]" />
+                            </div>
+                            <div className="relative aspect-[16/10] overflow-hidden">
+                              <MarcaCaso slug={caso.slug} />
+                            </div>
+                          </div>
+                        </figure>
+                      )}
 
-                    <div className="flex items-baseline gap-3 mt-4">
-                      <span className="font-mono text-[11px] tnum text-[#4cfc0f]">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <div>
-                        <h2 className="text-xl font-bold">{project.name}</h2>
-                        <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8A8A8A] mt-1.5">
-                          {project.industry}
-                          {project.location ? ` · ${project.location}` : ""}
-                        </p>
+                      {/* Estado real, siempre visible (§7), y el nivel como
+                          referencia de tamaño: igual que en la Home. */}
+                      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-[0.12em] mt-4">
+                        <span
+                          className={`border px-1.5 py-0.5 ${demo ? "text-[#4cfc0f] border-[#4cfc0f]/40" : desarrollo ? "text-[#B0B0B0] border-dashed border-[#555]" : "text-white border-[#333]"}`}
+                        >
+                          {PROJECT_STATUS_LABEL[caso.status]}
+                        </span>
+                        <span className="text-[#8A8A8A]">{offerDisplayName(caso.nivel)}</span>
+                      </p>
+
+                      <div className="flex items-baseline gap-3 mt-3">
+                        <span className="font-mono text-[11px] tnum text-[#4cfc0f]">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <div>
+                          <h2 className="text-xl font-bold">{caso.name}</h2>
+                          {project && (
+                            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8A8A8A] mt-1.5">
+                              {project.industry}
+                              {project.location ? ` · ${project.location}` : ""}
+                            </p>
+                          )}
+                        </div>
                       </div>
-                    </div>
 
-                    <p className="text-sm font-semibold text-[#4cfc0f] mt-3">{project.built}</p>
-                    <p className="text-[#B0B0B0] text-sm mt-2 leading-relaxed flex-1">
-                      {project.summary}
-                    </p>
+                      <AlcanceCaso scope={caso.scope} className="mt-3" />
 
-                    <Link
-                      href={`/proyectos/${project.slug}`}
-                      className="inline-flex items-center gap-2 mt-4 text-sm font-semibold text-white border-b-2 border-[#4cfc0f] pb-2 pt-2 self-start transition-colors hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4cfc0f]"
-                    >
-                      {CTA.verCaso}
-                      <span aria-hidden="true">→</span>
-                    </Link>
-                  </article>
-                </li>
-              ))}
+                      <p className="text-sm font-semibold text-[#4cfc0f] mt-3">{project?.built ?? caso.lineaHome}</p>
+                      <p className="text-[#B0B0B0] text-sm mt-2 leading-relaxed flex-1">
+                        {project?.summary}
+                      </p>
+
+                      {(conPagina || demoUrl) && (
+                        <div className="flex flex-wrap items-center gap-x-5 mt-4">
+                          {conPagina && (
+                            <Link
+                              href={`/proyectos/${caso.slug}`}
+                              className="inline-flex items-center gap-2 text-sm font-semibold text-white border-b-2 border-[#4cfc0f] pb-2 pt-2 self-start transition-colors hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4cfc0f]"
+                            >
+                              {CTA.verCaso}
+                              <span className="sr-only"> de {caso.name}</span>
+                              <span aria-hidden="true">→</span>
+                            </Link>
+                          )}
+                          {demoUrl && (
+                            <a
+                              href={demoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 min-h-11 text-sm font-semibold text-[#9A9A9A] hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4cfc0f]"
+                            >
+                              {CTA_DEMO}
+                              <span className="sr-only"> de {caso.name} (se abre en otra pestaña)</span>
+                              <span aria-hidden="true">↗</span>
+                            </a>
+                          )}
+                        </div>
+                      )}
+                    </article>
+                  </li>
+                )
+              })}
             </ul>
           </div>
         </section>
