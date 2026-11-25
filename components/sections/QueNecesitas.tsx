@@ -80,7 +80,7 @@ const TARJETAS: Tarjeta[] = [
   },
   {
     dice: "Quiero que mis clientes reserven o consulten lo suyo",
-    foto: { src: "/imgs/circulos/circulo-05.webp", alt: "Cosmetóloga atendiendo a una clienta en su cabina", width: 1000, height: 667, pos: "60% 50%" },
+    foto: { src: "/imgs/circulos/circulo-05.webp", alt: "Cosmetóloga atendiendo a una clienta en su cabina", width: 1000, height: 667, pos: "65% 14%" },
     ejemplo: "Salón, clínica, distribuidor",
     nivel: "plataforma",
     href: "/soluciones/portales-para-clientes",
