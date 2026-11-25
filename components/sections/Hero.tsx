@@ -33,6 +33,14 @@ import { CTA } from "@/lib/cta"
  *     teléfono la diferencia con 1200 px no se ve y pesa la mitad.
  * La foto es el elemento LCP: fetchPriority "high" (preload no se combina
  * con fetchPriority, según la documentación de next/image).
+ *
+ * Teléfono (< 640, C11b): la foto es una franja de alto fijo según la
+ * pantalla, clamp(8.5rem, 100svh − 31rem, 13.5rem) —136 a 216 px—, recortada
+ * sobre la laptop y las tarjetas. Con espacios y botones un poco más
+ * compactos, el título, las dos CTAs y el precio caben sin scroll desde
+ * 375×667 y quedan por encima de los dos flotantes (ayuda y WhatsApp, ~68 px
+ * desde abajo). pb-24 reserva ese espacio al final del hero. Desde sm todo
+ * vuelve a los valores anteriores: tableta y escritorio no cambian.
  */
 const FOTO = {
   src: "/imgs/hero/hero-laptop-original.webp",
@@ -57,7 +65,7 @@ const srcMovil = srcMovilCompleto
 
 export default function Hero() {
   return (
-    <section className="relative isolate bg-[#0A0A0A] overflow-hidden pt-16 pb-12 sm:pb-16 lg:pt-20 flex flex-col xl:flex-row xl:items-center xl:min-h-[820px] xl:pt-28 xl:pb-16">
+    <section className="relative isolate bg-[#0A0A0A] overflow-hidden pt-16 pb-24 sm:pb-16 lg:pt-20 flex flex-col xl:flex-row xl:items-center xl:min-h-[820px] xl:pt-28 xl:pb-16">
       {/* Foto: arriba del texto (< 1280) o de fondo (≥ 1280). El 3:2 queda
           reservado (aspect-ratio y width/height), así que no hay CLS. Sin
           animación. */}
@@ -68,7 +76,7 @@ export default function Hero() {
             {...fotoMovil}
             alt=""
             srcSet={srcMovil}
-            className="block w-full h-auto aspect-[3/2] max-h-[max(12rem,min(58svh,calc(100svh_-_26rem)))] object-cover object-[50%_70%] select-none pointer-events-none xl:max-h-none xl:h-full xl:aspect-auto xl:object-[70%_60%]"
+            className="block w-full h-[clamp(8.5rem,calc(100svh_-_31rem),13.5rem)] object-cover object-[50%_64%] sm:h-auto sm:aspect-[3/2] sm:max-h-[max(12rem,min(58svh,calc(100svh_-_26rem)))] sm:object-[50%_70%] select-none pointer-events-none xl:max-h-none xl:h-full xl:aspect-auto xl:object-[70%_60%]"
           />
         </picture>
         {/* Fundido con el negro en el borde inferior (layout apilado): el
@@ -104,26 +112,26 @@ export default function Hero() {
       <div className="relative w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 mt-4 sm:mt-6 xl:mt-0">
         {/* ── Copy ── En escritorio cabe en ~40 % del ancho. */}
         <div className="max-w-xl xl:max-w-[30rem]">
-          <span className="inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-[#8A8A8A] border border-[#252525] px-2.5 py-1.5">
+          <span className="inline-flex items-center gap-2 font-mono text-[9px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.18em] uppercase text-[#8A8A8A] border border-[#252525] px-2 py-1 sm:px-2.5 sm:py-1.5">
             <span className="w-1.5 h-1.5 bg-[#4cfc0f]" aria-hidden="true" />
             Web, plataformas y apps · Negocios mexicanos
           </span>
 
-          <h1 className="text-[1.85rem] leading-[1.12] sm:text-[2.6rem] lg:text-[3rem] xl:text-[3.4rem] font-bold text-white mt-5 lg:mt-6 text-balance tracking-tight">
+          <h1 className="text-[1.85rem] leading-[1.12] sm:text-[2.6rem] lg:text-[3rem] xl:text-[3.4rem] font-bold text-white mt-4 sm:mt-5 lg:mt-6 text-balance tracking-tight">
             Tecnología para{" "}
             <span className="text-[#4cfc0f]">vender más y operar mejor</span>
           </h1>
 
-          <p className="text-[#9E9E9E] text-[15px] sm:text-base lg:text-lg mt-4 lg:mt-6 max-w-xl leading-relaxed">
+          <p className="text-[#9E9E9E] text-[15px] sm:text-base lg:text-lg mt-3 sm:mt-4 lg:mt-6 max-w-xl leading-relaxed">
             Sitios web y apps que trabajan para tu negocio.
           </p>
 
           {/* CTAs — a ancho completo en móvil. Sin cortes de línea: si no
               caben lado a lado, el segundo baja completo. */}
-          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 mt-6 lg:mt-8">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 mt-4 sm:mt-6 lg:mt-8">
             <Link
               href="/analisis"
-              className="group whitespace-nowrap bg-[#4cfc0f] text-black font-bold px-6 py-4 text-[15px] inline-flex items-center justify-center gap-2.5 transition-all hover:shadow-[0_0_32px_rgba(76,252,15,0.4)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="group whitespace-nowrap bg-[#4cfc0f] text-black font-bold px-6 py-3 sm:py-4 text-[15px] inline-flex items-center justify-center gap-2.5 transition-all hover:shadow-[0_0_32px_rgba(76,252,15,0.4)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               {CTA.analizar}
               <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
@@ -132,7 +140,7 @@ export default function Hero() {
               href={getWhatsAppLink("hero")}
               target="_blank"
               rel="noopener noreferrer"
-              className="whitespace-nowrap border border-[#2E2E2E] text-white font-semibold px-6 py-4 text-[15px] inline-flex items-center justify-center gap-2.5 transition-colors hover:border-[#4cfc0f] hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
+              className="whitespace-nowrap border border-[#2E2E2E] text-white font-semibold px-6 py-3 sm:py-4 text-[15px] inline-flex items-center justify-center gap-2.5 transition-colors hover:border-[#4cfc0f] hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
             >
               {CTA.whatsapp}
             </a>
@@ -143,8 +151,8 @@ export default function Hero() {
               cifra entendible es una señal de acceso, no de barato. Junto al
               precio, cómo se paga (COPY_DECK_V2 §2.1): monto y porcentajes
               salen de siteConfig. */}
-          <p className="text-[13px] sm:text-sm text-[#8A8A8A] mt-5 lg:mt-6 max-w-md leading-relaxed flex flex-wrap items-baseline gap-x-2">
-            <span className="font-mono text-white text-[13px] sm:text-sm">
+          <p className="text-[12px] sm:text-sm text-[#8A8A8A] mt-3 sm:mt-5 lg:mt-6 max-w-md leading-relaxed flex flex-wrap items-baseline gap-x-2">
+            <span className="font-mono text-white text-[12px] sm:text-sm">
               Desde {siteConfig.pricing.offerLabelIva("sitio-funcional")}
             </span>
             <span className="hidden sm:inline text-[#8A8A8A]" aria-hidden="true">·</span>
