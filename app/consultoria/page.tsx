@@ -99,7 +99,7 @@ const PASOS = [
   "Recibes tu plan por escrito.",
 ]
 
-/** §13, redacción tal cual. */
+/** §13, redacción tal cual salvo «Pago» (C5b: sin «no aplica 60/40»). */
 const CONDICIONES: { tema: string; icono: LucideIcon; texto: string }[] = [
   {
     tema: "Modalidad",
@@ -111,7 +111,7 @@ const CONDICIONES: { tema: string; icono: LucideIcon; texto: string }[] = [
     tema: "Pago",
     icono: Wallet,
     texto:
-      "100% al reservar (no aplica 60/40). Acompañamiento mensual: se cobra por adelantado cada mes y puedes cancelar antes del siguiente cobro.",
+      "Pagas el 100 % al reservar. Acompañamiento mensual: se cobra por adelantado cada mes y puedes cancelar antes del siguiente cobro.",
   },
   { tema: "Reprogramar", icono: RotateCcw, texto: "Gratis hasta 24 horas antes, una vez." },
   {
@@ -132,8 +132,8 @@ const nombre = (id: ConsultoriaId) => getConsultoria(id).nombre
 
 /**
  * FAQ del §5. La 3 no trae redacción en el deck («Según la tabla»): se arma
- * solo con las duraciones que da la tabla; Plan de marketing y Revisión no
- * tienen duración publicada y no se inventa.
+ * con las duraciones que da la tabla y, para Plan de marketing y Revisión,
+ * la línea aprobada en C5b.
  */
 const PREGUNTAS = [
   { q: "¿Necesito tener un sitio?", a: "No. Muchas sesiones son antes de tener sitio." },
@@ -143,7 +143,7 @@ const PREGUNTAS = [
   },
   {
     q: "¿Cuánto dura cada servicio?",
-    a: `${nombre("diagnostico-experto")}: una sesión de 90 minutos. ${nombre("precio-oferta")}: 2 sesiones. ${nombre("acompanamiento")}: 2 sesiones de 60 minutos al mes. Los entregables siempre van por escrito.`,
+    a: `${nombre("diagnostico-experto")}: una sesión de 90 minutos. ${nombre("precio-oferta")}: 2 sesiones. ${nombre("acompanamiento")}: 2 sesiones de 60 minutos al mes. En el Plan de marketing y la Revisión te confirmamos el tiempo al agendar. Los entregables siempre van por escrito.`,
   },
   {
     q: "¿Cuándo recibo mi plan?",
