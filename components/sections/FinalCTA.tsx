@@ -1,5 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
+import { focoCirculo } from "@/lib/encuadre"
 import type { CSSProperties } from "react"
 import { siteConfig } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
@@ -40,8 +41,6 @@ type Circulo = {
   /** Diámetro en móvil/tablet y en escritorio, para `sizes`. */
   movil?: number
   escritorio: number
-  /** Encuadre dentro del círculo. */
-  pos?: string
   dur: number
   delay: number
 }
@@ -51,13 +50,13 @@ const CIRCULOS: Circulo[] = [
   { n: "04", movil: 72, escritorio: 140, dur: 11, delay: -2, cls: "top-[40px] left-[6%] size-[72px] xl:top-[120px] xl:left-[calc(50%+200px)] xl:size-[140px]" },
   { n: "07", movil: 80, escritorio: 112, dur: 9, delay: -5, cls: "top-[24px] left-[42%] size-[80px] xl:top-[56px] xl:left-[calc(50%+420px)] xl:size-[112px]" },
   { n: "01", movil: 60, escritorio: 96, dur: 13, delay: -1, cls: "top-[64px] right-[6%] size-[60px] xl:top-[230px] xl:right-auto xl:left-[calc(50%+356px)] xl:size-[96px]" },
-  { n: "05", movil: 64, escritorio: 80, pos: "60% 50%", dur: 10, delay: -7, cls: "bottom-[40px] left-[14%] size-[64px] xl:bottom-auto xl:top-[250px] xl:left-[calc(50%+500px)] xl:size-[80px]" },
-  { n: "03", movil: 76, escritorio: 120, pos: "35% 50%", dur: 12, delay: -4, cls: "bottom-[24px] right-[14%] size-[76px] xl:bottom-auto xl:right-auto xl:top-[340px] xl:left-[calc(50%+226px)] xl:size-[120px]" },
+  { n: "05", movil: 64, escritorio: 80, dur: 10, delay: -7, cls: "bottom-[40px] left-[14%] size-[64px] xl:bottom-auto xl:top-[250px] xl:left-[calc(50%+500px)] xl:size-[80px]" },
+  { n: "03", movil: 76, escritorio: 120, dur: 12, delay: -4, cls: "bottom-[24px] right-[14%] size-[76px] xl:bottom-auto xl:right-auto xl:top-[340px] xl:left-[calc(50%+226px)] xl:size-[120px]" },
   // Solo escritorio.
-  { n: "02", escritorio: 72, pos: "60% 50%", dur: 8, delay: -3, cls: "hidden xl:block top-[384px] left-[calc(50%+400px)] size-[72px]" },
+  { n: "02", escritorio: 72, dur: 8, delay: -3, cls: "hidden xl:block top-[384px] left-[calc(50%+400px)] size-[72px]" },
   { n: "08", escritorio: 64, dur: 14, delay: -6, cls: "hidden xl:block top-[432px] left-[calc(50%+520px)] size-[64px]" },
   { n: "09", escritorio: 88, dur: 10, delay: -8, cls: "hidden xl:block top-[500px] left-[calc(50%+296px)] size-[88px]" },
-  { n: "10", escritorio: 104, pos: "40% 50%", dur: 12, delay: -9, cls: "hidden xl:block top-[520px] left-[calc(50%+440px)] size-[104px]" },
+  { n: "10", escritorio: 104, dur: 12, delay: -9, cls: "hidden xl:block top-[520px] left-[calc(50%+440px)] size-[104px]" },
 ]
 
 export default function FinalCTA() {
@@ -81,7 +80,7 @@ export default function FinalCTA() {
               quality={85}
               sizes={c.movil ? `(min-width: 1280px) ${pintado(c, c.escritorio)}px, ${pintado(c, c.movil)}px` : `${pintado(c, c.escritorio)}px`}
               className="object-cover"
-              style={c.pos ? { objectPosition: c.pos } : undefined}
+              style={{ objectPosition: focoCirculo(`/imgs/circulos/circulo-${c.n}.webp`) }}
             />
           </span>
         ))}

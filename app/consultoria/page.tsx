@@ -1,5 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
+import { focoCirculo } from "@/lib/encuadre"
 import type { Metadata } from "next"
 import {
   ClipboardCheck,
@@ -459,7 +460,7 @@ export default function ConsultoriaPage() {
                 loading="lazy"
                 sizes="(min-width: 1024px) 144px, 120px"
                 className="object-cover"
-                style={{ objectPosition: "38% 40%" }}
+                style={{ objectPosition: focoCirculo("/imgs/circulos/circulo-03.webp") }}
               />
             </span>
             <div>

@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { focoCirculo } from "@/lib/encuadre"
 import {
   DollarSign,
   CreditCard,
@@ -153,7 +154,7 @@ export default function PreguntasFrecuentes({
                 loading="lazy"
                 sizes="(min-width: 640px) 96px, 72px"
                 className="object-cover"
-                style={{ objectPosition: "55% 40%" }}
+                style={{ objectPosition: focoCirculo("/imgs/circulos/circulo-04.webp") }}
               />
             </span>
             <div className="min-w-0">

@@ -1,5 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
+import { focoCirculo } from "@/lib/encuadre"
 import { ClipboardCheck, Tag, Megaphone, ScanSearch, type LucideIcon } from "lucide-react"
 import { siteConfig, getConsultoria, monto } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
@@ -54,7 +55,7 @@ export default function ConsultoriaTeaser() {
                   loading="lazy"
                   sizes="(min-width: 1024px) 112px, (min-width: 640px) 90px, 68px"
                   className="object-cover"
-                  style={{ objectPosition: "60% 40%" }}
+                  style={{ objectPosition: focoCirculo("/imgs/circulos/circulo-02.webp") }}
                 />
               </span>
               <h2
