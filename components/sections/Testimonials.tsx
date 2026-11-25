@@ -85,7 +85,7 @@ export default function Testimonials() {
           {testimonials.map((testimonial) => (
             <figure
               key={testimonial.name}
-              className="border-t-2 border-[#0A0A0A] pt-6 flex flex-col"
+              className="border-t-2 border-[#0A0A0A] pt-6 flex flex-col lg:self-start"
             >
               <blockquote className="text-[#333] text-sm lg:text-[15px] leading-relaxed flex-1">
                 {testimonial.quote}
