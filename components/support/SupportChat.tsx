@@ -283,6 +283,7 @@ export default function SupportChat({
                         <li key={l.href}>
                           <Link
                             href={l.href}
+                            {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                             onClick={() => track("support_article_clicked", { surface })}
                             className="inline-flex items-center gap-1.5 font-mono text-[10px] text-white border border-[#2A2A2A] px-2.5 py-1.5 transition-colors hover:border-[#4cfc0f] hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
                           >

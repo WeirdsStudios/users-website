@@ -1,5 +1,6 @@
 import { siteConfig } from "@/lib/site-config"
 import { CTA } from "@/lib/cta"
+import { getWhatsAppLink } from "@/lib/whatsapp"
 
 /**
  * Base de conocimiento pública de USERS — `usersKnowledgeBase`.
@@ -286,7 +287,9 @@ export const KB_ENTRIES: KbEntry[] = [
     answer: `${SYS_PLAN.forWhat}. Empieza desde $${SYS_PLAN.price.toLocaleString("en-US")} ${SYS_PLAN.priceNote}, dependiendo de las necesidades del proyecto. Según el alcance puede incluir: ${SYS_PLAN.features.join(", ").toLowerCase()}. El costo final depende de la infraestructura, el alcance y el nivel de soporte.`,
     mode: "SPECIALIST",
     tags: ["plan sistemas", "mantenimiento software", "mantener sistema", "costo mensual", "1290", "monitoreo"],
-    related: [{ label: "Cotizar seguimiento", href: "/analisis" }],
+    // Un plan de seguimiento se platica: el Motor diagnostica proyectos
+    // nuevos y no cotiza planes (⚠ del inventario).
+    related: [{ label: CTA.whatsapp, href: getWhatsAppLink("faq") }],
   },
   {
     id: "panel-de-administracion",
@@ -376,7 +379,7 @@ export const KB_ENTRIES: KbEntry[] = [
     mode: "INFO",
     tags: ["freelance", "freelancer", "independiente", "mas barato", "barato", "por qué ustedes", "comparación", "precio alto", "caro"],
     related: [
-      { label: "Cómo trabajamos", href: "/#como-trabajamos" },
+      { label: "Cómo trabajamos", href: "/#proceso" },
       { label: "Ver planes de seguimiento", href: "/#soporte" },
     ],
   },
@@ -451,7 +454,9 @@ export const KB_ENTRIES: KbEntry[] = [
     tags: ["reservas", "reservaciones", "citas", "pagos", "portal", "funcionalidad", "agregar función", "integrar"],
     related: [
       { label: "Ver soluciones", href: "/soluciones" },
-      { label: "Cotizar", href: "/analisis" },
+      // Sumar una función a un proyecto entregado se platica con quien lo
+      // construyó; el Motor no cotiza (⚠ del inventario).
+      { label: CTA.whatsapp, href: getWhatsAppLink("soporte") },
     ],
   },
   {
