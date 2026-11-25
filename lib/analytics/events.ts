@@ -67,7 +67,7 @@ export interface EventMeta {
   /** Nombre del producto (actiiva). */
   product?: string
   /**
-   * Nivel comercial recomendado por el Motor: web-activa, plataforma,
+   * Nivel comercial recomendado por el Motor: sitio-funcional, plataforma,
    * app-a-medida o "ninguna". Va aparte de `category`, que sigue midiendo el
    * diagnóstico: sin las dos no se puede ver si lo que diagnosticamos y lo
    * que proponemos vender coinciden.

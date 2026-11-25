@@ -13,7 +13,7 @@ import { getSolution } from "@/lib/solutions"
  *
  * QUÉ DICE AHORA
  * Presencia + Función + Control es el principio de producto, no una lista de
- * servicios. Las tres capas están en todos los niveles —Web Activa, Plataforma
+ * servicios. Las tres capas están en todos los niveles —Sitio Funcional, Plataforma
  * y App a medida—; lo que cambia entre niveles es hasta dónde llegan la
  * función y el control, y eso lo cuenta la sección siguiente.
  *

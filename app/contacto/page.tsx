@@ -251,7 +251,7 @@ export default function ContactoPage() {
               <div className="bg-[#0A0A0A] p-5 lg:p-6">
                 <dt className="text-[15px] font-bold">¿Desde cuánto?</dt>
                 <dd className="text-[#B0B0B0] text-sm mt-2 leading-relaxed">
-                  Web Activa desde {siteConfig.pricing.offerLabel("web-activa")}.{" "}
+                  Sitio Funcional desde {siteConfig.pricing.offerLabel("sitio-funcional")}.{" "}
                   <Link
                     href="/#niveles"
                     className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]"

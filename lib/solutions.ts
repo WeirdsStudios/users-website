@@ -38,7 +38,7 @@ export interface Solution {
    * Nivel de la escalera desde el que suele partir esta solución.
    *
    * Es una orientación, no una regla: un cotizador puede resolverse dentro de
-   * una Web Activa o requerir una plataforma según el alcance. Se omite cuando
+   * un Sitio Funcional o requerir una plataforma según el alcance. Se omite cuando
    * el nivel depende demasiado del caso como para insinuar uno.
    */
   startsAt?: OfferId
@@ -72,7 +72,7 @@ export const SOLUTIONS: Solution[] = [
     whyItExists:
       "Es la puerta de entrada más buscada y la única que responde «quiero una página». Las demás páginas asumen que el visitante ya sabe que necesita software.",
     cases: ["greek-gym", "las-frescas"],
-    startsAt: "web-activa",
+    startsAt: "sitio-funcional",
     metaTitle: "Desarrollo web para PyMEs en México | USERS",
     metaDescription: `Desarrollo web para negocios que necesitan que su sitio explique, genere contacto y pueda conectarse después con sus sistemas. Proyectos desde ${siteConfig.pricing.startingPriceLabel}.`,
   },
@@ -123,8 +123,8 @@ export const SOLUTIONS: Solution[] = [
     whyItExists:
       "Captura un dolor operativo muy específico —cotizar a mano, una y otra vez— que no aparece en ninguna otra página.",
     cases: ["las-frescas"],
-    /** Sin `startsAt`: un cotizador puede ser la herramienta incluida en una
-     *  Web Activa o requerir una plataforma, según lo que tenga que calcular. */
+    /** Sin `startsAt`: un cotizador puede ser la herramienta incluida en un
+     *  Sitio Funcional o requerir una plataforma, según lo que tenga que calcular. */
     metaTitle: "Cotizadores digitales para negocios | USERS",
     metaDescription:
       "Cotizadores digitales que convierten una conversación repetitiva en un proceso: el cliente configura lo que necesita antes de contactarte.",

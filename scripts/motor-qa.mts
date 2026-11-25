@@ -329,17 +329,17 @@ console.log("\n── RECOMENDACIÓN COMERCIAL ──")
   const detalle = (frag: string) =>
     `${porNombre(frag).nombre} → ${porNombre(frag).d.recomendacion.offer ?? "ninguna"}`
 
-  // 1. Presencia sola → Web Activa, nunca un sitio informativo
-  check("perfil de solo presencia recibe Web Activa", nivelDe("Solo necesita landing") === "web-activa",
+  // 1. Presencia sola → Sitio Funcional, nunca un sitio informativo
+  check("perfil de solo presencia recibe Sitio Funcional", nivelDe("Solo necesita landing") === "sitio-funcional",
     detalle("Solo necesita landing"))
 
-  // 2. Cotización manual / eventos → Web Activa con herramienta
-  check("cotización manual recibe Web Activa", nivelDe("Necesita cotizador") === "web-activa",
+  // 2. Cotización manual / eventos → Sitio Funcional con herramienta
+  check("cotización manual recibe Sitio Funcional", nivelDe("Necesita cotizador") === "sitio-funcional",
     detalle("Necesita cotizador"))
-  check("eventos recibe Web Activa", nivelDe("Eventos") === "web-activa", detalle("Eventos"))
+  check("eventos recibe Sitio Funcional", nivelDe("Eventos") === "sitio-funcional", detalle("Eventos"))
 
-  // 3. Disponibilidad repetida → Web Activa basta si es solicitud
-  check("consultorio con disponibilidad recibe Web Activa", nivelDe("Consultorio") === "web-activa",
+  // 3. Disponibilidad repetida → Sitio Funcional basta si es solicitud
+  check("consultorio con disponibilidad recibe Sitio Funcional", nivelDe("Consultorio") === "sitio-funcional",
     detalle("Consultorio"))
 
   // 4. El cliente necesita ver el estado de lo suyo → Plataforma
@@ -358,7 +358,7 @@ console.log("\n── RECOMENDACIÓN COMERCIAL ──")
 
   // 7. Grande con necesidad simple NO se convierte en App por ser grande
   check("negocio grande con necesidad simple no recibe App",
-    nivelDe("Grande con necesidad simple") === "web-activa",
+    nivelDe("Grande con necesidad simple") === "sitio-funcional",
     detalle("Grande con necesidad simple"))
   const grandes = resultados.filter((r) => r.a.size === "20+" || r.a.revenue === "500k+")
   check(`tamaño/ingresos altos no bastan para App (${grandes.length} perfiles)`,
@@ -425,11 +425,11 @@ console.log("\n── RECOMENDACIÓN COMERCIAL ──")
     r.d.recomendacion.fase_inicial.length === 1 && SOLO_SITIO.test(r.d.recomendacion.fase_inicial[0]))
   check(`ninguna fase inicial es solo presencia (${conProyecto.length} perfiles)`,
     soloSitio.length === 0, soloSitio.map((r) => r.nombre).join(", "))
-  check("toda Web Activa incluye herramienta y panel",
-    conProyecto.filter((r) => r.d.recomendacion.offer === "web-activa").every((r) =>
+  check("toda Sitio Funcional incluye herramienta y panel",
+    conProyecto.filter((r) => r.d.recomendacion.offer === "sitio-funcional").every((r) =>
       r.d.recomendacion.fase_inicial.length >= 2 &&
       r.d.recomendacion.fase_inicial.some((f) => /panel/i.test(f))),
-    conProyecto.filter((r) => r.d.recomendacion.offer === "web-activa")
+    conProyecto.filter((r) => r.d.recomendacion.offer === "sitio-funcional")
       .map((r) => `${r.nombre}: ${r.d.recomendacion.fase_inicial.join(" / ")}`).join(" | "))
 
   // Terminología retirada

@@ -91,7 +91,7 @@ export const KB_CATEGORIES: KbCategory[] = [
 ]
 
 const TERMS = siteConfig.terms
-const WEB_ACTIVA = siteConfig.pricing.offerLabel("web-activa")
+const SITIO_FUNCIONAL = siteConfig.pricing.offerLabel("sitio-funcional")
 const PLATAFORMA = siteConfig.pricing.offerLabel("plataforma")
 const APP = siteConfig.pricing.offerLabel("app-a-medida")
 const SITE_PLAN = siteConfig.maintenancePlans.find((p) => p.id === "sitio")!
@@ -149,7 +149,7 @@ export const KB_ENTRIES: KbEntry[] = [
     id: "cuanto-cuesta-proyecto",
     category: "empezar",
     question: "¿Cuánto cuesta un proyecto?",
-    answer: `Depende del nivel. Una Web Activa —sitio, una herramienta funcional y tu panel para administrarla— parte de ${WEB_ACTIVA}. Una Plataforma, cuando además hace falta una capa privada con cuentas para tu equipo o tus clientes, parte de ${PLATAFORMA}. Una App a medida, construida alrededor de tu proceso, parte de ${APP}. Son puntos de partida, no paquetes cerrados: el alcance define la cotización.`,
+    answer: `Depende del nivel. Un Sitio Funcional —sitio, una herramienta funcional y tu panel para administrarla— parte de ${SITIO_FUNCIONAL}. Una Plataforma, cuando además hace falta una capa privada con cuentas para tu equipo o tus clientes, parte de ${PLATAFORMA}. Una App a medida, construida alrededor de tu proceso, parte de ${APP}. Son puntos de partida, no paquetes cerrados: el alcance define la cotización.`,
     mode: "GUIDED",
     tags: ["precio", "costo", "cuánto cuesta", "presupuesto", "tarifa", "página web", "sitio web", "web activa", "plataforma", "app a medida", "niveles"],
     related: [
@@ -292,7 +292,7 @@ export const KB_ENTRIES: KbEntry[] = [
     category: "empezar",
     question: "¿Puedo administrar el sitio yo mismo?",
     answer:
-      "Sí. Toda Web Activa incluye tu panel: ahí ves las solicitudes que entran por el sitio, administras la herramienta que se incluyó y editas el contenido clave —los textos y secciones que de verdad cambian, definidos contigo al arrancar—, además de consultar la actividad del sitio. No es un editor de cada elemento de cada página: es el control de lo que un negocio necesita mover sin depender de nosotros.",
+      "Sí. Todo Sitio Funcional incluye tu panel: ahí ves las solicitudes que entran por el sitio, administras la herramienta que se incluyó y editas el contenido clave —los textos y secciones que de verdad cambian, definidos contigo al arrancar—, además de consultar la actividad del sitio. No es un editor de cada elemento de cada página: es el control de lo que un negocio necesita mover sin depender de nosotros.",
     mode: "GUIDED",
     tags: ["panel", "administrar", "editar", "cambios", "contenido", "yo mismo", "autonomía", "control"],
     related: [{ label: "Desarrollo web", href: "/soluciones/desarrollo-web" }],
@@ -302,7 +302,7 @@ export const KB_ENTRIES: KbEntry[] = [
     category: "despues",
     question: "¿Quién paga el hosting y el dominio?",
     answer:
-      `Tu Web Activa incluye dominio y hosting el primer año. Después eliges: seguir con el plan ${SITE_PLAN.name} (${SITE_PLAN.price.toLocaleString("en-US")} ${SITE_PLAN.priceNote}) y que USERS se encargue, o poner el dominio y el hosting a tu nombre y pagarlos directo. El sitio no se apaga por no contratar el plan: solo alguien tiene que cubrir esa infraestructura.`,
+      `Tu Sitio Funcional incluye dominio y hosting el primer año. Después eliges: seguir con el plan ${SITE_PLAN.name} (${SITE_PLAN.price.toLocaleString("en-US")} ${SITE_PLAN.priceNote}) y que USERS se encargue, o poner el dominio y el hosting a tu nombre y pagarlos directo. El sitio no se apaga por no contratar el plan: solo alguien tiene que cubrir esa infraestructura.`,
     mode: "GUIDED",
     tags: ["hosting", "dominio", "renovación", "quién paga", "anual", "primer año", "infraestructura", "a mi nombre", "queda", "propiedad", "de quién es"],
     related: [{ label: "Ver planes", href: "/#soporte" }],

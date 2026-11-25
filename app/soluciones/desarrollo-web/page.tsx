@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 }
 
 /**
- * Estructura propia: formas que toma una Web Activa → qué la hace activa →
+ * Estructura propia: formas que toma un Sitio Funcional → qué lo hace funcional →
  * evidencia → precio.
  *
  * EL EJE CAMBIÓ. Antes esta página decía "una web puede ser la primera capa":
@@ -70,7 +70,7 @@ export default function DesarrolloWebPage() {
       <main id="contenido" className="bg-[#0A0A0A] text-white">
         <SolutionHeader
           solution={solution}
-          eyebrow="Web Activa"
+          eyebrow="Sitio Funcional"
           h1="Desarrollo web para negocios que necesitan algo más que una página bonita"
           lede="Para negocios mexicanos que ya venden y necesitan que su sitio trabaje. Toda web que entregamos sale activa: explica el negocio, resuelve algo concreto para tu cliente y te deja un panel para administrarla."
           proof={
@@ -232,7 +232,7 @@ export default function DesarrolloWebPage() {
             </div>
             <div className="lg:col-span-8 mt-4 lg:mt-0">
               <p className="text-2xl lg:text-3xl font-bold">
-                Web Activa desde{" "}
+                Sitio Funcional desde{" "}
                 <span className="text-[#4cfc0f]">{siteConfig.pricing.startingPriceLabel}</span>
               </p>
               <p className="text-[#B0B0B0] text-[15px] mt-3 leading-relaxed max-w-prose">
@@ -283,7 +283,7 @@ export default function DesarrolloWebPage() {
               q: "¿Puedo empezar con una web y crecer después?",
               a: (
                 <>
-                  Sí, y es el camino más común. Tu Web Activa ya incluye una
+                  Sí, y es el camino más común. Tu Sitio Funcional ya incluye una
                   herramienta y tu panel; a partir de ahí se pueden sumar
                   cuentas de usuario, reservas, inventario o punto de venta sin
                   rehacer lo construido. Cuando el proceso del negocio es lo que

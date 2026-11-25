@@ -141,10 +141,10 @@ export default function Hero() {
               negocio al que le hablamos, saber que se puede empezar con una
               cifra entendible es una señal de acceso, no de barato. Lo que
               sí tiene que quedar claro en la misma línea es que arriba de
-              Web Activa el precio depende del alcance. */}
+              Sitio Funcional el precio depende del alcance. */}
           <p className="text-[13px] sm:text-sm text-[#8A8A8A] mt-5 lg:mt-6 max-w-md leading-relaxed flex flex-wrap items-baseline gap-x-2">
             <span className="font-mono text-white text-[13px] sm:text-sm">
-              Web Activa desde {siteConfig.pricing.startingPriceLabel}
+              Sitio Funcional desde {siteConfig.pricing.startingPriceLabel}
             </span>
             <span className="text-[#8A8A8A]" aria-hidden="true">|</span>
             <span>plataformas y apps según alcance</span>

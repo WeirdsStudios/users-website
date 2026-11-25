@@ -177,7 +177,7 @@ export default function NosotrosPage() {
               Las tres están en todo proyecto. Lo que cambia entre niveles es
               hasta dónde llegan las dos últimas —{" "}
               <Link href="/#niveles" className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]">
-                así se reparten en Web Activa, Plataforma y App a medida
+                así se reparten en Sitio Funcional, Plataforma y App a medida
               </Link>
               .
             </p>
@@ -361,7 +361,7 @@ export default function NosotrosPage() {
             </dl>
 
             <p className="text-[#8A8A8A] text-sm mt-6 max-w-2xl leading-relaxed">
-              {siteConfig.infrastructure.includedFirstYear} en Web Activa.{" "}
+              {siteConfig.infrastructure.includedFirstYear} en Sitio Funcional.{" "}
               {siteConfig.infrastructure.clarification}
             </p>
           </div>

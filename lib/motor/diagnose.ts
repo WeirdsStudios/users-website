@@ -344,7 +344,7 @@ function buildRecommendation(
     return {
       category: "product",
       product: "ACTIIVA",
-      offer: capaPrivada ? "plataforma" : "web-activa",
+      offer: capaPrivada ? "plataforma" : "sitio-funcional",
       title: "Un producto pensado para tu giro, y algo que ya puedes resolver hoy",
       body: capaPrivada
         ? "Por lo que nos cuentas, tu operación se parece mucho a la de los negocios para los que estamos construyendo ACTIIVA: membresías, reservas y cobros en un mismo lugar. Todavía está en desarrollo, así que no podemos prometerte fecha ni precio. Mientras tanto, la parte que ya te está costando —que socios y equipo entren y resuelvan sin pasar por ti— sí se puede construir desde ahora."
@@ -496,7 +496,7 @@ function buildRecommendation(
   if (notable("clientes") || notable("adquisicion")) {
     return {
       category: "web_plus",
-      offer: "web-activa",
+      offer: "sitio-funcional",
       title: "Una web que además haga trabajo, no solo que se vea bien",
       body: `Tu presencia no solo tiene que explicar el negocio: por lo que nos cuentas, conviene que incluya ${tool.larga}. Ahí es donde se recupera el tiempo que hoy se va en responder lo mismo.`,
       fase_inicial: fasesWebActiva(cap, tool, "Sitio con la información que hoy se pregunta"),
@@ -510,7 +510,7 @@ function buildRecommendation(
   // ── Por defecto: Web Activa ──
   return {
     category: "web",
-    offer: "web-activa",
+    offer: "sitio-funcional",
     title: "Empezar por una presencia que trabaje",
     body: `Por tus respuestas, el punto de mayor retorno hoy está en la presencia: que te encuentren, que entiendan qué haces y que puedan avanzar sin esperar a que contestes. Incluye ${tool.larga}, para que el sitio no se quede en explicar.`,
     fase_inicial: fasesWebActiva(cap, tool, "Sitio que explique el negocio y capte contacto"),

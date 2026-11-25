@@ -85,7 +85,7 @@ ${offerLines}
 Los planes de seguimiento posteriores al lanzamiento comienzan desde
 ${pricing.maintenanceFromLabel} y son opcionales.
 
-Web Activa incluye dominio y hosting el primer año. Al terminar ese año el
+Sitio Funcional incluye dominio y hosting el primer año. Al terminar ese año el
 cliente puede seguir con el plan de seguimiento o hacerse cargo directamente
 del dominio y el hosting. En plataformas y apps la infraestructura depende del
 proyecto.

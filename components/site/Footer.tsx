@@ -159,7 +159,7 @@ export default function Footer() {
               Preferencias de cookies
             </ConsentPreferencesLink>
             <p className="font-mono text-[11px] text-[#8A8A8A]">
-              Web Activa desde {siteConfig.pricing.startingPriceLabel}
+              Sitio Funcional desde {siteConfig.pricing.startingPriceLabel}
             </p>
           </div>
         </div>

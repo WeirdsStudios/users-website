@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 
 /**
- * La escalera comercial: Web Activa → Plataforma → App a medida.
+ * La escalera comercial: Sitio Funcional → Plataforma → App a medida.
  *
  * NO SON PAQUETES. Cada nivel es un punto de partida, y por eso cada tarjeta
  * lleva su `notIncluded` visible en vez de esconderlo en una nota legal: un
@@ -13,7 +13,7 @@ import { getWhatsAppLink } from "@/lib/whatsapp"
  *
  * Los datos vienen de `siteConfig.offers`; aquí no se escribe ninguna cifra.
  *
- * Web Activa va marcada como punto de entrada porque es donde empieza la
+ * Sitio Funcional va marcado como punto de entrada porque es donde empieza la
  * mayoría, no porque los otros dos sean "premium": el nivel correcto lo define
  * el problema del negocio, no el presupuesto.
  *
@@ -21,7 +21,7 @@ import { getWhatsAppLink } from "@/lib/whatsapp"
  * sangre, 16:9; tope de alto en móvil/tablet (una columna). Bajo el pliegue: lazy.
  */
 export default function Niveles() {
-  const [webActiva, plataforma, app] = siteConfig.offers
+  const [sitioFuncional, plataforma, app] = siteConfig.offers
 
   return (
     <section
@@ -47,7 +47,7 @@ export default function Niveles() {
         </div>
 
         <ul className="grid lg:grid-cols-3 gap-px bg-[#1F1F1F] border border-[#1F1F1F] mt-8 lg:mt-12">
-          {[webActiva, plataforma, app].map((offer, i) => {
+          {[sitioFuncional, plataforma, app].map((offer, i) => {
             const entry = i === 0
             return (
               <li
@@ -58,7 +58,7 @@ export default function Niveles() {
                   src={`/imgs/servicios/servicio-${offer.id}.webp`}
                   alt=""
                   width={1200}
-                  height={offer.id === "web-activa" ? 655 : 800}
+                  height={offer.id === "sitio-funcional" ? 655 : 800}
                   loading="lazy"
                   quality={85}
                   sizes="(min-width: 1280px) 405px, (min-width: 1024px) 31vw, 100vw"
@@ -145,7 +145,7 @@ export default function Niveles() {
 
         {/* Política de infraestructura: decidida, no ambigua. */}
         <p className="text-[#8A8A8A] text-[13px] mt-6 max-w-2xl leading-relaxed">
-          {siteConfig.infrastructure.includedFirstYear} en Web Activa.{" "}
+          {siteConfig.infrastructure.includedFirstYear} en Sitio Funcional.{" "}
           {siteConfig.infrastructure.clarification}
         </p>
       </div>

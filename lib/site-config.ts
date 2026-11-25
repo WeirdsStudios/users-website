@@ -35,7 +35,7 @@ export interface MaintenancePlan {
  * `pricing.startingPrice` se deriva del primero, así que el precio de entrada
  * del sitio no puede desincronizarse de la escalera.
  */
-export type OfferId = "web-activa" | "plataforma" | "app-a-medida"
+export type OfferId = "sitio-funcional" | "plataforma" | "app-a-medida"
 
 export interface CommercialOffer {
   id: OfferId
@@ -54,6 +54,10 @@ export interface CommercialOffer {
    * Caso cuyo ALCANCE se parece a este nivel. Es una referencia de tamaño,
    * no una reetiquetación: estos proyectos se entregaron antes de que
    * existiera esta escalera y se describen en /proyectos como lo que fueron.
+   *
+   * Es el caso por defecto del nivel (MOTOR_AUDITORIA_V1 §4.4). El Motor
+   * afina la elección según la función recomendada —cotizador con cobro,
+   * reservas— y solo muestra un caso si su slug existe en `lib/projects.ts`.
    */
   comparableCase?: { slug: string; name: string }
 }
@@ -70,9 +74,17 @@ export interface Product {
   tags: readonly string[]
 }
 
-/** "$12,900 MXN". Un solo formateador para toda cifra comercial. */
+/** "$8,900 MXN". Un solo formateador para toda cifra comercial. */
 function priceLabel(amount: number, currency = "MXN"): string {
   return `$${amount.toLocaleString("en-US")} ${currency}`
+}
+
+/**
+ * "$8,900 MXN, IVA incluido" · con `mensual`: "$2,490 MXN/mes, IVA incluido".
+ * Todos los precios de USERS incluyen IVA (CATALOGO_SERVICIOS_V2 §2).
+ */
+export function ivaLabel(amount: number, mensual = false, currency = "MXN"): string {
+  return `${priceLabel(amount, currency)}${mensual ? "/mes" : ""}, IVA incluido`
 }
 
 /**
@@ -88,9 +100,9 @@ function priceLabel(amount: number, currency = "MXN"): string {
  */
 export const COMMERCIAL_OFFERS = [
   {
-    id: "web-activa",
-    name: "Web Activa",
-    startingPrice: 12900,
+    id: "sitio-funcional",
+    name: "Sitio Funcional",
+    startingPrice: 8900,
     forWhom:
       "Negocios que ya venden y necesitan que su presencia digital deje de ser un folleto.",
     solves:
@@ -116,7 +128,7 @@ export const COMMERCIAL_OFFERS = [
     solves:
       "Cuando además del sitio público hace falta una capa privada donde el equipo o los clientes entren y trabajen.",
     scope: [
-      "Todo lo de Web Activa",
+      "Todo lo de Sitio Funcional",
       "Acceso con cuentas y perfiles",
       "Portal de clientes o de socios",
       "Reservas, membresías o pedidos",
@@ -130,7 +142,7 @@ export const COMMERCIAL_OFFERS = [
   {
     id: "app-a-medida",
     name: "App a medida",
-    startingPrice: 39900,
+    startingPrice: 59900,
     forWhom:
       "Negocios cuya operación no se parece a la de nadie más y no encaja en una herramienta de catálogo.",
     solves:
@@ -148,6 +160,43 @@ export const COMMERCIAL_OFFERS = [
     comparableCase: { slug: "llevelin", name: "Llevelín" },
   },
 ] as const satisfies readonly CommercialOffer[]
+
+/**
+ * Consultoría para micro y pequeñas empresas (CATALOGO_SERVICIOS_V2 §9).
+ *
+ * Es el paso humano y de pago; el Motor de Análisis es el gratis y
+ * automático. El Motor puede sugerir hasta dos de estos servicios, pero sus
+ * nombres y precios salen de aquí, nunca del Motor.
+ */
+export type ConsultoriaId =
+  | "diagnostico-experto"
+  | "precio-oferta"
+  | "marketing-90"
+  | "revision-sitio"
+  | "acompanamiento"
+
+export interface ConsultoriaService {
+  id: ConsultoriaId
+  nombre: string
+  /** Precio final, con IVA incluido. */
+  priceIncIva: number
+  /** true = se cobra cada mes. */
+  mensual: boolean
+}
+
+export const CONSULTORIA = [
+  { id: "diagnostico-experto", nombre: "Diagnóstico con un experto", priceIncIva: 1490, mensual: false },
+  { id: "precio-oferta", nombre: "Pon precio y arma tu oferta", priceIncIva: 2490, mensual: false },
+  { id: "marketing-90", nombre: "Plan de marketing a 90 días", priceIncIva: 3490, mensual: false },
+  { id: "revision-sitio", nombre: "Revisión de tu sitio o tienda", priceIncIva: 1990, mensual: false },
+  { id: "acompanamiento", nombre: "Acompañamiento mensual", priceIncIva: 2490, mensual: true },
+] as const satisfies readonly ConsultoriaService[]
+
+export function getConsultoria(id: ConsultoriaId): ConsultoriaService {
+  const s = CONSULTORIA.find((c) => c.id === id)
+  if (!s) throw new Error(`Servicio de consultoría desconocido: ${id}`)
+  return s
+}
 
 export function getOffer(id: OfferId): CommercialOffer {
   const offer = COMMERCIAL_OFFERS.find((o) => o.id === id)
@@ -275,14 +324,14 @@ export const siteConfig = {
   pricing: {
     currency: "MXN",
     /**
-     * Punto de entrada del sitio = punto de entrada de Web Activa. Se deriva,
+     * Punto de entrada del sitio = punto de entrada de Sitio Funcional. Se deriva,
      * no se escribe: si cambia la escalera, cambia el sitio entero —Hero,
      * footer, metadata, llms.txt, Centro de Atención y el resultado del Motor.
      */
     get startingPrice() {
       return COMMERCIAL_OFFERS[0].startingPrice
     },
-    /** "$12,900 MXN" — usar siempre esto en vez de escribirlo a mano. */
+    /** "$8,900 MXN" — usar siempre esto en vez de escribirlo a mano. */
     get startingPriceLabel() {
       return priceLabel(this.startingPrice, this.currency)
     },
@@ -290,9 +339,42 @@ export const siteConfig = {
     offerLabel(id: OfferId) {
       return priceLabel(getOffer(id).startingPrice, this.currency)
     },
+    /** "$8,900 MXN, IVA incluido". El mismo monto, dicho como se cobra. */
+    offerLabelIva(id: OfferId) {
+      return ivaLabel(getOffer(id).startingPrice, false, this.currency)
+    },
     maintenanceFrom: 399,
     get maintenanceFromLabel() {
       return `${priceLabel(this.maintenanceFrom, this.currency)}/mes`
+    },
+  },
+
+  /**
+   * Consultoría. Ver CONSULTORIA arriba.
+   *
+   * `abonoDias`: si el cliente contrata un Sitio Funcional o una Plataforma
+   * dentro de ese plazo, lo pagado de consultoría se descuenta del proyecto.
+   */
+  consultoria: {
+    services: CONSULTORIA,
+    abonoDias: 30,
+    label(id: ConsultoriaId) {
+      const s = getConsultoria(id)
+      return ivaLabel(s.priceIncIva, s.mensual)
+    },
+  },
+
+  /**
+   * Extras del Sitio Funcional (CATALOGO_SERVICIOS_V2 §8), con IVA incluido.
+   *
+   * Solo está lo que hoy cita alguna superficie del sitio: el Motor menciona
+   * la segunda función cuando la persona pide dos. El resto del menú se sube
+   * aquí cuando una página lo publique.
+   */
+  extras: {
+    segundaFuncion: 3500,
+    get segundaFuncionLabel() {
+      return ivaLabel(this.segundaFuncion)
     },
   },
 
@@ -390,7 +472,7 @@ export const siteConfig = {
   /**
    * Qué pasa con el dominio y el hosting. Política decidida, no ambigüedad.
    *
-   * Web Activa incluye dominio y hosting el primer año. Al terminar ese año
+   * Sitio Funcional incluye dominio y hosting el primer año. Al terminar ese año
    * hay dos caminos y ninguno apaga el sitio: seguir con el plan de
    * seguimiento, o hacerse cargo directamente de la infraestructura.
    *
