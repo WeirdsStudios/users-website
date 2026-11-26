@@ -87,6 +87,11 @@
   }
   html {
     @apply font-sans;
+    /* C13: al tabular, el navegador deja el elemento enfocado por encima de
+       los dos flotantes (ayuda y WhatsApp, ~68 px desde abajo) y no debajo
+       de ellos (WCAG 2.4.11). Solo abajo: arriba, las anclas ya usan
+       scroll-mt y no deben moverse. */
+    scroll-padding-bottom: 5.5rem;
   }
 }
 

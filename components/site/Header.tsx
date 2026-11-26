@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { getWhatsAppLink } from "@/lib/whatsapp"
@@ -26,6 +26,8 @@ const navLinks = [
 export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const headerRef = useRef<HTMLElement>(null)
+  const botonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 60)
@@ -42,20 +44,46 @@ export default function Header() {
     }
   }, [menuOpen])
 
-  // Cerrar con Escape
+  // Cerrar con Escape y devolver el foco al botón (C13): sin esto, con el
+  // foco en un enlace del menú, el foco caía al <body> al desmontarse.
   useEffect(() => {
     if (!menuOpen) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false)
+      if (e.key === "Escape") {
+        setMenuOpen(false)
+        botonRef.current?.focus()
+      }
     }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
+  }, [menuOpen])
+
+  // Con el menú abierto, lo que queda detrás es `inert` (C13): el menú tapa
+  // la pantalla y Tab ya no puede llevar el foco a contenido que no se ve.
+  // Se marca cada hermano del header en cada nivel hasta <body>.
+  useEffect(() => {
+    if (!menuOpen || !headerRef.current) return
+    const inertes: Element[] = []
+    let nodo: Element | null = headerRef.current
+    while (nodo && nodo !== document.body) {
+      const padre: HTMLElement | null = nodo.parentElement
+      if (!padre) break
+      for (const hermano of Array.from(padre.children)) {
+        if (hermano !== nodo && !hermano.hasAttribute("inert") && hermano.tagName !== "SCRIPT") {
+          hermano.setAttribute("inert", "")
+          inertes.push(hermano)
+        }
+      }
+      nodo = padre
+    }
+    return () => inertes.forEach((el) => el.removeAttribute("inert"))
   }, [menuOpen])
 
   const solid = scrolled || menuOpen
 
   return (
     <header
+      ref={headerRef}
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
         solid ? "bg-white shadow-sm" : "bg-transparent"
       }`}
@@ -105,6 +133,7 @@ export default function Header() {
 
           {/* Botón menú móvil — 44px de área táctil */}
           <button
+            ref={botonRef}
             className={`lg:hidden flex flex-col justify-center gap-1.5 w-11 h-11 -mr-2 items-center transition-colors ${
               solid ? "text-[#0A0A0A]" : "text-white"
             }`}
