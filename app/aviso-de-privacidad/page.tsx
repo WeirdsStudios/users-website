@@ -181,10 +181,6 @@ export default function AvisoDePrivacidadPage() {
 
               <p className="text-[#8A8A8A] text-sm">
                 Varios de estos servicios procesan información fuera de México.
-                La figura jurídica exacta de cada relación —encargado,
-                responsable independiente o transferencia— está pendiente de
-                confirmarse en revisión legal, y este aviso se actualizará
-                cuando así sea.
               </p>
             </Section>
 
