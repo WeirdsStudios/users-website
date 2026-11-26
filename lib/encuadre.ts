@@ -73,7 +73,7 @@ export type FotoEquipoId =
   | "equipo-02-codigo"
   | "equipo-03-pizarron"
   | "haza-01"
-  | "haza-02"
+  | "contacto-experto"
 
 export const FOTOS_EQUIPO: Record<
   FotoEquipoId,
@@ -113,8 +113,8 @@ export const FOTOS_EQUIPO: Record<
     foco: "50% 30%",
     ia: true,
   },
-  "haza-02": {
-    src: "/imgs/team/haza-02.webp",
+  "contacto-experto": {
+    src: "/imgs/team/contacto-experto.webp",
     width: 1024,
     height: 1024,
     alt: "Ilustración de un experto de USERS sonriendo en su oficina, con la laptop en las piernas y anotando en una tableta",

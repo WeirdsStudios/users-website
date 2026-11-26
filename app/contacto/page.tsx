@@ -252,7 +252,7 @@ export default function ContactoPage() {
               {/* C7: retrato (IA, con su pie). Es el único retrato de la
                   página: nunca dos en la misma. */}
               <FotoEquipo
-                id="haza-02"
+                id="contacto-experto"
                 sizes="(min-width: 1280px) 380px, (min-width: 1024px) 30vw, 92vw"
                 className="mt-6 max-w-sm lg:max-w-none"
               />
