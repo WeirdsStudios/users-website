@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { siteConfig, defaultOgImage } from "@/lib/site-config"
+import { defaultOgImage } from "@/lib/site-config"
 import type { Metadata } from "next"
 import {
   Header,
