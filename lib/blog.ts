@@ -136,7 +136,7 @@ Ahí quedó claro qué se repite entre negocios del mismo giro: el control de me
         heading: "En qué punto está ACTIIVA",
         body: `ACTIIVA es el intento de empaquetar ese aprendizaje en un producto propio para negocios fitness, en lugar de reconstruirlo desde cero con cada cliente.
 
-Hoy está en desarrollo. No está disponible al público, no tiene precio publicado y no vamos a describir funciones que todavía no puedas usar. Cuando esté lista aparecerá en nuestra página de productos con lo que realmente incluya.
+Hoy está en desarrollo. No está disponible al público, no tiene precio publicado y no vamos a describir funciones que todavía no puedas usar. ACTIIVA es un producto aparte de los servicios de USERS.
 
 Mientras tanto, si tienes un gimnasio o estudio y necesitas resolver algo ya, el camino es el mismo que siguió Greek Gym: desarrollo a la medida de cómo opera tu negocio.`,
       },

@@ -227,7 +227,7 @@ export const PROJECTS: Project[] = [
     ],
     demonstrates: [
       "Un mismo sistema puede tener modos distintos según quién lo usa y dónde: cajero, cliente o personal de mostrador.",
-      "Construimos software para operación física de alto volumen, no solo interfaces de oficina.",
+      "Construimos un punto de venta con varias formas de cobro.",
       "El desarrollo se organiza alrededor de cómo vende el negocio, incluso cuando vende de varias formas a la vez.",
     ],
     /**

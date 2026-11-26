@@ -6,8 +6,9 @@ import { PROJECTS, PROJECT_STATUS_LABEL } from "@/lib/projects"
  * llms.txt — contexto para asistentes de IA (ChatGPT, Perplexity, Gemini, Copilot).
  *
  * Se genera desde `lib/site-config.ts` en tiempo de build en vez de mantenerse
- * como archivo estático: así el precio y los productos nunca pueden quedar
- * desincronizados del resto del sitio, que fue justo lo que pasó antes.
+ * como archivo estático: así los precios nunca pueden quedar desincronizados
+ * del resto del sitio, que fue justo lo que pasó antes. Sin sección de
+ * productos propios (C12).
  *
  * Contenido: factual y corto. Sin lenguaje publicitario ni keyword stuffing —
  * un LLM lo cita literalmente, así que cada afirmación debe ser verdadera.
@@ -15,7 +16,7 @@ import { PROJECTS, PROJECT_STATUS_LABEL } from "@/lib/projects"
 export const dynamic = "force-static"
 
 function buildLlmsTxt(): string {
-  const { name, url, description, contact, pricing, products, offers } = siteConfig
+  const { name, url, description, contact, pricing, offers } = siteConfig
 
   const solutionLines = SOLUTIONS.map(
     (s) => `- ${s.name} (${url}/soluciones/${s.slug}): ${s.teaser}`
@@ -31,17 +32,6 @@ function buildLlmsTxt(): string {
       (o) =>
         `- ${o.name} — ${tienePrecio(o.id) ? `desde ${pricing.offerLabel(o.id)}` : A_COTIZAR.toLowerCase()}. ${o.forWhom} ${o.notIncluded}`
     )
-    .join("\n")
-
-  const productLines = products
-    .map((p) => {
-      const estado =
-        p.status === "in-development"
-          ? "en desarrollo, todavía no disponible al público"
-          : `disponible en ${p.urlLabel}`
-      const desc = p.description.replace(/\.$/, "")
-      return `- ${p.name} (${p.urlLabel}): ${desc}. Actualmente ${estado}.`
-    })
     .join("\n")
 
   return `# ${name} (${url})
@@ -61,12 +51,6 @@ ${solutionLines}
 ## Casos de cliente
 
 ${caseLines}
-
-## Productos propios
-
-Software especializado desarrollado por ${name}, distinto del trabajo a medida.
-
-${productLines}
 
 ## Cómo se compone una solución USERS
 
