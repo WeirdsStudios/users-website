@@ -153,6 +153,7 @@ export default async function ProyectoPage({
                   key={asset.caption}
                   slot={asset}
                   urlLabel={project.externalLabel ?? project.industry}
+                  controles
                 />
               ))}
             </div>

@@ -20,6 +20,7 @@ export default function MediaFrame({
   priority = false,
   uniform = false,
   diferirPoster = false,
+  controles = false,
   className = "",
 }: {
   slot: MediaSlot
@@ -41,9 +42,15 @@ export default function MediaFrame({
   uniform?: boolean
   /** Solo para videos lejos de la primera pantalla. Ver LazyVideo. */
   diferirPoster?: boolean
+  /**
+   * Página de detalle (C13): controles nativos para pausar la grabación y,
+   * bajo el pie, su descripción en texto, enlazada con aria-describedby.
+   */
+  controles?: boolean
   className?: string
 }) {
   const src = slot.video ? mediaSources(slot) : null
+  const descId = controles && slot.video ? `desc-${(slot.dir ?? "video").replace(/\W/g, "-")}-${slot.video}` : undefined
   const box = uniform
     ? "relative aspect-[16/10] overflow-hidden [&_img]:absolute [&_img]:inset-0 [&_img]:h-full [&_img]:object-cover [&_video]:absolute [&_video]:inset-0 [&_video]:h-full [&_video]:object-cover"
     : ""
@@ -72,6 +79,8 @@ export default function MediaFrame({
               label={slot.alt}
               className="w-full block"
               diferirPoster={diferirPoster}
+              controles={controles}
+              describedBy={descId}
             />
           </div>
         ) : slot.image ? (
@@ -110,6 +119,11 @@ export default function MediaFrame({
 
       <figcaption className="font-mono text-[10px] sm:text-[11px] text-[#8A8A8A] mt-2.5 leading-relaxed">
         {slot.caption}
+        {descId && (
+          <span id={descId} className="block text-[#8A8A8A] mt-1">
+            Grabación de pantalla sin audio: {slot.alt.charAt(0).toLowerCase() + slot.alt.slice(1)}.
+          </span>
+        )}
       </figcaption>
     </figure>
   )

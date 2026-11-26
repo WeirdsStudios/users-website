@@ -20,6 +20,10 @@ interface LazyVideoProps {
    * debe llegar cuanto antes. Sin JavaScript, el póster diferido no aparece.
    */
   diferirPoster?: boolean
+  /** Controles nativos (reproducir, pausar, pantalla completa). Ver abajo. */
+  controles?: boolean
+  /** id del texto que describe la grabación (aria-describedby). */
+  describedBy?: string
 }
 
 /**
@@ -29,10 +33,27 @@ interface LazyVideoProps {
  *
  * Hasta ese momento se muestra el póster, que además es lo que ve quien tiene
  * el autoplay bloqueado (iOS en modo de bajo consumo) o pidió menos animación.
+ *
+ * Accesibilidad (C13):
+ * - Las <source> están siempre en el DOM. Antes se insertaban al entrar en
+ *   pantalla; sin ellas (fuera de pantalla, con «reducir movimiento» o sin
+ *   JavaScript) Chrome exponía el video como «No es posible reproducir los
+ *   archivos multimedia», deshabilitado, y eso leía el lector de pantalla.
+ *   `preload="none"` sigue evitando la descarga hasta que se reproduce.
+ * - Con `controles`, el visitante puede pausar la grabación en bucle
+ *   (WCAG 2.2.2). Si la pausa él, el observador ya no la reanuda.
+ * - Siempre en silencio: las grabaciones no tienen pista de audio.
  */
-export default function LazyVideo({ name, dir = "video", label, className = "", diferirPoster = false }: LazyVideoProps) {
+export default function LazyVideo({
+  name,
+  dir = "video",
+  label,
+  className = "",
+  diferirPoster = false,
+  controles = false,
+  describedBy,
+}: LazyVideoProps) {
   const ref = useRef<HTMLVideoElement>(null)
-  const [load, setLoad] = useState(false)
   const [verPoster, setVerPoster] = useState(!diferirPoster)
 
   useEffect(() => {
@@ -56,17 +77,30 @@ export default function LazyVideo({ name, dir = "video", label, className = "", 
     const el = ref.current
     if (!el) return
 
-    // Respetar la preferencia del sistema: si pide menos movimiento, se queda el póster.
+    // Respetar la preferencia del sistema: si pide menos movimiento, se queda
+    // el póster (con controles, puede reproducirlo él mismo).
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
 
     // Una sola vez por montaje: al hacer scroll de ida y vuelta el observador
     // dispara varias veces, y eso no son varias visualizaciones.
     let reported = false
+    // Pausa del visitante vs. pausa del observador al salir de pantalla.
+    let pausaInterna = false
+    let pausadoPorUsuario = false
+    const onPause = () => {
+      if (!pausaInterna) pausadoPorUsuario = true
+      pausaInterna = false
+    }
+    const onPlay = () => {
+      pausadoPorUsuario = false
+    }
+    el.addEventListener("pause", onPause)
+    el.addEventListener("play", onPlay)
 
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setLoad(true)
+          if (pausadoPorUsuario) return
           if (!reported) {
             reported = true
             trackEvent("project_media_started", { project: name, page_path: window.location.pathname })
@@ -74,7 +108,8 @@ export default function LazyVideo({ name, dir = "video", label, className = "", 
           el.play().catch(() => {
             /* autoplay bloqueado: se queda el póster, no es un error */
           })
-        } else {
+        } else if (!el.paused) {
+          pausaInterna = true
           el.pause()
         }
       },
@@ -82,7 +117,11 @@ export default function LazyVideo({ name, dir = "video", label, className = "", 
     )
 
     io.observe(el)
-    return () => io.disconnect()
+    return () => {
+      io.disconnect()
+      el.removeEventListener("pause", onPause)
+      el.removeEventListener("play", onPlay)
+    }
   }, [name])
 
   return (
@@ -96,14 +135,12 @@ export default function LazyVideo({ name, dir = "video", label, className = "", 
       loop
       playsInline
       preload="none"
+      controls={controles}
       aria-label={label}
+      aria-describedby={describedBy}
     >
-      {load && (
-        <>
-          <source src={`/imgs/${dir}/${name}.webm`} type="video/webm" />
-          <source src={`/imgs/${dir}/${name}.mp4`} type="video/mp4" />
-        </>
-      )}
+      <source src={`/imgs/${dir}/${name}.webm`} type="video/webm" />
+      <source src={`/imgs/${dir}/${name}.mp4`} type="video/mp4" />
     </video>
   )
 }
