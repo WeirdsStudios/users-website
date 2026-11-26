@@ -12,7 +12,7 @@ const SESSION_KEY = "wa-entered"
  * resultado largo, y el botón flotante terminaba encima de las tarjetas del
  * diagnóstico. Quien está ahí ya tiene un CTA claro en pantalla.
  */
-const OCULTO_EN = ["/analisis"]
+export const OCULTO_EN = ["/analisis"]
 
 export default function WhatsAppButton() {
   const pathname = usePathname()

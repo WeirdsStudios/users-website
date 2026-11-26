@@ -112,8 +112,10 @@ export default function CentroDeAtencionPage() {
               </p>
             </div>
 
-            {/* ── Contexto de apoyo ── */}
-            <aside className="lg:col-span-4 mt-8 lg:mt-0 space-y-4">
+            {/* ── Contexto de apoyo ──
+                section y no aside (C14): un aside dentro de <main> es un
+                landmark complementario anidado. Misma caja y mismas clases. */}
+            <section aria-label="Contexto de apoyo" className="lg:col-span-4 mt-8 lg:mt-0 space-y-4">
               <div className="border border-[#222] bg-[#0E0E0E] p-4 lg:p-5">
                 <h2 className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4cfc0f]">
                   Cómo funciona la atención
@@ -209,7 +211,7 @@ export default function CentroDeAtencionPage() {
                   <span aria-hidden="true">→</span>
                 </Link>
               </div>
-            </aside>
+            </section>
           </div>
         </section>
       </main>

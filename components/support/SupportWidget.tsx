@@ -19,7 +19,7 @@ import { usePathname, useRouter } from "next/navigation"
 
 const SupportChat = lazy(() => import("./SupportChat"))
 
-const HIDDEN_ON = ["/centro-de-atencion", "/analisis"]
+export const HIDDEN_ON = ["/centro-de-atencion", "/analisis"]
 
 export default function SupportWidget() {
   const panelId = "centro-de-atencion-widget"
