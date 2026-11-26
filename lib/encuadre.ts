@@ -60,33 +60,25 @@ export function estiloCara(src: string) {
  *
  *   · equipo-*: stock de Unsplash, sin crédito visible (créditos en
  *     docs/users-website/PLAN_FOTOS_V1.md).
- *   · haza-*: retratos generados con IA; llevan «Imágenes generadas con IA».
+ *   · contacto-experto: retrato generado con IA; lleva «Imágenes generadas
+ *     con IA».
  *
  * Regla: más fotos de equipo que retratos, y nunca dos retratos en la misma
- * página. haza-01 es solo de reserva.
+ * página. Las fotos de equipo sin uso se movieron a
+ * docs/users-website/fotos-sin-usar/ en C15.
  *
  * `foco` es el punto que se conserva si un marco recorta la foto (rostros y
  * pantallas completos); en su proporción original no se recorta nada.
  */
 export type FotoEquipoId =
-  | "equipo-01-reunion"
   | "equipo-02-codigo"
   | "equipo-03-pizarron"
-  | "haza-01"
   | "contacto-experto"
 
 export const FOTOS_EQUIPO: Record<
   FotoEquipoId,
   { src: string; width: number; height: number; alt: string; foco: string; ia: boolean }
 > = {
-  "equipo-01-reunion": {
-    src: "/imgs/team/equipo-01-reunion.webp",
-    width: 1600,
-    height: 1066,
-    alt: "Dos personas en una mesa de trabajo revisando un proyecto en sus laptops",
-    foco: "65% 40%",
-    ia: false,
-  },
   "equipo-02-codigo": {
     src: "/imgs/team/equipo-02-codigo.webp",
     width: 1600,
@@ -104,14 +96,6 @@ export const FOTOS_EQUIPO: Record<
     alt: "Dos personas trazando wireframes y notas en un pizarrón",
     foco: "65% 40%",
     ia: false,
-  },
-  "haza-01": {
-    src: "/imgs/team/haza-01.webp",
-    width: 1200,
-    height: 1200,
-    alt: "Ilustración de un experto de USERS sonriendo en una oficina",
-    foco: "50% 30%",
-    ia: true,
   },
   "contacto-experto": {
     src: "/imgs/team/contacto-experto.webp",
