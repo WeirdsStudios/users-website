@@ -33,7 +33,7 @@ export function QuienRespondeFoto({ className = "" }: { className?: string }) {
   return (
     <figure className={`-mx-5 sm:-mx-6 lg:mx-0 ${className}`}>
       <Image
-        src="/imgs/team/quien-responde-haza.webp"
+        src="/imgs/team/quien-responde.webp"
         alt="Ilustración de un experto de USERS trabajando con negocios"
         width={1536}
         height={1024}

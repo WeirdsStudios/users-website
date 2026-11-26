@@ -24,13 +24,12 @@ import { tienePagina } from "@/lib/projects"
  */
 
 /**
- * Imagen por nivel. Mapa explícito y no `servicio-${id}`: el archivo de
- * Sitio Funcional conserva su nombre anterior (servicio-web-activa.webp)
- * hasta que se renombre junto con ASSET_MANIFEST (COPY_DECK_V2 §9). Armar la
- * ruta con el id nuevo la dejó rota desde 999a24a.
+ * Imagen por nivel. Mapa explícito y no `servicio-${id}`: así un archivo
+ * renombrado o faltante se ve aquí y no como una imagen rota. El de Sitio
+ * Funcional se renombró en C12 para quitar el nombre anterior del nivel.
  */
 const IMAGEN: Record<OfferId, string> = {
-  "sitio-funcional": "/imgs/servicios/servicio-web-activa.webp",
+  "sitio-funcional": "/imgs/servicios/servicio-sitio-funcional.webp",
   plataforma: "/imgs/servicios/servicio-plataforma.webp",
   "app-a-medida": "/imgs/servicios/servicio-app-a-medida.webp",
 }
