@@ -4,24 +4,36 @@ import Header from "@/components/site/Header"
 import Footer from "@/components/site/Footer"
 import MediaFrame from "@/components/ui/MediaFrame"
 import FotoEquipo from "@/components/sections/FotoEquipo"
-import { CASOS, demoPublica, getProject, tienePagina } from "@/lib/projects"
+import { CASOS, demoPublica, getProject, tienePagina, type ProjectStatus } from "@/lib/projects"
 import EstadoCaso from "@/components/projects/EstadoCaso"
 import { offerDisplayName } from "@/lib/offer-id"
 import MarcaCaso from "@/components/projects/MarcaCaso"
 import AlcanceCaso from "@/components/projects/AlcanceCaso"
-import { siteConfig, defaultOgImage } from "@/lib/site-config"
+import { siteConfig, defaultOgImage, ogComun } from "@/lib/site-config"
 import { CTA, CTA_DEMO } from "@/lib/cta"
+
+/**
+ * Descripción armada desde lib/projects (C12): cinco casos, cada uno con su
+ * estado real, para que no se desincronice al cambiar uno.
+ */
+const POR_ESTADO = (s: ProjectStatus) => CASOS.filter((c) => c.status === s).map((c) => c.name)
+const DESCRIPTION = [
+  `${POR_ESTADO("operacion").join(" y ")} en operación`,
+  ...POR_ESTADO("pruebas").map((n) => `${n}, de uso interno y en pruebas`),
+  ...POR_ESTADO("demo").map((n) => `${n}, demo en vivo`),
+  ...POR_ESTADO("desarrollo").map((n) => `${n}, en desarrollo`),
+].join("; ")
+const DESCRIPCION_LARGA = `Cinco proyectos construidos por USERS: ${DESCRIPTION}.`
 
 export const metadata: Metadata = {
   title: "Proyectos — sistemas y experiencias que ya construimos | USERS",
-  description:
-    "Casos reales de USERS: sitio web y sistema administrativo para Greek Gym, punto de venta para el supermercado Llevelín y cotizador digital para Las Frescas.",
+  description: DESCRIPCION_LARGA,
   alternates: { canonical: "/proyectos" },
   openGraph: {
+    ...ogComun,
       images: [defaultOgImage],
     title: "Proyectos — sistemas y experiencias que ya construimos | USERS",
-    description:
-      "Casos reales de desarrollo web y software para PyMEs mexicanas: Greek Gym, Llevelín y Las Frescas.",
+    description: DESCRIPCION_LARGA,
     url: "/proyectos",
   },
 }

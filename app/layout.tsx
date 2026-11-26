@@ -2,7 +2,46 @@ import type { Metadata } from "next"
 import { DM_Sans, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 import PrivateAwareUtilities from "@/components/site/PrivateAwareUtilities"
-import { siteConfig } from "@/lib/site-config"
+import { siteConfig, ogComun, CONSULTORIA, A_COTIZAR } from "@/lib/site-config"
+
+/**
+ * Catálogo de la organización para el JSON-LD (C12): los tres niveles y los
+ * servicios de consultoría, con precios de siteConfig e IVA incluido. Los
+ * niveles son «desde» (minPrice); App a medida no tiene precio de lista.
+ */
+const CATALOGO = {
+  "@type": "OfferCatalog",
+  name: "Niveles y consultoría de USERS",
+  itemListElement: [
+    ...siteConfig.offers.map((o) => ({
+      "@type": "Offer",
+      name: o.name,
+      url: `${siteConfig.url}/#niveles`,
+      ...(o.startingPrice === null
+        ? { description: A_COTIZAR }
+        : {
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: o.startingPrice,
+              priceCurrency: siteConfig.pricing.currency,
+              valueAddedTaxIncluded: true,
+            },
+          }),
+    })),
+    ...CONSULTORIA.map((c) => ({
+      "@type": "Offer",
+      name: c.nombre,
+      url: `${siteConfig.url}/consultoria`,
+      priceSpecification: {
+        "@type": c.mensual ? "UnitPriceSpecification" : "PriceSpecification",
+        price: c.priceIncIva,
+        priceCurrency: siteConfig.pricing.currency,
+        valueAddedTaxIncluded: true,
+        ...(c.mensual ? { unitCode: "MON" } : {}),
+      },
+    })),
+  ],
+}
 
 /**
  * `optional` y no `swap`.
@@ -51,12 +90,10 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-icon", type: "image/png", sizes: "180x180" }],
   },
   openGraph: {
+    ...ogComun,
     title: TITLE,
     description: siteConfig.description,
     url: siteConfig.url,
-    siteName: siteConfig.wordmark,
-    locale: siteConfig.locale,
-    type: "website",
   },
   twitter: {
     card: "summary_large_image",
@@ -86,6 +123,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           addressCountry: siteConfig.contact.country,
         },
         areaServed: ["Ciudad de México", "Estado de México", "México"],
+        hasOfferCatalog: CATALOGO,
       }
     ],
   }

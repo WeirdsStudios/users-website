@@ -5,7 +5,7 @@ import Footer from "@/components/site/Footer"
 import ComoTrabajamos from "@/components/sections/ComoTrabajamos"
 import FotoEquipo from "@/components/sections/FotoEquipo"
 import { QuienRespondeFoto } from "@/components/sections/Equipo"
-import { siteConfig, defaultOgImage } from "@/lib/site-config"
+import { siteConfig, defaultOgImage, ogComun } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 import { PROJECTS } from "@/lib/projects"
 import { CTA } from "@/lib/cta"
@@ -38,6 +38,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: "/nosotros" },
   openGraph: {
+    ...ogComun,
     images: [defaultOgImage],
     title: TITLE,
     description: DESCRIPTION,

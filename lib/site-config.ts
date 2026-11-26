@@ -274,6 +274,17 @@ export const defaultOgImage = {
   alt: "USERS — desarrollo web y software para PyMEs en México",
 }
 
+/**
+ * Campos de Open Graph que toda página repite (C12). Next reemplaza el
+ * `openGraph` del layout cuando una página define el suyo, así que sin esto
+ * siteName, locale y type se perdían en cada página.
+ */
+export const ogComun = {
+  siteName: "users.mx",
+  locale: "es_MX",
+  type: "website" as const,
+}
+
 export const siteConfig = {
   name: "USERS",
   /** Marca como se escribe en el sitio y en metadata. */

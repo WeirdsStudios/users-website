@@ -3,7 +3,7 @@ import Link from "next/link"
 import type { Metadata } from "next"
 import Header from "@/components/site/Header"
 import Footer from "@/components/site/Footer"
-import { siteConfig, defaultOgImage, A_COTIZAR } from "@/lib/site-config"
+import { siteConfig, defaultOgImage, ogComun, A_COTIZAR } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 import { CTA } from "@/lib/cta"
 
@@ -34,6 +34,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: "/contacto" },
   openGraph: {
+    ...ogComun,
     images: [defaultOgImage],
     title: TITLE,
     description: DESCRIPTION,

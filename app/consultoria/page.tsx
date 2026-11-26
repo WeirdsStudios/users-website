@@ -28,6 +28,7 @@ import PreguntasFrecuentes from "@/components/sections/PreguntasFrecuentes"
 import {
   siteConfig,
   defaultOgImage,
+  ogComun,
   getConsultoria,
   monto,
   priceLabel,
@@ -53,6 +54,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: "/consultoria" },
   openGraph: {
+    ...ogComun,
     images: [defaultOgImage],
     title: TITLE,
     description: DESCRIPTION,

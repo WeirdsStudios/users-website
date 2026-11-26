@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import Header from "@/components/site/Header"
 import Footer from "@/components/site/Footer"
 import { AREAS, solutionsByArea, type SolutionArea } from "@/lib/solutions"
-import { siteConfig, defaultOgImage, tienePrecio } from "@/lib/site-config"
+import { siteConfig, defaultOgImage, ogComun, tienePrecio } from "@/lib/site-config"
 import QueNecesitas from "@/components/sections/QueNecesitas"
 import { CASOS, PROJECT_STATUS_FRASE, demoPublica } from "@/lib/projects"
 
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: "/soluciones" },
   openGraph: {
+    ...ogComun,
     images: [defaultOgImage],
     title: "Soluciones — qué podemos construir para tu negocio | USERS",
     description: DESCRIPTION,
