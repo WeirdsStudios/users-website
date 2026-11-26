@@ -67,7 +67,7 @@ export default function AvisoDePrivacidadPage() {
           </h1>
 
           <p className="font-mono text-[11px] text-[#8A8A8A] mt-5">
-            Última actualización: agosto de 2026
+            Última actualización: noviembre de 2026
           </p>
 
           <div className="mt-10">
@@ -213,10 +213,6 @@ export default function AvisoDePrivacidadPage() {
                 </a>{" "}
                 indicándonos qué necesitas y cómo contactarte. Te respondemos por
                 la misma vía.
-              </p>
-              <p className="text-[#8A8A8A] text-sm">
-                El procedimiento formal y los plazos de respuesta que marca la
-                ley están pendientes de definirse en revisión legal.
               </p>
             </Section>
 
