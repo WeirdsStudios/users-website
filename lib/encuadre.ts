@@ -117,7 +117,7 @@ export const FOTOS_EQUIPO: Record<
     src: "/imgs/team/haza-02.webp",
     width: 1024,
     height: 1024,
-    alt: "Ilustración de un experto de USERS trabajando con su laptop y una tablet",
+    alt: "Ilustración de un experto de USERS sonriendo en su oficina, con la laptop en las piernas y anotando en una tableta",
     foco: "45% 30%",
     ia: true,
   },
