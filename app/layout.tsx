@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { DM_Sans, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 import PrivateAwareUtilities from "@/components/site/PrivateAwareUtilities"
+import SkipLink from "@/components/site/SkipLink"
 import { siteConfig, ogComun, CONSULTORIA, A_COTIZAR } from "@/lib/site-config"
 
 /**
@@ -143,9 +144,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-full flex flex-col font-sans antialiased bg-white text-[#0A0A0A]">
         {/* Salto al contenido: invisible hasta recibir foco por teclado.
             Primer elemento enfocable de la página, antes del header fijo. */}
-        <a href="#contenido" className="skip-link">
-          Saltar al contenido
-        </a>
+        <SkipLink />
         {children}
         <PrivateAwareUtilities />
       </body>

@@ -237,3 +237,9 @@
   outline: 2px solid #0a0a0a;
   outline-offset: 2px;
 }
+
+/* Destino del skip link (C14): recibe el foco con tabindex="-1" para que el
+   siguiente Tab siga desde ahí. No es un control, así que sin contorno. */
+#contenido[tabindex="-1"]:focus {
+  outline: none;
+}
