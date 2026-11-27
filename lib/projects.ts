@@ -47,7 +47,10 @@ export const PROJECT_STATUS_LABEL: Record<ProjectStatus, string> = {
   desarrollo: "En desarrollo",
 }
 
-/** Marca corta de la franja «Hecho por USERS»; null = sin marca. */
+/**
+ * Marca corta que llevaba la franja «Hecho por USERS». Sin uso desde C19:
+ * el estado solo se muestra en /proyectos y en cada caso. Se conserva.
+ */
 export const PROJECT_STATUS_CORTO: Record<ProjectStatus, string | null> = {
   operacion: null,
   pruebas: "En pruebas",

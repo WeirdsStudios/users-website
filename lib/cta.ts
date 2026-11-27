@@ -9,6 +9,8 @@
  *   reservar                  → WhatsApp con mensaje de la consultoría
  *   verCaso                   → /proyectos/[slug]; la flecha la pinta el
  *                               componente como <span aria-hidden>
+ *   verProyecto               → /proyectos/[slug] desde la tira «Hecho
+ *                               por USERS» de la Home (C19)
  *
  * Retirados: «Hablar con nosotros», «Hablar con USERS», «Contar mi caso por
  * WhatsApp», «Escribir por WhatsApp», «Ver qué nivel necesito» y el botón
@@ -21,6 +23,7 @@ export const CTA = {
   experto: "Escríbele a un experto",
   reservar: "Reservar mi sesión",
   verCaso: "Ver el caso",
+  verProyecto: "Ver proyecto",
 } as const
 
 /**
