@@ -6,6 +6,7 @@ import QueNecesitas from "@/components/sections/QueNecesitas"
 import Capas from "@/components/sections/Capas"
 import Niveles from "@/components/sections/Niveles"
 import ConsultoriaTeaser from "@/components/sections/ConsultoriaTeaser"
+import DiagnosticoBanner from "@/components/sections/DiagnosticoBanner"
 import AcordamosPorEscrito from "@/components/sections/AcordamosPorEscrito"
 import CasosHome from "@/components/sections/CasosHome"
 import ComoTrabajamos from "@/components/sections/ComoTrabajamos"
@@ -34,7 +35,8 @@ export const metadata: Metadata = {
 /**
  * Orden de la home (COPY_DECK_V2 §2):
  *   Hero · Franja de prueba · ¿Qué necesitas? · Cómo construimos (Capas) ·
- *   Cómo empezamos (Niveles) · Consultoría · Lo acordamos por escrito ·
+ *   Cómo empezamos (Niveles) · Consultoría · Banner del diagnóstico
+ *   gratuito (C18) · Lo acordamos por escrito ·
  *   Casos · Así es trabajar con nosotros · Quién lo construye (Equipo) ·
  *   Después de publicar (CentroAtencion) · Motor · Testimonios ·
  *   Preguntas frecuentes · Cierre
@@ -58,6 +60,7 @@ export default function HomePage() {
         <Capas />
         <Niveles />
         <ConsultoriaTeaser />
+        <DiagnosticoBanner />
         <AcordamosPorEscrito />
         <CasosHome />
         <ComoTrabajamos />
