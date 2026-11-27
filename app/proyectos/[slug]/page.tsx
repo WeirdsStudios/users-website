@@ -270,6 +270,9 @@ export default async function ProyectoPage({
                     <span aria-hidden="true">↗</span>
                   </a>
                 )}
+                {project.notaEntorno && (
+                  <p className="text-[#B0B0B0] text-sm mt-6 leading-relaxed max-w-prose">{project.notaEntorno}</p>
+                )}
                 {project.notaDemo && (
                   <p className="font-mono text-[11px] text-[#8A8A8A] mt-6">{project.notaDemo}</p>
                 )}

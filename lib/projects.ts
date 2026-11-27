@@ -134,6 +134,8 @@ export interface Project extends ProjectCard {
    */
   panel?: { titulo: string; texto: string; beneficios: string[]; nota: string }
   puedesProbar?: string[]
+  /** Aclaración bajo «Qué puedes probar» (C20, Framestein). */
+  notaEntorno?: string
   notaDemo?: string
   /** Capturas. Ninguna repite el póster de un video de la misma página. */
   galeria?: { src: string; alt: string; ancho: number; alto: number; movil?: boolean }[]
@@ -356,8 +358,9 @@ export const PROJECTS: Project[] = [
   },
   // ───────────────────────────────────────────────────────────────────────────
   {
-    // C19: demo en vivo con datos de ejemplo. Sin URL pública confirmada en
-    // este archivo, así que no lleva «Probar la demo».
+    // C19: demo en vivo con datos de ejemplo.
+    // C20: demoUrl verificada el 27-11-2026: responde 200 sin pedir inicio de
+    // sesión de Vercel.
     slug: "framestein",
     name: "Framestein",
     status: "demo",
@@ -368,7 +371,7 @@ export const PROJECTS: Project[] = [
     summary:
       "Un cotizador de piezas impresas en 3D, con vista previa del modelo y un panel para gestionar las solicitudes y los pedidos.",
     scope: ["Sitio web de cotización", "Panel de gestión", "Seguimiento"],
-    demoUrl: null,
+    demoUrl: "https://framestein.vercel.app",
 
     context: "Un taller de impresión 3D personalizada que cotizaba por mensajes sueltos.",
     challenge: "Cada pieza es distinta, y cotizar a mano consume tiempo y deja solicitudes sin respuesta.",
@@ -396,6 +399,7 @@ export const PROJECTS: Project[] = [
       "Cambiar material y color y ver el precio actualizarse.",
       "Enviar la solicitud de cotización.",
     ],
+    notaEntorno: "La demo es un entorno de prueba: no genera pedidos ni cobros reales.",
     notaDemo: "Esta demo usa datos de ejemplo.",
     demonstrates: [],
     /** Video tal como llegó (C19): no se edita ni se vuelve a codificar. */
@@ -403,7 +407,9 @@ export const PROJECTS: Project[] = [
       {
         video: "preview",
         dir: "projects/framestein",
-        poster: "poster.webp",
+        // C20: el póster es captura-05 (llavero en TPU rojo), así que esa
+        // captura no entra en la galería; poster.webp queda sin uso.
+        poster: "captura-05.webp",
         ancho: 1280,
         alto: 590,
         autoplay: false,
@@ -413,8 +419,8 @@ export const PROJECTS: Project[] = [
       },
     ],
     /**
-     * captura-03 es el mismo cuadro que el póster del video (idéntica píxel a
-     * píxel), así que no entra: una imagen no se repite en la misma página.
+     * Una imagen no se repite en la misma página: captura-05 es el póster del
+     * video, así que no entra. captura-03 vuelve (C20).
      */
     galeria: [
       {
@@ -430,16 +436,16 @@ export const PROJECTS: Project[] = [
         alt: "Sección de la demo con lo que ofrece el taller —revisión humana, precio claro, material honesto y archivos privados— y las preguntas frecuentes",
       },
       {
+        src: "/imgs/projects/framestein/captura-03.webp",
+        ancho: 1400,
+        alto: 644,
+        alt: "Pantalla para elegir con qué empezar —archivo 3D o fotos y boceto, o contar la idea— y el acceso al configurador del llavero personalizado",
+      },
+      {
         src: "/imgs/projects/framestein/captura-04.webp",
         ancho: 1400,
         alto: 644,
         alt: "Configurador de un llavero personalizado: vista en 3D con medidas, opciones de forma y texto, y el resumen de la estimación con el botón Solicitar cotización",
-      },
-      {
-        src: "/imgs/projects/framestein/captura-05.webp",
-        ancho: 1400,
-        alto: 644,
-        alt: "El mismo llavero en otro material y color, con la estimación actualizada en el resumen",
       },
       {
         src: "/imgs/projects/framestein/captura-06.webp",

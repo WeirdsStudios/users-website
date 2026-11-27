@@ -31,8 +31,8 @@ function enLista(nombres: string[]): string {
 /**
  * Bloque de respaldo (§3), armado desde lib/projects para que los nombres y
  * el estado no se desincronicen. La mitad de las demos («puedes probar en
- * vivo…») solo se dice de las demos con URL pública (demoPublica). Desde
- * C19 es PITAHAYA; Framestein no tiene URL confirmada en lib/projects.
+ * vivo…») solo se dice de las demos con URL pública (demoPublica): desde
+ * C20, Framestein y PITAHAYA.
  */
 const EN_OPERACION = CASOS.filter((c) => c.status === "operacion").map((c) => c.name)
 // C11b: lo que está en pruebas se dice aparte, nunca «en operación».
