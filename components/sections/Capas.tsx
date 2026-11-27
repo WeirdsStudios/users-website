@@ -74,8 +74,8 @@ export default function Capas() {
             Sistemas web para pequeñas y medianas empresas
           </h2>
           <p className="text-[#4A4A4A] text-[15px] lg:text-lg mt-4 leading-relaxed">
-            Todo proyecto combina estas tres cosas. Te orientamos para que sepas
-            hasta dónde llegar según la etapa de tu negocio.
+            Todo proyecto se apoya en estos tres pilares. Te orientamos para que
+            sepas hasta dónde llegar según la etapa de tu negocio.
           </p>
         </div>
 

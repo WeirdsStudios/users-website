@@ -62,9 +62,9 @@ ${caseLines}
 
 ## Cómo se compone una solución USERS
 
-Todo proyecto combina tres capas: presencia (lo que ve el cliente), función
-(algo útil que puede hacer ahí mismo) y control (el panel desde el que el
-negocio lo administra). El proyecto más pequeño ya incluye las tres; lo que
+Todo proyecto se apoya en tres pilares: presencia (lo que ve el cliente),
+función (algo útil que puede hacer ahí mismo) y control (el panel desde el que
+el negocio lo administra). El proyecto más pequeño ya incluye los tres; lo que
 cambia entre niveles es hasta dónde llegan las dos últimas.
 
 ## Niveles y precio

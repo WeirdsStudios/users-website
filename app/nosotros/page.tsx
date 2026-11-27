@@ -162,7 +162,7 @@ export default function NosotrosPage() {
               </p>
               <p className="text-[#B0B0B0] text-[15px] lg:text-base mt-3 leading-relaxed">
                 Por eso el proyecto más pequeño que hacemos no es un folleto
-                digital. Combina tres capas, y esa es la diferencia con comprar
+                digital. Se apoya en tres pilares, y esa es la diferencia con comprar
                 una página.
               </p>
             </div>

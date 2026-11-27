@@ -132,8 +132,8 @@ export default function DesarrolloWebPage() {
                 segunda inversión para resolver lo que ya dolía.
               </p>
               <p className="text-[#B0B0B0] text-[15px] lg:text-base mt-3 leading-relaxed">
-                Por eso el proyecto más pequeño que hacemos ya incluye las tres
-                capas. Lo que se define contigo es cuál es esa función y hasta
+                Por eso el proyecto más pequeño que hacemos ya incluye los tres
+                pilares. Lo que se define contigo es cuál es esa función y hasta
                 dónde llega.
               </p>
             </div>
