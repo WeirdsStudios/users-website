@@ -21,7 +21,7 @@ import { CTA } from "@/lib/cta"
  * (1.4:1), así que `sizes` pide 1.4 × el diámetro.
  */
 const CHIPS: { texto: string; icono: LucideIcon }[] = [
-  { texto: `Diagnóstico desde ${monto(getConsultoria("diagnostico-experto").priceIncIva)}`, icono: ClipboardCheck },
+  { texto: `Consultoría desde ${monto(getConsultoria("sesion-estrategia").priceIncIva)}`, icono: ClipboardCheck },
   { texto: "Precios y oferta", icono: Tag },
   { texto: "Plan de marketing", icono: Megaphone },
   { texto: "Revisión de tu sitio", icono: ScanSearch },

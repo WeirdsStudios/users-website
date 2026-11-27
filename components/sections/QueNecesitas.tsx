@@ -45,7 +45,7 @@ type Tarjeta = {
   foto?: Foto
 } & ({ nivel: OfferId } | { consultoria: true } | { motor: true })
 
-const DIAGNOSTICO = getConsultoria("diagnostico-experto")
+const SESION = getConsultoria("sesion-estrategia")
 
 const TARJETAS: Tarjeta[] = [
   {
@@ -146,7 +146,7 @@ function Nivel({ t }: { t: Tarjeta }) {
   if ("consultoria" in t) {
     return (
       <>
-        desde <span className={PRECIO}>{monto(DIAGNOSTICO.priceIncIva)}</span>
+        desde <span className={PRECIO}>{monto(SESION.priceIncIva)}</span>
       </>
     )
   }

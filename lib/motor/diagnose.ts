@@ -751,7 +751,7 @@ function sugerirConsultoria(
 
   const reglas: [ConsultoriaId, string | null][] = [
     [
-      "diagnostico-experto",
+      "sesion-estrategia",
       a.priority === "no-se"
         ? "Dijiste que no sabes por dónde empezar."
         : sinProyecto && claridad && claridad !== "claro"

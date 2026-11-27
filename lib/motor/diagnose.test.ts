@@ -192,12 +192,12 @@ test("8 · Producción con 4+ procesos manuales → App a medida; caso llevelin"
   assert.equal(d.inversion.detalle, null)
 })
 
-test("9 · No sabe por dónde empezar → nivel coherente + «Diagnóstico con un experto»", () => {
+test("9 · No sabe por dónde empezar → nivel coherente + «Sesión de estrategia»", () => {
   const d = dx("9 · No sabe por dónde empezar")
   const r = d.recomendacion
   assert.ok(r.offer === null || siteConfig.offers.some((o) => o.id === r.offer))
-  assert.equal(r.consultoria?.[0]?.id, "diagnostico-experto")
-  assert.equal(r.consultoria?.[0]?.nombre, "Diagnóstico con un experto")
+  assert.equal(r.consultoria?.[0]?.id, "sesion-estrategia")
+  assert.equal(r.consultoria?.[0]?.nombre, "Sesión de estrategia")
 })
 
 test("10 · Dudas de precios → «Pon precio y arma tu oferta»", () => {

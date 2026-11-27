@@ -107,7 +107,7 @@ const SYS_PLAN_PRECIO = ivaLabel(SYS_PLAN.price, true)
 const T_SF = TERMS.timelines["sitio-funcional"]
 const T_PL = TERMS.timelines.plataforma
 const minuscula = (t: string) => t.charAt(0).toLowerCase() + t.slice(1)
-/** «Diagnóstico con un experto ($1,490 MXN, IVA incluido)», etc. */
+/** «Sesión de estrategia ($1,490 MXN, IVA incluido)», etc. */
 const CONSULTORIA_LISTA = CONSULTORIA.map((c) => `${c.nombre} (${siteConfig.consultoria.label(c.id)})`).join("; ")
 const EXTRAS_LISTA = siteConfig.extras.menu
   .map((e) => `${e.nombre}: ${e.precio === null ? e.etiqueta : ivaLabel(e.precio)} (${minuscula(e.regla)})`)
@@ -390,7 +390,7 @@ export const KB_ENTRIES: KbEntry[] = [
     question: "¿Qué es la consultoría de USERS y cuánto cuesta?",
     answer: `Sesiones con un experto de USERS para decidir qué vender, a cuánto, cómo promoverlo y qué sí vale la pena construir. Siempre sales con un plan por escrito. Servicios: ${CONSULTORIA_LISTA}.`,
     mode: "INFO",
-    tags: ["consultoría", "consultoria", "asesoría", "sesión", "diagnóstico con un experto", "precio y oferta", "plan de marketing", "revisión de sitio", "acompañamiento", "experto"],
+    tags: ["consultoría", "consultoria", "asesoría", "sesión", "sesión de estrategia", "estrategia", "precio y oferta", "plan de marketing", "revisión de sitio", "acompañamiento", "experto"],
     related: [
       { label: "Ver la consultoría", href: "/consultoria" },
       { label: CTA.reservar, href: getWhatsAppLink("consultoriaPagina") },

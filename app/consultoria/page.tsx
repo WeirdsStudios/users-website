@@ -45,8 +45,8 @@ import { CTA } from "@/lib/cta"
  * visible, igual que el resto del sitio) mientras no exista la imagen nueva
  * del §9. «Quién te atiende» usa equipo-03-pizarron (C7, stock).
  */
-const DIAGNOSTICO = getConsultoria("diagnostico-experto")
-const DESCRIPTION = `Sesiones para ordenar tu negocio: diagnóstico, precios y oferta, plan de marketing y revisión de tu sitio. Desde ${priceLabel(DIAGNOSTICO.priceIncIva)} con IVA incluido. Siempre con un plan por escrito.`
+const SESION = getConsultoria("sesion-estrategia")
+const DESCRIPTION = `Sesiones para ordenar tu negocio: sesión de estrategia, precios y oferta, plan de marketing y revisión de tu sitio. Desde ${priceLabel(SESION.priceIncIva)} con IVA incluido. Siempre con un plan por escrito.`
 const TITLE = "Consultoría para micro y pequeñas empresas | USERS"
 
 export const metadata: Metadata = {
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
 /** Tabla del §5. El nombre y el precio salen de siteConfig. */
 const SERVICIOS: { id: ConsultoriaId; icono: LucideIcon; paraQuien: string; teLlevas: string }[] = [
   {
-    id: "diagnostico-experto",
+    id: "sesion-estrategia",
     icono: ClipboardCheck,
     paraQuien: "Si sientes que vendes menos de lo que podrías y no sabes por dónde empezar.",
     teLlevas: "Sesión de 90 minutos y un plan de una página con lo primero que conviene arreglar.",
@@ -121,13 +121,13 @@ const CONDICIONES: { tema: string; icono: LucideIcon; texto: string }[] = [
     tema: "Entrega del plan",
     icono: FileText,
     texto:
-      "Diagnóstico: 2 días hábiles · Precio y oferta: 3 · Plan de marketing: 5 · Revisión de sitio o tienda: 5 · Acompañamiento: resumen por escrito de cada sesión en 24 horas.",
+      "Sesión de estrategia: 2 días hábiles · Precio y oferta: 3 · Plan de marketing: 5 · Revisión de sitio o tienda: 5 · Acompañamiento: resumen por escrito de cada sesión en 24 horas.",
   },
   {
     tema: "Garantía",
     icono: ShieldCheck,
     texto:
-      "Diagnóstico: si al terminar no te llevas un plan claro, te devolvemos tu pago. Los demás: ajustes sin costo a tu plan escrito durante 7 días.",
+      "Sesión de estrategia: si al terminar no te llevas un plan claro, te devolvemos tu pago. Los demás: ajustes sin costo a tu plan escrito durante 7 días.",
   },
 ]
 
@@ -142,11 +142,11 @@ const PREGUNTAS = [
   { q: "¿Necesito tener un sitio?", a: "No. Muchas sesiones son antes de tener sitio." },
   {
     q: "¿Qué pasa si no me sirve?",
-    a: "Si en el Diagnóstico no te llevas un plan claro, te devolvemos tu pago. En los demás servicios, ajustamos tu plan sin costo durante los 7 días siguientes.",
+    a: "Si en la Sesión de estrategia no te llevas un plan claro, te devolvemos tu pago. En los demás servicios, ajustamos tu plan sin costo durante los 7 días siguientes.",
   },
   {
     q: "¿Cuánto dura cada servicio?",
-    a: `${nombre("diagnostico-experto")}: una sesión de 90 minutos. ${nombre("precio-oferta")}: 2 sesiones. ${nombre("acompanamiento")}: 2 sesiones de 60 minutos al mes. En el Plan de marketing y la Revisión te confirmamos el tiempo al agendar. Los entregables siempre van por escrito.`,
+    a: `${nombre("sesion-estrategia")}: una sesión de 90 minutos. ${nombre("precio-oferta")}: 2 sesiones. ${nombre("acompanamiento")}: 2 sesiones de 60 minutos al mes. En el Plan de marketing y la Revisión te confirmamos el tiempo al agendar. Los entregables siempre van por escrito.`,
   },
   {
     q: "¿Cuándo recibo mi plan?",
@@ -255,7 +255,7 @@ export default function ConsultoriaPage() {
                 <p className="font-mono text-[11px] text-[#8A8A8A] mt-5">
                   Desde{" "}
                   <span className="text-white whitespace-nowrap">
-                    {siteConfig.consultoria.label("diagnostico-experto")}
+                    {siteConfig.consultoria.label("sesion-estrategia")}
                   </span>
                 </p>
               </div>

@@ -229,9 +229,9 @@ export default function SolucionesPage() {
                         cómo promoverlo. Siempre sales con un plan por escrito.
                       </p>
                       <p className="font-mono text-[11px] text-[#8A8A8A] mt-3">
-                        Diagnóstico desde{" "}
+                        Consultoría desde{" "}
                         <span className="whitespace-nowrap">
-                          {siteConfig.consultoria.label("diagnostico-experto")}
+                          {siteConfig.consultoria.label("sesion-estrategia")}
                         </span>
                       </p>
                     </div>

@@ -179,7 +179,7 @@ export const COMMERCIAL_OFFERS = [
  * nombres y precios salen de aquí, nunca del Motor.
  */
 export type ConsultoriaId =
-  | "diagnostico-experto"
+  | "sesion-estrategia"
   | "precio-oferta"
   | "marketing-90"
   | "revision-sitio"
@@ -195,7 +195,7 @@ export interface ConsultoriaService {
 }
 
 export const CONSULTORIA = [
-  { id: "diagnostico-experto", nombre: "Diagnóstico con un experto", priceIncIva: 1490, mensual: false },
+  { id: "sesion-estrategia", nombre: "Sesión de estrategia", priceIncIva: 1490, mensual: false },
   { id: "precio-oferta", nombre: "Pon precio y arma tu oferta", priceIncIva: 2490, mensual: false },
   { id: "marketing-90", nombre: "Plan de marketing a 90 días", priceIncIva: 3490, mensual: false },
   { id: "revision-sitio", nombre: "Revisión de tu sitio o tienda", priceIncIva: 1990, mensual: false },
