@@ -451,36 +451,125 @@ export const PROJECTS: Project[] = [
     metaDescription:
       "Demo en vivo de USERS para un taller de impresión 3D: cotizador con vista previa del modelo, estimado al instante y un panel privado para gestionar solicitudes y pedidos.",
   },
+  // ───────────────────────────────────────────────────────────────────────────
+  {
+    // C19: demo en vivo con datos de ejemplo. Sin panel del estudio ni
+    // confirmación del estudio en los textos: la demo no los muestra.
+    // demoUrl verificada el 27-11-2026: responde 200 sin pedir inicio de
+    // sesión de Vercel.
+    slug: "pitahaya",
+    name: "PITAHAYA",
+    status: "demo",
+    nivel: "plataforma",
+    lineaHome: "Reserva de citas en línea, con cuenta para cada clienta.",
+    industry: "Estudio de belleza",
+    built: "Reserva de citas + cuenta de clienta + app instalable",
+    summary: "Reserva de citas en línea, con cuenta para cada clienta y programa de visitas.",
+    scope: ["Logo", "Identidad", "Estrategia", "Plataforma", "Reserva de citas", "Perfil de clienta"],
+    demoUrl: "https://pitahaya.vercel.app",
+
+    context: "Un estudio de belleza de uñas, pestañas y cejas que agendaba por mensajes.",
+    challenge: "Agenda por mensajes, sin historial de citas ni forma de reagendar sola.",
+    solution: [
+      {
+        label: "Reserva y cuenta",
+        body: "Reserva en cuatro pasos: servicio, diseño, día y hora, y cortesía de la casa. Cada persona tiene su cuenta con sus próximas citas, su historial y su programa de visitas con descuentos, y puede reagendar o cancelar. Se instala como app en el celular.",
+      },
+    ],
+    puedesProbar: [
+      "Elegir servicio y diseño.",
+      "Escoger día y horario en el calendario.",
+      "Agregar notas y confirmar la cita.",
+      "Entrar a «Mi cuenta» para ver citas e historial.",
+      "Reagendar o cancelar.",
+      "Instalar la app.",
+    ],
+    notaDemo: "Esta demo usa datos de ejemplo.",
+    demonstrates: [],
+    /** Videos tal como llegaron (C19): no se editan ni se vuelven a codificar. */
+    assets: [
+      {
+        video: "preview",
+        dir: "projects/pitahaya",
+        poster: "poster.webp",
+        ancho: 1280,
+        alto: 592,
+        autoplay: false,
+        badge: "Escritorio",
+        caption: "La demo en escritorio: servicios, reserva y «Mi cuenta»",
+        alt: "Recorrido por la demo de PITAHAYA en escritorio: lista de servicios, reserva paso a paso con servicio, diseño, día y hora y cortesía, y la sección Mi cuenta con la opción de instalar la app",
+      },
+      {
+        video: "movil",
+        dir: "projects/pitahaya",
+        poster: "poster-movil.webp",
+        ancho: 400,
+        alto: 866,
+        autoplay: false,
+        movil: true,
+        badge: "Celular",
+        caption: "La misma demo en el celular",
+        alt: "Recorrido por la demo de PITAHAYA en el celular: servicios y diseños, entrada a la cuenta, reserva de una cita y la lista de próximas citas con las opciones para reagendar o cancelar",
+      },
+    ],
+    /**
+     * Fuera de la galería:
+     *   · captura-escritorio-03 y captura-movil-02: idénticas, píxel a píxel,
+     *     a los pósters de los dos videos.
+     *   · captura-escritorio-05, captura-escritorio-06, captura-movil-03 y
+     *     captura-movil-04: muestran nombres de personas («Haza», «Karina»),
+     *     y el sitio no publica nombres.
+     */
+    galeria: [
+      {
+        src: "/imgs/projects/pitahaya/captura-escritorio-01.webp",
+        ancho: 1400,
+        alto: 648,
+        alt: "Lista de servicios de la demo —manicure, uñas acrílicas, pedicure, pestañas y cejas— con su duración y su precio",
+      },
+      {
+        src: "/imgs/projects/pitahaya/captura-escritorio-02.webp",
+        ancho: 1400,
+        alto: 648,
+        alt: "Cortesía de la casa con las bebidas para elegir al agendar, y el programa de visitas que suma un charm por cita",
+      },
+      {
+        src: "/imgs/projects/pitahaya/captura-escritorio-04.webp",
+        ancho: 1400,
+        alto: 648,
+        alt: "Paso de día y hora: calendario del mes con los días sin servicio tachados, horarios disponibles y el resumen de la cita",
+      },
+      {
+        src: "/imgs/projects/pitahaya/captura-movil-01.webp",
+        ancho: 600,
+        alto: 1298,
+        movil: true,
+        alt: "La lista de servicios en el celular, con el botón para agendar",
+      },
+      {
+        src: "/imgs/projects/pitahaya/captura-movil-05.webp",
+        ancho: 600,
+        alto: 1298,
+        movil: true,
+        alt: "Mi cuenta en el celular: próximas citas con los botones Reagendar y Cancelar cita",
+      },
+    ],
+
+    solutions: [],
+    metaTitle: "PITAHAYA — reserva de citas en línea para un estudio de belleza | USERS",
+    metaDescription:
+      "Demo en vivo de USERS para un estudio de uñas, pestañas y cejas: reserva de citas en línea, cuenta para cada clienta con su historial y programa de visitas, instalable como app.",
+  },
 ]
 
 /**
  * Demos en vivo sin página de detalle todavía (COPY_DECK_V2 §7). Solo lo que
- * el deck aprueba para la tarjeta; giro, URL pública y capturas siguen
- * [PENDIENTE] (§11), así que no se escriben.
+ * el deck aprueba para la tarjeta. Hoy vacía: Framestein y PITAHAYA ya tienen
+ * página (C19). Se conserva para la próxima demo que llegue sin material.
  */
-export const DEMOS_SIN_PAGINA: ProjectCard[] = [
-  {
-    slug: "pitahaya",
-    name: "PITAHAYA",
-    // En desarrollo hasta que su reserva funcione de punta a punta (§15).
-    status: "desarrollo",
-    nivel: "plataforma",
-    lineaHome:
-      "Las clientas reservan su cita, tienen su perfil y el estudio administra todo desde un panel.",
-    scope: [
-      "Logo",
-      "Identidad",
-      "Estrategia",
-      "Plataforma",
-      "Reserva de citas",
-      "Perfil de clienta",
-      "Panel del estudio",
-    ],
-    demoUrl: null,
-  },
-]
+export const DEMOS_SIN_PAGINA: ProjectCard[] = []
 
-/** Orden de la home: los dos en operación, Llevelín (en pruebas), después demo y desarrollo. */
+/** Orden de la home: los dos en operación, Llevelín (en pruebas), después las dos demos. */
 const ORDEN_HOME = ["greek-gym", "las-frescas", "llevelin", "framestein", "pitahaya"]
 const posHome = (slug: string) => {
   const i = ORDEN_HOME.indexOf(slug)
