@@ -9,7 +9,7 @@ import MediaFrame from "@/components/ui/MediaFrame"
 import { PROJECTS, demoPublica, getProject } from "@/lib/projects"
 import EstadoCaso from "@/components/projects/EstadoCaso"
 import { getSolution } from "@/lib/solutions"
-import { siteConfig, defaultOgImage } from "@/lib/site-config"
+import { siteConfig, defaultOgImage, ogComun } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 import ViewTracker from "@/components/analytics/ViewTracker"
 import { CTA, CTA_DEMO } from "@/lib/cta"
@@ -31,6 +31,7 @@ export async function generateMetadata({
     description: project.metaDescription,
     alternates: { canonical: `/proyectos/${project.slug}` },
     openGraph: {
+      ...ogComun,
       images: [defaultOgImage],
       title: project.metaTitle,
       description: project.metaDescription,

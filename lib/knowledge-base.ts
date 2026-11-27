@@ -648,9 +648,9 @@ export const KB_ENTRIES: KbEntry[] = [
     category: "empezar",
     question: "¿Puedo ver proyectos que hayan hecho?",
     answer:
-      "Sí. Publicamos nuestros casos con lo que construimos en cada uno: Greek Gym (sitio, reservas y sistema administrativo), Llevelín (punto de venta de uso interno para un supermercado, ya en pruebas) y Las Frescas (sitio y cotizador).",
+      "Sí. Publicamos nuestros casos con lo que construimos en cada uno: Greek Gym (sitio, reservas y sistema administrativo), Llevelín (punto de venta de uso interno para un supermercado, ya en pruebas) y Las Frescas (sitio y cotizador). También hay dos demos en vivo con datos de ejemplo: Framestein (cotizador de piezas impresas en 3D con panel de gestión) y PITAHAYA (reserva de citas en línea para un estudio de belleza).",
     mode: "INFO",
-    tags: ["referencias", "portafolio", "casos", "clientes", "ejemplos", "trabajos previos"],
+    tags: ["referencias", "portafolio", "casos", "clientes", "ejemplos", "trabajos previos", "demo", "demos", "framestein", "pitahaya"],
     related: [{ label: "Ver proyectos", href: "/proyectos" }],
   },
 ]

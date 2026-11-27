@@ -99,12 +99,11 @@ export default function ProyectosPage() {
         {/* Listado */}
         <section aria-label="Casos de cliente" className="pb-14 lg:pb-24">
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-            {/* C8b: los cinco casos, en el orden de la Home (CASOS). Los que
-                no tienen página ni captura (Framestein, PITAHAYA) muestran el
-                color de su marca en el mismo marco —espacio reservado para
-                sus capturas y video— y sin «Ver el caso»: el enlace aparece
-                solo cuando exista la ruta (tienePagina) o la URL de la demo
-                (demoPublica). */}
+            {/* C8b: los cinco casos, en el orden de la Home (CASOS). Un caso
+                sin página ni captura mostraría el color de su marca en el
+                mismo marco y sin «Ver el caso»: el enlace aparece solo cuando
+                existe la ruta (tienePagina) o la URL de la demo (demoPublica).
+                Desde C19 los cinco tienen página. */}
             <ul className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
               {CASOS.map((caso, i) => {
                 const project = getProject(caso.slug)
