@@ -74,6 +74,9 @@ export default function CasosHome() {
             const detalle = getProject(project.slug)
             const slot = detalle ? (detalle.preview ?? detalle.assets[0]) : undefined
             const poster = POSTER[project.slug]
+            // Sin póster registrado aquí (C19: Framestein y PITAHAYA ya tienen
+            // página, pero en la Home siguen con su marca): logo, sin etiqueta.
+            const conPoster = Boolean(slot?.video && poster)
             const conPagina = tienePagina(project.slug)
             // «Probar la demo ↗» solo en demos con URL; nunca en desarrollo.
             const demoUrl = demoPublica(project)
@@ -88,8 +91,8 @@ export default function CasosHome() {
                   <div className="relative w-[38%] shrink-0 overflow-hidden border-r border-[#252525] md:w-full md:aspect-[16/10] md:border-r-0 md:border-b">
                     {/* Sin captura real: color de la marca y su logo
                         (MarcaCaso). Espacio reservado para capturas y video. */}
-                    {!slot && <MarcaCaso slug={project.slug} />}
-                    {slot?.video && poster && (
+                    {!conPoster && <MarcaCaso slug={project.slug} />}
+                    {conPoster && slot && poster && (
                       <Image
                         src={mediaSources(slot).poster}
                         alt={poster.alt}
@@ -103,7 +106,7 @@ export default function CasosHome() {
                         className="absolute inset-0 h-full w-full object-cover object-left-top"
                       />
                     )}
-                    {slot?.badge && (
+                    {conPoster && slot?.badge && (
                       <span className="absolute top-0 right-0 font-mono text-[9px] uppercase tracking-[0.14em] bg-[#4cfc0f] text-black px-2 py-1">
                         {slot.badge}
                       </span>

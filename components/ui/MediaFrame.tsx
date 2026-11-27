@@ -50,6 +50,8 @@ export default function MediaFrame({
   className?: string
 }) {
   const src = slot.video ? mediaSources(slot) : null
+  // Grabación de celular (C19): sin barra de navegador encima.
+  const conBarra = chrome && !slot.movil
   const descId = controles && slot.video ? `desc-${(slot.dir ?? "video").replace(/\W/g, "-")}-${slot.video}` : undefined
   const box = uniform
     ? "relative aspect-[16/10] overflow-hidden [&_img]:absolute [&_img]:inset-0 [&_img]:h-full [&_img]:object-cover [&_video]:absolute [&_video]:inset-0 [&_video]:h-full [&_video]:object-cover"
@@ -58,7 +60,7 @@ export default function MediaFrame({
   return (
     <figure className={className}>
       <div className="relative corner-marks border border-[#282828] bg-[#0D0D0D] overflow-hidden">
-        {chrome && (
+        {conBarra && (
           <div className="bg-[#141414] px-3 py-2 flex items-center gap-2 border-b border-[#222]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#3A3A3A]" />
             <span className="w-1.5 h-1.5 rounded-full bg-[#3A3A3A]" />
@@ -81,6 +83,10 @@ export default function MediaFrame({
               diferirPoster={diferirPoster}
               controles={controles}
               describedBy={descId}
+              poster={src.poster}
+              ancho={slot.ancho}
+              alto={slot.alto}
+              autoplay={slot.autoplay ?? true}
             />
           </div>
         ) : slot.image ? (

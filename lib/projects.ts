@@ -124,6 +124,17 @@ export interface Project extends ProjectCard {
    */
   preview?: MediaSlot
 
+  /**
+   * Demos (C19): el panel privado que la demo pública no muestra, lo que se
+   * puede probar en ella, la nota al pie y la galería de capturas. Opcionales:
+   * los casos en operación no los usan.
+   */
+  panel?: { titulo: string; texto: string; beneficios: string[]; nota: string }
+  puedesProbar?: string[]
+  notaDemo?: string
+  /** Capturas. Ninguna repite el póster de un video de la misma página. */
+  galeria?: { src: string; alt: string; ancho: number; alto: number; movil?: boolean }[]
+
   /** Slugs de /soluciones que este caso respalda. */
   solutions: string[]
   metaTitle: string
@@ -340,6 +351,106 @@ export const PROJECTS: Project[] = [
     metaDescription:
       "Cómo USERS convirtió el proceso de cotización manual de Las Frescas en un cotizador digital: el cliente configura su barra para eventos antes de iniciar la conversación.",
   },
+  // ───────────────────────────────────────────────────────────────────────────
+  {
+    // C19: demo en vivo con datos de ejemplo. Sin URL pública confirmada en
+    // este archivo, así que no lleva «Probar la demo».
+    slug: "framestein",
+    name: "Framestein",
+    status: "demo",
+    nivel: "sitio-funcional",
+    lineaHome: "Un cotizador de piezas impresas en 3D, con vista previa del modelo.",
+    industry: "Impresión 3D personalizada",
+    built: "Sitio con cotizador 3D + panel de gestión",
+    summary:
+      "Un cotizador de piezas impresas en 3D, con vista previa del modelo y un panel para gestionar las solicitudes y los pedidos.",
+    scope: ["Sitio web de cotización", "Panel de gestión", "Seguimiento"],
+    demoUrl: null,
+
+    context: "Un taller de impresión 3D personalizada que cotizaba por mensajes sueltos.",
+    challenge: "Cada pieza es distinta, y cotizar a mano consume tiempo y deja solicitudes sin respuesta.",
+    solution: [
+      {
+        label: "Sitio con cotizador",
+        body: "Un sitio donde quien solicita sube su archivo 3D, manda fotos de un boceto o describe su idea; configura forma, texto, medidas, material, color y acabado viendo la pieza en 3D, y recibe un estimado al instante. El taller revisa la solicitud antes de confirmar la cotización.",
+      },
+    ],
+    panel: {
+      titulo: "El panel del taller",
+      texto:
+        "Cada solicitud llega a un panel privado con aviso de nueva solicitud. Ahí el taller filtra por estado, origen y responsable; abre el detalle con tipo de pieza, uso, cantidad, material, color, acabado y notas; descarga los modelos (STL, OBJ, 3MF y GLB); marca la solicitud como revisada, asigna responsable, agrega notas y ve la línea de tiempo. Después emite la cotización, la comparte con un enlace para que quien solicita la acepte, y da seguimiento al pedido: confirmar, iniciar trabajo, marcar como completado, registrar pagos y consultar el historial.",
+      beneficios: [
+        "Todas las solicitudes en un solo lugar",
+        "Cada una con su responsable y su historial",
+        "Cotización y pedido conectados",
+        "Sin depender de mensajes sueltos",
+      ],
+      nota: "El panel de gestión es privado y no forma parte de la demo pública. Podemos mostrártelo en una sesión.",
+    },
+    puedesProbar: [
+      "Elegir cómo empezar: archivo 3D, fotos de un boceto o solo una idea.",
+      "Configurar un llavero personalizado con forma y texto.",
+      "Cambiar material y color y ver el precio actualizarse.",
+      "Enviar la solicitud de cotización.",
+    ],
+    notaDemo: "Esta demo usa datos de ejemplo.",
+    demonstrates: [],
+    /** Video tal como llegó (C19): no se edita ni se vuelve a codificar. */
+    assets: [
+      {
+        video: "preview",
+        dir: "projects/framestein",
+        poster: "poster.webp",
+        ancho: 1280,
+        alto: 590,
+        autoplay: false,
+        badge: "Cotizador",
+        caption: "Recorrido por la demo: de elegir cómo empezar a enviar la solicitud",
+        alt: "Recorrido por la demo de Framestein: las formas de empezar, el configurador de un llavero con vista en 3D, el cambio de material y color con el precio actualizado y el envío de la solicitud",
+      },
+    ],
+    /**
+     * captura-03 es el mismo cuadro que el póster del video (idéntica píxel a
+     * píxel), así que no entra: una imagen no se repite en la misma página.
+     */
+    galeria: [
+      {
+        src: "/imgs/projects/framestein/captura-01.webp",
+        ancho: 1400,
+        alto: 644,
+        alt: "Inicio de la demo con las tres formas de comenzar —archivo 3D, fotos o boceto, o solo una idea— y el principio de la sección de materiales",
+      },
+      {
+        src: "/imgs/projects/framestein/captura-02.webp",
+        ancho: 1400,
+        alto: 644,
+        alt: "Sección de la demo con lo que ofrece el taller —revisión humana, precio claro, material honesto y archivos privados— y las preguntas frecuentes",
+      },
+      {
+        src: "/imgs/projects/framestein/captura-04.webp",
+        ancho: 1400,
+        alto: 644,
+        alt: "Configurador de un llavero personalizado: vista en 3D con medidas, opciones de forma y texto, y el resumen de la estimación con el botón Solicitar cotización",
+      },
+      {
+        src: "/imgs/projects/framestein/captura-05.webp",
+        ancho: 1400,
+        alto: 644,
+        alt: "El mismo llavero en otro material y color, con la estimación actualizada en el resumen",
+      },
+      {
+        src: "/imgs/projects/framestein/captura-06.webp",
+        ancho: 1400,
+        alto: 644,
+        alt: "Pantalla de solicitud enviada: el taller revisa la pieza antes de mandar la cotización formal",
+      },
+    ],
+
+    solutions: [],
+    metaTitle: "Framestein — cotizador de piezas impresas en 3D | USERS",
+    metaDescription:
+      "Demo en vivo de USERS para un taller de impresión 3D: cotizador con vista previa del modelo, estimado al instante y un panel privado para gestionar solicitudes y pedidos.",
+  },
 ]
 
 /**
@@ -348,15 +459,6 @@ export const PROJECTS: Project[] = [
  * [PENDIENTE] (§11), así que no se escriben.
  */
 export const DEMOS_SIN_PAGINA: ProjectCard[] = [
-  {
-    slug: "framestein",
-    name: "Framestein",
-    status: "demo",
-    nivel: "sitio-funcional",
-    lineaHome: "El cliente arma su cotización a su medida y paga en línea.",
-    scope: ["Sitio web de cotización", "Panel de gestión", "Seguimiento"],
-    demoUrl: null,
-  },
   {
     slug: "pitahaya",
     name: "PITAHAYA",

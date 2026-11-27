@@ -1,17 +1,18 @@
 import Link from "next/link"
+import Image from "next/image"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import Header from "@/components/site/Header"
 import FotoEquipo from "@/components/sections/FotoEquipo"
 import Footer from "@/components/site/Footer"
 import MediaFrame from "@/components/ui/MediaFrame"
-import { PROJECTS, getProject } from "@/lib/projects"
+import { PROJECTS, demoPublica, getProject } from "@/lib/projects"
 import EstadoCaso from "@/components/projects/EstadoCaso"
 import { getSolution } from "@/lib/solutions"
 import { siteConfig, defaultOgImage } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 import ViewTracker from "@/components/analytics/ViewTracker"
-import { CTA } from "@/lib/cta"
+import { CTA, CTA_DEMO } from "@/lib/cta"
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }))
@@ -49,6 +50,11 @@ export default async function ProyectoPage({
   if (!project) notFound()
 
   const others = PROJECTS.filter((p) => p.slug !== project.slug)
+  const demoUrl = demoPublica(project)
+  // Escritorio y celular juntos (C19, PITAHAYA): el celular en marco angosto.
+  const conMovil = project.assets.some((a) => a.movil)
+  const galeriaEscritorio = (project.galeria ?? []).filter((g) => !g.movil)
+  const galeriaMovil = (project.galeria ?? []).filter((g) => g.movil)
   const relatedSolutions = project.solutions
     .map((slug) => getSolution(slug))
     .filter((s): s is NonNullable<typeof s> => Boolean(s))
@@ -141,7 +147,9 @@ export default async function ProyectoPage({
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
             <div
               className={
-                project.assets.length > 2
+                conMovil
+                  ? "grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-6 lg:gap-8 items-start"
+                  : project.assets.length > 2
                   ? "grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6"
                   : project.assets.length > 1
                     ? "grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8"
@@ -154,6 +162,7 @@ export default async function ProyectoPage({
                   slot={asset}
                   urlLabel={project.externalLabel ?? project.industry}
                   controles
+                  className={asset.movil ? "w-full max-w-[340px] mx-auto lg:mx-0" : ""}
                 />
               ))}
             </div>
@@ -202,7 +211,119 @@ export default async function ProyectoPage({
           </div>
         </section>
 
+        {/* ── Panel privado (C19, Framestein): lo que la demo no muestra ── */}
+        {project.panel && (
+          <section aria-labelledby="panel" className="py-12 lg:py-20 border-t border-[#1A1A1A]">
+            <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 lg:grid lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-4">
+                <h2 id="panel" className="text-xl lg:text-2xl font-bold tracking-tight">
+                  {project.panel.titulo}
+                </h2>
+              </div>
+              <div className="lg:col-span-8 mt-5 lg:mt-0">
+                <p className="text-[#B0B0B0] text-[15px] lg:text-base leading-relaxed max-w-prose">
+                  {project.panel.texto}
+                </p>
+                <ul className="mt-6 space-y-3">
+                  {project.panel.beneficios.map((b) => (
+                    <li key={b} className="flex gap-3 text-white text-[15px] leading-relaxed">
+                      <span className="text-[#4cfc0f] font-mono shrink-0 mt-0.5" aria-hidden="true">—</span>
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-[#8A8A8A] text-sm mt-6 leading-relaxed max-w-prose">{project.panel.nota}</p>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* ── Qué puedes probar (C19, demos) ── */}
+        {project.puedesProbar && project.puedesProbar.length > 0 && (
+          <section aria-labelledby="probar" className="py-12 lg:py-20 border-t border-[#1A1A1A]">
+            <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 lg:grid lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-4">
+                <h2 id="probar" className="text-xl lg:text-2xl font-bold tracking-tight">
+                  Qué puedes probar
+                </h2>
+              </div>
+              <div className="lg:col-span-8 mt-5 lg:mt-0">
+                <ul className="space-y-3">
+                  {project.puedesProbar.map((item) => (
+                    <li key={item} className="flex gap-3 text-[#B0B0B0] text-[15px] lg:text-base leading-relaxed">
+                      <span className="text-[#4cfc0f] font-mono shrink-0 mt-0.5" aria-hidden="true">—</span>
+                      <span className="max-w-prose">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                {/* Solo con URL pública confirmada en lib/projects (demoPublica). */}
+                {demoUrl && (
+                  <a
+                    href={demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-7 border border-[#2E2E2E] text-white font-semibold px-6 py-4 text-[15px] inline-flex items-center justify-center gap-2.5 transition-colors hover:border-[#4cfc0f] hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
+                  >
+                    {CTA_DEMO}
+                    <span className="sr-only"> de {project.name} (se abre en otra pestaña)</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                {project.notaDemo && (
+                  <p className="font-mono text-[11px] text-[#8A8A8A] mt-6">{project.notaDemo}</p>
+                )}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* ── Galería de capturas (C19) ── */}
+        {project.galeria && project.galeria.length > 0 && (
+          <section aria-labelledby="galeria" className="py-12 lg:py-20 border-t border-[#1A1A1A]">
+            <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+              <h2 id="galeria" className="text-xl lg:text-2xl font-bold tracking-tight">
+                Capturas de la demo
+              </h2>
+              {galeriaEscritorio.length > 0 && (
+                <ul className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6 mt-6 lg:mt-8">
+                  {galeriaEscritorio.map((g) => (
+                    <li key={g.src} className="border border-[#282828] bg-[#0D0D0D]">
+                      <Image
+                        src={g.src}
+                        alt={g.alt}
+                        width={g.ancho}
+                        height={g.alto}
+                        sizes="(min-width: 1280px) 600px, (min-width: 768px) 46vw, 92vw"
+                        loading="lazy"
+                        className="w-full h-auto block"
+                      />
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {galeriaMovil.length > 0 && (
+                <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6 mt-5 lg:mt-6">
+                  {galeriaMovil.map((g) => (
+                    <li key={g.src} className="border border-[#282828] bg-[#0D0D0D]">
+                      <Image
+                        src={g.src}
+                        alt={g.alt}
+                        width={g.ancho}
+                        height={g.alto}
+                        sizes="(min-width: 1280px) 230px, (min-width: 1024px) 18vw, (min-width: 640px) 30vw, 45vw"
+                        loading="lazy"
+                        className="w-full h-auto block"
+                      />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </section>
+        )}
+
         {/* ── Qué demuestra ── */}
+        {(project.demonstrates.length > 0 || relatedSolutions.length > 0) && (
         <section aria-labelledby="demuestra" className="py-12 lg:py-20 border-t border-[#1A1A1A]">
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 lg:grid lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
@@ -244,6 +365,7 @@ export default async function ProyectoPage({
             </div>
           </div>
         </section>
+        )}
 
         {/* ── CTA ── */}
         <section aria-labelledby="cta-proyecto" className="py-12 lg:py-20 border-t border-[#1A1A1A]">

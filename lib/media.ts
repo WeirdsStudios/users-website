@@ -29,6 +29,21 @@ export interface MediaSlot {
   /** Etiqueta corta sobre el marco, ej. "Caja" o "Autocobro". */
   badge?: string
   /**
+   * Póster con otro nombre que `<video>-poster.webp`, dentro de `dir` (C19:
+   * las demos traen `poster.webp` y `poster-movil.webp`).
+   */
+  poster?: string
+  /** Tamaño real del video, para reservar su caja. Por defecto 960×540. */
+  ancho?: number
+  alto?: number
+  /**
+   * false = no se reproduce solo al entrar en pantalla (C19, demos): se ve el
+   * póster y lo inicia quien visita con los controles.
+   */
+  autoplay?: boolean
+  /** Grabación vertical de celular: marco angosto y sin barra de navegador. */
+  movil?: boolean
+  /**
    * Qué mostrar mientras no hay material real.
    *
    * Solo información verificable: la marca, su categoría y las piezas que el
@@ -50,6 +65,6 @@ export function mediaSources(slot: MediaSlot) {
   return {
     webm: `/imgs/${dir}/${slot.video}.webm`,
     mp4: `/imgs/${dir}/${slot.video}.mp4`,
-    poster: `/imgs/${dir}/${slot.video}-poster.webp`,
+    poster: slot.poster ? `/imgs/${dir}/${slot.poster}` : `/imgs/${dir}/${slot.video}-poster.webp`,
   }
 }

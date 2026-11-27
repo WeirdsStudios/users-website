@@ -24,6 +24,16 @@ interface LazyVideoProps {
   controles?: boolean
   /** id del texto que describe la grabación (aria-describedby). */
   describedBy?: string
+  /** Ruta completa del póster si no sigue la convención `<name>-poster.webp`. */
+  poster?: string
+  /** Tamaño real del video (reserva la caja antes de cargar). */
+  ancho?: number
+  alto?: number
+  /**
+   * false (C19): no se reproduce solo. El observador solo la pausa al salir
+   * de pantalla, y la visualización se cuenta cuando la persona le da play.
+   */
+  autoplay?: boolean
 }
 
 /**
@@ -52,6 +62,10 @@ export default function LazyVideo({
   diferirPoster = false,
   controles = false,
   describedBy,
+  poster,
+  ancho = 960,
+  alto = 540,
+  autoplay = true,
 }: LazyVideoProps) {
   const ref = useRef<HTMLVideoElement>(null)
   const [verPoster, setVerPoster] = useState(!diferirPoster)
@@ -93,6 +107,10 @@ export default function LazyVideo({
     }
     const onPlay = () => {
       pausadoPorUsuario = false
+      if (!autoplay && !reported) {
+        reported = true
+        trackEvent("project_media_started", { project: name, page_path: window.location.pathname })
+      }
     }
     el.addEventListener("pause", onPause)
     el.addEventListener("play", onPlay)
@@ -100,7 +118,7 @@ export default function LazyVideo({
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          if (pausadoPorUsuario) return
+          if (!autoplay || pausadoPorUsuario) return
           if (!reported) {
             reported = true
             trackEvent("project_media_started", { project: name, page_path: window.location.pathname })
@@ -122,15 +140,15 @@ export default function LazyVideo({
       el.removeEventListener("pause", onPause)
       el.removeEventListener("play", onPlay)
     }
-  }, [name])
+  }, [name, autoplay])
 
   return (
     <video
       ref={ref}
       className={className}
-      poster={verPoster ? `/imgs/${dir}/${name}-poster.webp` : undefined}
-      width={960}
-      height={540}
+      poster={verPoster ? (poster ?? `/imgs/${dir}/${name}-poster.webp`) : undefined}
+      width={ancho}
+      height={alto}
       muted
       loop
       playsInline
