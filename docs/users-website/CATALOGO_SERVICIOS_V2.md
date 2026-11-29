@@ -47,7 +47,7 @@ Incluye siempre: sitio responsivo y elegante, contenido y estructura trabajados,
 
 | Elige tu beneficio | Para quién | Qué haces con él |
 |---|---|---|
-| **Que te encuentren y te contacten** | Consultorios, talleres, despachos, estudios | Presentas tus servicios y recibes mensajes por WhatsApp o formulario |
+| **Solicitudes de informes o cotización con panel** | Consultorios, talleres, despachos, estudios | Presentas tus servicios y cada solicitud llega completa a tu panel, no solo como un mensaje suelto |
 | **Catálogo con pedido por WhatsApp** | Ropa, repostería, artesanías, productos locales | Muestras tus productos; el cliente pide con un toque |
 | **Tienda en línea sencilla** | Emprendedores y tiendas pequeñas que quieren cobrar en línea | Catálogo, carrito, pago en línea, pedidos y panel (hasta 10 productos) |
 | **Cotizador** | Imprentas, eventos, instalaciones, servicios | El cliente configura lo que necesita y te llega la solicitud completa |
@@ -86,7 +86,7 @@ Ejemplos: punto de venta con reglas propias (Llevelín), sistemas de operación,
 ## 6. Cómo lo explica la web a un dueño que no sabe qué necesita
 
 **Tres preguntas** (en `/soluciones`, la home y el chat):
-1. ¿Quieres que tu negocio se vea profesional y que te contacten o te compren? → **Sitio Funcional**.
+1. ¿Quieres verte profesional y resolver algo concreto en línea (recibir citas, cotizar o vender) con un panel para administrarlo? → **Sitio Funcional**.
 2. ¿Necesitas que tu equipo o tus clientes entren con su cuenta y manejar varias cosas a la vez (cobros, accesos, ventas, reservas)? → **Plataforma**.
 3. ¿Tu forma de trabajar no se parece a la de nadie? → **App a medida**.
 

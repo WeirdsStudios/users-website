@@ -68,7 +68,7 @@ export const PREGUNTAS: { q: string; a: string }[] = [
   },
   {
     q: "¿Qué pasa después de publicar?",
-    a: `Incluye soporte el primer mes. Después puedes contratar un plan de seguimiento (${priceLabel(plan("sitio"))}/mes para sitios y desde ${priceLabel(plan("sistemas"))}/mes para sistemas, IVA incluido) o llevar el hosting por tu cuenta.`,
+    a: `Incluye soporte el primer mes. Después puedes contratar un plan de seguimiento (${priceLabel(plan("sitio"))}/mes para sitios y desde ${priceLabel(plan("sistemas"))}/mes para sistemas, IVA incluido). El plan es opcional: el sitio sigue funcionando si no lo contratas.`,
   },
 ]
 

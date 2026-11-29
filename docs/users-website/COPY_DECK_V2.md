@@ -81,7 +81,7 @@ Nota bajo la cuadrícula: **«Todos los precios incluyen IVA. A veces la respues
 
 | Tarjeta | Texto propuesto |
 |---|---|
-| Presencia | «Lo primero que ve quien te busca en Google, escanea tu tarjeta o llega desde tu Instagram. Explica bien tu negocio y lleva a la persona a contactarte, no solo se ve bonito.» |
+| Presencia | «Tu sitio y tu marca: lo primero que ve quien llega desde una búsqueda, tu tarjeta o tu Instagram. Explica bien tu negocio y da confianza para que lo que sigue funcione, no solo se ve bonito.» |
 | Función | «Algo útil que pasa ahí mismo: cotizar, reservar, pedir o dejar una solicitud completa. Es el tiempo que hoy se te va contestando lo mismo por mensaje.» |
 | Control | «Tu panel: ves las solicitudes que entran y cambias lo importante sin depender de nadie.» |
 
@@ -144,7 +144,7 @@ Se quedan. Motor: «En 5 pasos, un diagnóstico de qué le falta a tu negocio y 
 5. **¿Necesito saber de tecnología?** «No. Hablamos de tu negocio, no de tecnología. Tú aportas la información; nosotros definimos la estructura y lo que dice cada sección.»
 6. **¿Puedo cobrar en línea?** «Sí. Trabajamos con Mercado Pago, donde ya tenemos proyectos funcionando. La tienda sencilla entra en el Sitio Funcional.»
 7. **¿Me dan factura?** «Sí. Emitimos factura (CFDI). Nos envías tus datos fiscales al pagar y la recibes por correo.»
-8. **¿Qué pasa después de publicar?** «Incluye soporte el primer mes. Después puedes contratar un plan de seguimiento ($399 MXN/mes para sitios y desde $1,290 MXN/mes para sistemas, IVA incluido) o llevar el hosting por tu cuenta.»
+8. **¿Qué pasa después de publicar?** «Incluye soporte el primer mes. Después puedes contratar un plan de seguimiento ($399 MXN/mes para sitios y desde $1,290 MXN/mes para sistemas, IVA incluido). El plan es opcional: el sitio sigue funcionando si no lo contratas.»
 
 ### 2.13 Cierre y metadata
 - Cierre «¿Empezamos?»: textos se quedan; botón **Platicarlo por WhatsApp**; slogan se queda.
@@ -200,7 +200,7 @@ Enlaces cruzados: al pie de cada página, añadir **«¿No sabes cuál necesitas
 
 **Si después quieres construirlo:** «Si contratas un Sitio Funcional o una Plataforma dentro de los 30 días siguientes, lo que pagaste de consultoría se descuenta del proyecto.»
 
-**Quién te atiende (aprobado):** «Un experto de USERS: diseño UX/UI y desarrollo, respaldado por un equipo con varios años de experiencia combinada en diseño, desarrollo, marketing, estrategia de negocio para pymes y gestión de producto.» Debajo, **«Los expertos que nos acompañan»**: cinco tarjetas **sin nombres**, solo especialidad (ver §14). No se publica ningún título, certificación o cargo que no exista; lo que respalda el trabajo son los proyectos y los años de oficio. Foto: ilustración "Quién responde" con el pie «Imágenes generadas con IA», hasta que haya fotos reales.
+**Quién te atiende (aprobado):** «Un experto de USERS: diseño UX/UI y desarrollo, respaldado por un equipo con varios años de experiencia combinada en diseño, desarrollo, marketing, estrategia de negocio para pymes y gestión de producto.» Debajo, **«Los expertos que nos acompañan»**: cinco tarjetas **sin nombres**, solo especialidad (ver §14). No se publica ningún título, certificación o cargo que no exista; lo que respalda el trabajo son los proyectos. Foto: ilustración "Quién responde" con el pie «Imágenes generadas con IA», hasta que haya fotos reales.
 
 **Honestidad:** «Si lo que necesitas es una herramienta estándar o todavía no necesitas tecnología, te lo decimos.»
 
@@ -336,7 +336,7 @@ Fila de cinco tarjetas en `/consultoria`, `/nosotros` y la sección «Quién lo 
 | Tarjeta | Una línea para el cliente |
 |---|---|
 | **Experta en diseño y UI** | «Cuida cómo se ve y se siente tu sitio, para que transmita confianza.» |
-| **Experta en marketing y creación de contenido** | «Define qué decir y dónde, para que te encuentren y te escriban.» |
+| **Experta en marketing y creación de contenido** | «Define qué decir y dónde, para que tu mensaje llegue a quien lo necesita.» |
 | **Experto en gestión de proyectos y backend** | «Organiza los tiempos y construye lo que hay detrás: datos, cuentas y pagos.» |
 | **Experto en UX, Product Management, estrategia de negocio y desarrollo fullstack multiplataforma** | «Convierte lo que tu negocio necesita en un producto claro y lo construye de punta a punta.» |
 | **Experto en redes y servidores** | «Mantiene tu sitio rápido, seguro y siempre en línea.» |
