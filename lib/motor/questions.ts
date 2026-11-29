@@ -239,8 +239,8 @@ export const QUESTIONS: Question[] = [
     feeds: ["clientes", "escalabilidad"],
     showIf: (a) => asList(a.siteDoes).includes("vender"),
     options: [
-      { value: "hasta50", label: "Hasta 50" },
-      { value: "mas50", label: "Más de 50" },
+      { value: "hasta10", label: "Hasta 10" },
+      { value: "mas10", label: "Más de 10" },
     ],
   },
 

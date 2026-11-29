@@ -113,9 +113,9 @@ export const COMMERCIAL_OFFERS = [
     name: "Sitio Funcional",
     startingPrice: 8900,
     forWhom:
-      "Para negocios que quieren verse profesionales y tener un beneficio concreto: que los encuentren, que pidan o que cobren en línea.",
+      "Para negocios que quieren verse profesionales, resolver algo concreto en línea —recibir citas, cotizar o vender— y administrarlo desde su propio panel.",
     solves:
-      "Un sitio con una función útil que trabaja por ti: catálogo, tienda sencilla de hasta 50 productos, cotizador o solicitud de citas.",
+      "Un sitio con tu marca, una función útil —catálogo, tienda sencilla de hasta 10 productos, cotizador o solicitud de citas— y un panel para administrarla.",
     scope: [
       "Sitio responsivo, con estructura y contenido trabajados",
       "Base técnica de SEO y analítica",
@@ -499,7 +499,7 @@ export const siteConfig = {
    * Condiciones comerciales del proyecto.
    *
    * DE DÓNDE SALEN: estaban vivas en el Centro de Atención (pagos, contrato,
-   * propiedad) y otras solo en componentes que ya nadie renderiza —FAQ.tsx,
+   * condiciones) y otras solo en componentes que ya nadie renderiza —FAQ.tsx,
    * Mantenimiento.tsx—, es decir invisibles para quien visita el sitio pese a
    * seguir siendo política real. Se suben aquí para que las páginas las citen
    * desde un solo lugar en vez de resucitar código muerto.
@@ -531,9 +531,6 @@ export const siteConfig = {
     /** Se escribe antes de arrancar. */
     writtenScope:
       "Antes de arrancar dejamos por escrito el alcance, los tiempos y las condiciones acordadas.",
-    /** Propiedad del resultado. */
-    ownership:
-      "El proyecto que pagaste es tuyo, incluidos sus datos. Si algún día trabajas con alguien más, coordinamos la entrega de lo que corresponda.",
     /** Lo que se sale de lo acordado no entra en silencio. */
     scopeChanges:
       "Si a media obra aparece algo que no estaba contemplado, se cotiza aparte antes de construirlo.",
@@ -567,7 +564,7 @@ export const siteConfig = {
     ],
     /** Lo que NO hay que dejar suponer. */
     clarification:
-      "El sitio no deja de funcionar si no contratas seguimiento: el plan es opcional y la infraestructura se puede llevar por tu cuenta.",
+      "El sitio no deja de funcionar si no contratas seguimiento: el plan es opcional.",
     /** Plataformas y apps no caben en una cifra única. */
     platformNote:
       "En plataformas y apps la infraestructura depende del proyecto: usuarios, datos y disponibilidad no cuestan igual en todos los casos.",

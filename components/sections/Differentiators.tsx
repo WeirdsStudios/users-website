@@ -18,7 +18,7 @@ const differences = [
   },
   {
     title: "Crecemos contigo",
-    body: "Lo que hoy es un sitio puede convertirse después en reservas, administración o una plataforma completa. No tienes que cambiar de proveedor ni empezar de cero.",
+    body: "Lo que hoy es un sitio puede convertirse después en reservas, administración o una plataforma completa. No tienes que empezar de cero.",
   },
   {
     title: "Seguimos ahí después de entregar",

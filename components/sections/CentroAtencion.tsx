@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { siteConfig } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
+import OpcionesAtencion from "@/components/support/OpcionesAtencion"
 
 /**
  * Postventa: una línea de tiempo, tres caminos.
@@ -104,7 +105,6 @@ const enlace =
   "inline-flex items-center gap-2 min-h-11 mt-3 lg:mt-5 text-sm font-semibold text-white border-b-2 border-[#4cfc0f] self-start hover:text-[#4cfc0f] motion-safe:transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4cfc0f]"
 
 export default function CentroAtencion() {
-  const { supportHours, supportDaysLabel } = siteConfig.contact
   const [planSitio, planSistemas] = siteConfig.maintenancePlans
 
   return (
@@ -168,34 +168,19 @@ export default function CentroAtencion() {
                 <div className="flex items-center gap-2">
                   <IconoMovil trazos={ICONOS.centro} />
                   <span className={`${etiqueta} text-[#4cfc0f]`}>01</span>
-                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] bg-[#4cfc0f] text-black px-2 py-1">
-                    24/7
-                  </span>
                 </div>
                 <h3 className={nombre}>Centro de Atención USERS</h3>
                 <p className="text-[#B0B0B0] text-sm mt-2 leading-relaxed">
-                  Responde preguntas, orienta, ayuda a diagnosticar y deja
-                  preparada tu solicitud.
+                  Responde tus dudas, te orienta y deja lista tu solicitud.
                 </p>
                 <p className="text-[#8A8A8A] text-[13px] mt-2 leading-relaxed">
                   Para dudas, orientación, ajustes y problemas de tus proyectos
                   USERS.
                 </p>
 
-                <dl className={`${franja} space-y-2.5 flex-1`}>
-                  <div className="flex items-baseline gap-1.5">
-                    <dt className="text-sm font-semibold text-white">Centro automatizado</dt>
-                    <dd className="text-[#B0B0B0] text-[13px]">· siempre</dd>
-                  </div>
-                  <div>
-                    <dt className="text-sm font-semibold text-white">Especialista USERS</dt>
-                    <dd className="text-[#B0B0B0] text-[13px] mt-0.5 leading-relaxed">
-                      {supportDaysLabel}, {supportHours.from}–{supportHours.to} h,
-                      hora del centro de México. Fuera de ese horario tu
-                      solicitud queda registrada.
-                    </dd>
-                  </div>
-                </dl>
+                <div className={`${franja} flex-1`}>
+                  <OpcionesAtencion />
+                </div>
 
                 <Link
                   href="/centro-de-atencion"
@@ -222,7 +207,7 @@ export default function CentroAtencion() {
                   soporte y ajustes evolutivos.
                 </p>
                 <p className="text-[#8A8A8A] text-[13px] mt-2 leading-relaxed">
-                  Mensual, opcional y sin contrato forzoso.
+                  Mensual y opcional.
                 </p>
 
                 <dl className={`${franja} space-y-2.5 flex-1`}>

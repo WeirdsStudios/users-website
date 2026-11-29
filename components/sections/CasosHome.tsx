@@ -38,6 +38,8 @@ const POSTER: Record<string, { alto: number; alt: string }> = {
     alto: 540,
     alt: "Portada del sitio de Las Frescas en lasfrescas.vercel.app, con el botón para personalizar la barra",
   },
+  framestein: { alto: 443, alt: "Configurador 3D de un llavero personalizado en la demo de Framestein" },
+  pitahaya: { alto: 444, alt: "Lista de servicios y reserva de citas en la demo de PITAHAYA" },
 }
 
 export default function CasosHome() {
@@ -69,13 +71,13 @@ export default function CasosHome() {
           </Link>
         </div>
 
-        <ul className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-5 lg:gap-6 mt-6 lg:mt-10">
-          {CASOS.map((project) => {
+        <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 lg:gap-7 mt-6 lg:mt-10">
+          {CASOS.map((project, i) => {
             const detalle = getProject(project.slug)
             const slot = detalle ? (detalle.preview ?? detalle.assets[0]) : undefined
             const poster = POSTER[project.slug]
-            // Sin póster registrado aquí (C19: Framestein y PITAHAYA ya tienen
-            // página, pero en la Home siguen con su marca): logo, sin etiqueta.
+            // Sin póster registrado aquí: marca (logo), sin etiqueta. Hoy los
+            // cinco casos tienen póster.
             const conPoster = Boolean(slot?.video && poster)
             const conPagina = tienePagina(project.slug)
             // «Probar la demo ↗» solo en demos con URL; nunca en desarrollo.
@@ -119,6 +121,7 @@ export default function CasosHome() {
                         sobre la captura, donde chocaba con su etiqueta en
                         móvil. */}
                     <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-[0.12em]">
+                      <span className="tnum text-[#4cfc0f]">{String(i + 1).padStart(2, "0")}</span>
                       <EstadoCaso status={project.status} />
                       <span className="text-[#8A8A8A]">{offerDisplayName(project.nivel)}</span>
                     </p>

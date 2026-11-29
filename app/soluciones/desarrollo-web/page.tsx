@@ -44,22 +44,22 @@ const tipos = [
   {
     n: "01",
     name: "Sitio corporativo",
-    body: "Explica el negocio, muestra servicios y genera contacto. Es el punto de llegada de quien te buscó en Google o recibió tu tarjeta.",
+    body: "Explica el negocio y trae una función útil —solicitud de cita, cotizador o catálogo— con un panel para administrar lo que entra.",
   },
   {
     n: "02",
     name: "Landing page",
-    body: "Una sola página enfocada en una campaña o un servicio. Útil cuando envías tráfico de anuncios y necesitas medir qué convierte.",
+    body: "Una sola página enfocada en una campaña o un servicio, con una solicitud o cotizador integrado y un panel para ver qué convierte.",
   },
   {
     n: "03",
     name: "Catálogo digital",
-    body: "Tu inventario o tus servicios navegables, sin necesidad de vender en línea. Muchos negocios necesitan mostrar, no cobrar.",
+    body: "Tu inventario o tus servicios navegables, con solicitud de informes y un panel para mantenerlo al día. No necesitas cobrar en línea para que funcione.",
   },
   {
     n: "04",
     name: "Tienda en línea",
-    body: "Cuando el negocio sí vende directo y necesita carrito, pagos y control de pedidos.",
+    body: "Cuando el negocio vende directo, hasta 10 productos, y necesita carrito, pagos y control de pedidos.",
   },
 ]
 
@@ -143,7 +143,7 @@ export default function DesarrolloWebPage() {
                 {[
                   {
                     s: "Presencia",
-                    t: "Un sitio que explica el negocio, se encuentra en Google y genera contacto.",
+                    t: "Un sitio con tu marca que explica el negocio con claridad y genera confianza.",
                   },
                   {
                     s: "Función",
@@ -236,9 +236,9 @@ export default function DesarrolloWebPage() {
               <PriceLead lead={`Sitio Funcional desde ${siteConfig.pricing.offerLabelIva("sitio-funcional")}.`} />
               <p className="text-[#B0B0B0] text-[15px] mt-3 leading-relaxed max-w-prose">
                 Incluye sitio, panel, dominio y hosting el primer año, y una
-                función útil: catálogo, tienda sencilla de hasta 50 productos con
+                función útil: catálogo, tienda sencilla de hasta 10 productos con
                 Mercado Pago, cotizador o solicitud de citas. Si tu catálogo pasa
-                de 50 productos o necesitas cuentas de usuario, ya es{" "}
+                de 10 productos o necesitas cuentas de usuario, ya es{" "}
                 <Link
                   href="/soluciones/portales-para-clientes"
                   className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]"
@@ -265,8 +265,7 @@ export default function DesarrolloWebPage() {
                 <p className="text-[#B0B0B0] text-sm mt-2.5 leading-relaxed">
                   {siteConfig.infrastructure.includedFirstYear}. Al terminar ese
                   año puedes seguir con el plan de seguimiento (
-                  {siteConfig.pricing.maintenanceFromLabel}) o hacerte cargo del
-                  dominio y el hosting por tu cuenta.
+                  {siteConfig.pricing.maintenanceFromLabel}).
                 </p>
                 <p className="text-[#8A8A8A] text-[13px] mt-2.5 leading-relaxed">
                   {siteConfig.infrastructure.clarification}

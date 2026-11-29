@@ -229,7 +229,7 @@ export interface Diagnosis {
      * cotizar tras un diagnóstico de tu proceso». Vacío cuando no hay proyecto.
      */
     desde: string | null
-    /** Precisión bajo el precio, p. ej. «Hasta 50 productos.» */
+    /** Precisión bajo el precio, p. ej. «Hasta 10 productos.» */
     detalle: string | null
     /** Frase completa ya armada, para superficies que solo quieren una línea. */
     entrada: string

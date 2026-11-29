@@ -440,9 +440,8 @@ export default function ConsultoriaPage() {
                   Quién te atiende
                 </h2>
                 <p className="text-[#B0B0B0] text-[15px] lg:text-lg mt-4 leading-relaxed max-w-xl">
-                  Un experto de USERS: diseño UX/UI y desarrollo, con más de 10 años de
-                  oficio, respaldado por un equipo con más de 50 años de experiencia
-                  combinada en diseño, desarrollo, marketing, estrategia de negocio para
+                  Un experto de USERS: diseño UX/UI y desarrollo, respaldado por un
+                  equipo con varios años de experiencia combinada en diseño, desarrollo, marketing, estrategia de negocio para
                   pymes y gestión de producto.
                 </p>
               </div>

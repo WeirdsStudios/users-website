@@ -65,7 +65,7 @@ function pedido(a: Answers) {
       has(a.siteDoes, "panel_equipo") ||
       has(a.siteDoes, "reservar"),
     /** Más productos de los que caben en una tienda sencilla. */
-    muchos: a.catalogSize === "mas50",
+    muchos: a.catalogSize === "mas10",
   }
 }
 
@@ -341,11 +341,11 @@ type Funcion = { id: FuncionId; corta: string; larga: string }
 function funcionAcotada(a: Answers): Funcion {
   const cierre = a.closeProcess as string
 
-  if (has(a.siteDoes, "vender") && a.catalogSize !== "mas50")
+  if (has(a.siteDoes, "vender") && a.catalogSize !== "mas10")
     return {
       id: "tienda",
       corta: "Tienda sencilla con Mercado Pago",
-      larga: "una tienda sencilla de hasta 50 productos con cobro por Mercado Pago",
+      larga: "una tienda sencilla de hasta 10 productos con cobro por Mercado Pago",
     }
   if (has(a.siteDoes, "cotizar") || has(a.customerAsks, "precios") || cierre === "manual-cotiza")
     return {
@@ -442,7 +442,7 @@ function textosPlataforma(v: PlataformaVariante, a: Answers, cap: Capacidad): Te
     case "tienda":
       return {
         title: "Una tienda completa, con cuentas de clientes e inventario",
-        body: "Con más de 50 productos conviene una tienda con cuentas de clientes, historial de compras e inventario, no una tienda sencilla.",
+        body: "Con más de 10 productos conviene una tienda con cuentas de clientes, historial de compras e inventario, no una tienda sencilla.",
         fase_inicial: [
           "Tienda con carrito y cobro con Mercado Pago",
           "Cuentas de clientes con historial de compras",
@@ -500,14 +500,14 @@ function textosPlataforma(v: PlataformaVariante, a: Answers, cap: Capacidad): Te
 /** Textos de la tienda sencilla (§5.1). */
 const TIENDA_SENCILLA: Textos = {
   title: "Un sitio con tienda sencilla para vender desde ya",
-  body: "Quieres vender en línea y tu catálogo cabe en una tienda sencilla: hasta 50 productos, con cobro por Mercado Pago y un panel para administrar tus pedidos. Es una sola función, así que entra en el Sitio Funcional.",
+  body: "Quieres vender en línea y tu catálogo cabe en una tienda sencilla: hasta 10 productos, con cobro por Mercado Pago y un panel para administrar tus pedidos. Es una sola función, así que entra en el Sitio Funcional.",
   fase_inicial: [
     "Sitio con tu marca y tus productos",
     "Carrito y cobro con Mercado Pago",
     "Tu panel para pedidos y productos",
   ],
   evolucion: [
-    "Más de 50 productos o cuentas de clientes (pasaría a Plataforma)",
+    "Más de 10 productos o cuentas de clientes (pasaría a Plataforma)",
     "Un cotizador o catálogo como segunda función",
   ],
 }
@@ -579,7 +579,7 @@ function buildRecommendation(
     manual.filter((m) => (OPERACION_PERSISTENTE as readonly string[]).includes(m)).length >= 2
   /**
    * Y la otra excepción (§4.1, V1.2): lo pedido explícitamente gana. Cuentas,
-   * más de 50 productos o tres funciones o más no caben en un Sitio
+   * más de 10 productos o tres funciones o más no caben en un Sitio
    * Funcional; empezar por uno sería contestarle otra cosa a quien lo pidió,
    * aunque todavía no tenga sitio.
    */
@@ -694,7 +694,7 @@ function buildRecommendation(
     category: "web",
     offer: "sitio-funcional",
     title: "Empezar por una presencia que trabaje",
-    body: `Por tus respuestas, el punto de mayor retorno hoy está en la presencia: que te encuentren, que entiendan qué haces y que puedan avanzar sin esperar a que contestes. Incluye ${tool.larga}, para que el sitio no se quede en explicar.`,
+    body: `Por tus respuestas, el punto de mayor retorno hoy está en la presencia: que te encuentren, que entiendan qué haces y que puedan avanzar sin esperar a que contestes. Incluye ${tool.larga} y un panel para administrarlo, para que el sitio no se quede en explicar.`,
     fase_inicial: fasesSitioFuncional(cap, tool, "Sitio que explique el negocio y capte contacto"),
     evolucion:
       cap === "amplia"
@@ -968,7 +968,7 @@ export function diagnose(raw: Answers, ref = newRef()): Diagnosis {
   const nivel = offer ? getOffer(offer).name : null
   const desde = offer ? siteConfig.pricing.offerLabelIva(offer) : null
   const conPrecio = offer ? tienePrecio(offer) : false
-  const detalle = recomendacion.funcion === "tienda" ? "Hasta 50 productos." : null
+  const detalle = recomendacion.funcion === "tienda" ? "Hasta 10 productos." : null
 
   return {
     headline: buildHeadline(a, prioridad, recomendacion),

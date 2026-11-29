@@ -112,7 +112,7 @@ export default function ProyectosPage() {
                 const demoUrl = demoPublica(caso)
                 return (
                   <li key={caso.slug}>
-                    <article className="h-full flex flex-col">
+                    <article className="h-full flex flex-col border border-[#252525] bg-[#0E0E0E] p-4 lg:p-5">
                       {/* Mismo marco, misma barra y misma caja para todos:
                           lo que debe distinguirlos es el trabajo, no el formato
                           del material disponible. */}

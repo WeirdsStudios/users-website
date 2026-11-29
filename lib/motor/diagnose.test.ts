@@ -34,14 +34,14 @@ const PERFILES: Record<string, Answers> = {
   "1 · Tienda de ropa sin sitio": perfil({
     industry: "retail", hasWebsite: "no", acquisition: ["redes", "whatsapp"],
     closeProcess: "manual-todo", manualWork: ["inventario"], tools: "excel",
-    customerAsks: ["catalogo", "precios"], siteDoes: ["vender"], catalogSize: "hasta50",
+    customerAsks: ["catalogo", "precios"], siteDoes: ["vender"], catalogSize: "hasta10",
     priority: "vender-mas",
   }),
-  // La misma tienda, con más de 50 productos: solo cambia catalogSize.
+  // La misma tienda, con más de 10 productos: solo cambia catalogSize.
   "2 · Tienda con muchos productos": perfil({
     industry: "retail", hasWebsite: "no", acquisition: ["redes", "whatsapp"],
     closeProcess: "manual-todo", manualWork: ["inventario"], tools: "excel",
-    customerAsks: ["catalogo", "precios"], siteDoes: ["vender"], catalogSize: "mas50",
+    customerAsks: ["catalogo", "precios"], siteDoes: ["vender"], catalogSize: "mas10",
     priority: "vender-mas",
   }),
   "3 · Imprenta que cotiza a mano": perfil({
@@ -53,7 +53,7 @@ const PERFILES: Record<string, Answers> = {
   "4 · Cotizador con pago en línea": perfil({
     industry: "servicios", hasWebsite: "viejo", acquisition: ["recomendacion", "whatsapp"],
     closeProcess: "manual-cotiza", manualWork: ["clientes"], tools: "excel",
-    customerAsks: ["precios", "pago"], siteDoes: ["cotizar", "vender"], catalogSize: "hasta50",
+    customerAsks: ["precios", "pago"], siteDoes: ["cotizar", "vender"], catalogSize: "hasta10",
     priority: "vender-mas",
   }),
   "5 · Consultorio con solicitud de cita": perfil({
@@ -119,7 +119,7 @@ test("1 · Tienda de ropa sin sitio → Sitio Funcional con tienda sencilla, sin
   assert.equal(r.title, "Un sitio con tienda sencilla para vender desde ya")
   assert.equal(r.caso, undefined)
   assert.equal(casoComparableSlug(PERFILES["1 · Tienda de ropa sin sitio"], r), null)
-  assert.equal(dx("1 · Tienda de ropa sin sitio").inversion.detalle, "Hasta 50 productos.")
+  assert.equal(dx("1 · Tienda de ropa sin sitio").inversion.detalle, "Hasta 10 productos.")
 })
 
 test("2 · Tienda con muchos productos → Plataforma (tienda completa)", () => {
@@ -263,10 +263,10 @@ test("showIf: «cuántos productos» solo existe para quien vende", () => {
   const paso4 = { customerAsks: ["precios"] }
   assert.equal(isStepComplete(4, { ...paso4, siteDoes: ["cotizar"] }), true)
   assert.equal(isStepComplete(4, { ...paso4, siteDoes: ["vender"] }), false)
-  assert.equal(isStepComplete(4, { ...paso4, siteDoes: ["vender"], catalogSize: "hasta50" }), true)
+  assert.equal(isStepComplete(4, { ...paso4, siteDoes: ["vender"], catalogSize: "hasta10" }), true)
 
   // Oculta no se envía ni pesa en el diagnóstico.
-  const quitoVender = { siteDoes: ["cotizar"], catalogSize: "mas50" }
+  const quitoVender = { siteDoes: ["cotizar"], catalogSize: "mas10" }
   assert.equal(pruneHidden(quitoVender).catalogSize, undefined)
 })
 

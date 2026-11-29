@@ -7,7 +7,8 @@ import FotoEquipo from "@/components/sections/FotoEquipo"
 import { QuienRespondeFoto } from "@/components/sections/Equipo"
 import { siteConfig, defaultOgImage, ogComun } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
-import { PROJECTS } from "@/lib/projects"
+import { CASOS, getProject } from "@/lib/projects"
+import EstadoCaso from "@/components/projects/EstadoCaso"
 import { CTA } from "@/lib/cta"
 
 /**
@@ -239,12 +240,8 @@ export default function NosotrosPage() {
                 en una junta llegue distinto a quien programa.
               </p>
               <p className="text-[#B0B0B0] text-[15px] lg:text-base mt-3 leading-relaxed">
-                Trabajo con colaboradores especialistas en diseño, mercadotecnia y
+                Trabajamos con colaboradores especialistas en diseño, mercadotecnia y
                 desarrollo, según lo que necesite tu proyecto.
-              </p>
-              <p className="text-[#8A8A8A] text-sm mt-4 leading-relaxed">
-                USERS trabaja hoy con esta estructura. Cuando crezca, lo diremos
-                aquí — no antes.
               </p>
             </div>
 
@@ -301,14 +298,18 @@ export default function NosotrosPage() {
             <h2 id="evidencia" className="text-xl lg:text-2xl font-bold tracking-tight">
               Lo que ya construimos
             </h2>
-            <ul className="grid sm:grid-cols-3 gap-px bg-[#1F1F1F] border border-[#1F1F1F] mt-6 lg:mt-8">
-              {PROJECTS.map((p) => (
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6 mt-6 lg:mt-8">
+              {CASOS.map((c) => getProject(c.slug)).filter((p) => p !== undefined).map((p, i) => (
                 <li key={p.slug}>
                   <Link
                     href={`/proyectos/${p.slug}`}
-                    className="group block bg-[#0A0A0A] p-5 lg:p-6 h-full transition-colors hover:bg-[#0E0E0E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#4cfc0f]"
+                    className="group block border border-[#252525] bg-[#0E0E0E] p-5 lg:p-6 h-full transition-colors hover:border-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
                   >
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8A8A8A]">
+                    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-[0.12em]">
+                      <span className="tnum text-[#4cfc0f]">{String(i + 1).padStart(2, "0")}</span>
+                      <EstadoCaso status={p.status} />
+                    </p>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8A8A8A] mt-2">
                       {p.industry}
                     </p>
                     <h3 className="text-lg font-bold mt-1.5 group-hover:text-[#4cfc0f] transition-colors">
@@ -364,8 +365,11 @@ export default function NosotrosPage() {
                 </dd>
               </div>
               <div className="bg-[#0A0A0A] p-5 lg:p-6">
-                <dt className="text-[15px] font-bold">El proyecto es tuyo</dt>
-                <dd className="text-[#B0B0B0] text-sm mt-2 leading-relaxed">{terms.ownership}</dd>
+                <dt className="text-[15px] font-bold">Dominio y hosting</dt>
+                <dd className="text-[#B0B0B0] text-sm mt-2 leading-relaxed">
+                  {siteConfig.infrastructure.includedFirstYear} en Sitio Funcional.{" "}
+                  El sitio sigue funcionando si no contratas seguimiento.
+                </dd>
               </div>
               <div className="bg-[#0A0A0A] p-5 lg:p-6">
                 <dt className="text-[15px] font-bold">Después de publicar</dt>
@@ -382,11 +386,6 @@ export default function NosotrosPage() {
                 </dd>
               </div>
             </dl>
-
-            <p className="text-[#8A8A8A] text-sm mt-6 max-w-2xl leading-relaxed">
-              {siteConfig.infrastructure.includedFirstYear} en Sitio Funcional.{" "}
-              {siteConfig.infrastructure.clarification}
-            </p>
           </div>
         </section>
 

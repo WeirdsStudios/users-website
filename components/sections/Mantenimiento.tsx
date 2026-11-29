@@ -32,7 +32,7 @@ export default function Mantenimiento() {
             </h2>
             <p className="text-[#8E8E8E] text-sm mt-4 leading-relaxed">
               Todos los proyectos incluyen soporte el primer mes. Después es
-              opcional y sin contrato forzoso.
+              opcional.
             </p>
             <Link
               href="/analisis"

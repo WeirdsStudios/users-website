@@ -10,7 +10,7 @@ export const EQUIPO_FORMULA =
   "Especialistas en diseño, marketing, estrategia y desarrollo, apoyados en herramientas de inteligencia artificial para entregarte más rápido y a un precio justo. Cada entrega la revisa una persona experta."
 
 export const EQUIPO_EXPERIENCIA =
-  "Más de 50 años de experiencia combinada en diseño, desarrollo, marketing, estrategia de negocio para pymes y gestión de producto."
+  "Varios años de experiencia combinada en diseño, desarrollo, marketing, estrategia de negocio para pymes y gestión de producto."
 
 export const EXPERTOS: { especialidad: string; linea: string }[] = [
   {
@@ -19,7 +19,7 @@ export const EXPERTOS: { especialidad: string; linea: string }[] = [
   },
   {
     especialidad: "Experta en marketing y creación de contenido",
-    linea: "Define qué decir y dónde, para que te encuentren y te escriban.",
+    linea: "Define qué decir y dónde, para que tu mensaje llegue a quien lo necesita.",
   },
   {
     especialidad: "Experto en gestión de proyectos y backend",

@@ -1,6 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
-import { Wallet, Receipt, RefreshCw, KeyRound, Unlock, LifeBuoy, type LucideIcon } from "lucide-react"
+import { Wallet, Receipt, RefreshCw, Globe, LifeBuoy, type LucideIcon } from "lucide-react"
 import { siteConfig } from "@/lib/site-config"
 import { CTA } from "@/lib/cta"
 
@@ -32,13 +32,8 @@ const PUNTOS: { titulo: string; icono: LucideIcon; texto: string }[] = [
     texto: `El alcance acordado incluye ${revisionRounds} rondas. Si aparece algo nuevo, se cotiza antes de construirlo.`,
   },
   {
-    titulo: "Lo que pagaste es tuyo",
-    icono: KeyRound,
-    texto: "El proyecto es tuyo, incluidos sus datos. Si algún día trabajas con alguien más, coordinamos la entrega.",
-  },
-  {
-    titulo: "Sin ataduras",
-    icono: Unlock,
+    titulo: "Dominio y hosting incluidos",
+    icono: Globe,
     texto: "Dominio y hosting incluidos el primer año. El sitio sigue funcionando si no contratas seguimiento.",
   },
   {
@@ -98,7 +93,10 @@ export default function AcordamosPorEscrito() {
 
         <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#1F1F1F] border border-[#1F1F1F] mt-6 lg:mt-8">
           {PUNTOS.map((p) => (
-            <li key={p.titulo} className="bg-[#0A0A0A] p-5 sm:p-6 lg:p-7">
+            <li
+              key={p.titulo}
+              className="bg-[#0A0A0A] p-5 sm:p-6 lg:p-7 sm:[&:last-child:nth-child(odd)]:col-span-2 lg:[&:last-child:nth-child(3n+2)]:col-span-2"
+            >
               <span
                 aria-hidden="true"
                 className="flex items-center justify-center size-10 rounded-full border border-[#4cfc0f]/40 text-[#4cfc0f]"

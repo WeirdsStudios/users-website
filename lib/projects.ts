@@ -372,6 +372,7 @@ export const PROJECTS: Project[] = [
       "Un cotizador de piezas impresas en 3D, con vista previa del modelo y un panel para gestionar las solicitudes y los pedidos.",
     scope: ["Sitio web de cotización", "Panel de gestión", "Seguimiento"],
     demoUrl: "https://framestein.vercel.app",
+    externalLabel: "framestein.vercel.app",
 
     context: "Un taller de impresión 3D personalizada que cotizaba por mensajes sueltos.",
     challenge: "Cada pieza es distinta, y cotizar a mano consume tiempo y deja solicitudes sin respuesta.",
@@ -402,6 +403,22 @@ export const PROJECTS: Project[] = [
     notaEntorno: "La demo es un entorno de prueba: no genera pedidos ni cobros reales.",
     notaDemo: "Esta demo usa datos de ejemplo.",
     demonstrates: [],
+    /**
+     * Clip de la rejilla (Home y /proyectos): el mismo video y póster de la
+     * página del caso, con la etiqueta del marco. Sin esto la tarjeta caía a
+     * la marca (logo) en vez de mostrar la demo.
+     */
+    preview: {
+      video: "preview",
+      dir: "projects/framestein",
+      poster: "captura-05.webp",
+      ancho: 1280,
+      alto: 590,
+      autoplay: false,
+      badge: "Cotizador 3D",
+      caption: "Recorrido por la demo: de elegir cómo empezar a enviar la solicitud",
+      alt: "Recorrido por la demo de Framestein: configurador de un llavero con vista en 3D, cambio de material y color con el precio actualizado y envío de la solicitud",
+    },
     /** Video tal como llegó (C19): no se edita ni se vuelve a codificar. */
     assets: [
       {
@@ -476,6 +493,7 @@ export const PROJECTS: Project[] = [
     summary: "Reserva de citas en línea, con cuenta para cada clienta y programa de visitas.",
     scope: ["Logo", "Identidad", "Estrategia", "Plataforma", "Reserva de citas", "Perfil de clienta"],
     demoUrl: "https://pitahaya.vercel.app",
+    externalLabel: "pitahaya.vercel.app",
 
     context: "Un estudio de belleza de uñas, pestañas y cejas que agendaba por mensajes.",
     challenge: "Agenda por mensajes, sin historial de citas ni forma de reagendar sola.",
@@ -495,6 +513,21 @@ export const PROJECTS: Project[] = [
     ],
     notaDemo: "Esta demo usa datos de ejemplo.",
     demonstrates: [],
+    /**
+     * Clip de la rejilla (Home y /proyectos): el video de escritorio de la
+     * página del caso, con la etiqueta del marco.
+     */
+    preview: {
+      video: "preview",
+      dir: "projects/pitahaya",
+      poster: "poster.webp",
+      ancho: 1280,
+      alto: 592,
+      autoplay: false,
+      badge: "Reservas",
+      caption: "La demo en escritorio: servicios, reserva y «Mi cuenta»",
+      alt: "Recorrido por la demo de PITAHAYA en escritorio: lista de servicios, reserva paso a paso y la sección Mi cuenta",
+    },
     /** Videos tal como llegaron (C19): no se editan ni se vuelven a codificar. */
     assets: [
       {

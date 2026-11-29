@@ -43,7 +43,7 @@ export default function Progresion() {
           <p className="text-[#999] text-base lg:text-lg mt-5 leading-relaxed">
             Casi nadie empieza con una plataforma completa. Se empieza por donde
             duele y se avanza cuando el negocio lo pide — sin tirar lo anterior
-            ni cambiar de proveedor.
+            ni empezar de cero.
           </p>
         </div>
 

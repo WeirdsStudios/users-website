@@ -54,7 +54,7 @@ export default function Oferta() {
             <p className="text-[#666] text-sm mt-3 leading-relaxed">
               Es la mayor parte de lo que hacemos. Empieza por donde más duele
               —un sitio, un cotizador, un sistema— y puede crecer después sin
-              tirar lo anterior ni cambiar de proveedor.
+              tirar lo anterior ni empezar de cero.
             </p>
 
             <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B6B6B] mt-6 mb-2">

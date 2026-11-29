@@ -36,7 +36,7 @@ const capas = [
     name: "Presencia",
     claim: "Lo que ve tu cliente.",
     body:
-      "Lo primero que ve quien te busca en Google, escanea tu tarjeta o llega desde tu Instagram. Explica bien tu negocio y lleva a la persona a contactarte, no solo se ve bonito.",
+      "Tu sitio y tu marca: lo primero que ve quien llega desde una búsqueda, tu tarjeta o tu Instagram. Explica bien tu negocio y da confianza para que lo que sigue funcione, no solo se ve bonito.",
     solutions: ["desarrollo-web"],
   },
   {

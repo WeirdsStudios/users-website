@@ -90,7 +90,7 @@ export default function SolucionesPage() {
               ¿Qué podemos construir para tu negocio?
             </h1>
             <p className="text-[#B0B0B0] text-[15px] lg:text-lg mt-4 lg:mt-5 max-w-2xl leading-relaxed">
-              Cinco formas de resolver un problema concreto. Empieza por la que
+              Varias formas de resolver un problema concreto. Empieza por la que
               se parezca más a lo que te está costando trabajo hoy.
             </p>
 
@@ -266,8 +266,8 @@ export default function SolucionesPage() {
             </h2>
             <p className="text-[#B0B0B0] text-[15px] lg:text-lg mt-3 max-w-2xl leading-relaxed">
               Para negocios que ya venden y quieren que una parte de su operación
-              funcione mejor. Si apenas estás empezando, probablemente te
-              convenga algo más sencillo, y te lo diremos.
+              funcione mejor. Si apenas vas empezando, tenemos justo lo que necesitas y te lo
+              diremos.
             </p>
           </div>
         </section>

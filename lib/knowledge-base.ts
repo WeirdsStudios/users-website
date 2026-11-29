@@ -63,6 +63,13 @@ export interface KbEntry {
    * La respuesta pública evita comprometer plazos; el equipo debe definirla.
    */
   needsPolicy?: boolean
+  /**
+   * true = la respuesta es exacta y cerrada: el Centro la da tal cual, sin
+   * preguntas de contexto ni frases añadidas, y ofrece solo «Escríbele a un
+   * experto». Se usa donde no se afirma ni se niega nada (propiedad, código,
+   * entrega).
+   */
+  soloExperto?: boolean
 }
 
 export const KB_CATEGORIES: KbCategory[] = [
@@ -271,7 +278,7 @@ export const KB_ENTRIES: KbEntry[] = [
     answer:
       "Los accesos que corresponden a cada proyecto se coordinan durante el cierre y la entrega. El proceso exacto depende de los servicios e infraestructura involucrados, así que lo revisamos contigo caso por caso.",
     mode: "SPECIALIST",
-    tags: ["accesos", "credenciales", "entrega", "dominio", "propiedad"],
+    tags: ["accesos", "credenciales", "entrega", "dominio"],
   },
 
   // ── DESPUÉS ────────────────────────────────────────────────────────────────
@@ -280,7 +287,7 @@ export const KB_ENTRIES: KbEntry[] = [
     category: "despues",
     question: "¿Qué es el seguimiento y para qué sirve?",
     answer:
-      "Es el mantenimiento después del lanzamiento. Un proyecto publicado necesita hosting, dominio activo, respaldos y actualizaciones de seguridad; si además es un sistema con usuarios y datos, necesita monitoreo. Todos los proyectos incluyen soporte el primer mes; después el seguimiento es opcional y sin contrato forzoso.",
+      "Es el mantenimiento después del lanzamiento. Un proyecto publicado necesita hosting, dominio activo, respaldos y actualizaciones de seguridad; si además es un sistema con usuarios y datos, necesita monitoreo. Todos los proyectos incluyen soporte el primer mes; después el seguimiento es opcional.",
     mode: "INFO",
     tags: ["mantenimiento", "seguimiento", "soporte", "después", "mensualidad", "qué cubre", "pago mensual", "qué incluye al mes"],
     related: [{ label: "Ver planes", href: "/#soporte" }],
@@ -322,7 +329,7 @@ export const KB_ENTRIES: KbEntry[] = [
     answer:
       `Tu Sitio Funcional incluye dominio y hosting el primer año. Después eliges: seguir con el plan ${SITE_PLAN.name} (${SITE_PLAN_PRECIO}) y que USERS se encargue, o poner el dominio y el hosting a tu nombre y pagarlos directo. El sitio no se apaga por no contratar el plan: solo alguien tiene que cubrir esa infraestructura.`,
     mode: "GUIDED",
-    tags: ["hosting", "dominio", "renovación", "quién paga", "anual", "primer año", "infraestructura", "a mi nombre", "queda", "propiedad", "de quién es"],
+    tags: ["hosting", "dominio", "renovación", "quién paga", "anual", "primer año", "infraestructura", "a mi nombre", "queda"],
     related: [{ label: "Ver planes", href: "/#soporte" }],
   },
   {
@@ -330,7 +337,7 @@ export const KB_ENTRIES: KbEntry[] = [
     category: "despues",
     question: "¿Qué pasa si no contrato seguimiento?",
     answer:
-      "El proyecto sigue siendo tuyo y sigue funcionando. Lo que queda de tu lado es mantener vigentes el hosting y el dominio, y encargarte de respaldos y actualizaciones. Puedes contratar un plan después, en cualquier momento.",
+      "El sitio sigue funcionando. Lo que queda de tu lado es mantener vigentes el hosting y el dominio, y encargarte de respaldos y actualizaciones. Puedes contratar un plan después, en cualquier momento.",
     mode: "INFO",
     tags: ["sin plan", "no contratar", "cancelar", "por mi cuenta"],
   },
@@ -556,20 +563,31 @@ export const KB_ENTRIES: KbEntry[] = [
     tags: ["contrato", "acuerdo", "por escrito", "condiciones", "términos"],
   },
   {
+    id: "limite-tienda-sencilla",
+    category: "empezar",
+    question: "¿Cuántos productos puedo vender en la tienda sencilla?",
+    answer:
+      "La tienda sencilla del Sitio Funcional es para hasta 10 productos, con cobro por Mercado Pago y un panel para administrar tus pedidos. Con más de 10 productos o con cuentas de clientes, el proyecto pasa a Plataforma.",
+    mode: "INFO",
+    tags: ["tienda", "productos", "cuántos productos", "límite", "catálogo", "vender en línea", "tienda sencilla", "10 productos"],
+    related: [{ label: "Desarrollo web", href: "/soluciones/desarrollo-web" }],
+  },
+  {
     id: "propiedad-del-proyecto",
     category: "despues",
     question: "¿El proyecto es mío? ¿Qué pasa si me voy con otro proveedor?",
     answer:
-      "El proyecto que pagaste es tuyo, incluidos sus datos. Si en algún momento decides trabajar con alguien más, coordinamos la entrega de lo que corresponda a tu proyecto. Los detalles dependen de los servicios e infraestructura involucrados, así que se revisan caso por caso.",
+      "Los términos del proyecto, incluidos la propiedad y la entrega, se acuerdan por escrito antes de empezar. Escríbele a un experto y te los explica.",
     mode: "SPECIALIST",
-    tags: ["propiedad", "código", "es mío", "me llevo el proyecto", "cambiar proveedor", "migrar"],
+    tags: ["propiedad", "código", "código fuente", "me dan el código", "entregan todo", "es mío", "es mi propiedad", "de quién es", "me llevo el proyecto", "cambiar proveedor", "otro proveedor", "migrar", "entrega del proyecto"],
+    soloExperto: true,
   },
   {
     id: "cancelar-seguimiento",
     category: "despues",
     question: "¿Puedo cancelar el plan de seguimiento?",
     answer:
-      "Sí, no hay contrato forzoso. Al cancelar, el hosting, el dominio, los respaldos y las actualizaciones quedan a tu cargo. Avísanos con tiempo para coordinar la transición sin que el sitio quede fuera de línea.",
+      "Sí, puedes cancelarlo. Al cancelar, el hosting, el dominio, los respaldos y las actualizaciones quedan a tu cargo. Avísanos con tiempo para coordinar la transición sin que el sitio quede fuera de línea.",
     mode: "GUIDED",
     tags: ["cancelar", "dar de baja", "terminar plan", "renovar", "suscripción"],
   },

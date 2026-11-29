@@ -60,7 +60,7 @@ export const PREGUNTAS: { q: string; a: string }[] = [
   },
   {
     q: "¿Puedo cobrar en línea?",
-    a: "Sí. Trabajamos con Mercado Pago, donde ya tenemos proyectos funcionando. La tienda sencilla entra en el Sitio Funcional.",
+    a: "Sí. Trabajamos con Mercado Pago, donde ya tenemos proyectos funcionando. La tienda sencilla, de hasta 10 productos, entra en el Sitio Funcional; con más de 10 o con cuentas de clientes, pasa a Plataforma.",
   },
   {
     q: "¿Me dan factura?",

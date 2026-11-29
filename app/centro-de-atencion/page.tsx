@@ -3,6 +3,7 @@ import Link from "next/link"
 import Header from "@/components/site/Header"
 import Footer from "@/components/site/Footer"
 import SupportChat from "@/components/support/SupportChat"
+import OpcionesAtencion from "@/components/support/OpcionesAtencion"
 import { siteConfig, defaultOgImage } from "@/lib/site-config"
 import { KB_CATEGORIES, KB_ENTRIES } from "@/lib/knowledge-base"
 import { getWhatsAppLink } from "@/lib/whatsapp"
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
 }
 
 export default function CentroDeAtencionPage() {
-  const { supportHours, supportDaysLabel, email } = siteConfig.contact
+  const { email } = siteConfig.contact
 
   const breadcrumb = {
     "@context": "https://schema.org",
@@ -120,29 +121,7 @@ export default function CentroDeAtencionPage() {
                 <h2 className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4cfc0f]">
                   Cómo funciona la atención
                 </h2>
-                <dl className="mt-4 space-y-4">
-                  <div>
-                    <dt className="text-sm font-semibold text-white">
-                      Centro automatizado
-                    </dt>
-                    <dd className="text-[#B0B0B0] text-[13px] mt-1.5 leading-relaxed">
-                      Disponible a cualquier hora. Responde con la información
-                      publicada en nuestra Central de Ayuda. Si no tiene una
-                      respuesta confiable, lo dice y escala.
-                    </dd>
-                  </div>
-                  <div className="pt-4 border-t border-[#1F1F1F]">
-                    <dt className="text-sm font-semibold text-white">
-                      Especialista USERS
-                    </dt>
-                    <dd className="text-[#B0B0B0] text-[13px] mt-1.5 leading-relaxed">
-                      Atiende {supportDaysLabel.toLowerCase()} de {supportHours.from} a{" "}
-                      {supportHours.to} h, hora del centro de México. Fuera de ese
-                      horario tu solicitud queda registrada y se responde al
-                      siguiente día hábil.
-                    </dd>
-                  </div>
-                </dl>
+                <OpcionesAtencion className="mt-4" />
               </div>
 
               <div className="border border-[#222] bg-[#0E0E0E] p-4 lg:p-5">

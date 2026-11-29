@@ -1,5 +1,6 @@
 import { getEntry, type KbEntry } from "@/lib/knowledge-base"
 import { siteConfig } from "@/lib/site-config"
+import { CTA } from "@/lib/cta"
 import { retrieve, CONFIDENCE_THRESHOLD, normalize, tokenize } from "./retrieval"
 import { classifyIntent, isOtherProductSupport, isInScope } from "./classify"
 import { getAvailability } from "./schedule"
@@ -104,6 +105,12 @@ function nextSlot(state: ConversationState): SlotName | null {
 const ESCALATE_ACTION: QuickAction = {
   id: "escalar",
   label: "Hablar con un especialista",
+  kind: "escalate",
+}
+
+const EXPERTO_ACTION: QuickAction = {
+  id: "experto",
+  label: CTA.experto,
   kind: "escalate",
 }
 
@@ -237,6 +244,10 @@ function fromEntry(entry: KbEntry, state: ConversationState): Message {
   const actions: QuickAction[] = []
 
   const slot = nextSlot(state)
+
+  if (entry.soloExperto) {
+    return msg(entry.answer, { decision: "SPECIALIST", links, actions: [EXPERTO_ACTION] })
+  }
 
   if (entry.mode === "SPECIALIST") {
     if (slot) {
