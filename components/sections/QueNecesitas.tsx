@@ -50,7 +50,7 @@ const SESION = getConsultoria("sesion-estrategia")
 const TARJETAS: Tarjeta[] = [
   {
     dice: "Quiero que mis clientes me pidan cita en línea",
-    foto: { src: "/imgs/circulos/circulo-03.webp", alt: "Dueña de una cafetería sonriendo en su local" },
+    foto: { src: "/imgs/circulos/circulo-05.webp", alt: "Cosmetóloga atendiendo a una clienta en su cabina" },
     ejemplo: "Consultorio, taller, despacho",
     nivel: "sitio-funcional",
     href: "/soluciones/desarrollo-web",
@@ -77,8 +77,8 @@ const TARJETAS: Tarjeta[] = [
     href: "/soluciones/portales-para-clientes",
   },
   {
-    dice: "Quiero que mis clientes agenden y vean sus citas o pedidos",
-    foto: { src: "/imgs/circulos/circulo-05.webp", alt: "Cosmetóloga atendiendo a una clienta en su cabina" },
+    dice: "Quiero mi propia plataforma: clientes con cuenta y yo con panel de control",
+    foto: { src: "/imgs/circulos/circulo-03.webp", alt: "Dueña de una cafetería sonriendo en su local" },
     ejemplo: "Salón, clínica, distribuidor",
     nivel: "plataforma",
     href: "/soluciones/portales-para-clientes",

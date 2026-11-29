@@ -540,8 +540,8 @@ export const siteConfig = {
    * Qué pasa con el dominio y el hosting. Política decidida, no ambigüedad.
    *
    * Sitio Funcional incluye dominio y hosting el primer año. Al terminar ese año
-   * hay dos caminos y ninguno apaga el sitio: seguir con el plan de
-   * seguimiento, o hacerse cargo directamente de la infraestructura.
+   * el camino es seguir con el plan de seguimiento, que es opcional: el sitio
+   * no se apaga si no se contrata.
    *
    * Se enuncia así a propósito. "Después del primer año se renueva" deja al
    * cliente suponiendo que el sitio se cae si no paga mantenimiento, y eso no
@@ -555,11 +555,6 @@ export const siteConfig = {
         id: "seguimiento",
         title: "Seguir con el plan de seguimiento",
         body: "USERS mantiene dominio, hosting, respaldos y actualizaciones, y tú sigues con soporte.",
-      },
-      {
-        id: "directo",
-        title: "Hacerte cargo de la infraestructura",
-        body: "Tomas el dominio y el hosting a tu nombre y los pagas directo, sin seguimiento de USERS.",
       },
     ],
     /** Lo que NO hay que dejar suponer. */

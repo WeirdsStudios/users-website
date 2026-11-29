@@ -11,7 +11,7 @@
 
 ## 0. Decisiones ya cerradas (no se vuelven a discutir)
 
-- **Niveles y precios (IVA incluido, siempre):** Sitio Funcional desde $8,900 · Plataforma desde $24,900 · App a medida desde $59,900 tras diagnóstico. "Web Activa" deja de existir como nombre.
+- **Niveles y precios (IVA incluido, siempre):** Sitio Funcional desde $8,900 · Plataforma desde $18,900 · App a medida a cotizar tras diagnóstico (sin precio de lista). "Web Activa" deja de existir como nombre.
 - **Consultoría:** 5 servicios aprobados (Diagnóstico $1,490 · Pon precio y arma tu oferta $2,490 · Plan de marketing a 90 días $3,490 · Revisión de tu sitio o tienda $1,990 · Acompañamiento mensual $2,490/mes) con abono al proyecto si contratas en 30 días.
 - **Extras** aprobados (página adicional $690, segunda función $3,500, cobro Mercado Pago $1,900, carga de productos $590 por 25, correo profesional $790, identidad básica $2,900, exprés +30%, hora adicional $600).
 - **Cobro en línea con Mercado Pago:** ya construido (ACTIIVA y CotizaPro); se puede nombrar.
@@ -23,8 +23,8 @@
 - **Casos:** cinco proyectos visibles y probables en vivo; cada uno lleva su estado real (**En operación** o **Demo en vivo**). Ver §7.
 - **Factura (CFDI):** sí se emite. **$399/mes (sitios) y desde $1,290/mes (sistemas)** incluyen IVA.
 - **Tiempos:** Sitio Funcional 3 a 5 semanas; Plataforma 6 a 8.
-- **Tienda sencilla:** hasta 50 productos. Más de 50, o cuentas de clientes, ya es Plataforma.
-- **Respaldo del equipo:** más de 50 años de experiencia combinada en diseño, desarrollo, marketing, estrategia de negocio para pymes y gestión de producto. Sin títulos ni certificaciones que no existan.
+- **Tienda sencilla:** hasta 10 productos. Más de 10, o cuentas de clientes, ya es Plataforma.
+- **Respaldo del equipo:** varios años de experiencia combinada en diseño, desarrollo, marketing, estrategia de negocio para pymes y gestión de producto. Sin títulos ni certificaciones que no existan.
 - **Pagos en 3 partes para Plataforma:** no se ofrece por ahora; rige 60/40 para todo.
 
 ---
@@ -33,7 +33,7 @@
 
 **Voz:** tú, natural y directo; frases cortas; resultado antes que función; nada de "soluciones integrales" ni jerga técnica; cifras solo si son reales. USERS habla siempre en plural. **El sitio no usa nombres propios de personas**: donde antes decía el nombre del fundador ahora dice «un experto». Excepción: aviso de privacidad y textos legales, que sí identifican al responsable.
 
-**Equipo:** nunca cifras de personas. Fórmula aprobada: «Especialistas en diseño, marketing, estrategia y desarrollo, apoyados en herramientas de inteligencia artificial para entregarte más rápido y a un precio justo. Cada entrega la revisa una persona experta.» Respaldo: «Más de 50 años de experiencia combinada en diseño, desarrollo, marketing, estrategia de negocio para pymes y gestión de producto.» La cifra sale de las personas que de verdad colaboran: si cambia la lista de expertos (§14), cambia la cifra.
+**Equipo:** nunca cifras de personas. Fórmula aprobada: «Especialistas en diseño, marketing, estrategia y desarrollo, apoyados en herramientas de inteligencia artificial para entregarte más rápido y a un precio justo. Cada entrega la revisa una persona experta.» Respaldo: «Varios años de experiencia combinada en diseño, desarrollo, marketing, estrategia de negocio para pymes y gestión de producto.» La cifra sale de las personas que de verdad colaboran: si cambia la lista de expertos (§14), cambia la cifra.
 
 | Botón | Texto único en todo el sitio | Destino |
 |---|---|---|
@@ -64,12 +64,12 @@ Eyebrow: **Empieza por aquí**. H2: **«No necesitas saber de tecnología.»** P
 
 | Tarjeta (lo que dice el cliente) | Ejemplo | Nivel y precio |
 |---|---|---|
-| Quiero que me encuentren y me escriban | Consultorio, taller, despacho | Sitio Funcional · desde $8,900 |
-| Quiero vender mis productos en línea | Tienda de ropa, repostería (hasta 50 productos) | Sitio Funcional · desde $8,900 |
+| Quiero que mis clientes me pidan cita en línea | Consultorio, taller, despacho | Sitio Funcional · desde $8,900 |
+| Quiero vender mis productos en línea | Tienda de ropa, repostería (hasta 10 productos) | Sitio Funcional · desde $8,900 |
 | Quiero dejar de cotizar por mensaje | Imprenta, eventos, instalaciones | Sitio Funcional · desde $8,900 |
-| Quiero administrar socios, accesos y cobros | Gimnasio, club, academia | Plataforma · desde $24,900 |
-| Quiero que mis clientes reserven o consulten lo suyo | Salón, clínica, distribuidor | Plataforma · desde $24,900 |
-| Quiero un sistema que funcione como mi negocio | Producción, punto de venta propio | App a medida · desde $59,900 |
+| Quiero administrar socios, accesos y cobros | Gimnasio, club, academia | Plataforma · desde $18,900 |
+| Quiero mi propia plataforma: clientes con cuenta y yo con panel de control | Salón, clínica, distribuidor | Plataforma · desde $18,900 |
+| Quiero un sistema que funcione como mi negocio | Producción, punto de venta propio | App a medida · a cotizar |
 | Quiero ordenar mi negocio antes de invertir | Cualquier negocio | Consultoría · desde $1,490 |
 | No sé qué necesito | — | **Analizar mi negocio** (gratis) |
 
@@ -90,16 +90,16 @@ Eyebrow, H2 y párrafo: se quedan («Tres puntos de inicio» / «No son paquetes
 
 | Tarjeta | Para quién (una línea) | Qué resuelve (una línea) | Precio |
 |---|---|---|---|
-| **Sitio Funcional** | «Para negocios que quieren verse profesionales y tener un beneficio concreto: que los encuentren, que pidan o que cobren en línea.» | «Un sitio con una función útil que trabaja por ti: catálogo, tienda sencilla de hasta 50 productos, cotizador o solicitud de citas.» | **Desde $8,900 MXN, IVA incluido** |
-| **Plataforma** | «Para negocios con equipo, clientes recurrentes o varias sucursales que ya no caben en una hoja de cálculo.» | «Sitio, panel y cuentas conectados: socios, accesos, cobros, reservas o ventas en un solo lugar.» | **Desde $24,900 MXN, IVA incluido** |
-| **App a medida** | «Para negocios que operan distinto y a los que ninguna herramienta de catálogo les queda.» | «Una aplicación construida alrededor de tu proceso. Antes hacemos un diagnóstico.» | **Desde $59,900 MXN, IVA incluido** |
+| **Sitio Funcional** | «Para negocios que quieren verse profesionales, resolver algo concreto en línea —recibir citas, cotizar o vender— y administrarlo desde su propio panel.» | «Un sitio con una función útil que trabaja por ti: catálogo, tienda sencilla de hasta 10 productos, cotizador o solicitud de citas.» | **Desde $8,900 MXN, IVA incluido** |
+| **Plataforma** | «Para negocios con equipo, clientes recurrentes o varias sucursales que ya no caben en una hoja de cálculo.» | «Sitio, panel y cuentas conectados: socios, accesos, cobros, reservas o ventas en un solo lugar.» | **Desde $18,900 MXN, IVA incluido** |
+| **App a medida** | «Para negocios que operan distinto y a los que ninguna herramienta de catálogo les queda.» | «Una aplicación construida alrededor de tu proceso. Antes hacemos un diagnóstico.» | **A cotizar, tras un diagnóstico** |
 
 Viñetas visibles (lenguaje del negocio): «Cuentas y permisos por puesto» · «Procesos hechos a tu manera» · «Tus datos y tableros para decidir» · «Cuentas y perfiles para tu equipo y tus clientes» · «Cobra con Mercado Pago» (en Sitio Funcional con tienda).
 Botones: **Ver cuál me conviene →** (`/analisis`) y **Platicarlo por WhatsApp**.
 Nota final: «Dominio y hosting incluidos el primer año. El seguimiento mensual es opcional y el sitio sigue funcionando si no lo contratas.» (se queda).
 
 ### 2.6 Consultoría (teaser nuevo)
-Eyebrow: **Antes de invertir**. H2: **«Ordena tu negocio antes de invertir en tecnología.»** Párrafo: **«Sesiones con un experto para decidir qué vender, a cuánto y cómo promoverlo. Siempre sales con un plan por escrito.»** Chips: «Diagnóstico desde $1,490» · «Precios y oferta» · «Plan de marketing» · «Revisión de tu sitio». Botón: **Ver la consultoría →** (`/consultoria`).
+Eyebrow: **Antes de invertir**. H2: **«Ordena tu negocio antes de invertir en tecnología.»** Párrafo: **«Sesiones con un experto para decidir qué vender, a cuánto y cómo promoverlo. Siempre sales con un plan por escrito.»** Chips: «Consultoría desde $1,490» · «Precios y oferta» · «Plan de marketing» · «Revisión de tu sitio». Botón: **Ver la consultoría →** (`/consultoria`).
 
 ### 2.7 Lo acordamos por escrito (nueva)
 Eyebrow: **Sin sorpresas**. H2: **«Lo acordamos por escrito antes de empezar.»**
@@ -109,8 +109,7 @@ Eyebrow: **Sin sorpresas**. H2: **«Lo acordamos por escrito antes de empezar.»
 | Pagas por etapas | 60% al iniciar y 40% cuando apruebas el resultado. El pago final no se libera hasta que lo apruebas. |
 | Precio final | Todos los precios incluyen IVA. Lo que ves es lo que pagas, y el alcance queda por escrito. |
 | Tres rondas de revisión | El alcance acordado incluye 3 rondas. Si aparece algo nuevo, se cotiza antes de construirlo. |
-| Lo que pagaste es tuyo | El proyecto es tuyo, incluidos sus datos. Si algún día trabajas con alguien más, coordinamos la entrega. |
-| Sin ataduras | Dominio y hosting incluidos el primer año. El sitio sigue funcionando si no contratas seguimiento. |
+| Dominio y hosting incluidos | Dominio y hosting incluidos el primer año. El sitio sigue funcionando si no contratas seguimiento. |
 | Acompañamiento inicial | Soporte el primer mes después de publicar. |
 
 Un solo botón: **Analizar mi negocio**.
@@ -132,13 +131,13 @@ Botón de cada tarjeta: **Ver el caso →**; en las demos, además, **Probar la 
 H2: **«Así es trabajar con nosotros»**. Cinco pasos (Entendemos, Diseñamos, Construimos, Lanzamos, Seguimos) con la misma redacción de V1: «Platicamos de tu negocio antes de proponer nada» · «Ves el diseño antes de que se programe (3 rondas incluidas)» · «Avanzamos por partes y ves cada avance» · «Publicamos con dominio y hosting; apruebas antes del pago final» · «Medimos qué funciona y ajustamos». Línea de tiempos: **«Tiempos típicos: de 3 a 5 semanas un sitio funcional; de 6 a 8 una plataforma.»** (confirmado)
 
 ### 2.10 Quién lo construye (`Equipo.tsx`)
-H2 y párrafo se quedan. **Se quita** la firma con nombre. **Se añade:** «Más de 50 años de experiencia combinada en diseño, desarrollo, marketing, estrategia de negocio para pymes y gestión de producto.», la fórmula del equipo (§1) y la fila **«Los expertos que nos acompañan»** (cinco tarjetas sin nombres, §14). Botón: **Escríbele a un experto**. Pie obligatorio en ilustraciones: «Imágenes generadas con IA».
+H2 y párrafo se quedan. **Se quita** la firma con nombre. **Se añade:** «Varios años de experiencia combinada en diseño, desarrollo, marketing, estrategia de negocio para pymes y gestión de producto.», la fórmula del equipo (§1) y la fila **«Los expertos que nos acompañan»** (cinco tarjetas sin nombres, §14). Botón: **Escríbele a un experto**. Pie obligatorio en ilustraciones: «Imágenes generadas con IA».
 
 ### 2.11 Después de publicar, Motor y Testimonios
 Se quedan. Motor: «En 5 pasos, un diagnóstico de qué le falta a tu negocio y por dónde empezar.» Testimonios: Alexis N. (Greek Gym) y Mariana Lara (Las Frescas) como están.
 
 ### 2.12 Preguntas frecuentes (nueva, `<details>` nativo, texto visible en el HTML)
-1. **¿Cuánto cuesta?** «Un Sitio Funcional empieza en $8,900 MXN, una Plataforma en $24,900 y una App a medida en $59,900. Todos los precios incluyen IVA. El precio final depende de lo que tu negocio necesite y lo recibes por escrito antes de empezar.»
+1. **¿Cuánto cuesta?** «Un Sitio Funcional empieza en $8,900 MXN, una Plataforma en $18,900. La App a medida se cotiza después de un diagnóstico de tu proceso. Los precios incluyen IVA. El precio final depende de lo que tu negocio necesite y lo recibes por escrito antes de empezar.»
 2. **¿Cómo se paga?** «60% al iniciar y 40% cuando apruebas el resultado.»
 3. **¿Cuánto tarda?** «Un sitio funcional suele tomar entre 3 y 5 semanas. Una plataforma, entre 6 y 8.»
 4. **¿Y si ya tengo página o redes sociales?** «No empezamos de cero. Las redes ayudan a que te vean, pero no arman cotizaciones, no cobran en línea ni te dan un panel con tus datos.»
@@ -155,7 +154,7 @@ Se quedan. Motor: «En 5 pasos, un diagnóstico de qué le falta a tu negocio y 
 
 ## 3. `/soluciones` (índice)
 - H1 y párrafo: se quedan.
-- Bloque de precios: tres líneas con los nombres nuevos: «Sitio Funcional desde $8,900 MXN · Plataforma desde $24,900 MXN · App a medida desde $59,900 MXN, todos con IVA incluido.» Nota: «Son puntos de partida, no paquetes cerrados: el precio final depende de lo que tu negocio necesite.»
+- Bloque de precios: tres líneas con los nombres nuevos: «Sitio Funcional desde $8,900 MXN · Plataforma desde $18,900 MXN, con IVA incluido · App a medida a cotizar tras un diagnóstico.» Nota: «Son puntos de partida, no paquetes cerrados: el precio final depende de lo que tu negocio necesite.»
 - Bloque nuevo **«¿Qué necesitas?»** (las mismas 8 tarjetas de §2.3).
 - Tarjetas de las 5 soluciones: etiquetas visibles del catálogo (las URLs no cambian): «Sitio web que te consigue clientes» · «Cotizador en línea» · «Portal para tus clientes» · «Sistema a tu medida» · «Punto de venta a tu manera». Añadir sexta tarjeta: **«Consultoría»** → `/consultoria`.
 - "Suele partir de…" se actualiza a los nombres y precios nuevos (se genera desde `siteConfig`, no a mano).
@@ -171,11 +170,11 @@ Regla común: H1 de resultado, mismos botones (**Analizar mi negocio** y **Plati
 
 | Página | H1 propuesto | Bloque de precio (nuevo) |
 |---|---|---|
-| `desarrollo-web` | «Sitios web que atienden a tus clientes y trabajan por ti» | «**Sitio Funcional desde $8,900 MXN, IVA incluido.** Incluye sitio, panel, dominio y hosting el primer año, y una función útil: catálogo, tienda sencilla de hasta 50 productos con Mercado Pago, cotizador o solicitud de citas. Si tu catálogo pasa de 50 productos o necesitas cuentas de usuario, ya es Plataforma.» |
-| `cotizadores-digitales` | «Un cotizador para dejar de contestar lo mismo por WhatsApp» | «**Un cotizador entra en el Sitio Funcional desde $8,900 MXN, IVA incluido.** Si además necesitas cuentas o panel de clientes, hablamos de Plataforma desde $24,900.» |
-| `portales-para-clientes` | «Portales para que tus clientes resuelvan sin escribirte» (se queda) | «**Plataforma desde $24,900 MXN, IVA incluido.** Cuentas para tus clientes, historial, estado de pedidos y documentos.» |
-| `software-a-medida` | «Aplicaciones web construidas alrededor de cómo funciona tu negocio» (se queda) | «**App a medida desde $59,900 MXN, IVA incluido, tras un diagnóstico de tu proceso.**» (sustituye la línea actual «Desde $39,900…») |
-| `punto-de-venta-a-medida` | «Un punto de venta que funciona como tu operación» | «**App a medida desde $59,900 MXN, IVA incluido, tras diagnóstico.** Si tu caso es sencillo (una caja y un inventario), se puede resolver dentro de una Plataforma.» |
+| `desarrollo-web` | «Sitios web que atienden a tus clientes y trabajan por ti» | «**Sitio Funcional desde $8,900 MXN, IVA incluido.** Incluye sitio, panel, dominio y hosting el primer año, y una función útil: catálogo, tienda sencilla de hasta 10 productos con Mercado Pago, cotizador o solicitud de citas. Si tu catálogo pasa de 10 productos o necesitas cuentas de usuario, ya es Plataforma.» |
+| `cotizadores-digitales` | «Un cotizador para dejar de contestar lo mismo por WhatsApp» | «**Un cotizador entra en el Sitio Funcional desde $8,900 MXN, IVA incluido.** Si además necesitas cuentas o panel de clientes, hablamos de Plataforma desde $18,900.» |
+| `portales-para-clientes` | «Portales para que tus clientes resuelvan sin escribirte» (se queda) | «**Plataforma desde $18,900 MXN, IVA incluido.** Cuentas para tus clientes, historial, estado de pedidos y documentos.» |
+| `software-a-medida` | «Aplicaciones web construidas alrededor de cómo funciona tu negocio» (se queda) | «**App a medida: a cotizar tras un diagnóstico de tu proceso.**» (sustituye la línea actual «Desde $39,900…») |
+| `punto-de-venta-a-medida` | «Un punto de venta que funciona como tu operación» | «**App a medida: a cotizar tras un diagnóstico.** Si tu caso es sencillo (una caja y un inventario), se puede resolver dentro de una Plataforma.» |
 
 Enlaces cruzados: al pie de cada página, añadir **«¿No sabes cuál necesitas? Empieza por la consultoría»** → `/consultoria`.
 **Metadescriptions:** actualizar para mencionar «desde $8,900 MXN con IVA incluido» donde corresponda (se generan desde `siteConfig`).
@@ -191,7 +190,7 @@ Enlaces cruzados: al pie de cada página, añadir **«¿No sabes cuál necesitas
 **Cinco servicios (tarjetas con precio visible, todos con IVA incluido)**
 | Servicio | Para quién | Qué te llevas | Precio |
 |---|---|---|---|
-| **Diagnóstico con un experto** | «Si sientes que vendes menos de lo que podrías y no sabes por dónde empezar.» | Sesión de 90 minutos y un plan de una página con lo primero que conviene arreglar. | $1,490 |
+| **Sesión de estrategia** | «Si sientes que vendes menos de lo que podrías y no sabes por dónde empezar.» | Sesión de 90 minutos y un plan de una página con lo primero que conviene arreglar. | $1,490 |
 | **Pon precio y arma tu oferta** | «Si no estás seguro de cuánto cobrar o de qué paquetes ofrecer.» | 2 sesiones y una hoja con tus precios, paquetes y márgenes. | $2,490 |
 | **Plan de marketing a 90 días** | «Si publicas pero no ves clientes nuevos.» | Un plan con WhatsApp como canal principal, Google Maps, redes y calendario de contenido. | $3,490 |
 | **Revisión de tu sitio o tienda** | «Si ya tienes sitio o tienda y no convierte.» | Una auditoría con la lista de mejoras ordenada por impacto. | $1,990 |
@@ -201,13 +200,13 @@ Enlaces cruzados: al pie de cada página, añadir **«¿No sabes cuál necesitas
 
 **Si después quieres construirlo:** «Si contratas un Sitio Funcional o una Plataforma dentro de los 30 días siguientes, lo que pagaste de consultoría se descuenta del proyecto.»
 
-**Quién te atiende (aprobado):** «Un experto de USERS: diseño UX/UI y desarrollo, con más de 10 años de oficio, respaldado por un equipo con más de 50 años de experiencia combinada en diseño, desarrollo, marketing, estrategia de negocio para pymes y gestión de producto.» Debajo, **«Los expertos que nos acompañan»**: cinco tarjetas **sin nombres**, solo especialidad (ver §14). No se publica ningún título, certificación o cargo que no exista; lo que respalda el trabajo son los proyectos y los años de oficio. Foto: ilustración "Quién responde" con el pie «Imágenes generadas con IA», hasta que haya fotos reales.
+**Quién te atiende (aprobado):** «Un experto de USERS: diseño UX/UI y desarrollo, respaldado por un equipo con varios años de experiencia combinada en diseño, desarrollo, marketing, estrategia de negocio para pymes y gestión de producto.» Debajo, **«Los expertos que nos acompañan»**: cinco tarjetas **sin nombres**, solo especialidad (ver §14). No se publica ningún título, certificación o cargo que no exista; lo que respalda el trabajo son los proyectos y los años de oficio. Foto: ilustración "Quién responde" con el pie «Imágenes generadas con IA», hasta que haya fotos reales.
 
 **Honestidad:** «Si lo que necesitas es una herramienta estándar o todavía no necesitas tecnología, te lo decimos.»
 
 **Preguntas frecuentes (5)**
 1. **¿Necesito tener un sitio?** «No. Muchas sesiones son antes de tener sitio.»
-2. **¿Qué pasa si no me sirve?** «Si en el Diagnóstico no te llevas un plan claro, te devolvemos tu pago. En los demás servicios, ajustamos tu plan sin costo durante los 7 días siguientes.» (§13)
+2. **¿Qué pasa si no me sirve?** «Si en la Sesión de estrategia no te llevas un plan claro, te devolvemos tu pago. En los demás servicios, ajustamos tu plan sin costo durante los 7 días siguientes.» (§13)
 3. **¿Cuánto dura cada servicio?** Según la tabla. Entregables siempre por escrito.
 4. **¿Cuándo recibo mi plan?** «Entre 2 y 5 días hábiles después de tu última sesión, según el servicio.» (§13)
 5. **¿Me dan factura?** «Sí. Emitimos factura (CFDI).»
@@ -313,7 +312,7 @@ Renombrar `servicio-web-activa.webp` a `servicio-sitio-funcional.webp` junto con
 ## 12. Registro de cambios de esta ronda (2026-11-25)
 - «Escríbele a Haza» → **«Escríbele a un experto»**; todo «Haza» del sitio → «un experto» (voz plural, sin firmas con nombre).
 - Casos: de 3 a 5, con estado visible (En operación / Demo en vivo) y sin resultados inventados (§7).
-- Cerrados: CFDI sí; $399 y $1,290 con IVA; tiempos 3–5 y 6–8 semanas; tienda sencilla hasta 50 productos; credenciales (50+ años combinados); fórmula de colaboradores; «cómo funciona» de 3 pasos; quién te atiende; FAQ de consultoría.
+- Cerrados: CFDI sí; $399 y $1,290 con IVA; tiempos 3–5 y 6–8 semanas; tienda sencilla hasta 10 productos; credenciales (experiencia combinada, sin cifras); fórmula de colaboradores; «cómo funciona» de 3 pasos; quién te atiende; FAQ de consultoría.
 - Nuevo: «Los expertos que nos acompañan» (§14, sin nombres).
 - Nuevo: auditoría del Motor en archivo aparte.
 
@@ -325,14 +324,14 @@ Renombrar `servicio-web-activa.webp` a `servicio-sitio-funcional.webp` junto con
 | Modalidad | Videollamada por defecto. También presencial: sin costo de traslado en CDMX y su zona metropolitana; fuera de ella, el traslado se acuerda y se cobra antes de confirmar. |
 | Pago | 100% al reservar (no aplica 60/40). Acompañamiento mensual: se cobra por adelantado cada mes y puedes cancelar antes del siguiente cobro. |
 | Reprogramar | Gratis hasta 24 horas antes, una vez. |
-| Garantía | **Diagnóstico:** si al terminar no te llevas un plan claro, te devolvemos tu pago. **Los demás:** ajustes sin costo a tu plan escrito durante 7 días. |
-| Entrega del plan | Diagnóstico: 2 días hábiles · Precio y oferta: 3 · Plan de marketing: 5 · Revisión de sitio o tienda: 5 · Acompañamiento: resumen por escrito de cada sesión en 24 horas. |
+| Garantía | **Sesión de estrategia:** si al terminar no te llevas un plan claro, te devolvemos tu pago. **Los demás:** ajustes sin costo a tu plan escrito durante 7 días. |
+| Entrega del plan | Sesión de estrategia: 2 días hábiles · Precio y oferta: 3 · Plan de marketing: 5 · Revisión de sitio o tienda: 5 · Acompañamiento: resumen por escrito de cada sesión en 24 horas. |
 | Cupo del acompañamiento | Sin límite por ahora; se pondrá cuando haya demanda que lo justifique. La página no dice «cupos limitados». |
 | Abono | Se mantiene: lo pagado se descuenta si contratas Sitio Funcional o Plataforma en 30 días. |
 | Factura | Sí (CFDI). |
 
 ## 14. Los expertos que nos acompañan (aprobado, sin nombres)
-Fila de cinco tarjetas en `/consultoria`, `/nosotros` y la sección «Quién lo construye» de la home. Cada tarjeta: ícono o ilustración neutra («Imágenes generadas con IA»), título de especialidad y una línea de lo que hace por tu proyecto. Sin nombres, sin años por persona (la cifra de «más de 50 años» va una sola vez, arriba de la fila).
+Fila de cinco tarjetas en `/consultoria`, `/nosotros` y la sección «Quién lo construye» de la home. Cada tarjeta: ícono o ilustración neutra («Imágenes generadas con IA»), título de especialidad y una línea de lo que hace por tu proyecto. Sin nombres, sin años por persona (la experiencia combinada se dice una sola vez, sin cifras, arriba de la fila).
 
 | Tarjeta | Una línea para el cliente |
 |---|---|
@@ -344,3 +343,11 @@ Fila de cinco tarjetas en `/consultoria`, `/nosotros` y la sección «Quién lo 
 
 Regla: las tarjetas describen especialidades reales del equipo. Si cambia alguien, se cambia la tarjeta y la cifra de años.
 
+
+
+## 15. Ajustes de la ronda 3 (2026-11-25)
+- **Precios:** Plataforma **desde $18,900** (antes $24,900). App a medida **sin precio de lista: «A cotizar tras un diagnóstico de tu proceso»** (antes desde $59,900). El Sitio Funcional no cambia ($8,900).
+- **Botones:** el botón de Niveles es «Analizar mi negocio» (sin excepciones al sistema de botones).
+- **¿Qué necesitas?:** tarjetas separadas, banner de foto arriba con encuadre por imagen y etiqueta de nivel.
+- **Estados de caso:** además de «En operación» y «Demo en vivo» existe **«En desarrollo»** (PITAHAYA hasta que su reserva funcione de punta a punta).
+- **Fotos de «Quién te atiende»:** en páginas distintas a la Home se usan recortes distintos de la ilustración «Quién responde» (§9), nunca la misma imagen repetida.

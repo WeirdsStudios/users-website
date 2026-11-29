@@ -327,9 +327,9 @@ export const KB_ENTRIES: KbEntry[] = [
     category: "despues",
     question: "¿Quién paga el hosting y el dominio?",
     answer:
-      `Tu Sitio Funcional incluye dominio y hosting el primer año. Después eliges: seguir con el plan ${SITE_PLAN.name} (${SITE_PLAN_PRECIO}) y que USERS se encargue, o poner el dominio y el hosting a tu nombre y pagarlos directo. El sitio no se apaga por no contratar el plan: solo alguien tiene que cubrir esa infraestructura.`,
+      `Tu Sitio Funcional incluye dominio y hosting el primer año. Después puedes seguir con el plan ${SITE_PLAN.name} (${SITE_PLAN_PRECIO}) y que USERS se encargue. El sitio no se apaga por no contratar el plan, pero el hosting y el dominio tienen que mantenerse vigentes.`,
     mode: "GUIDED",
-    tags: ["hosting", "dominio", "renovación", "quién paga", "anual", "primer año", "infraestructura", "a mi nombre", "queda"],
+    tags: ["hosting", "dominio", "renovación", "quién paga", "anual", "primer año", "infraestructura", "queda"],
     related: [{ label: "Ver planes", href: "/#soporte" }],
   },
   {

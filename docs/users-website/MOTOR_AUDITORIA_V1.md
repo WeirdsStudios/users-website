@@ -14,7 +14,7 @@ El Motor está bien construido (cada pregunta alimenta una dimensión, el diagn�
 | # | Hallazgo | Dónde | Ajuste |
 |---|---|---|---|
 | 1 | `web-activa` en `OfferId`, 12 puntos de `diagnose.ts`, `types.ts`, `analytics/events.ts` y en leads ya guardados. | `lib/site-config.ts`, `lib/motor/*`, `lib/analytics/events.ts` | Renombrar a `sitio-funcional`. Los leads viejos guardan `"web-activa"`: crear `normalizeOfferId()` (`web-activa` → `sitio-funcional`) y usarla en CRM, correo y embudo. |
-| 2 | Precios viejos (12,900 y 39,900). | `lib/site-config.ts` | 8,900 / 24,900 / 59,900. Añadir `offerLabelIva(id)` → «$8,900 MXN, IVA incluido». App a medida muestra además «tras un diagnóstico». |
+| 2 | Precios viejos (12,900 y 39,900). | `lib/site-config.ts` | Sitio Funcional 8,900 · Plataforma 18,900 · App a medida sin precio de lista (`null`). Añadir `offerLabelIva(id)` → «$8,900 MXN, IVA incluido»; para App a medida devuelve «A cotizar tras un diagnóstico de tu proceso». (Ajuste 2026-11-25.) |
 | 3 | ACTIIVA como recomendación (`category: "product"`). | `diagnose.ts`, `types.ts`, `DiagnosisView.tsx`, `MotorClient.tsx`, `calcular/route.ts`, `lib/whatsapp.ts` | Quitar el bloque, el campo `product`, la nota «está en desarrollo» y la clave `actiiva`. Dejar de enviar `producto`; la columna histórica se conserva. Fitness pasa por las reglas normales (ver §4.3). |
 | 4 | La regla Plataforma no es la del catálogo. | `necesitaCapaPrivada()` | Reescribir según §4.1. |
 | 5 | No existe la tienda sencilla. | `funcionAcotada()` | Añadirla (§4.2). |
@@ -36,7 +36,7 @@ Todas declaran `feeds`. Se añade `showIf?: (a: Answers) => boolean` al tipo `Qu
 
 **P-B · `catalogSize`** — paso 4 · single · obligatoria solo si `siteDoes` incluye `vender` (`showIf`) · `feeds: clientes, escalabilidad`
 - Pregunta: **«Más o menos, ¿cuántos productos venderías?»**
-- Opciones: `hasta50` Hasta 50 · `mas50` Más de 50
+- Opciones: `hasta10` Hasta 10 · `mas10` Más de 10
 
 **P-C · `pricingClarity`** — paso 5 (Prioridad), antes de `priority` · single · obligatoria · `feeds: adquisicion, escalabilidad`
 - Pregunta: **«¿Qué tan claro tienes cuánto cobrar y qué ofrecer?»**
@@ -58,7 +58,7 @@ Señales nuevas en `collectSignals()` (cada una con su frase de evidencia):
 ## 4. Reglas de recomendación
 
 ### 4.1 Nivel (Sitio Funcional vs Plataforma vs App a medida)
-Definiciones: `funciones` = opciones de `siteDoes` distintas de `informar`. `cuentas` = `siteDoes` incluye `cuentas_clientes`, `panel_equipo` o `reservar`. `muchos` = `catalogSize === "mas50"`.
+Definiciones: `funciones` = opciones de `siteDoes` distintas de `informar`. `cuentas` = `siteDoes` incluye `cuentas_clientes`, `panel_equipo` o `reservar`. `muchos` = `catalogSize === "mas10"`.
 
 `necesitaCapaPrivada()` devuelve true si: `cuentas`, o `muchos`, o `funciones >= 3`, o (reglas actuales) `customerAsks` incluye `estado`, o 2+ procesos persistentes a mano, o 1 persistente con operación en prioridad y 3+ procesos, o operación en prioridad con equipo de 6 o más.
 **Lo pedido explícitamente gana sobre «presencia primero»:** si `cuentas`, `muchos` o `funciones >= 3` es true, no se aplica `presenciaPrimero`; quien lo pidió lo pidió, aunque no tenga sitio todavía. (Ajuste V1.2, 2026-11-25: se agregan `muchos` y `funciones >= 3` a la regla, que antes solo cubría `cuentas`; lo detectó la prueba 2.)
@@ -67,7 +67,7 @@ Definiciones: `funciones` = opciones de `siteDoes` distintas de `informar`. `cue
 - `evidenciaDeApp()` no cambia.
 
 ### 4.2 Función del Sitio Funcional (`funcionAcotada`), en este orden
-1. `siteDoes` incluye `vender` y no `muchos` → corta «Tienda sencilla con Mercado Pago» · larga «una tienda sencilla de hasta 50 productos con cobro por Mercado Pago».
+1. `siteDoes` incluye `vender` y no `muchos` → corta «Tienda sencilla con Mercado Pago» · larga «una tienda sencilla de hasta 10 productos con cobro por Mercado Pago».
 2. `cotizar`, o `customerAsks` incluye `precios`, o `closeProcess = manual-cotiza` → cotizador (texto actual).
 3. `citas`, o `customerAsks` incluye `disponibilidad` → solicitud de cita (texto actual).
 4. `customerAsks` incluye `catalogo` → catálogo administrable (texto actual).
@@ -77,12 +77,12 @@ Definiciones: `funciones` = opciones de `siteDoes` distintas de `informar`. `cue
 Se elimina el bloque de producto. `industry = fitness` se evalúa con las reglas normales; si el resultado es Plataforma, título y cuerpo son los del §5.3 (gestión de gimnasios). Nunca aparece «ACTIIVA» en el resultado.
 
 ### 4.4 Caso comparable
-`Recommendation` añade `caso?: { slug, name, status }` (`status` viene de `lib/projects.ts`: `operacion` o `demo`):
+`Recommendation` añade `caso?: { slug, name, status }` (`status` viene de `lib/projects.ts`: `operacion`, `pruebas`, `demo` o `desarrollo`). Un caso en `pruebas` se presenta como «Un proyecto de uso interno, ya en pruebas», nunca «en operación»:
 - Sitio Funcional con cotizador → `las-frescas` (operación).
 - Sitio Funcional con cotizador y cobro en línea → `framestein` (demo).
 - Plataforma de gestión / gimnasio → `greek-gym` (operación).
 - Plataforma con reservas o citas con perfil → `pitahaya` (demo).
-- App a medida → `llevelin` (operación).
+- App a medida → `llevelin` (en pruebas · uso interno).
 - Tienda sencilla → sin caso (aún no hay): no se muestra bloque.
 Si el slug no existe todavía en `projects.ts`, no se muestra nada (no inventar enlaces).
 
@@ -92,12 +92,12 @@ Por dimensión y `rec.offer`: presencia → `/soluciones/desarrollo-web`; adquis
 ## 5. Textos finales del resultado
 
 ### 5.1 Sitio Funcional
-- **Tienda sencilla.** Título: «Un sitio con tienda sencilla para vender desde ya». Cuerpo: «Quieres vender en línea y tu catálogo cabe en una tienda sencilla: hasta 50 productos, con cobro por Mercado Pago y un panel para administrar tus pedidos. Es una sola función, así que entra en el Sitio Funcional.» Fase inicial: «Sitio con tu marca y tus productos» · «Carrito y cobro con Mercado Pago» · «Tu panel para pedidos y productos». Evolución: «Más de 50 productos o cuentas de clientes (pasaría a Plataforma)» · «Un cotizador o catálogo como segunda función».
+- **Tienda sencilla.** Título: «Un sitio con tienda sencilla para vender desde ya». Cuerpo: «Quieres vender en línea y tu catálogo cabe en una tienda sencilla: hasta 10 productos, con cobro por Mercado Pago y un panel para administrar tus pedidos. Es una sola función, así que entra en el Sitio Funcional.» Fase inicial: «Sitio con tu marca y tus productos» · «Carrito y cobro con Mercado Pago» · «Tu panel para pedidos y productos». Evolución: «Más de 10 productos o cuentas de clientes (pasaría a Plataforma)» · «Un cotizador o catálogo como segunda función».
 - **Cotizador, cita, catálogo y captación:** se conservan los textos actuales cambiando «Web Activa» por «Sitio Funcional» y quitando «Presencia pública…» donde aparezca.
 
 ### 5.2 Plataforma (título · cuerpo)
 - **Cuentas o estado del pedido:** «Una plataforma donde tu cliente entre y resuelva solo» · «Pediste que tus clientes o tu equipo entren con su cuenta, y eso ya no cabe en un sitio con una sola función: necesita cuentas, permisos y un registro que siga ahí cada vez que entren.»
-- **Más de 50 productos:** «Una tienda completa, con cuentas de clientes e inventario» · «Con más de 50 productos conviene una tienda con cuentas de clientes, historial de compras e inventario, no una tienda sencilla.»
+- **Más de 10 productos:** «Una tienda completa, con cuentas de clientes e inventario» · «Con más de 10 productos conviene una tienda con cuentas de clientes, historial de compras e inventario, no una tienda sencilla.»
 - **Reservas o citas con perfil:** «Una plataforma de reservas con perfil de cliente y panel de gestión» · «Reservas con calendario, un perfil para cada cliente y un panel para administrar la agenda.»
 - **Operación pesada:** textos actuales, con «Plataforma» (ya están bien).
 
@@ -109,8 +109,8 @@ Se conserva el texto actual. Si además se dispara una consultoría (§6), debaj
 
 ### 5.5 Bloque «Punto de partida»
 - Mostrar «Nivel recomendado», el nombre y «Desde $X MXN, IVA incluido».
-- App a medida: añadir «Tras un diagnóstico de tu proceso.»
-- Tienda sencilla: añadir «Hasta 50 productos.»
+- App a medida: en lugar de «Desde $X», mostrar «A cotizar tras un diagnóstico de tu proceso.» (no hay precio de lista).
+- Tienda sencilla: añadir «Hasta 10 productos.»
 - Nota general (se conserva) más: «Todos los precios incluyen IVA.»
 
 ### 5.6 Botones y cierre
@@ -124,7 +124,7 @@ Se conserva el texto actual. Si además se dispara una consultoría (§6), debaj
 
 | Servicio | Se sugiere cuando |
 |---|---|
-| Diagnóstico con un experto ($1,490) | `priority = no-se`, o la recomendación es «nada que construir» y `pricingClarity` ≠ `claro`. |
+| Sesión de estrategia ($1,490) | `priority = no-se`, o la recomendación es «nada que construir» y `pricingClarity` ≠ `claro`. |
 | Pon precio y arma tu oferta ($2,490) | `pricingClarity` es `duda` o `margen`. |
 | Plan de marketing a 90 días ($3,490) | Adquisición en prioridad **y** (ya tiene sitio, o invierte en publicidad). |
 | Revisión de tu sitio o tienda ($1,990) | `hasWebsite` es `si` o `viejo` **y** (adquisición o clientes en prioridad). |
@@ -149,15 +149,15 @@ Archivo de pruebas por tabla para `diagnose()`. Defaults comunes: `size 2-5`, `r
 
 | # | Perfil | Respuestas clave | Esperado |
 |---|---|---|---|
-| 1 | Tienda de ropa sin sitio | retail · no · `siteDoes [vender]` · `catalogSize hasta50` | Sitio Funcional, función tienda sencilla, sin caso comparable |
-| 2 | Tienda con muchos productos | retail · `[vender]` · `mas50` | Plataforma (tienda completa) |
+| 1 | Tienda de ropa sin sitio | retail · no · `siteDoes [vender]` · `catalogSize hasta10` | Sitio Funcional, función tienda sencilla, sin caso comparable |
+| 2 | Tienda con muchos productos | retail · `[vender]` · `mas10` | Plataforma (tienda completa) |
 | 3 | Imprenta que cotiza a mano | servicios · viejo · `closeProcess manual-cotiza` · `[cotizar]` | Sitio Funcional con cotizador; caso `las-frescas` |
-| 4 | Cotizador con pago en línea | servicios · `[cotizar, vender]` · `hasta50` | Sitio Funcional + mención de segunda función; caso `framestein` |
+| 4 | Cotizador con pago en línea | servicios · `[cotizar, vender]` · `hasta10` | Sitio Funcional + mención de segunda función; caso `framestein` |
 | 5 | Consultorio con solicitud de cita | salud · redes · `[citas]` | Sitio Funcional, solicitud de cita |
 | 6 | Gimnasio con socios, accesos y cobros | fitness · `[panel_equipo, cuentas_clientes]` · cobros a mano | Plataforma (gimnasio); caso `greek-gym`; **nunca** ACTIIVA |
 | 7 | Estudio de belleza con agenda y perfiles | belleza · `[reservar, cuentas_clientes]` | Plataforma (reservas); caso `pitahaya` |
 | 8 | Producción con 4+ procesos manuales | b2b · equipo 6-20 · apps sueltas · 4 procesos | App a medida; caso `llevelin` |
-| 9 | No sabe por dónde empezar | `priority no-se` | Cualquier nivel coherente **y** consultoría «Diagnóstico con un experto» |
+| 9 | No sabe por dónde empezar | `priority no-se` | Cualquier nivel coherente **y** consultoría «Sesión de estrategia» |
 | 10 | Dudas de precios | `pricingClarity duda` | Consultoría «Pon precio y arma tu oferta» |
 | 11 | Todo ordenado, quiere crecer | tools sistema · manual ninguno · `priority crecer` | `no_custom` + consultoría «Acompañamiento mensual» |
 | 12 | Lead viejo | oferta guardada `"web-activa"` | `normalizeOfferId` → `sitio-funcional` |
