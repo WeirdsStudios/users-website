@@ -227,6 +227,8 @@ export const PROJECTS: Project[] = [
     resultado: {
       antes: "El sitio, los socios y la caja eran tres mundos separados.",
       ahora: "Las dos caras del negocio se construyeron juntas: sitio con reservas y sistema administrativo con roles, punto de venta e inventario.",
+      // Dato dado por Haza (2026-11-30): sitio, punto de venta y sistema de gestión con admin y superadmin.
+      tiempo: "Aprox. 16 semanas (sitio, punto de venta y sistema de gestión)",
     },
     metaTitle: "Greek Gym — sitio web, reservas y sistema administrativo | USERS",
     metaDescription:
