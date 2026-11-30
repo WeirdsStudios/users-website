@@ -60,13 +60,15 @@ export default function Niveles() {
           </p>
         </div>
 
-        <ul className="grid lg:grid-cols-3 gap-px bg-[#1F1F1F] border border-[#1F1F1F] mt-8 lg:mt-12">
+        <ul className="grid lg:grid-cols-3 gap-5 lg:gap-6 mt-8 lg:mt-12">
           {[sitioFuncional, plataforma, app].map((offer, i) => {
             const entry = i === 0
             return (
               <li
                 key={offer.id}
-                className={`flex flex-col p-5 sm:p-6 lg:p-7 ${entry ? "bg-[#0E0E0E]" : "bg-[#0A0A0A]"}`}
+                className={`flex flex-col p-5 sm:p-6 lg:p-7 rounded-2xl overflow-hidden border shadow-[0_12px_40px_rgba(0,0,0,0.45)] ${
+                  entry ? "bg-[#0F130D] border-[#4cfc0f]/55" : "bg-[#111] border-[#2E2E2E]"
+                }`}
               >
                 <Image
                   src={IMAGEN[offer.id]}

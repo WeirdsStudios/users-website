@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation"
 import Analytics from "@/components/analytics/Analytics"
 import ConsentBanner from "@/components/consent/ConsentBanner"
 import SupportWidget, { HIDDEN_ON } from "@/components/support/SupportWidget"
-import WhatsAppButton, { OCULTO_EN } from "@/components/site/WhatsAppButton"
 
 const PRIVATE_PREFIXES = ["/acceso", "/auth", "/crm", "/cuenta"]
 
@@ -19,15 +18,13 @@ export default function PrivateAwareUtilities() {
   // posición, foco y etiquetas. Si en la ruta no se muestra ninguno (el
   // Motor), no se pinta un landmark vacío.
   const oculto = (lista: string[]) => lista.some((r) => pathname?.startsWith(r))
-  const hayFlotantes = !oculto(HIDDEN_ON) || !oculto(OCULTO_EN)
+  // WhatsApp y «Soy cliente» viven en la barra superior (plan V1).
+  const hayFlotantes = !oculto(HIDDEN_ON)
 
   return (
     <>
       {hayFlotantes && (
-        <aside aria-label="Contacto rápido">
-          <SupportWidget />
-          <WhatsAppButton />
-        </aside>
+        <SupportWidget />
       )}
       <Analytics />
       <ConsentBanner />

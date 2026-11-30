@@ -66,7 +66,7 @@ const srcMovil = srcMovilCompleto
 
 export default function Hero() {
   return (
-    <section className="relative isolate bg-[#0A0A0A] overflow-hidden pt-16 pb-24 sm:pb-16 lg:pt-20 flex flex-col xl:flex-row xl:items-center xl:min-h-[820px] xl:pt-28 xl:pb-16">
+    <section className="relative isolate bg-[#0A0A0A] overflow-hidden pt-16 pb-12 sm:pb-16 lg:pt-20 flex flex-col xl:flex-row xl:items-center xl:min-h-[820px] xl:pt-28 xl:pb-16">
       {/* Foto: arriba del texto (< 1280) o de fondo (≥ 1280). El 3:2 queda
           reservado (aspect-ratio y width/height), así que no hay CLS. Sin
           animación. */}

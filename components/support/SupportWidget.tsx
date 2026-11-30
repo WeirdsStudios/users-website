@@ -27,7 +27,23 @@ export default function SupportWidget() {
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const panelRef = useRef<HTMLDivElement>(null)
-  const triggerRef = useRef<HTMLButtonElement>(null)
+  // Quien abrió el panel (el botón de la barra superior): recibe el foco al cerrar.
+  const triggerRef = useRef<HTMLElement | null>(null)
+
+  // Plan V1 (decisión de Haza, 2026-11-29): el disparador vive en la barra
+  // superior. Este componente solo escucha «users:soporte» y avisa su estado.
+  useEffect(() => {
+    const onToggle = () => {
+      triggerRef.current = document.activeElement as HTMLElement | null
+      setOpen((v) => !v)
+    }
+    window.addEventListener("users:soporte", onToggle)
+    return () => window.removeEventListener("users:soporte", onToggle)
+  }, [])
+
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("users:soporte-estado", { detail: { open } }))
+  }, [open])
 
   // Esc cierra y devuelve el foco al disparador.
   useEffect(() => {
@@ -59,8 +75,8 @@ export default function SupportWidget() {
           aria-modal="false"
           aria-label="Centro de Atención USERS"
           className="fixed z-50 bg-[#0A0A0A] border border-[#2A2A2A] shadow-[0_8px_40px_rgba(0,0,0,0.6)] flex flex-col
-                     inset-x-3 bottom-[5.25rem] top-16
-                     sm:inset-x-auto sm:top-auto sm:left-4 lg:sm:left-6 sm:bottom-[5.25rem] sm:w-[26rem] sm:h-[min(34rem,calc(100dvh-9rem))]"
+                     inset-x-3 top-[4.25rem] bottom-3
+                     sm:inset-x-auto sm:right-4 lg:right-6 sm:bottom-auto sm:top-[4.75rem] sm:w-[26rem] sm:h-[min(34rem,calc(100dvh-6.5rem))]"
         >
           <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-[#1F1F1F] shrink-0">
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4cfc0f]">
@@ -96,52 +112,6 @@ export default function SupportWidget() {
         </div>
       )}
 
-      <button
-        ref={triggerRef}
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-controls={panelId}
-        // El nombre accesible empieza por el texto visible («Cerrar» /
-        // «¿Necesitas ayuda?»): quien usa control por voz dice lo que ve.
-        aria-label={open ? "Cerrar el Centro de Atención" : "Soy cliente USERS: abrir el Centro de Atención"}
-        /*
-          Una sola superficie, no una burbuja pegada a un rectángulo. Altura
-          fija de 48px —por encima del mínimo táctil de 44— con el icono
-          ópticamente centrado y el mismo radio en todo el pill.
-          `pb-[env(safe-area-inset-bottom)]` a través del contenedor evita que
-          en iPhone quede debajo de la barra de gestos.
-        */
-        className={`group fixed left-4 lg:left-6 z-50 inline-flex h-12 items-center gap-2.5 rounded-full border pl-3.5 pr-4 text-[13px] font-semibold shadow-[0_6px_24px_rgba(0,0,0,0.45)] transition-[colors,transform] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f] ${
-          open
-            ? "border-[#4cfc0f]/60 bg-[#0E0E0E] text-[#4cfc0f]"
-            : "border-[#2E2E2E] bg-[#0E0E0E]/95 text-white backdrop-blur hover:border-[#4cfc0f]/60 hover:text-[#4cfc0f] active:scale-[0.97]"
-        }`}
-        style={{ bottom: "calc(1.25rem + env(safe-area-inset-bottom, 0px))" }}
-      >
-        {/*
-          Icono propio: dos líneas de conversación sobre la retícula técnica de
-          USERS. Deliberadamente distinto del verde sólido de WhatsApp —uno es
-          soporte, el otro es contacto directo, y dos círculos verdes iguales
-          en la misma pantalla no comunican dos cosas distintas.
-        */}
-        <span
-          aria-hidden="true"
-          className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#2A2A2A] bg-[#141414] transition-colors group-hover:border-[#4cfc0f]/40"
-        >
-          {open ? (
-            <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-              <path d="M2.5 2.5l7 7M9.5 2.5l-7 7" />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 14 14" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round">
-              <path d="M2 3.4h10M2 6.4h7" />
-              <path d="M2 9.4h4" className="text-[#4cfc0f]" stroke="#4cfc0f" />
-            </svg>
-          )}
-        </span>
-        <span className="whitespace-nowrap">{open ? "Cerrar" : "Soy cliente USERS"}</span>
-      </button>
     </>
   )
 }
