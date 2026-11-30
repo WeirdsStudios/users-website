@@ -2,6 +2,7 @@ import Link from "next/link"
 import { siteConfig, montoDe, defaultOgImage } from "@/lib/site-config"
 import type { Metadata } from "next"
 import {
+  CuandoConviene,
   Header,
   Footer,
   SolutionBreadcrumbJsonLd,
@@ -137,6 +138,23 @@ export default function CotizadoresPage() {
         </section>
 
         {/* Los dos tipos */}
+        <CuandoConviene
+          id="cuando-cot"
+          titulo="¿Te conviene un cotizador?"
+          intro="Un cotizador vale la pena cuando el precio depende de opciones que el cliente puede elegir solo. Si no, una lista de precios clara puede bastar."
+          no={[
+            "Tus precios casi nunca cambian y caben en una lista fija",
+            "Cotizas pocas veces al mes",
+            "Cada trabajo es tan distinto que siempre necesitas platicarlo primero",
+          ]}
+          si={[
+            "Contestas las mismas preguntas de precio varias veces al día",
+            "El precio depende de opciones que el cliente puede elegir: cantidad, medidas, material",
+            "Pierdes ventas porque tardas en responder",
+            "Quieres que la solicitud te llegue completa, no en mensajes sueltos",
+          ]}
+        />
+
         <section aria-labelledby="tipos-cot" className="py-12 lg:py-20 border-t border-[#1A1A1A]">
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
             <div className="max-w-2xl">

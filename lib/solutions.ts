@@ -52,6 +52,10 @@ export interface Solution {
    * el nivel depende demasiado del caso como para insinuar uno.
    */
   startsAt?: OfferId
+  /** Botón secundario con contexto (plan V1, fase 3). */
+  cta: string
+  /** Mensaje precargado de WhatsApp desde esta solución. */
+  whatsapp: string
   metaTitle: string
   metaDescription: string
 }
@@ -74,6 +78,8 @@ export const AREAS: Record<SolutionArea, { label: string; body: string }> = {
 export const SOLUTIONS: Solution[] = [
   {
     slug: "desarrollo-web",
+    cta: "Cotizar mi sitio",
+    whatsapp: "Hola, vi en users.mx los sitios web y quiero cotizar uno para mi negocio.",
     name: "Sitio web que te consigue clientes",
     area: "presencia",
     intent: "Necesito una página web para mi negocio.",
@@ -81,13 +87,15 @@ export const SOLUTIONS: Solution[] = [
       "Sitios, landing pages, catálogos y tiendas en línea que además resuelven algo concreto y se administran desde tu panel.",
     whyItExists:
       "Es la puerta de entrada más buscada y la única que responde «quiero una página». Las demás páginas asumen que el visitante ya sabe que necesita software.",
-    cases: ["greek-gym", "las-frescas"],
+    cases: ["las-frescas", "framestein"],
     startsAt: "sitio-funcional",
     metaTitle: "Desarrollo web para PyMEs en México | USERS",
     metaDescription: `Sitios web para negocios en México que cotizan, agendan o venden por ti, con un panel para administrarlo. Sitio Funcional ${desdeConIva("sitio-funcional")}.`,
   },
   {
     slug: "software-a-medida",
+    cta: "Platicar sobre mi proyecto",
+    whatsapp: "Hola, vi en users.mx el software a medida y quiero platicar sobre un sistema para mi negocio.",
     /**
      * La URL conserva "software-a-medida" —tiene valor de búsqueda e
      * indexación— pero el nombre visible es el comercial. El vocabulario SEO
@@ -108,6 +116,8 @@ export const SOLUTIONS: Solution[] = [
   },
   {
     slug: "punto-de-venta-a-medida",
+    cta: "Platicar sobre mi punto de venta",
+    whatsapp: "Hola, vi en users.mx el punto de venta a medida y quiero platicar cómo cobramos hoy.",
     name: "Punto de venta a tu manera",
     area: "operacion",
     intent: "Los puntos de venta que existen no encajan con cómo operamos.",
@@ -124,6 +134,8 @@ export const SOLUTIONS: Solution[] = [
   },
   {
     slug: "cotizadores-digitales",
+    cta: "Quiero un cotizador así",
+    whatsapp: "Hola, vi en users.mx los cotizadores en línea y quiero uno para dejar de cotizar por mensaje.",
     name: "Cotizador en línea",
     area: "clientes",
     intent: "Pierdo mucho tiempo cotizando por WhatsApp.",
@@ -141,6 +153,8 @@ export const SOLUTIONS: Solution[] = [
   },
   {
     slug: "portales-para-clientes",
+    cta: "Cotizar mi plataforma",
+    whatsapp: "Hola, vi en users.mx los portales para clientes y quiero cotizar una plataforma.",
     name: "Portal para tus clientes",
     area: "clientes",
     intent: "Quiero que mis clientes resuelvan cosas sin escribirme.",
@@ -148,7 +162,7 @@ export const SOLUTIONS: Solution[] = [
       "Espacios donde tus clientes consultan, solicitan o gestionan lo suyo sin depender de un mensaje.",
     whyItExists:
       "Responde la necesidad de autoservicio continuo —cuenta, historial, estado—, distinta de una cotización puntual o de un sitio informativo.",
-    cases: ["greek-gym"],
+    cases: ["pitahaya"],
     startsAt: "plataforma",
     metaTitle: "Portales para clientes y autoservicio | USERS",
     metaDescription: `Portales donde tus clientes consultan, solicitan y gestionan su cuenta sin escribirte por WhatsApp. Plataforma ${desdeConIva("plataforma")}.`,

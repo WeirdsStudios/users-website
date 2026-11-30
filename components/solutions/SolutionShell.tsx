@@ -2,7 +2,7 @@ import Link from "next/link"
 import Header from "@/components/site/Header"
 import Footer from "@/components/site/Footer"
 import { siteConfig } from "@/lib/site-config"
-import { getWhatsAppLink } from "@/lib/whatsapp"
+import { getWhatsAppLinkTexto } from "@/lib/whatsapp"
 import { SOLUTIONS, type Solution } from "@/lib/solutions"
 import ViewTracker from "@/components/analytics/ViewTracker"
 import { CTA } from "@/lib/cta"
@@ -96,12 +96,12 @@ export function SolutionHeader({
             <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
           </Link>
           <a
-            href={getWhatsAppLink("hero")}
+            href={getWhatsAppLinkTexto(solution.whatsapp)}
             target="_blank"
             rel="noopener noreferrer"
             className="border border-[#2E2E2E] text-white font-semibold px-6 py-4 text-[15px] inline-flex items-center justify-center gap-2.5 transition-colors hover:border-[#4cfc0f] hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
           >
-            {CTA.whatsapp}
+            {solution.cta}
           </a>
         </div>
 
@@ -211,9 +211,73 @@ export function PriceLead({ lead }: { lead: string }) {
   return <p className="text-xl lg:text-2xl font-bold leading-snug max-w-prose text-balance">{lead}</p>
 }
 
+
+/**
+ * «¿Cuándo conviene?» (plan V1, fase 3): la misma comparación honesta de
+ * software a medida, para el resto de las soluciones.
+ */
+export function CuandoConviene({
+  id,
+  titulo,
+  intro,
+  no,
+  si,
+}: {
+  id: string
+  titulo: string
+  intro: string
+  no: string[]
+  si: string[]
+}) {
+  return (
+    <section aria-labelledby={id} className="py-12 lg:py-20 border-t border-[#1A1A1A]">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div className="max-w-2xl">
+          <h2 id={id} className="text-xl lg:text-2xl font-bold tracking-tight">
+            {titulo}
+          </h2>
+          <p className="text-[#B0B0B0] text-[15px] lg:text-base mt-4 leading-relaxed">{intro}</p>
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6 mt-8 lg:mt-12">
+          <div className="border border-[#222] bg-[#0E0E0E] p-6 lg:p-7">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8A8A8A]">
+              Todavía no lo necesitas
+            </p>
+            <ul className="mt-5 space-y-3">
+              {no.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <span className="text-[#8A8A8A] font-mono text-xs shrink-0 mt-1" aria-hidden="true">—</span>
+                  <span className="text-[#B0B0B0] text-sm leading-relaxed">{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="text-[#8A8A8A] text-xs mt-6 pt-4 border-t border-[#1F1F1F] leading-relaxed">
+              Si tu caso está de este lado, te lo vamos a decir.
+            </p>
+          </div>
+          <div className="border border-[#4cfc0f]/40 bg-[#0E0E0E] p-6 lg:p-7 relative corner-marks">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4cfc0f]">
+              Sí tiene sentido
+            </p>
+            <ul className="mt-5 space-y-3">
+              {si.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <span className="text-[#4cfc0f] font-mono text-xs shrink-0 mt-1" aria-hidden="true">+</span>
+                  <span className="text-[#B0B0B0] text-sm leading-relaxed">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 /** Cierre común: otras soluciones + CTA. */
 export function SolutionFooterNav({ current }: { current: string }) {
   const others = SOLUTIONS.filter((s) => s.slug !== current)
+  const actual = SOLUTIONS.find((s) => s.slug === current)
   return (
     <>
       <section aria-labelledby="cta-solucion" className="py-12 lg:py-20 border-t border-[#1A1A1A]">
@@ -225,8 +289,8 @@ export function SolutionFooterNav({ current }: { current: string }) {
             ¿Lo platicamos?
           </h2>
           <p className="text-[#B0B0B0] text-[15px] lg:text-base mt-3 max-w-xl leading-relaxed">
-            Si ya sabes qué necesitas, escríbenos. Si no, el análisis te da un
-            punto de partida con un estimado en unos minutos.
+            Si ya sabes qué necesitas, escríbenos. Si no, el diagnóstico gratuito
+            te da un punto de partida en 5 pasos, sin dejar tu teléfono.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 mt-6">
             <Link
@@ -237,12 +301,12 @@ export function SolutionFooterNav({ current }: { current: string }) {
               <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
             </Link>
             <a
-              href={getWhatsAppLink("hero")}
+              href={getWhatsAppLinkTexto(actual?.whatsapp ?? "Hola, vi users.mx y me interesa cotizar un proyecto para mi negocio.")}
               target="_blank"
               rel="noopener noreferrer"
               className="border border-[#2E2E2E] text-white font-semibold px-6 py-4 text-[15px] inline-flex items-center justify-center gap-2.5 transition-colors hover:border-[#4cfc0f] hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
             >
-              {CTA.whatsapp}
+              {actual?.cta ?? CTA.whatsapp}
             </a>
           </div>
 

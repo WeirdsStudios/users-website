@@ -2,6 +2,7 @@ import Link from "next/link"
 import { siteConfig, defaultOgImage } from "@/lib/site-config"
 import type { Metadata } from "next"
 import {
+  CuandoConviene,
   Header,
   Footer,
   SolutionBreadcrumbJsonLd,
@@ -143,6 +144,23 @@ export default function PortalesPage() {
         </section>
 
         {/* Qué se lleva el portal */}
+        <CuandoConviene
+          id="cuando-portal"
+          titulo="¿Te conviene un portal?"
+          intro="Un portal funciona cuando tus clientes regresan y necesitan algo de ti cada vez. Si te compran una sola vez, probablemente no."
+          no={[
+            "Tus clientes te compran una sola vez",
+            "Lo que te preguntan cabe en una página de preguntas frecuentes",
+            "Tienes pocos clientes y los atiendes bien por WhatsApp",
+          ]}
+          si={[
+            "Tus clientes regresan y te preguntan por su historial, pedidos o citas",
+            "Tu equipo pierde tiempo buscando información para contestar",
+            "Cada cliente debe ver solo lo suyo",
+            "Quieres que reserven o pidan a cualquier hora, sin escribirte",
+          ]}
+        />
+
         <section aria-labelledby="capacidades" className="py-12 lg:py-20 border-t border-[#1A1A1A]">
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
             <div className="max-w-2xl">

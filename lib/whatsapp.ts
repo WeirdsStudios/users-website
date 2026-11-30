@@ -21,6 +21,11 @@ function linkConTexto(msg: string): string {
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`
 }
 
+/** Mensaje propio de una página (p. ej. cada solución, plan V1 fase 3). */
+export function getWhatsAppLinkTexto(msg: string): string {
+  return linkConTexto(msg)
+}
+
 export function getWhatsAppLink(origin: WhatsAppOrigin = "default"): string {
   return linkConTexto(WA_MESSAGES[origin])
 }
