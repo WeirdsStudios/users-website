@@ -56,8 +56,8 @@ test("crm: cada etapa de cierre produce su evento", () => {
 test("casos: sin cifras inventadas mientras no haya datos reales (D8)", () => {
   for (const p of PROJECTS) {
     if (!p.resultado) continue
-    // Tiempos confirmados por Haza: greek-gym (aprox. 16 semanas, 2026-11-30).
-    if (p.slug !== "greek-gym") assert.ok(!p.resultado.tiempo, `${p.slug}: tiempo sin dato confirmado`)
+    // Tiempos confirmados por Haza (2026-11-30): greek-gym (aprox. 16 semanas), las-frescas (6 semanas).
+    if (p.slug !== "greek-gym" && p.slug !== "las-frescas") assert.ok(!p.resultado.tiempo, `${p.slug}: tiempo sin dato confirmado`)
     assert.ok(!p.resultado.inversion, `${p.slug}: inversión sin dato confirmado`)
     assert.ok(!p.resultado.testimonio, `${p.slug}: testimonio sin dato confirmado`)
   }
