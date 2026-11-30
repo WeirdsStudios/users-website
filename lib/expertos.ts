@@ -27,7 +27,7 @@ export const EXPERTOS: { especialidad: string; linea: string }[] = [
   },
   {
     especialidad:
-      "Experto en UX, Product Management, estrategia de negocio y desarrollo fullstack multiplataforma",
+      "Experto en estrategia de negocio, diseño de producto y desarrollo",
     linea: "Convierte lo que tu negocio necesita en un producto claro y lo construye de punta a punta.",
   },
   {

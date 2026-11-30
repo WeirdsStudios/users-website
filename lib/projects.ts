@@ -7,7 +7,7 @@
  * y cada proyecto declara su estado real en `status` (COPY_DECK_V2 §7):
  *   · "operacion" → lo usa un negocio hoy. Puede llevar testimonio y lo que
  *     cambió para el negocio.
- *   · "pruebas" → software de uso interno de la empresa, ya en pruebas, sin
+ *   · "pruebas" → software para un cliente real, ya en pruebas con él, sin
  *     versión pública (C11b: Llevelín). Nunca se dice «en operación» ni
  *     lleva demo.
  *   · "demo" → funciona y se puede probar, pero todavía no lo opera un
@@ -42,7 +42,7 @@ export type ProjectStatus = "operacion" | "pruebas" | "demo" | "desarrollo"
 /** Etiqueta del chip de estado (Home, /proyectos, caso, Motor). */
 export const PROJECT_STATUS_LABEL: Record<ProjectStatus, string> = {
   operacion: "En operación",
-  pruebas: "En pruebas · uso interno",
+  pruebas: "En pruebas con el cliente",
   demo: "Demo en vivo",
   desarrollo: "En desarrollo",
 }
@@ -64,7 +64,7 @@ export const PROJECT_STATUS_CORTO: Record<ProjectStatus, string | null> = {
  */
 export const PROJECT_STATUS_FRASE: Record<ProjectStatus, string> = {
   operacion: "Un proyecto en operación",
-  pruebas: "Un proyecto de uso interno, ya en pruebas",
+  pruebas: "Un proyecto ya en pruebas con el cliente",
   demo: "Una demo en vivo",
   desarrollo: "Un proyecto en desarrollo",
 }
@@ -152,7 +152,7 @@ export const PROJECTS: Project[] = [
     slug: "greek-gym",
     name: "Greek Gym",
     status: "operacion",
-    nivel: "plataforma",
+    nivel: "app-a-medida",
     lineaHome: "Su sitio, sus socios y su caja, en un solo sistema.",
     industry: "Gimnasio y fitness",
     location: "Puebla",
@@ -204,7 +204,7 @@ export const PROJECTS: Project[] = [
     solutions: ["desarrollo-web", "software-a-medida", "portales-para-clientes"],
     metaTitle: "Greek Gym — sitio web, reservas y sistema administrativo | USERS",
     metaDescription:
-      "Cómo construimos para Greek Gym el sitio público, las reservas por WhatsApp y el sistema administrativo con roles, punto de venta e inventario para sus tres sucursales en Puebla.",
+      "Greek Gym, gimnasio con tres sucursales en Puebla: sitio público, reservas y sistema administrativo con roles, punto de venta e inventario.",
   },
 
   // ───────────────────────────────────────────────────────────────────────────
@@ -219,7 +219,7 @@ export const PROJECTS: Project[] = [
     industry: "Supermercado",
     built: "Punto de venta para cajas, autocobro e islas de atención",
     summary:
-      "Un supermercado no cobra en un solo lugar ni de una sola forma. Construimos un punto de venta de uso interno, ya en pruebas, para la caja, el autocobro y los mostradores donde se despacha y se pesa.",
+      "Un supermercado no cobra en un solo lugar ni de una sola forma. Construimos un punto de venta, ya en pruebas en el supermercado, para la caja, el autocobro y los mostradores donde se despacha y se pesa.",
     notaEstado: "Es un software interno, por eso no tiene demo pública.",
     scope: ["Punto de venta a la medida"],
 
@@ -299,7 +299,7 @@ export const PROJECTS: Project[] = [
     solutions: ["punto-de-venta-a-medida", "software-a-medida"],
     metaTitle: "Llevelín — punto de venta para cajas, autocobro e islas | USERS",
     metaDescription:
-      "Punto de venta de uso interno, ya en pruebas, que USERS desarrolló para el supermercado Llevelín: un mismo sistema para cajas, autocobro e islas de atención con venta por peso.",
+      "Llevelín, supermercado: un punto de venta para cajas, autocobro e islas de atención con venta por peso, en pruebas con el cliente.",
   },
 
   // ───────────────────────────────────────────────────────────────────────────
@@ -316,7 +316,6 @@ export const PROJECTS: Project[] = [
       "Cada cotización empezaba con una conversación manual por WhatsApp. Ahora el cliente arma lo que necesita antes de escribir.",
     scope: ["Logo", "Identidad", "Estrategia", "Plataforma", "Sitio con cotizador"],
     externalUrl: "https://lasfrescas.vercel.app",
-    externalLabel: "lasfrescas.vercel.app",
 
     context:
       "Las Frescas monta barras de paletas y snacks para eventos y ferias. Cada evento es distinto: cambia el número de invitados, los productos y el tipo de barra. Eso hacía que cotizar fuera una conversación larga, repetida decenas de veces al mes.",
@@ -346,7 +345,7 @@ export const PROJECTS: Project[] = [
       {
         video: "lasfrescas",
         badge: "Cotizador",
-        caption: "Del catálogo al cotizador — lasfrescas.vercel.app",
+        caption: "Del catálogo al cotizador",
         alt: "Recorrido por el sitio de Las Frescas y su cotizador de barras para eventos",
       },
     ],
@@ -354,7 +353,7 @@ export const PROJECTS: Project[] = [
     solutions: ["cotizadores-digitales", "desarrollo-web"],
     metaTitle: "Las Frescas — sitio web y cotizador digital | USERS",
     metaDescription:
-      "Cómo USERS convirtió el proceso de cotización manual de Las Frescas en un cotizador digital: el cliente configura su barra para eventos antes de iniciar la conversación.",
+      "Las Frescas: un cotizador en línea donde el cliente arma su barra para eventos antes de escribir. Así quedó su proceso de cotización.",
   },
   // ───────────────────────────────────────────────────────────────────────────
   {
@@ -475,7 +474,7 @@ export const PROJECTS: Project[] = [
     solutions: [],
     metaTitle: "Framestein — cotizador de piezas impresas en 3D | USERS",
     metaDescription:
-      "Demo en vivo de USERS para un taller de impresión 3D: cotizador con vista previa del modelo, estimado al instante y un panel privado para gestionar solicitudes y pedidos.",
+      "Demo en vivo de un cotizador para un taller de impresión 3D: vista previa del modelo, estimado al instante y panel para gestionar pedidos.",
   },
   // ───────────────────────────────────────────────────────────────────────────
   {
@@ -600,7 +599,7 @@ export const PROJECTS: Project[] = [
     solutions: [],
     metaTitle: "PITAHAYA — reserva de citas en línea para un estudio de belleza | USERS",
     metaDescription:
-      "Demo en vivo de USERS para un estudio de uñas, pestañas y cejas: reserva de citas en línea, cuenta para cada clienta con su historial y programa de visitas, instalable como app.",
+      "Demo en vivo para un estudio de belleza: reserva de citas en línea, cuenta para cada clienta con su historial, instalable como app.",
   },
 ]
 

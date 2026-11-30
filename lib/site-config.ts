@@ -147,7 +147,7 @@ export const COMMERCIAL_OFFERS = [
     ],
     notIncluded:
       "Son ejemplos de lo que una plataforma puede incluir, no una lista que entre completa en el precio de entrada. El alcance define la cotización.",
-    comparableCase: { slug: "greek-gym", name: "Greek Gym" },
+    comparableCase: { slug: "pitahaya", name: "PITAHAYA" },
   },
   {
     id: "app-a-medida",
@@ -156,18 +156,18 @@ export const COMMERCIAL_OFFERS = [
     forWhom:
       "Para negocios que operan distinto y a los que ninguna herramienta de catálogo les queda.",
     solves:
-      "Una aplicación construida alrededor de tu proceso. Antes hacemos un diagnóstico.",
+      "Una aplicación construida alrededor de tu proceso. Antes lo revisamos contigo.",
     scope: [
       "Aplicación web construida sobre tu proceso",
       "Cuentas y permisos por puesto",
       "Procesos hechos a tu manera",
       "Tus datos y tableros para decidir",
       "Automatizaciones e integraciones",
-      "Instalable en el dispositivo (PWA)",
+      "Se instala en el celular como una app",
     ],
     notIncluded:
       "El punto de partida no incluye todo lo anterior: una app a medida se cotiza por el proceso que tiene que sostener.",
-    comparableCase: { slug: "llevelin", name: "Llevelín" },
+    comparableCase: { slug: "greek-gym", name: "Greek Gym" },
   },
 ] as const satisfies readonly CommercialOffer[]
 
@@ -218,7 +218,7 @@ export function getOffer(id: OfferId): CommercialOffer {
 export type PricedOfferId = Extract<(typeof COMMERCIAL_OFFERS)[number], { startingPrice: number }>["id"]
 
 /** Lo que se dice en lugar de un precio cuando el nivel no tiene precio de lista. */
-export const A_COTIZAR = "A cotizar tras un diagnóstico de tu proceso"
+export const A_COTIZAR = "A cotizar tras revisar tu proceso"
 
 /** true si el nivel tiene precio de lista. */
 export function tienePrecio(id: OfferId): id is PricedOfferId {
@@ -299,7 +299,7 @@ export const siteConfig = {
   locale: "es_MX",
 
   description:
-    "Desarrollo web y software para PyMEs en México. Construimos la presencia digital, los sistemas para operar el negocio y las experiencias que usan sus clientes.",
+    "Desarrollo web y software para PyMEs en México: sitios que cotizan, agendan o venden, y sistemas para operar tu negocio.",
   shortDescription: "Desarrollo web y software para PyMEs en México",
 
   contact: {

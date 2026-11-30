@@ -33,10 +33,16 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/blog/como-actiiva-resolvio-el-problema-de-administracion-de-un-gimnasio-real",
-        destination: "/blog/de-un-gimnasio-en-ecatepec-al-desarrollo-de-actiiva",
+        destination: "/blog/lo-que-aprendimos-trabajando-con-gimnasios",
         // 301 explícito. `permanent: true` emitiría 308, que los buscadores
         // tratan igual, pero 301 es la señal universalmente reconocida para un
         // cambio de URL de contenido.
+        statusCode: 301,
+      },
+      {
+        // Plan de optimización V1, fase 1: el artículo deja de llevar ACTIIVA en su URL.
+        source: "/blog/de-un-gimnasio-en-ecatepec-al-desarrollo-de-actiiva",
+        destination: "/blog/lo-que-aprendimos-trabajando-con-gimnasios",
         statusCode: 301,
       },
       {

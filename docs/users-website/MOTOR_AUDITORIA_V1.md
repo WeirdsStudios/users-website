@@ -14,7 +14,7 @@ El Motor está bien construido (cada pregunta alimenta una dimensión, el diagn�
 | # | Hallazgo | Dónde | Ajuste |
 |---|---|---|---|
 | 1 | `web-activa` en `OfferId`, 12 puntos de `diagnose.ts`, `types.ts`, `analytics/events.ts` y en leads ya guardados. | `lib/site-config.ts`, `lib/motor/*`, `lib/analytics/events.ts` | Renombrar a `sitio-funcional`. Los leads viejos guardan `"web-activa"`: crear `normalizeOfferId()` (`web-activa` → `sitio-funcional`) y usarla en CRM, correo y embudo. |
-| 2 | Precios viejos (12,900 y 39,900). | `lib/site-config.ts` | Sitio Funcional 8,900 · Plataforma 18,900 · App a medida sin precio de lista (`null`). Añadir `offerLabelIva(id)` → «$8,900 MXN, IVA incluido»; para App a medida devuelve «A cotizar tras un diagnóstico de tu proceso». (Ajuste 2026-11-25.) |
+| 2 | Precios viejos (12,900 y 39,900). | `lib/site-config.ts` | Sitio Funcional 8,900 · Plataforma 18,900 · App a medida sin precio de lista (`null`). Añadir `offerLabelIva(id)` → «$8,900 MXN, IVA incluido»; para App a medida devuelve «A cotizar tras revisar tu proceso». (Ajuste 2026-11-25.) |
 | 3 | ACTIIVA como recomendación (`category: "product"`). | `diagnose.ts`, `types.ts`, `DiagnosisView.tsx`, `MotorClient.tsx`, `calcular/route.ts`, `lib/whatsapp.ts` | Quitar el bloque, el campo `product`, la nota «está en desarrollo» y la clave `actiiva`. Dejar de enviar `producto`; la columna histórica se conserva. Fitness pasa por las reglas normales (ver §4.3). |
 | 4 | La regla Plataforma no es la del catálogo. | `necesitaCapaPrivada()` | Reescribir según §4.1. |
 | 5 | No existe la tienda sencilla. | `funcionAcotada()` | Añadirla (§4.2). |
@@ -109,7 +109,7 @@ Se conserva el texto actual. Si además se dispara una consultoría (§6), debaj
 
 ### 5.5 Bloque «Punto de partida»
 - Mostrar «Nivel recomendado», el nombre y «Desde $X MXN, IVA incluido».
-- App a medida: en lugar de «Desde $X», mostrar «A cotizar tras un diagnóstico de tu proceso.» (no hay precio de lista).
+- App a medida: en lugar de «Desde $X», mostrar «A cotizar tras revisar tu proceso.» (no hay precio de lista).
 - Tienda sencilla: añadir «Hasta 10 productos.»
 - Nota general (se conserva) más: «Todos los precios incluyen IVA.»
 

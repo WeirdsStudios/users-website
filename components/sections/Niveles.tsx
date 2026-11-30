@@ -104,7 +104,7 @@ export default function Niveles() {
                   </p>
                 ) : (
                   <p className="text-2xl lg:text-[1.75rem] font-bold text-white mt-3 leading-tight">
-                    A cotizar, tras un diagnóstico
+                    A cotizar, tras revisar tu proceso
                   </p>
                 )}
 

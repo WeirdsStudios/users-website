@@ -172,7 +172,7 @@ export default function CotizadoresPage() {
               <BrowserFrame
                 video={{ name: "lasfrescas" }}
                 screenshotAlt="Recorrido por el sitio de Las Frescas y su cotizador de barras para eventos"
-                urlLabel="lasfrescas.vercel.app"
+                urlLabel="Las Frescas · cotizador"
                 className="border-[#282828]"
               />
             </div>

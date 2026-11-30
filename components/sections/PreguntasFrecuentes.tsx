@@ -40,7 +40,7 @@ const FOTO_DUDA = "/imgs/circulos/circulo-07.webp"
 export const PREGUNTAS: { q: string; a: string }[] = [
   {
     q: "¿Cuánto cuesta?",
-    a: `Un Sitio Funcional empieza en ${pricing.offerLabel("sitio-funcional")}, una Plataforma en ${montoDe("plataforma")}. La App a medida se cotiza después de un diagnóstico de tu proceso. Los precios incluyen IVA. El precio final depende de lo que tu negocio necesite y lo recibes por escrito antes de empezar.`,
+    a: `Un Sitio Funcional empieza en ${pricing.offerLabel("sitio-funcional")}, una Plataforma en ${montoDe("plataforma")}. La App a medida se cotiza después de revisar tu proceso. Los precios incluyen IVA. El precio final depende de lo que tu negocio necesite y lo recibes por escrito antes de empezar.`,
   },
   {
     q: "¿Cómo se paga?",

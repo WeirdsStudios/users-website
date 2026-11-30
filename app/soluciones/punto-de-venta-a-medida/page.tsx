@@ -175,7 +175,7 @@ export default function PuntoDeVentaPage() {
 
         <SolutionPrice
           id="precio-pdv"
-          lead="App a medida: a cotizar tras un diagnóstico."
+          lead="App a medida: a cotizar tras revisar tu proceso."
         >
           Si tu caso es sencillo (una caja y un inventario), se puede resolver
           dentro de una Plataforma.
@@ -201,7 +201,7 @@ export default function PuntoDeVentaPage() {
                   <Link href="/proyectos/llevelin" className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]">
                     Llevelín
                   </Link>
-                  , un punto de venta de uso interno ya en pruebas, el mismo
+                  , un punto de venta ya en pruebas en el supermercado, el mismo
                   sistema contempla cajas, autocobro e islas de atención.
                 </>
               ),

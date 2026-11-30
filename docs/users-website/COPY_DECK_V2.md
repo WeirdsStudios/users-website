@@ -92,7 +92,7 @@ Eyebrow, H2 y párrafo: se quedan («Tres puntos de inicio» / «No son paquetes
 |---|---|---|---|
 | **Sitio Funcional** | «Para negocios que quieren verse profesionales, resolver algo concreto en línea —recibir citas, cotizar o vender— y administrarlo desde su propio panel.» | «Un sitio con una función útil que trabaja por ti: catálogo, tienda sencilla de hasta 10 productos, cotizador o solicitud de citas.» | **Desde $8,900 MXN, IVA incluido** |
 | **Plataforma** | «Para negocios con equipo, clientes recurrentes o varias sucursales que ya no caben en una hoja de cálculo.» | «Sitio, panel y cuentas conectados: socios, accesos, cobros, reservas o ventas en un solo lugar.» | **Desde $18,900 MXN, IVA incluido** |
-| **App a medida** | «Para negocios que operan distinto y a los que ninguna herramienta de catálogo les queda.» | «Una aplicación construida alrededor de tu proceso. Antes hacemos un diagnóstico.» | **A cotizar, tras un diagnóstico** |
+| **App a medida** | «Para negocios que operan distinto y a los que ninguna herramienta de catálogo les queda.» | «Una aplicación construida alrededor de tu proceso. Antes hacemos un diagnóstico.» | **A cotizar, tras revisar tu proceso** |
 
 Viñetas visibles (lenguaje del negocio): «Cuentas y permisos por puesto» · «Procesos hechos a tu manera» · «Tus datos y tableros para decidir» · «Cuentas y perfiles para tu equipo y tus clientes» · «Cobra con Mercado Pago» (en Sitio Funcional con tienda).
 Botones: **Ver cuál me conviene →** (`/analisis`) y **Platicarlo por WhatsApp**.
@@ -154,7 +154,7 @@ Se quedan. Motor: «En 5 pasos, un diagnóstico de qué le falta a tu negocio y 
 
 ## 3. `/soluciones` (índice)
 - H1 y párrafo: se quedan.
-- Bloque de precios: tres líneas con los nombres nuevos: «Sitio Funcional desde $8,900 MXN · Plataforma desde $18,900 MXN, con IVA incluido · App a medida a cotizar tras un diagnóstico.» Nota: «Son puntos de partida, no paquetes cerrados: el precio final depende de lo que tu negocio necesite.»
+- Bloque de precios: tres líneas con los nombres nuevos: «Sitio Funcional desde $8,900 MXN · Plataforma desde $18,900 MXN, con IVA incluido · App a medida a cotizar tras revisar tu proceso.» Nota: «Son puntos de partida, no paquetes cerrados: el precio final depende de lo que tu negocio necesite.»
 - Bloque nuevo **«¿Qué necesitas?»** (las mismas 8 tarjetas de §2.3).
 - Tarjetas de las 5 soluciones: etiquetas visibles del catálogo (las URLs no cambian): «Sitio web que te consigue clientes» · «Cotizador en línea» · «Portal para tus clientes» · «Sistema a tu medida» · «Punto de venta a tu manera». Añadir sexta tarjeta: **«Consultoría»** → `/consultoria`.
 - "Suele partir de…" se actualiza a los nombres y precios nuevos (se genera desde `siteConfig`, no a mano).
@@ -173,8 +173,8 @@ Regla común: H1 de resultado, mismos botones (**Analizar mi negocio** y **Plati
 | `desarrollo-web` | «Sitios web que atienden a tus clientes y trabajan por ti» | «**Sitio Funcional desde $8,900 MXN, IVA incluido.** Incluye sitio, panel, dominio y hosting el primer año, y una función útil: catálogo, tienda sencilla de hasta 10 productos con Mercado Pago, cotizador o solicitud de citas. Si tu catálogo pasa de 10 productos o necesitas cuentas de usuario, ya es Plataforma.» |
 | `cotizadores-digitales` | «Un cotizador para dejar de contestar lo mismo por WhatsApp» | «**Un cotizador entra en el Sitio Funcional desde $8,900 MXN, IVA incluido.** Si además necesitas cuentas o panel de clientes, hablamos de Plataforma desde $18,900.» |
 | `portales-para-clientes` | «Portales para que tus clientes resuelvan sin escribirte» (se queda) | «**Plataforma desde $18,900 MXN, IVA incluido.** Cuentas para tus clientes, historial, estado de pedidos y documentos.» |
-| `software-a-medida` | «Aplicaciones web construidas alrededor de cómo funciona tu negocio» (se queda) | «**App a medida: a cotizar tras un diagnóstico de tu proceso.**» (sustituye la línea actual «Desde $39,900…») |
-| `punto-de-venta-a-medida` | «Un punto de venta que funciona como tu operación» | «**App a medida: a cotizar tras un diagnóstico.** Si tu caso es sencillo (una caja y un inventario), se puede resolver dentro de una Plataforma.» |
+| `software-a-medida` | «Aplicaciones web construidas alrededor de cómo funciona tu negocio» (se queda) | «**App a medida: a cotizar tras revisar tu proceso.**» (sustituye la línea actual «Desde $39,900…») |
+| `punto-de-venta-a-medida` | «Un punto de venta que funciona como tu operación» | «**App a medida: a cotizar tras revisar tu proceso.** Si tu caso es sencillo (una caja y un inventario), se puede resolver dentro de una Plataforma.» |
 
 Enlaces cruzados: al pie de cada página, añadir **«¿No sabes cuál necesitas? Empieza por la consultoría»** → `/consultoria`.
 **Metadescriptions:** actualizar para mencionar «desde $8,900 MXN con IVA incluido» donde corresponda (se generan desde `siteConfig`).
@@ -346,7 +346,7 @@ Regla: las tarjetas describen especialidades reales del equipo. Si cambia alguie
 
 
 ## 15. Ajustes de la ronda 3 (2026-11-25)
-- **Precios:** Plataforma **desde $18,900** (antes $24,900). App a medida **sin precio de lista: «A cotizar tras un diagnóstico de tu proceso»** (antes desde $59,900). El Sitio Funcional no cambia ($8,900).
+- **Precios:** Plataforma **desde $18,900** (antes $24,900). App a medida **sin precio de lista: «A cotizar tras revisar tu proceso»** (antes desde $59,900). El Sitio Funcional no cambia ($8,900).
 - **Botones:** el botón de Niveles es «Analizar mi negocio» (sin excepciones al sistema de botones).
 - **¿Qué necesitas?:** tarjetas separadas, banner de foto arriba con encuadre por imagen y etiqueta de nivel.
 - **Estados de caso:** además de «En operación» y «Demo en vivo» existe **«En desarrollo»** (PITAHAYA hasta que su reserva funcione de punta a punta).

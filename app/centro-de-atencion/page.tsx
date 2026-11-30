@@ -20,7 +20,7 @@ import { CTA } from "@/lib/cta"
 export const metadata: Metadata = {
   title: "Centro de Atención — USERS",
   description:
-    "Resuelve dudas sobre tu sitio, sistema o proyecto con USERS. Atención automatizada disponible siempre y escalamiento a un especialista dentro del horario de atención.",
+    "Resuelve dudas sobre tu sitio, sistema o proyecto con USERS: asistente automático siempre disponible y un especialista en horario de atención.",
   alternates: { canonical: "/centro-de-atencion" },
   openGraph: {
       images: [defaultOgImage],

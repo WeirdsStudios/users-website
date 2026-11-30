@@ -10,6 +10,7 @@ import { getWhatsAppLink } from "@/lib/whatsapp"
 import { CASOS, getProject } from "@/lib/projects"
 import EstadoCaso from "@/components/projects/EstadoCaso"
 import { CTA } from "@/lib/cta"
+import { EQUIPO_FORMULA } from "@/lib/expertos"
 
 /**
  * Quiénes somos, para alguien que está por gastar dinero con nosotros.
@@ -32,7 +33,7 @@ import { CTA } from "@/lib/cta"
 
 const TITLE = "Nosotros — quién está detrás de USERS"
 const DESCRIPTION =
-  "USERS es un estudio mexicano de tecnología web: sitios, plataformas y aplicaciones construidas alrededor de cómo opera cada negocio. Quién responde, cómo trabajamos y en qué condiciones."
+  "USERS es un estudio mexicano de tecnología web: sitios, plataformas y apps hechas alrededor de tu negocio. Quién responde y cómo trabajamos."
 
 export const metadata: Metadata = {
   title: `${TITLE} | USERS`,
@@ -240,8 +241,7 @@ export default function NosotrosPage() {
                 en una junta llegue distinto a quien programa.
               </p>
               <p className="text-[#B0B0B0] text-[15px] lg:text-base mt-3 leading-relaxed">
-                Trabajamos con colaboradores especialistas en diseño, mercadotecnia y
-                desarrollo, según lo que necesite tu proyecto.
+                {EQUIPO_FORMULA}
               </p>
             </div>
 

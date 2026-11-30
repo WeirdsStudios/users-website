@@ -104,7 +104,7 @@ const TERMS = siteConfig.terms
 /** "$8,900 MXN, IVA incluido". */
 const SITIO_FUNCIONAL = siteConfig.pricing.offerLabelIva("sitio-funcional")
 const PLATAFORMA = siteConfig.pricing.offerLabelIva("plataforma")
-/** "a cotizar tras un diagnóstico de tu proceso", para ir a media frase. */
+/** "a cotizar tras revisar tu proceso", para ir a media frase. */
 const APP_A_COTIZAR = A_COTIZAR.charAt(0).toLowerCase() + A_COTIZAR.slice(1)
 const SITE_PLAN = siteConfig.maintenancePlans.find((p) => p.id === "sitio")!
 const SYS_PLAN = siteConfig.maintenancePlans.find((p) => p.id === "sistemas")!
@@ -153,7 +153,7 @@ export const KB_ENTRIES: KbEntry[] = [
     category: "empezar",
     question: "¿Qué es el Motor de Análisis?",
     answer:
-      "Una herramienta gratuita de 5 pasos y 12 preguntas. Preguntamos por tu giro, tamaño, cómo consigues clientes y qué te está costando trabajo, y te devuelve un diagnóstico con las prioridades de tu negocio, qué conviene construir primero, qué puede esperar y desde dónde parte la inversión. No es una cotización: el alcance exacto se revisa después contigo. No requiere registro ni tarjeta.",
+      "Una herramienta gratuita de 5 pasos. Preguntamos por tu giro, tamaño, cómo consigues clientes y qué te está costando trabajo, y te devuelve un diagnóstico con las prioridades de tu negocio, qué conviene construir primero, qué puede esperar y desde dónde parte la inversión. No es una cotización: el alcance exacto se revisa después contigo. No requiere registro ni tarjeta.",
     mode: "GUIDED",
     tags: ["motor", "análisis", "cotizador", "diagnóstico", "gratis"],
     related: [{ label: "Hacer el análisis", href: "/analisis" }],
@@ -666,7 +666,7 @@ export const KB_ENTRIES: KbEntry[] = [
     category: "empezar",
     question: "¿Puedo ver proyectos que hayan hecho?",
     answer:
-      "Sí. Publicamos nuestros casos con lo que construimos en cada uno: Greek Gym (sitio, reservas y sistema administrativo), Llevelín (punto de venta de uso interno para un supermercado, ya en pruebas) y Las Frescas (sitio y cotizador). También hay dos demos en vivo con datos de ejemplo: Framestein (cotizador de piezas impresas en 3D con panel de gestión) y PITAHAYA (reserva de citas en línea para un estudio de belleza).",
+      "Sí. Publicamos nuestros casos con lo que construimos en cada uno: Greek Gym (sitio, reservas y sistema administrativo), Llevelín (punto de venta para un supermercado, en pruebas con el cliente) y Las Frescas (sitio y cotizador). También hay dos demos en vivo con datos de ejemplo: Framestein (cotizador de piezas impresas en 3D con panel de gestión) y PITAHAYA (reserva de citas en línea para un estudio de belleza).",
     mode: "INFO",
     tags: ["referencias", "portafolio", "casos", "clientes", "ejemplos", "trabajos previos", "demo", "demos", "framestein", "pitahaya"],
     related: [{ label: "Ver proyectos", href: "/proyectos" }],

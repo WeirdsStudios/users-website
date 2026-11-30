@@ -197,7 +197,7 @@ export default function SoftwareAMedidaPage() {
               <EvidenceCard
                 slug="llevelin"
                 name="Llevelín"
-                claim="Punto de venta de uso interno, ya en pruebas"
+                claim="Punto de venta en pruebas con el cliente"
                 detail="El punto de venta de un supermercado para cajas, autocobro y los mostradores donde se vende por peso, con reglas distintas en cada uno."
               />
             </div>
@@ -206,7 +206,7 @@ export default function SoftwareAMedidaPage() {
 
         <SolutionPrice
           id="precio-app"
-          lead="App a medida: a cotizar tras un diagnóstico de tu proceso."
+          lead="App a medida: a cotizar tras revisar tu proceso."
         />
 
         <SolutionFaq
@@ -217,14 +217,13 @@ export default function SoftwareAMedidaPage() {
             },
             {
               q: "¿Es una app de App Store o Google Play?",
-              a: "No. Construimos aplicaciones web: se abren desde el navegador y funcionan igual en computadora, tablet y celular, sin que nadie tenga que descargar ni actualizar nada. Si conviene, se puede instalar en la pantalla de inicio del teléfono y abrirse como cualquier otra app (PWA). Esa decisión la tomamos por el uso real del negocio, no por moda.",
+              a: "No. Construimos aplicaciones web: se abren desde el navegador y funcionan igual en computadora, tablet y celular, sin que nadie tenga que descargar ni actualizar nada. Si conviene, se puede instalar en la pantalla de inicio del teléfono y abrirse como cualquier otra app. Esa decisión la tomamos por el uso real del negocio, no por moda.",
             },
             {
               q: "¿Cuánto cuesta una app a medida?",
               a: (
                 <>
-                  No tiene precio de lista: se cotiza tras un diagnóstico de tu
-                  proceso, porque un panel sencillo y una aplicación con roles,
+                  No tiene precio de lista: se cotiza después de revisar tu proceso, porque un panel sencillo y una aplicación con roles,
                   cobros e inventario no se parecen. Si lo que necesitas es una capa de operación sobre tu
                   sitio más que una aplicación construida desde tu proceso, el
                   nivel de Plataforma empieza en{" "}
@@ -240,7 +239,7 @@ export default function SoftwareAMedidaPage() {
             },
             {
               q: "¿Puede conectarse con las herramientas que ya uso?",
-              a: "En general sí, siempre que la herramienta ofrezca una forma de conectarse. Lo revisamos en el descubrimiento, antes de comprometer nada: es más honesto decirte de entrada que algo no se puede que descubrirlo a medio proyecto.",
+              a: "En general sí, siempre que la herramienta ofrezca una forma de conectarse. Lo revisamos al conocer tu proceso, antes de comprometer nada: es más honesto decirte de entrada que algo no se puede que descubrirlo a medio proyecto.",
             },
             {
               q: "¿Qué pasa después del lanzamiento?",

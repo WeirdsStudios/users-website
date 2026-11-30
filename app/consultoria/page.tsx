@@ -46,7 +46,7 @@ import { CTA } from "@/lib/cta"
  * del §9. «Quién te atiende» usa equipo-03-pizarron (C7, stock).
  */
 const SESION = getConsultoria("sesion-estrategia")
-const DESCRIPTION = `Sesiones para ordenar tu negocio: sesión de estrategia, precios y oferta, plan de marketing y revisión de tu sitio. Desde ${priceLabel(SESION.priceIncIva)} con IVA incluido. Siempre con un plan por escrito.`
+const DESCRIPTION = `Consultoría para micro y pequeñas empresas: estrategia, precios, marketing y revisión de tu sitio. Desde ${priceLabel(SESION.priceIncIva)} con IVA, con plan por escrito.`
 const TITLE = "Consultoría para micro y pequeñas empresas | USERS"
 
 export const metadata: Metadata = {

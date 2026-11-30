@@ -407,7 +407,7 @@ export default async function ProyectoPage({
                   rel="noopener noreferrer"
                   className="text-[#9A9A9A] font-semibold px-2 py-4 text-[15px] inline-flex items-center justify-center gap-2 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
                 >
-                  Ver {project.externalLabel}
+                  Ver {project.externalLabel ?? "el sitio en vivo"}
                   <span aria-hidden="true">↗</span>
                 </a>
               )}

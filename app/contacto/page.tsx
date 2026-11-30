@@ -27,7 +27,7 @@ import { CTA } from "@/lib/cta"
 
 const TITLE = "Contacto — hablemos de lo que necesitas"
 const DESCRIPTION =
-  "Cuatro formas de empezar con USERS: el análisis gratuito si todavía no tienes claro qué necesitas, WhatsApp si ya lo sabes, correo o una sesión de consultoría. Desarrollo web, plataformas y aplicaciones en México."
+  "Cómo empezar con USERS: diagnóstico gratuito si no sabes qué necesitas, WhatsApp o correo si ya lo sabes, o una sesión de consultoría."
 
 export const metadata: Metadata = {
   title: `${TITLE} | USERS`,
@@ -150,7 +150,7 @@ export default function ContactoPage() {
                   {CTA.analizar}
                   <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
                 </Link>
-                <p className="font-mono text-[11px] text-[#8A8A8A] mt-3">Gratis · 12 preguntas</p>
+                <p className="font-mono text-[11px] text-[#8A8A8A] mt-3">Gratis · 5 pasos · sin dejar tu teléfono</p>
               </li>
 
               {/* B — ya sabe */}

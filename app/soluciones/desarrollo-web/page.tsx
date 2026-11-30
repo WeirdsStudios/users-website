@@ -81,7 +81,7 @@ export default function DesarrolloWebPage() {
             <p className="font-mono text-[11px] text-[#8A8A8A] leading-relaxed">
               Desde{" "}
               <span className="text-white">{siteConfig.pricing.offerLabelIva("sitio-funcional")}</span>{" "}
-              · Greek Gym y Las Frescas empezaron aquí ·{" "}
+              · Las Frescas empezó aquí ·{" "}
               <Link
                 href="/proyectos"
                 className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f] py-1.5 inline-block"
@@ -208,10 +208,10 @@ export default function DesarrolloWebPage() {
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 mt-6">
               <EvidenceCard
-                slug="greek-gym"
-                name="Greek Gym"
-                claim="Sitio público con tres sucursales"
-                detail="Disciplinas, coaches y planes de membresía de tres ubicaciones distintas, en un sitio que después se conectó con su sistema interno."
+                slug="framestein"
+                name="Framestein"
+                claim="Sitio con cotizador 3D · demo en vivo"
+                detail="Quien solicita configura su pieza viéndola en 3D y recibe un estimado al instante; el taller revisa cada solicitud en su panel."
               />
               <EvidenceCard
                 slug="las-frescas"
@@ -288,7 +288,7 @@ export default function DesarrolloWebPage() {
           items={[
             {
               q: "¿Cuánto tarda un sitio web?",
-              a: "Un sitio informativo suele tomar entre 3 y 5 semanas. Si lleva cotizador, reservas o alguna integración, entre 6 y 14 semanas. Lo definimos con precisión en la propuesta, después del análisis.",
+              a: "Un Sitio Funcional suele tomar entre 3 y 5 semanas, incluida su herramienta (cotizador, citas o tienda). Si necesitas varias herramientas conectadas o integraciones con otros sistemas, ya es Plataforma y el tiempo queda por escrito en la propuesta.",
             },
             {
               q: "¿Puedo empezar con una web y crecer después?",

@@ -104,7 +104,7 @@ export default function SupportWidget() {
         aria-controls={panelId}
         // El nombre accesible empieza por el texto visible («Cerrar» /
         // «¿Necesitas ayuda?»): quien usa control por voz dice lo que ve.
-        aria-label={open ? "Cerrar el Centro de Atención" : "¿Necesitas ayuda? Abrir el Centro de Atención"}
+        aria-label={open ? "Cerrar el Centro de Atención" : "Soy cliente USERS: abrir el Centro de Atención"}
         /*
           Una sola superficie, no una burbuja pegada a un rectángulo. Altura
           fija de 48px —por encima del mínimo táctil de 44— con el icono
@@ -140,7 +140,7 @@ export default function SupportWidget() {
             </svg>
           )}
         </span>
-        <span className="whitespace-nowrap">{open ? "Cerrar" : "¿Necesitas ayuda?"}</span>
+        <span className="whitespace-nowrap">{open ? "Cerrar" : "Soy cliente USERS"}</span>
       </button>
     </>
   )

@@ -19,11 +19,11 @@ import { CTA, CTA_DEMO } from "@/lib/cta"
 const POR_ESTADO = (s: ProjectStatus) => CASOS.filter((c) => c.status === s).map((c) => c.name)
 const DESCRIPTION = [
   `${POR_ESTADO("operacion").join(" y ")} en operación`,
-  ...POR_ESTADO("pruebas").map((n) => `${n}, de uso interno y en pruebas`),
+  ...POR_ESTADO("pruebas").map((n) => `${n}, en pruebas con el cliente`),
   ...POR_ESTADO("demo").map((n) => `${n}, demo en vivo`),
   ...POR_ESTADO("desarrollo").map((n) => `${n}, en desarrollo`),
 ].join("; ")
-const DESCRIPCION_LARGA = `Cinco proyectos construidos por USERS: ${DESCRIPTION}.`
+const DESCRIPCION_LARGA = `Cinco proyectos de USERS: ${DESCRIPTION}.`
 
 export const metadata: Metadata = {
   title: "Proyectos — sistemas y experiencias que ya construimos | USERS",

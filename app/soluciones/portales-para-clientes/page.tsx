@@ -104,12 +104,12 @@ export default function PortalesPage() {
           lede="Cuando toda la relación con el cliente pasa por WhatsApp, tu equipo se convierte en el buscador de su propia información. Un portal mueve esas consultas a un lugar donde el cliente se atiende solo, a la hora que quiera."
           proof={
             <p className="font-mono text-[11px] text-[#8A8A8A] leading-relaxed">
-              Interacción cliente–negocio en operación ·{" "}
+              Reservas con cuenta para cada clienta · demo en vivo ·{" "}
               <Link
-                href="/proyectos/greek-gym"
+                href="/proyectos/pitahaya"
                 className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f] py-1.5 inline-block"
               >
-                caso Greek Gym
+                ver PITAHAYA
               </Link>
             </p>
           }
@@ -194,20 +194,19 @@ export default function PortalesPage() {
             </h2>
             <div className="mt-6 border border-[#4cfc0f]/40 bg-[#0E0E0E] p-6 lg:p-8 relative corner-marks max-w-3xl">
               <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4cfc0f]">
-                Greek Gym · gimnasio y fitness
+                PITAHAYA · estudio de belleza · demo en vivo
               </p>
               <p className="text-[#B0B0B0] text-[15px] lg:text-base mt-4 leading-relaxed">
-                Los socios consultan planes y horarios desde el sitio y reservan
-                su clase por WhatsApp, y esa reserva entra directo al sistema del
-                gimnasio. Del otro lado, el equipo trabaja sobre la misma
-                información con accesos distintos según su puesto.
+                Cada clienta reserva su cita en línea y tiene su cuenta con su
+                historial y su programa de visitas, sin escribirle al estudio.
+                Se instala en el celular como una app.
               </p>
               <p className="text-[#B0B0B0] text-[15px] lg:text-base mt-3 leading-relaxed">
-                Es la base sobre la que se construye un portal: usuarios,
-                permisos y un sistema que ya distingue quién puede ver qué.
+                Es un portal en pequeño: cada quien entra con su cuenta y resuelve
+                lo suyo a la hora que quiera. La demo usa datos de ejemplo.
               </p>
               <Link
-                href="/proyectos/greek-gym"
+                href="/proyectos/pitahaya"
                 className="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-white border-b-2 border-[#4cfc0f] pb-2 pt-2 transition-colors hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4cfc0f]"
               >
                 {CTA.verCaso}
@@ -223,7 +222,7 @@ export default function PortalesPage() {
         >
           Cuentas para tus clientes, historial, estado de pedidos y documentos.
           Si necesitas un sistema construido alrededor de tu proceso, ya es App a
-          medida, a cotizar tras un diagnóstico.
+          medida, a cotizar tras revisar tu proceso.
         </SolutionPrice>
 
         <SolutionFaq

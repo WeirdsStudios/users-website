@@ -8,7 +8,7 @@ import QueNecesitas from "@/components/sections/QueNecesitas"
 import { CASOS, PROJECT_STATUS_FRASE, demoPublica } from "@/lib/projects"
 
 /** COPY_DECK_V2 §3. La cifra sale de siteConfig. */
-const DESCRIPTION = `Sitios web, plataformas, apps a medida, cotizadores y consultoría para negocios mexicanos. Precios desde ${siteConfig.pricing.startingPriceLabel} con IVA incluido.`
+const DESCRIPTION = `Sitios web, plataformas, apps a medida, cotizadores y consultoría para negocios mexicanos. Desde ${siteConfig.pricing.startingPriceLabel} con IVA incluido.`
 
 export const metadata: Metadata = {
   title: "Soluciones — qué podemos construir para tu negocio | USERS",
@@ -110,7 +110,7 @@ export default function SolucionesPage() {
                         desde <span className="whitespace-nowrap">{siteConfig.pricing.offerLabel(offer.id)}</span>
                       </>
                     ) : (
-                      "a cotizar tras un diagnóstico"
+                      "a cotizar tras revisar tu proceso"
                     )}
                   </span>
                 </li>
@@ -185,7 +185,7 @@ export default function SolucionesPage() {
                                     </span>
                                   </>
                                 ) : (
-                                  ", a cotizar tras un diagnóstico"
+                                  ", a cotizar tras revisar tu proceso"
                                 )}
                               </p>
                             )}

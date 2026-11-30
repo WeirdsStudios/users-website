@@ -36,7 +36,7 @@ const POSTER: Record<string, { alto: number; alt: string }> = {
   llevelin: { alto: 602, alt: "Punto de venta de Llevelín registrando productos en una venta" },
   "las-frescas": {
     alto: 540,
-    alt: "Portada del sitio de Las Frescas en lasfrescas.vercel.app, con el botón para personalizar la barra",
+    alt: "Portada del sitio de Las Frescas, con el botón para personalizar la barra",
   },
   framestein: { alto: 443, alt: "Configurador 3D de un llavero personalizado en la demo de Framestein" },
   pitahaya: { alto: 444, alt: "Lista de servicios y reserva de citas en la demo de PITAHAYA" },

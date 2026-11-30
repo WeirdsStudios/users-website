@@ -23,7 +23,7 @@ import { ogComun } from "@/lib/site-config"
 /** Title y description de la home (COPY_DECK_V2 §2.13). */
 const TITLE = "USERS — Sitios web y software para vender más y operar mejor"
 const DESCRIPTION =
-  "Sitios web, plataformas y apps para negocios mexicanos que quieren vender más y operar mejor. Precios con IVA incluido y propuesta por escrito antes de empezar."
+  "Sitios web, plataformas y apps para negocios mexicanos que quieren vender más y operar mejor. Precios con IVA incluido y propuesta por escrito."
 
 export const metadata: Metadata = {
   title: TITLE,

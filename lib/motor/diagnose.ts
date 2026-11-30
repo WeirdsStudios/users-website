@@ -424,7 +424,7 @@ function textosPlataforma(v: PlataformaVariante, a: Answers, cap: Capacidad): Te
     case "gimnasio":
       return {
         title: "Una plataforma para gestionar tu gimnasio",
-        body: "Socios, accesos, cobros y ventas en un solo lugar, con un sitio que atrae a los nuevos. Es el tipo de proyecto que ya resolvimos con Greek Gym.",
+        body: "Socios, accesos, cobros y ventas en un solo lugar, con un sitio que atrae a los nuevos.",
         fase_inicial: ["Acceso para socios y equipo", "Membresías, cobros y ventas", "Sitio público conectado"],
         evolucion: ["Varias sucursales", "Tableros y reportes"],
       }
@@ -714,7 +714,6 @@ export function casoComparableSlug(a: Answers, rec: Recommendation): string | nu
   if (rec.offer === "app-a-medida") return "llevelin"
   if (rec.offer === "plataforma") {
     if (rec.variante === "reservas") return "pitahaya"
-    if (rec.variante === "gimnasio" || rec.variante === "operacion") return "greek-gym"
     return null
   }
   if (rec.offer === "sitio-funcional") {

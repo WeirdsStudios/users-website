@@ -159,14 +159,15 @@ test("5 · Consultorio con solicitud de cita → Sitio Funcional, solicitud de c
   assert.equal(r.funcion, "cita")
 })
 
-test("6 · Gimnasio → Plataforma (gimnasio); caso greek-gym; nunca ACTIIVA", () => {
+test("6 · Gimnasio → Plataforma (gimnasio); sin caso comparable (Greek Gym es App a medida); nunca ACTIIVA", () => {
   const nombre = "6 · Gimnasio con socios, accesos y cobros"
   const d = dx(nombre)
   const r = d.recomendacion
   assert.equal(r.offer, "plataforma")
   assert.equal(r.variante, "gimnasio")
   assert.equal(r.title, "Una plataforma para gestionar tu gimnasio")
-  assert.deepEqual(r.caso, casoEsperado("greek-gym"))
+  assert.equal(casoComparableSlug(PERFILES[nombre], r), null)
+  assert.ok(!r.caso)
   assert.doesNotMatch(JSON.stringify(d), /actiiva/i)
 })
 
@@ -188,7 +189,7 @@ test("8 · Producción con 4+ procesos manuales → App a medida; caso llevelin"
   // de uso interno; nunca «en operación».
   assert.equal(d.recomendacion.caso?.status, "pruebas")
   // C6 (cambio de especificación autorizado): App a medida sin precio de lista.
-  assert.equal(d.inversion.desde, "A cotizar tras un diagnóstico de tu proceso")
+  assert.equal(d.inversion.desde, "A cotizar tras revisar tu proceso")
   assert.equal(d.inversion.detalle, null)
 })
 

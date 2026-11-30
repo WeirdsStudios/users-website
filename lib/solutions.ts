@@ -84,7 +84,7 @@ export const SOLUTIONS: Solution[] = [
     cases: ["greek-gym", "las-frescas"],
     startsAt: "sitio-funcional",
     metaTitle: "Desarrollo web para PyMEs en México | USERS",
-    metaDescription: `Desarrollo web para negocios que necesitan que su sitio explique, genere contacto y pueda conectarse después con sus sistemas. Proyectos ${desdeConIva("sitio-funcional")}.`,
+    metaDescription: `Sitios web para negocios en México que cotizan, agendan o venden por ti, con un panel para administrarlo. Sitio Funcional ${desdeConIva("sitio-funcional")}.`,
   },
   {
     slug: "software-a-medida",
@@ -104,7 +104,7 @@ export const SOLUTIONS: Solution[] = [
     cases: ["greek-gym", "llevelin"],
     startsAt: "app-a-medida",
     metaTitle: "Software a medida para empresas y PyMEs | USERS",
-    metaDescription: `Desarrollo de software a medida en México: sistemas administrativos, herramientas internas y automatizaciones construidas alrededor de la operación real de tu negocio. App a medida ${desdeConIva("app-a-medida")}.`,
+    metaDescription: `Software a medida en México: sistemas y herramientas internas hechas alrededor de cómo opera tu negocio. App a medida ${desdeConIva("app-a-medida")}.`,
   },
   {
     slug: "punto-de-venta-a-medida",
@@ -120,7 +120,7 @@ export const SOLUTIONS: Solution[] = [
      *  —una caja y un inventario— puede resolverse dentro de una Plataforma. */
     startsAt: "app-a-medida",
     metaTitle: "Desarrollo de punto de venta a medida | USERS",
-    metaDescription: `Desarrollamos sistemas de punto de venta alrededor de la operación real del negocio, para modelos con reglas propias o varios puntos de atención. App a medida ${desdeConIva("app-a-medida")}.`,
+    metaDescription: `Punto de venta a medida para negocios con reglas propias o varios puntos de atención en México. App a medida ${desdeConIva("app-a-medida")}.`,
   },
   {
     slug: "cotizadores-digitales",
@@ -137,7 +137,7 @@ export const SOLUTIONS: Solution[] = [
      *  Plataforma, y eso lo dice la página. */
     startsAt: "sitio-funcional",
     metaTitle: "Cotizadores digitales para negocios | USERS",
-    metaDescription: `Cotizadores digitales que convierten una conversación repetitiva en un proceso: el cliente configura lo que necesita antes de contactarte. Proyectos ${desdeConIva("sitio-funcional")}.`,
+    metaDescription: `Cotizadores en línea: tu cliente arma lo que necesita antes de escribirte y te llega la solicitud completa. Sitio Funcional ${desdeConIva("sitio-funcional")}.`,
   },
   {
     slug: "portales-para-clientes",
@@ -151,7 +151,7 @@ export const SOLUTIONS: Solution[] = [
     cases: ["greek-gym"],
     startsAt: "plataforma",
     metaTitle: "Portales para clientes y autoservicio | USERS",
-    metaDescription: `Desarrollamos portales donde tus clientes consultan información, hacen solicitudes y gestionan su cuenta sin depender de WhatsApp. Plataforma ${desdeConIva("plataforma")}.`,
+    metaDescription: `Portales donde tus clientes consultan, solicitan y gestionan su cuenta sin escribirte por WhatsApp. Plataforma ${desdeConIva("plataforma")}.`,
   },
 ]
 

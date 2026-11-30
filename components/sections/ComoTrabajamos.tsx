@@ -87,7 +87,7 @@ const disciplinas = [
   "Estrategia de negocio",
   "Diseño de producto y UX",
   "Desarrollo web y de software",
-  "Cloud y redes",
+  "Servidores y seguridad",
   "Identidad visual",
   "SEO y medición",
 ]

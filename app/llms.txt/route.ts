@@ -95,7 +95,7 @@ ${consultoriaLines}
 
 ## Motor de Análisis de Negocio
 
-Herramienta gratuita de diagnóstico en 5 pasos y 12 preguntas, disponible en
+Herramienta gratuita de diagnóstico en 5 pasos, disponible en
 ${url}/analisis. Devuelve un diagnóstico con prioridades por área, qué conviene
 construir primero, qué puede esperar y desde dónde parte la inversión. No cotiza
 el proyecto: el alcance exacto se revisa después con una persona. No requiere

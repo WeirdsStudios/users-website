@@ -28,6 +28,8 @@ export type BlogPost = {
   author: string
   thumbnail: string
   intro: string
+  /** Meta description (≤160). Si falta, se usa `intro`. */
+  metaDescription?: string
   sections: BlogSection[]
   /** Slug de /soluciones relacionado editorialmente. */
   relatedSolution?: string
@@ -50,6 +52,8 @@ export const BLOG_POSTS: BlogPost[] = [
     thumbnail: "/imgs/blog/thumb-1.webp",
     intro:
       "Un sitio que se ve bien pero no convierte es como una tienda bien decorada con la puerta cerrada. El problema no suele ser el diseño: es la decisión de negocio detrás de él.",
+    metaDescription:
+      "Un sitio que se ve bien pero no convierte es una tienda bonita con la puerta cerrada. El problema casi nunca es el diseño.",
     relatedSolution: "desarrollo-web",
     relatedProjects: ["greek-gym", "las-frescas"],
     sections: [
@@ -100,15 +104,17 @@ Si ya los tienes y la proporción de visitantes que te contactan te parece baja,
 
   // ───────────────────────────────────────────────────────────────────────────
   {
-    slug: "de-un-gimnasio-en-ecatepec-al-desarrollo-de-actiiva",
-    title: "De un gimnasio en Ecatepec al desarrollo de ACTIIVA",
+    slug: "lo-que-aprendimos-trabajando-con-gimnasios",
+    title: "Lo que aprendimos trabajando con gimnasios",
     category: "Negocio",
     publishedAt: "2026-07-22",
-    updatedAt: "2026-08-19",
+    updatedAt: "2026-11-29",
     author: AUTHOR,
     thumbnail: "/imgs/blog/thumb-2.webp",
     intro:
-      "ACTIIVA no salió de una investigación de mercado. Salió de trabajar con negocios fitness reales y ver el mismo problema repetirse. Esto es lo que encontramos y en qué punto está hoy el producto.",
+      "No llegamos al giro fitness con una lista de funciones. Llegamos trabajando con negocios reales y viendo el mismo problema repetirse. Esto es lo que encontramos.",
+    metaDescription:
+      "Lo que aprendimos trabajando con gimnasios y estudios fitness: dónde se va el tiempo del dueño y qué conviene construir primero.",
     relatedSolution: "software-a-medida",
     relatedProjects: ["greek-gym"],
     sections: [
@@ -133,12 +139,10 @@ Las respuestas fueron consistentes. El problema principal no era la tecnología:
 Ahí quedó claro qué se repite entre negocios del mismo giro: el control de membresías, el cobro, la asistencia y la necesidad de que cada puesto vea solo lo que le corresponde.`,
       },
       {
-        heading: "En qué punto está ACTIIVA",
-        body: `ACTIIVA es el intento de empaquetar ese aprendizaje en un producto propio para negocios fitness, en lugar de reconstruirlo desde cero con cada cliente.
+        heading: "Qué significa para tu gimnasio",
+        body: `Si tienes un gimnasio o estudio y necesitas resolver algo ya, el camino es el mismo que siguió Greek Gym: desarrollo a la medida de cómo opera tu negocio.
 
-Hoy está en desarrollo. No está disponible al público, no tiene precio publicado y no vamos a describir funciones que todavía no puedas usar. ACTIIVA es un producto aparte de los servicios de USERS.
-
-Mientras tanto, si tienes un gimnasio o estudio y necesitas resolver algo ya, el camino es el mismo que siguió Greek Gym: desarrollo a la medida de cómo opera tu negocio.`,
+Antes de construir nada revisamos tu proceso contigo: qué se hace a mano, qué se repite y qué conviene resolver primero. A veces la respuesta es empezar con algo pequeño, y te lo decimos.`,
       },
     ],
   },
@@ -154,6 +158,8 @@ Mientras tanto, si tienes un gimnasio o estudio y necesitas resolver algo ya, el
     thumbnail: "/imgs/blog/thumb-3.webp",
     intro:
       "No tener un sistema tiene un costo que rara vez se contabiliza: tiempo, errores y clientes que se van sin decir por qué. Aquí va una forma de estimarlo con tus propios números.",
+    metaDescription:
+      "No tener un sistema cuesta tiempo, errores y clientes que se van sin decir por qué. Aquí va cómo estimarlo con tus números.",
     relatedSolution: "software-a-medida",
     relatedProjects: ["greek-gym", "llevelin"],
     sections: [
@@ -207,6 +213,8 @@ Conviene también revisar si una herramienta que ya existe en el mercado resuelv
     thumbnail: "/imgs/blog/thumb-4.webp",
     intro:
       "Contratar al diseñador y al desarrollador por separado parece la opción económica. Con frecuencia termina costando más. Aquí está por qué, y qué preguntar antes de contratar.",
+    metaDescription:
+      "Contratar diseñador y desarrollador por separado parece más barato y suele costar más. Por qué pasa y qué preguntar antes.",
     relatedSolution: "desarrollo-web",
     sections: [
       {

@@ -32,11 +32,11 @@ export async function generateMetadata({
   if (!post) return {}
   return {
     title: `${post.title} | USERS`,
-    description: post.intro,
+    description: post.metaDescription ?? post.intro,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       title: post.title,
-      description: post.intro,
+      description: post.metaDescription ?? post.intro,
       url: `/blog/${post.slug}`,
       type: "article",
       publishedTime: post.publishedAt,
@@ -68,7 +68,7 @@ export default async function BlogPostPage({
       {
         "@type": "BlogPosting",
         headline: post.title,
-        description: post.intro,
+        description: post.metaDescription ?? post.intro,
         image: `${siteConfig.url}${post.thumbnail}`,
         datePublished: post.publishedAt,
         dateModified: post.updatedAt ?? post.publishedAt,

@@ -15,13 +15,13 @@ import { STEPS } from "@/lib/motor/questions"
 export const metadata: Metadata = {
   title: "Diagnóstico digital gratis para tu negocio — users.mx",
   description:
-    `Responde ${STEPS.length} pasos de preguntas sobre tu negocio y recibe un diagnóstico con las prioridades reales, por dónde conviene empezar y qué puede esperar. Sin registro y sin costo.`,
+    `Diagnóstico gratuito en ${STEPS.length} pasos: qué le falta a tu negocio, qué resolver primero y qué puede esperar. Sin dejar tu teléfono ni correo.`,
   alternates: { canonical: "/analisis" },
   openGraph: {
     images: [defaultOgImage],
     title: "Diagnóstico digital gratis para tu negocio — users.mx",
     description:
-      `${STEPS.length} pasos y un diagnóstico con prioridades y siguiente paso. Sin registro para verlo.`,
+      `${STEPS.length} pasos y un diagnóstico con prioridades y siguiente paso. Sin dejar tu teléfono para verlo.`,
     url: `${siteConfig.url}/analisis`,
   },
 }

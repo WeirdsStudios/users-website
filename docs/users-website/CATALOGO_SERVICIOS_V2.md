@@ -23,7 +23,7 @@ Por eso una tienda en línea sencilla es **un** beneficio (vender) y entra en el
 |---|---|---|---|---|
 | 1 | **Sitio Funcional** (antes "Web Activa") | **$8,900 MXN** | $7,672 | 3 a 5 semanas |
 | 2 | **Plataforma** | **$18,900 MXN** | $16,293 | 6 a 8 semanas |
-| 3 | **App a medida** | **A cotizar**, tras un diagnóstico de tu proceso | según la cotización | según el proceso |
+| 3 | **App a medida** | **A cotizar**, tras revisar tu proceso | según la cotización | según el proceso |
 
 **Por qué "Sitio Funcional":** dice exactamente qué es (un sitio que hace algo útil). Además encaja con el lenguaje que ya usa la web: Presencia + **Función** + Control. El Sitio Funcional es presencia más una función; la Plataforma suma el control. Alternativas si no te convence: "Sitio con Herramienta" o "Sitio que Trabaja".
 
@@ -34,7 +34,7 @@ Por eso una tienda en línea sencilla es **un** beneficio (vender) y entra en el
 - **Plataforma $18,900 (decisión de Haza, 2026-11-25; antes $24,900):** sigue muy por debajo de lo que se cobra por una plataforma ($50,000+). Es el nivel con más riesgo de soporte (usuarios, accesos, cobros): el margen depende de respetar el alcance de las filas de la tabla y de cotizar por escrito todo lo que quede fuera. Revisar el precio tras los primeros 3 proyectos reales. La accesibilidad aquí viene de dos palancas, no de un precio menor:
   1. **Soluciones empaquetadas por giro** (ver §4): como reutilizas el código de proyectos previos, una "Plataforma para gimnasios" con alcance fijo cuesta lo mismo, pero se entrega más rápido y con menos riesgo para ti.
   2. **Pagos en partes** (opcional, decisión tuya): hoy es 60% al iniciar y 40% al aprobar. Para Plataforma se podría ofrecer 3 pagos.
-- **App a medida:** sin precio de lista (decisión de Haza, 2026-11-25): se cotiza por diagnóstico del proceso y la web dice «A cotizar tras un diagnóstico».
+- **App a medida:** sin precio de lista (decisión de Haza, 2026-11-25): se cotiza por diagnóstico del proceso y la web dice «A cotizar tras revisar tu proceso».
 
 > Supuesto de capacidad (a validar): con 70 a 80 horas al mes para USERS, un Sitio Funcional que te toma unas 20 a 25 horas permite 3 al mes; una Plataforma suele ocupar más de un mes. **Dime cuántas horas te tomaron Las Frescas y Greek Gym** y ajusto estos números con datos tuyos, no con mi suposición.
 
@@ -112,7 +112,7 @@ Todos los precios con **IVA incluido**.
 ---
 
 ## 7. Cambios en el código al aprobar (para Claude Code)
-1. `lib/site-config.ts`: `startingPrice` → 8900 / 18900 / `null` (App a medida: «A cotizar tras un diagnóstico»); renombrar `web-activa` a `sitio-funcional` en `OfferId`, nombre visible "Sitio Funcional" y todas las referencias (`lib/solutions.ts` `startsAt`, componentes, `llms.txt`, `knowledge-base.ts`, metadatos).
+1. `lib/site-config.ts`: `startingPrice` → 8900 / 18900 / `null` (App a medida: «A cotizar tras revisar tu proceso»); renombrar `web-activa` a `sitio-funcional` en `OfferId`, nombre visible "Sitio Funcional" y todas las referencias (`lib/solutions.ts` `startsAt`, componentes, `llms.txt`, `knowledge-base.ts`, metadatos).
 2. `scope` y `notIncluded` de cada nivel según §3 a §5; añadir "IVA incluido" en `priceLabel`.
 3. `lib/solutions.ts`: `startsAt: "sitio-funcional"` para desarrollo-web y cotizadores-digitales; revisar el resto.
 4. Sección "¿Qué necesitas?" en home y `/soluciones`.

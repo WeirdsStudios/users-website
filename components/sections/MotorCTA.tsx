@@ -86,7 +86,7 @@ export default function MotorCTA() {
               </span>
             </Link>
             <p className="text-xs text-[#8A8A8A] mt-3">
-              Sin registro ni tarjeta
+              Sin dejar teléfono ni correo
             </p>
           </div>
         </div>
