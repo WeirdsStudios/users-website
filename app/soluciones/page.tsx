@@ -8,6 +8,9 @@ import type { OfferId } from "@/lib/site-config"
 import QueNecesitas from "@/components/sections/QueNecesitas"
 import PorQueUsers from "@/components/sections/PorQueUsers"
 import AcordamosPorEscrito from "@/components/sections/AcordamosPorEscrito"
+import PreguntasFrecuentes from "@/components/sections/PreguntasFrecuentes"
+import { OBJECIONES_SOLUCIONES } from "@/lib/objeciones"
+import { getWhatsAppLinkTexto, mensajeParaRuta } from "@/lib/whatsapp"
 import { CASOS, PROJECT_STATUS_FRASE, demoPublica, tienePagina } from "@/lib/projects"
 
 /** COPY_DECK_V2 §3. La cifra sale de siteConfig. */
@@ -338,6 +341,15 @@ export default function SolucionesPage() {
             </p>
           </div>
         </section>
+
+        {/* Objeciones de compra, donde se elige nivel (Fase 6) */}
+        <PreguntasFrecuentes
+          id="dudas"
+          titulo="Antes de elegir un nivel"
+          preguntas={OBJECIONES_SOLUCIONES}
+          iconos={[]}
+          whatsappHref={getWhatsAppLinkTexto(mensajeParaRuta("/soluciones"))}
+        />
       </main>
       <Footer />
     </>

@@ -310,6 +310,18 @@ export const siteConfig = {
     whatsappDisplay: "+52 56 1293 4010",
     /** Usado en el JSON-LD de Organization. */
     telephone: "+525612934010",
+    /**
+     * Tiempo de respuesta comprometido (D7). `null` hasta que Haza lo defina:
+     * mientras no exista, el sitio muestra solo el horario de atención y no
+     * promete un plazo que nadie ha confirmado. Al escribirlo aquí aparece solo
+     * en Contacto («Respondemos {…}»).
+     */
+    responseTime: null as string | null,
+    /**
+     * Agenda de 15 minutos con Google Calendar (D7). `null` hasta tener el
+     * enlace de citas; sin él, «Llamada de 15 minutos» se pide por WhatsApp.
+     */
+    agendaUrl: null as string | null,
     city: "Ciudad de México",
     country: "MX",
     /**
@@ -338,12 +350,14 @@ export const siteConfig = {
    * sociedad: no debe aparecer una razón social que no está constituida.
    * Cuando se constituya, se cambia aquí y el aviso se actualiza solo.
    *
-   * El RFC no se publica: no hay obligación confirmada de exhibirlo en el
-   * aviso, y publicar un dato fiscal sin necesidad es exponerlo de más.
+   * El RFC se publica solo en el pie del sitio (decisión D12 de Haza); el
+   * aviso de privacidad no lo repite.
    */
   legal: {
     responsable: "Hazael Guillermo Munguía Alba",
     figura: "Persona física con actividad empresarial",
+    /** D12: publicado en el pie por decisión de Haza (2026-11-29). */
+    rfc: "MUAH930614K04",
     regimen: "Régimen Simplificado de Confianza (RESICO)",
     domicilio:
       "Av. Central Sta. Clara #1, Jardines de Sta. Clara, C.P. 55450, Ecatepec de Morelos, Estado de México, México",

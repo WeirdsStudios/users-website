@@ -9,11 +9,17 @@ import {
   ShoppingCart,
   FileText,
   LifeBuoy,
+  ShieldCheck,
+  CalendarClock,
+  Scale,
+  MapPin,
+  ThumbsUp,
   type LucideIcon,
 } from "lucide-react"
 import { siteConfig, montoDe, priceLabel } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 import { CTA } from "@/lib/cta"
+import { OBJECIONES_HOME } from "@/lib/objeciones"
 
 /**
  * Preguntas frecuentes de la home (COPY_DECK_V2 §2.12).
@@ -70,10 +76,16 @@ export const PREGUNTAS: { q: string; a: string }[] = [
     q: "¿Qué pasa después de publicar?",
     a: `Incluye soporte el primer mes. Después puedes contratar un plan de seguimiento (${priceLabel(plan("sitio"))}/mes para sitios y desde ${priceLabel(plan("sistemas"))}/mes para sistemas, IVA incluido). El plan es opcional: el sitio sigue funcionando si no lo contratas.`,
   },
+  // Objeciones de compra (Fase 6): donde la gente decide, no solo en Ayuda.
+  ...OBJECIONES_HOME.map(({ q, a }) => ({ q, a })),
 ]
 
 /** Un icono por pregunta, en el mismo orden que PREGUNTAS. */
-const ICONOS: LucideIcon[] = [DollarSign, CreditCard, Clock, Globe, HelpCircle, ShoppingCart, FileText, LifeBuoy]
+// Mismo orden que PREGUNTAS: las 8 de siempre y luego las 5 objeciones de OBJECIONES_HOME.
+const ICONOS: LucideIcon[] = [
+  DollarSign, CreditCard, Clock, Globe, HelpCircle, ShoppingCart, FileText, LifeBuoy,
+  ShieldCheck, ThumbsUp, CalendarClock, Scale, MapPin,
+]
 
 function faqJsonLd(preguntas: { q: string; a: string }[]) {
   return {
@@ -95,16 +107,21 @@ export default function PreguntasFrecuentes({
   preguntas = PREGUNTAS,
   iconos = ICONOS,
   whatsappHref = getWhatsAppLink("faq"),
+  titulo = "Preguntas frecuentes",
+  id = "preguntas",
 }: {
   preguntas?: { q: string; a: string }[]
   iconos?: LucideIcon[]
   whatsappHref?: string
+  /** Título de la sección y ancla; Contacto y /soluciones usan los suyos. */
+  titulo?: string
+  id?: string
 } = {}) {
   const jsonLd = faqJsonLd(preguntas)
   return (
     <section
-      id="preguntas"
-      aria-labelledby="preguntas-titulo"
+      id={id}
+      aria-labelledby={`${id}-titulo`}
       className="bg-[#F7F7F5] py-12 lg:py-20 border-t border-[#E2E2DE]"
     >
       <script
@@ -115,10 +132,10 @@ export default function PreguntasFrecuentes({
         <div className="lg:grid lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12">
           <div className="lg:col-span-4 lg:row-start-1">
             <h2
-              id="preguntas-titulo"
+              id={`${id}-titulo`}
               className="text-[1.6rem] sm:text-3xl lg:text-[2.5rem] font-bold text-[#0A0A0A] leading-[1.15] text-balance tracking-tight"
             >
-              Preguntas frecuentes
+              {titulo}
             </h2>
           </div>
 

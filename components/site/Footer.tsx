@@ -145,7 +145,7 @@ export default function Footer() {
 
         <div className="mt-8 pt-6 border-t border-[#1A1A1A] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <p className="font-mono text-[11px] text-[#8A8A8A]">
-            {siteConfig.wordmark} © 2026
+            {siteConfig.wordmark} © 2026 · {siteConfig.legal.responsable} · RFC {siteConfig.legal.rfc}
           </p>
 
           {/* Poder revocar el consentimiento tiene que estar siempre a la

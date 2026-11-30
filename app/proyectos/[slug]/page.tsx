@@ -8,6 +8,7 @@ import Footer from "@/components/site/Footer"
 import MediaFrame from "@/components/ui/MediaFrame"
 import { PROJECTS, demoPublica, getProject } from "@/lib/projects"
 import EstadoCaso from "@/components/projects/EstadoCaso"
+import CasoResultado from "@/components/projects/CasoResultado"
 import { getSolution } from "@/lib/solutions"
 import { siteConfig, defaultOgImage, ogComun } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
@@ -212,6 +213,9 @@ export default async function ProyectoPage({
             </dl>
           </div>
         </section>
+
+        {/* ── Qué cambió: solo con datos reales (Fase 5) ── */}
+        {project.resultado && <CasoResultado r={project.resultado} />}
 
         {/* ── Panel privado (C19, Framestein): lo que la demo no muestra ── */}
         {project.panel && (

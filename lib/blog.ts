@@ -10,6 +10,8 @@
  *  · Nada sobre ACTIIVA que dé a entender que ya está disponible.
  */
 
+import { siteConfig } from "@/lib/site-config"
+
 export type BlogCategory = "Web" | "Software" | "Operación" | "Clientes" | "Negocio"
 
 export type BlogSection = {
@@ -40,7 +42,182 @@ export type BlogPost = {
 /** Autoría institucional: es conocimiento del equipo, no de una firma individual. */
 const AUTHOR = "Equipo USERS"
 
+/** Cifras del sitio: se leen de la configuración, no se reescriben a mano. */
+const SF = siteConfig.pricing.offerLabelIva("sitio-funcional")
+const PL = siteConfig.pricing.offerLabelIva("plataforma")
+const T_SF = siteConfig.terms.timelines["sitio-funcional"]
+const T_PL = siteConfig.terms.timelines.plataforma
+const SEMANAS_SF = `${T_SF.min} a ${T_SF.max} semanas`
+const SEMANAS_PL = `${T_PL.min} a ${T_PL.max} semanas`
+
 export const BLOG_POSTS: BlogPost[] = [
+  // ───────────────────────────────────────────────────────────────────────────
+  // Fase 9 (SEO): tres artículos por intención de búsqueda. Cada uno responde
+  // la pregunta tal como la escribe quien busca, usa solo cifras del sitio y
+  // termina en el Diagnóstico (el CTA lo pone la página del artículo).
+  {
+    slug: "cuanto-cuesta-una-pagina-web-para-un-negocio",
+    title: "Cuánto cuesta una página web para un negocio en México",
+    category: "Web",
+    publishedAt: "2026-11-30",
+    author: AUTHOR,
+    thumbnail: "/imgs/blog/thumb-1.webp",
+    intro:
+      "El precio de una página web cambia mucho según lo que tiene que hacer. Aquí está de qué depende, qué debe incluir una cotización y qué preguntar para comparar propuestas sin sorpresas.",
+    metaDescription:
+      "De qué depende el precio de una página web para un negocio en México, qué debe incluir la cotización y qué preguntar antes de pagar.",
+    relatedSolution: "desarrollo-web",
+    relatedProjects: ["las-frescas"],
+    sections: [
+      {
+        heading: "Por qué no hay un precio único",
+        body: `Preguntar cuánto cuesta una página web es como preguntar cuánto cuesta un local: depende de qué vas a hacer ahí dentro. Una página que solo presenta tu negocio y una que recibe citas, cotiza o cobra son productos distintos, aunque se vean parecidas.
+
+Por eso dos cotizaciones pueden diferir mucho sin que una sea “la cara” y otra “la barata”. Lo que cambia es lo que está incluido.`,
+      },
+      {
+        heading: "De qué depende el precio",
+        body: `Casi siempre se reduce a cuatro cosas:
+
+1. Qué tiene que hacer el sitio: mostrar información, recibir solicitudes, agendar, cotizar o vender.
+2. Si necesitas administrarlo tú: un panel para cambiar productos, precios o citas sin pedírselo a nadie.
+3. Cuánto contenido hay que preparar: textos, fotografías, catálogo.
+4. Qué pasa después de publicarlo: dominio, hosting, soporte y cambios.
+
+Mientras más funciones y más personas lo usen, más trabajo hay detrás. Un sitio que solo se ve no es lo mismo que uno que trabaja dentro de tu operación.`,
+      },
+      {
+        heading: "Qué debe incluir una cotización clara",
+        body: `Antes de pagar, pide que te digan por escrito:
+
+· Qué incluye exactamente, incluida la función principal del sitio.
+· Cuánto cuesta y si el monto ya trae IVA.
+· Cuánto tarda y cuándo se te entrega.
+· Quién es dueño del sitio y qué pasa con el dominio y el hosting después del primer año.
+· Cómo se pagan los avances y qué pasa si el resultado no es el acordado.
+
+Si alguno de esos puntos queda en “después lo vemos”, ahí es donde suelen aparecer los costos que no esperabas.`,
+      },
+      {
+        heading: "Cómo lo planteamos en USERS",
+        body: `Nuestro punto de entrada es Sitio Funcional, desde ${SF}. Incluye un sitio con tu marca, una función útil acotada —catálogo, tienda sencilla, cotizador o solicitud de citas—, tu panel para administrarla y el dominio y hosting el primer año. El tiempo típico es de ${SEMANAS_SF}.
+
+Cuando necesitas cuentas para tu equipo o tus clientes, reservas, inventario o varias sucursales, el nivel es Plataforma, desde ${PL}, con un tiempo típico de ${SEMANAS_PL}. Lo que se sale de lo acordado se cotiza aparte antes de construirlo.`,
+      },
+      {
+        heading: "Cómo saber qué te conviene",
+        body: `Más útil que comparar precios es saber qué necesita tu negocio. Si todavía no lo tienes claro, el Diagnóstico de USERS te hace unas preguntas sobre cómo trabajas hoy y te dice qué nivel te corresponde y desde dónde parte la inversión, sin compromiso.`,
+      },
+    ],
+  },
+  // ───────────────────────────────────────────────────────────────────────────
+  {
+    slug: "cotizador-en-linea-para-negocios-como-funciona",
+    title: "Cotizador en línea para tu negocio: cómo funciona y cuándo conviene",
+    category: "Clientes",
+    publishedAt: "2026-11-30",
+    author: AUTHOR,
+    thumbnail: "/imgs/blog/thumb-2.webp",
+    intro:
+      "Si cotizas cada solicitud a mano por WhatsApp, un cotizador en línea puede ahorrarte horas. Esto es lo que hace, cuándo tiene sentido y qué necesitas tener claro antes de pedir uno.",
+    metaDescription:
+      "Qué es un cotizador en línea, cuándo conviene a un negocio que cotiza por WhatsApp y qué definir antes de construirlo.",
+    relatedSolution: "cotizadores-digitales",
+    relatedProjects: ["las-frescas"],
+    sections: [
+      {
+        heading: "El problema que resuelve",
+        body: `Muchos negocios cotizan igual: llega un mensaje, se pregunta qué necesita el cliente, se hacen cuentas, se responde y a veces se repite varias veces antes de cerrar. Cada cotización empieza de cero.
+
+Un cotizador en línea mueve la primera parte de esa conversación al sitio: el cliente arma lo que necesita y la solicitud te llega completa.`,
+      },
+      {
+        heading: "Cómo funciona",
+        body: `El cliente entra a tu sitio, elige productos o servicios, ajusta cantidades u opciones y envía su solicitud. Tú recibes el detalle ordenado y continúas la conversación con la decisión ya avanzada.
+
+Según cómo lo definamos contigo, el cotizador puede mostrar un precio en el momento o solo recopilar la solicitud para que tú respondas con el monto. Depende de cuán estandarizado esté lo que vendes.`,
+      },
+      {
+        heading: "Cuándo conviene y cuándo no",
+        body: `Conviene cuando:
+
+· Recibes muchas solicitudes parecidas entre sí.
+· Pasas tiempo aclarando lo mismo antes de poder dar un precio.
+· Tus productos o servicios se pueden describir con opciones claras.
+
+Conviene menos cuando cada trabajo es completamente distinto y no hay forma de ordenarlo en opciones. En ese caso, un formulario de solicitud bien pensado puede ser mejor que un cotizador.`,
+      },
+      {
+        heading: "Qué definir antes de pedirlo",
+        body: `Para que el cotizador funcione, ten claro:
+
+1. Qué vendes y cómo lo describes: nombres, variantes, unidades.
+2. Qué datos necesitas del cliente para poder cotizar.
+3. Si el precio se calcula solo o lo confirmas tú.
+4. Quién recibe las solicitudes y por qué medio.
+
+Un cotizador está dentro de Sitio Funcional, desde ${SF}, con un tiempo típico de ${SEMANAS_SF}. Un ejemplo real es el de Las Frescas, donde el cliente arma lo que necesita antes de escribir.`,
+      },
+      {
+        heading: "Siguiente paso",
+        body: `Si no sabes si tu caso es de cotizador, formulario o algo más completo, el Diagnóstico de USERS te ayuda a verlo con unas preguntas sobre tu operación actual.`,
+      },
+    ],
+  },
+  // ───────────────────────────────────────────────────────────────────────────
+  {
+    slug: "de-excel-y-whatsapp-a-un-sistema-para-tu-negocio",
+    title: "De Excel y WhatsApp a un sistema propio: cuándo dar el paso",
+    category: "Operación",
+    publishedAt: "2026-11-30",
+    author: AUTHOR,
+    thumbnail: "/imgs/blog/thumb-3.webp",
+    intro:
+      "Excel y WhatsApp funcionan hasta que dejan de hacerlo. Estas son las señales de que tu negocio ya necesita un sistema, y cómo dar el paso sin parar la operación.",
+    metaDescription:
+      "Señales de que tu negocio ya necesita dejar Excel y WhatsApp por un sistema propio, y cómo hacer el cambio sin detener la operación.",
+    relatedSolution: "software-a-medida",
+    relatedProjects: ["greek-gym"],
+    sections: [
+      {
+        heading: "No es malo empezar con Excel y WhatsApp",
+        body: `Casi todos los negocios empiezan así, y está bien: es rápido, no cuesta y lo sabes usar. El problema no es haberlo usado, sino seguir dependiendo de ello cuando el negocio ya creció.`,
+      },
+      {
+        heading: "Señales de que ya no alcanza",
+        body: `Suele ser momento de cambiar cuando:
+
+· La misma información vive en varios archivos o chats y no coincide.
+· Solo una persona sabe cómo funciona el archivo, y si falta, se detiene todo.
+· Revisar quién pagó, quién falta o qué hay en inventario toma tiempo cada día.
+· Varias personas necesitan acceso, pero no todas deben ver lo mismo.
+· Respondes por mensaje cosas que el cliente podría consultar solo.
+
+Con una o dos señales puede bastar ordenar lo que tienes. Con cuatro o cinco, el costo de seguir igual ya es mayor que el de cambiar.`,
+      },
+      {
+        heading: "Qué cambia con un sistema propio",
+        body: `Un sistema reúne en un solo lugar lo que hoy está disperso: clientes, pagos, reservas, inventario, caja. Cada persona entra con su rol y ve lo que le corresponde, y tus clientes pueden consultar lo suyo sin escribirte.
+
+En Greek Gym, por ejemplo, el sitio con reservas y el sistema administrativo con roles, punto de venta e inventario se construyeron juntos, para que dejaran de ser mundos separados.`,
+      },
+      {
+        heading: "Cómo dar el paso sin parar la operación",
+        body: `Lo que más funciona es no cambiarlo todo de golpe:
+
+1. Anota qué haces hoy y dónde se te traba.
+2. Elige la parte que más tiempo o dinero te cuesta y empieza por ella.
+3. Mantén tus herramientas actuales mientras se construye lo nuevo.
+4. Acuerda por escrito qué incluye, cuánto cuesta y cuándo se entrega.
+
+Una Plataforma parte desde ${PL}, con un tiempo típico de ${SEMANAS_PL}. Si tu proceso tiene reglas muy propias, una App a medida se cotiza después de revisar cómo trabajas.`,
+      },
+      {
+        heading: "Por dónde empezar",
+        body: `Antes de decidir qué construir, conviene entender qué necesita tu negocio. El Diagnóstico de USERS te hace preguntas sobre tu operación actual y te dice qué nivel te corresponde y desde dónde parte la inversión.`,
+      },
+    ],
+  },
   // ───────────────────────────────────────────────────────────────────────────
   {
     slug: "por-que-tu-negocio-necesita-mas-que-un-sitio-web-bonito",

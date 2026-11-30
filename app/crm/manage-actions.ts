@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache"
 import { requireStaffIdentity } from "@/lib/account-auth"
 import { createAdminClient } from "@/lib/supabase-admin"
+import { EVENTO_POR_ETAPA, registrarEventoCrm } from "@/lib/crm-events"
 
 function text(formData: FormData, key: string, limit = 300): string | null {
   const value = String(formData.get(key) ?? "").trim().slice(0, limit)
@@ -152,12 +153,52 @@ const STATUS_TABLES = new Set([
 ])
 
 export async function updateStatus(formData: FormData) {
-  await requireStaffIdentity()
+  const staff = await requireStaffIdentity()
   const table = text(formData, "table", 40)
   const id = text(formData, "id", 60)
   const status = text(formData, "status", 30)
   if (!table || !STATUS_TABLES.has(table) || !id || !status) throw new Error("Actualización inválida.")
-  const { error } = await createAdminClient().from(table).update({ status }).eq("id", id)
-  if (error) throw new Error("No se pudo actualizar el estado.")
+  const supabase = createAdminClient()
+
+  if (table === "crm_opportunities") {
+    // La columna de una oportunidad se llama `stage`, no `status`: con `status`
+    // la actualización fallaba siempre. Se lee la etapa anterior para registrar
+    // el evento de cierre solo cuando de verdad cambia.
+    const { data: antes } = await supabase
+      .from("crm_opportunities")
+      .select("stage, company_id, amount, currency")
+      .eq("id", id)
+      .maybeSingle()
+    const { error } = await supabase.from("crm_opportunities").update({ stage: status }).eq("id", id)
+    if (error) throw new Error("No se pudo actualizar el estado.")
+    const evento = EVENTO_POR_ETAPA[status]
+    if (evento && antes && antes.stage !== status) {
+      await registrarEventoCrm(evento, {
+        opportunityId: id,
+        companyId: antes.company_id,
+        amount: antes.amount === null ? null : Number(antes.amount),
+        currency: antes.currency,
+        userId: staff.userId,
+      })
+    }
+  } else {
+    const { data: antes } =
+      table === "crm_quotes"
+        ? await supabase.from("crm_quotes").select("status, company_id, opportunity_id, total, currency").eq("id", id).maybeSingle()
+        : { data: null }
+    const { error } = await supabase.from(table).update({ status }).eq("id", id)
+    if (error) throw new Error("No se pudo actualizar el estado.")
+    // Cotización enviada = propuesta enviada.
+    if (table === "crm_quotes" && status === "sent" && antes && antes.status !== "sent") {
+      await registrarEventoCrm("proposal_sent", {
+        quoteId: id,
+        opportunityId: antes.opportunity_id,
+        companyId: antes.company_id,
+        amount: antes.total === null ? null : Number(antes.total),
+        currency: antes.currency,
+        userId: staff.userId,
+      })
+    }
+  }
   refresh("/crm", "/crm/empresas", "/crm/oportunidades", "/crm/proyectos", "/crm/cotizaciones")
 }

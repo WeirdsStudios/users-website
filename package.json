@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test lib/motor/diagnose.test.ts",
+    "test": "tsx --test lib/motor/diagnose.test.ts lib/fases5a9.test.ts",
     "qa:fotos": "node scripts/qa-fotos-repetidas.mjs"
   },
   "dependencies": {

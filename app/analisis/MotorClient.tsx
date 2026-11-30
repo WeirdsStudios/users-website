@@ -201,6 +201,9 @@ export default function MotorClient() {
 
   const topRef = useRef<HTMLDivElement>(null)
   const started = useRef(false)
+  /** Dónde está la persona, para saber en qué paso se fue si cierra la pestaña. */
+  const posicion = useRef({ step: 1, enCurso: false })
+  const abandonoEnviado = useRef(false)
 
   // Borrador y origen. El borrador manda: si la persona ya había contestado,
   // se retoma donde iba y no se le vuelve a marcar nada. Solo cuando empieza
@@ -234,6 +237,23 @@ export default function MotorClient() {
       /* sin almacenamiento: el borrador solo vive en memoria */
     }
   }, [step, answers])
+
+  // Abandono por paso (Fase 8). Solo cuenta quien ya contestó algo y se va sin
+  // ver el diagnóstico. Se manda el número de paso; nunca las respuestas.
+  useEffect(() => {
+    posicion.current = { step, enCurso: !intro && !diagnosis && Object.keys(answers).length > 0 }
+  }, [step, intro, diagnosis, answers])
+
+  useEffect(() => {
+    const alIrse = () => {
+      if (abandonoEnviado.current || !posicion.current.enCurso) return
+      abandonoEnviado.current = true
+      trackEvent("analysis_step_abandoned", { step: posicion.current.step })
+    }
+    // `pagehide` y no `visibilitychange`: cambiar de pestaña no es abandonar.
+    window.addEventListener("pagehide", alIrse)
+    return () => window.removeEventListener("pagehide", alIrse)
+  }, [])
 
   const complete = useMemo(() => isStepComplete(step, answers), [step, answers])
   const resumen = useMemo(() => answeredSummary(step, answers), [step, answers])
@@ -379,6 +399,7 @@ export default function MotorClient() {
             diagnosis={diagnosis}
             businessName={typeof answers.businessName === "string" ? answers.businessName : undefined}
             onContact={() => {
+              trackEvent("analysis_result_cta_clicked", { cta: "contact" })
               setShowContact(true)
               requestAnimationFrame(() =>
                 document.getElementById("contacto-motor")?.scrollIntoView({ behavior: "smooth" })

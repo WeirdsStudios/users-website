@@ -160,3 +160,25 @@ Preguntas nuevas, colocadas donde se decide (Home, Contacto, página de cada niv
 5. Fase 7 (formulario propio y agenda) y Fase 8.
 6. Fase 9 en paralelo desde ya (Search Console no depende de nada).
 7. Fase 10 antes de cada publicación.
+
+---
+
+## Estado de las fases 5 a 10 (2026-11-30)
+
+| Fase | Qué se hizo | Pendiente de Haza |
+|---|---|---|
+| 5 · Casos | `Project.resultado` (antes / ahora / tiempo / inversión / testimonio) y bloque «Qué cambió» en la página de cada caso. Solo se muestra lo que tiene dato real (D8). Las Frescas y Greek Gym tienen antes/ahora cualitativo. | Semanas, inversión y testimonio de Greek Gym y Las Frescas; grabaciones y capturas reales (Home/Soluciones, PITAHAYA sin nombres reales). |
+| 6 · Objeciones | `lib/objeciones.ts`: propiedad, costo del año 2, por qué no Wix, fuera de CDMX, qué pasa si no apruebas, más «lo que ya tengo», capacitación y publicidad. Aparecen en Home, Contacto y Soluciones. | Confirmar el texto de «lo que ya tengo» y «publicidad» (redacción mía). Dar el costo anual de dominio + hosting (D16); mientras tanto solo se cita el plan de $399/mes. |
+| 7 · Contacto | Formulario propio en `/contacto` (`/api/contacto`, guarda en `analisis_negocio`, avisa por correo), llamada de 15 min, mensaje de WhatsApp según la página, RFC en el pie. | `contact.responseTime` y `contact.agendaUrl` en `lib/site-config.ts`. Hasta entonces la llamada se pide por WhatsApp y no se promete plazo. |
+| 8 · Medición | Eventos `analysis_step_abandoned`, `analysis_result_cta_clicked`, `contact_form_submitted`; tabla `crm_events` y eventos `lead_qualified`, `proposal_sent`, `deal_closed`, `deal_lost`. Se corrigió un error previo: mover una oportunidad escribía en una columna inexistente (`status` en vez de `stage`). | Correr `supabase/migrations/20261129000000_users_crm_events.sql` en Supabase. Píxeles de GA/Meta/Ads: esperan la revisión legal del aviso de privacidad. |
+| 9 · SEO | 3 artículos por intención de búsqueda (precio de una página web, cotizador en línea, de Excel/WhatsApp a un sistema), con cifras leídas de `site-config`. Entran solos al sitemap. | Guía manual abajo. |
+| 10 · QA | tsc y eslint limpios; 33 pruebas (`npm test`); `next build` correcto; 29 URLs del sitemap en 200 y sin enlaces internos rotos; recorrido móvil sin desbordes. | Verificar producción tras el push. |
+
+### Guía SEO (pasos de Haza, uno por vez)
+
+1. **Search Console**: agregar la propiedad de dominio `users.mx` (verificación por DNS), enviar `https://www.users.mx/sitemap.xml` y pedir indexación de los 3 artículos nuevos.
+2. **Bing Webmaster Tools**: importar la propiedad desde Search Console.
+3. **Vercel → Domains**: confirmar que `users.mx` redirige a `www.users.mx` (308). La canónica del sitio es `www`; no se agregó redirección en código para evitar un bucle si el panel ya la hace.
+4. **Perfil de Negocio de Google**: crear o reclamar el perfil con nombre, categoría, servicios, sitio `https://www.users.mx` y WhatsApp igual que en el sitio.
+5. **Enlaces**: «Sitio por USERS» con enlace en los sitios de clientes, perfiles de WhatsApp/Instagram/LinkedIn con el mismo nombre y sitio, y los directorios que apliquen.
+6. **LCP de la Home**: la simulación daba ~3.6 s; el objetivo es menos de 2.5 s. Se mide con PageSpeed/Search Console una vez en producción.

@@ -4,7 +4,10 @@ import type { Metadata } from "next"
 import Header from "@/components/site/Header"
 import Footer from "@/components/site/Footer"
 import { siteConfig, defaultOgImage, ogComun, A_COTIZAR } from "@/lib/site-config"
-import { getWhatsAppLink } from "@/lib/whatsapp"
+import { getWhatsAppLink, getWhatsAppLlamada } from "@/lib/whatsapp"
+import SolicitudForm from "@/components/contact/SolicitudForm"
+import PreguntasFrecuentes from "@/components/sections/PreguntasFrecuentes"
+import { OBJECIONES_CONTACTO } from "@/lib/objeciones"
 import { CTA } from "@/lib/cta"
 
 /**
@@ -19,10 +22,17 @@ import { CTA } from "@/lib/cta"
  * que necesita, no por lo que a nosotros nos conviene. La cuarta (C10) es
  * reservar una sesión de consultoría.
  *
- * SIN PROMESAS DE TIEMPO. No hay ningún tiempo de respuesta documentado, así
- * que se muestra el horario de atención humana —que sí está definido en
- * siteConfig— y nada más. Prometer "respondemos en 24 h" sin poder sostenerlo
- * es la clase de promesa que el resto del sitio evita.
+ * TIEMPO DE RESPUESTA. Se muestra el horario de atención humana (definido en
+ * siteConfig) y, solo cuando `contact.responseTime` tiene un valor, el plazo
+ * comprometido. Prometer "respondemos en 24 h" sin poder sostenerlo es la
+ * clase de promesa que el resto del sitio evita: hasta que Haza lo confirme,
+ * el campo está vacío y no se muestra nada.
+ *
+ * LLAMADA DE 15 MINUTOS (D7). Con `contact.agendaUrl` va directo a la agenda;
+ * sin él se pide por WhatsApp, que ya funciona hoy.
+ *
+ * SOLICITUD (D11). Formulario corto propio para quien ya sabe qué quiere. Las
+ * cuatro rutas de arriba siguen siendo la entrada recomendada.
  */
 
 const TITLE = "Contacto — hablemos de lo que necesitas"
@@ -110,8 +120,9 @@ export default function ContactoPage() {
               Hablemos de lo que necesitas
             </h1>
             <p className="text-[#B0B0B0] text-[15px] lg:text-lg mt-4 lg:mt-5 max-w-2xl leading-relaxed">
-              Elige por dónde te acomoda empezar. No hay formulario largo ni
-              filtro de ventas: todas las rutas llegan a la misma persona.
+              Elige por dónde te acomoda empezar. No hay filtro de ventas:
+              todas las rutas llegan a la misma persona.
+              {contact.responseTime ? ` Respondemos ${contact.responseTime}.` : ""}
             </p>
           </div>
         </header>
@@ -233,6 +244,47 @@ export default function ContactoPage() {
           </div>
         </section>
 
+        {/* ── Solicitud corta y llamada de 15 minutos (Fase 7) ── */}
+        <section aria-labelledby="solicitud" className="py-12 lg:py-20 border-t border-[#1A1A1A]">
+          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 lg:grid lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-5">
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#4cfc0f]">
+                Si ya sabes qué quieres
+              </span>
+              <h2 id="solicitud" className="text-xl lg:text-2xl font-bold tracking-tight mt-3">
+                Cuéntanos y te escribimos
+              </h2>
+              <p className="text-[#B0B0B0] text-sm mt-4 leading-relaxed">
+                Tres datos y una frase. Sin presupuesto obligatorio y sin que
+                tengas que describir tecnología.
+                {contact.responseTime ? ` Respondemos ${contact.responseTime}.` : ""}
+              </p>
+
+              <div className="border border-[#242424] bg-[#0E0E0E] p-5 mt-7">
+                <p className="text-white font-semibold">¿Prefieres hablar?</p>
+                <p className="text-[#8A8A8A] text-sm mt-1.5 leading-relaxed">
+                  Una llamada de 15 minutos para ver si podemos ayudarte. Sin compromiso.
+                </p>
+                <a
+                  href={contact.agendaUrl ?? getWhatsAppLlamada()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex border border-[#2E2E2E] text-white font-semibold px-5 py-3 text-sm mt-4 transition-colors hover:border-[#4cfc0f] hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
+                >
+                  {contact.agendaUrl ? "Agendar 15 minutos" : "Pedir una llamada de 15 minutos"}
+                </a>
+                <p className="font-mono text-[10px] text-[#8A8A8A] mt-3">
+                  {contact.agendaUrl ? "Eliges el horario en el calendario." : "La acordamos por WhatsApp."}
+                </p>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 mt-8 lg:mt-0 border border-[#242424] bg-[#0E0E0E] p-5 lg:p-7">
+              <SolicitudForm responseTime={contact.responseTime} />
+            </div>
+          </div>
+        </section>
+
         {/* ── Qué pasa después ── */}
         <section aria-labelledby="despues" className="py-12 lg:py-20 border-t border-[#1A1A1A]">
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 lg:grid lg:grid-cols-12 lg:gap-12">
@@ -319,6 +371,11 @@ export default function ContactoPage() {
               </div>
             </dl>
 
+            <p className="text-white text-base lg:text-lg font-semibold mt-8 max-w-2xl leading-snug">
+              Antes de pagar un peso recibes por escrito qué incluye, cuánto
+              cuesta y cuándo se entrega.
+            </p>
+
             <p className="text-[#8A8A8A] text-sm mt-6 max-w-2xl leading-relaxed">
               ¿Ya eres cliente y necesitas ayuda con un proyecto existente? El{" "}
               <Link
@@ -331,6 +388,15 @@ export default function ContactoPage() {
             </p>
           </div>
         </section>
+
+        {/* ── Objeciones, en el punto donde se decide (Fase 6) ── */}
+        <PreguntasFrecuentes
+          id="dudas"
+          titulo="Lo que casi todos preguntan antes de escribir"
+          preguntas={OBJECIONES_CONTACTO}
+          iconos={[]}
+          whatsappHref={getWhatsAppLink("contacto")}
+        />
       </main>
       <Footer />
     </>

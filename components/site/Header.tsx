@@ -5,7 +5,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { ArrowRight } from "lucide-react"
-import { getWhatsAppLink } from "@/lib/whatsapp"
+import { getWhatsAppLink, getWhatsAppLinkTexto, mensajeParaRuta } from "@/lib/whatsapp"
 import { CTA } from "@/lib/cta"
 import { HIDDEN_ON as SIN_WIDGET } from "@/components/support/SupportWidget"
 
@@ -111,7 +111,7 @@ export default function Header() {
       )}
       {conWhatsApp && (
         <a
-          href={getWhatsAppLink("default")}
+          href={getWhatsAppLinkTexto(mensajeParaRuta(pathname))}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={CTA.whatsapp}

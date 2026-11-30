@@ -97,6 +97,19 @@ export interface ProjectCard {
   preview?: MediaSlot
 }
 
+export interface ResultadoCaso {
+  /** Cómo se trabajaba antes. Una frase, de un hecho real. */
+  antes?: string
+  /** Cómo se trabaja ahora. */
+  ahora?: string
+  /** Tiempo de entrega real: «5 semanas». */
+  tiempo?: string
+  /** Rango de inversión real, con IVA: «$8,900 a $12,000 MXN, IVA incluido». */
+  inversion?: string
+  /** Testimonio textual con permiso de quien lo dijo. */
+  testimonio?: { texto: string; autor: string; cargo?: string }
+}
+
 export interface Project extends ProjectCard {
   /** Giro, para el índice y los breadcrumbs. */
   industry: string
@@ -139,6 +152,15 @@ export interface Project extends ProjectCard {
   notaDemo?: string
   /** Capturas. Ninguna repite el póster de un video de la misma página. */
   galeria?: { src: string; alt: string; ancho: number; alto: number; movil?: boolean }[]
+
+  /**
+   * Lo que cambió, en la plantilla única de casos (Fase 5, D8): Reto → Qué
+   * hicimos → Qué cambió → Tiempo → Inversión → Testimonio. Reto y «qué
+   * hicimos» ya salen de `challenge` y `solution`. Todo aquí es OPCIONAL y se
+   * pinta solo si existe: un campo vacío no se muestra ni se rellena con una
+   * estimación. Cifras de tiempo e inversión solo las que Haza confirme.
+   */
+  resultado?: ResultadoCaso
 
   /** Slugs de /soluciones que este caso respalda. */
   solutions: string[]
@@ -202,6 +224,10 @@ export const PROJECTS: Project[] = [
     ],
 
     solutions: ["desarrollo-web", "software-a-medida", "portales-para-clientes"],
+    resultado: {
+      antes: "El sitio, los socios y la caja eran tres mundos separados.",
+      ahora: "Las dos caras del negocio se construyeron juntas: sitio con reservas y sistema administrativo con roles, punto de venta e inventario.",
+    },
     metaTitle: "Greek Gym — sitio web, reservas y sistema administrativo | USERS",
     metaDescription:
       "Greek Gym, gimnasio con tres sucursales en Puebla: sitio público, reservas y sistema administrativo con roles, punto de venta e inventario.",
@@ -351,6 +377,10 @@ export const PROJECTS: Project[] = [
     ],
 
     solutions: ["cotizadores-digitales", "desarrollo-web"],
+    resultado: {
+      antes: "Cada cotización empezaba con una conversación manual por WhatsApp.",
+      ahora: "El cliente arma lo que necesita antes de escribir y llega a la conversación con la decisión avanzada.",
+    },
     metaTitle: "Las Frescas — sitio web y cotizador digital | USERS",
     metaDescription:
       "Las Frescas: un cotizador en línea donde el cliente arma su barra para eventos antes de escribir. Así quedó su proceso de cotización.",
