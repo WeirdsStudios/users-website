@@ -383,7 +383,7 @@ export const PROJECTS: Project[] = [
       antes: "Cada cotización empezaba con una conversación manual por WhatsApp.",
       ahora: "El cliente arma lo que necesita antes de escribir y llega a la conversación con la decisión avanzada.",
       // Dato dado por Haza (2026-11-30).
-      tiempo: "6 semanas",
+      tiempo: "5 semanas",
     },
     metaTitle: "Las Frescas — sitio web y cotizador digital | USERS",
     metaDescription:
