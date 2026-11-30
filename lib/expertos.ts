@@ -6,6 +6,15 @@
  * especialidades reales; si cambia alguien, cambia su tarjeta y la cifra de
  * experiencia combinada, que se dice una sola vez arriba de la fila.
  */
+/**
+ * Quién responde por cada proyecto (PLAN_OPTIMIZACION_V1, D1): nombre real.
+ * La foto real sustituye a la ilustración cuando Haza la entregue.
+ */
+export const RESPONSABLE = {
+  nombre: "Haza Munguía",
+  rol: "Fundador de USERS · diseño UX/UI, estrategia y desarrollo",
+} as const
+
 export const EQUIPO_FORMULA =
   "Especialistas en diseño, marketing, estrategia y desarrollo, apoyados en herramientas de inteligencia artificial para entregarte más rápido y a un precio justo. Cada entrega la revisa una persona experta."
 

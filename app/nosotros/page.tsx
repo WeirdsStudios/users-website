@@ -10,7 +10,7 @@ import { getWhatsAppLink } from "@/lib/whatsapp"
 import { CASOS, getProject } from "@/lib/projects"
 import EstadoCaso from "@/components/projects/EstadoCaso"
 import { CTA } from "@/lib/cta"
-import { EQUIPO_FORMULA } from "@/lib/expertos"
+import { EQUIPO_FORMULA, RESPONSABLE } from "@/lib/expertos"
 
 /**
  * Quiénes somos, para alguien que está por gastar dinero con nosotros.
@@ -70,7 +70,7 @@ const WEB_FIRST = [
 
 export default function NosotrosPage() {
   const { terms, contact } = siteConfig
-  const founder = { name: "Un experto", role: "Estrategia y desarrollo" }
+  const founder = { name: RESPONSABLE.nombre, role: RESPONSABLE.rol }
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -377,7 +377,7 @@ export default function NosotrosPage() {
                   Incluye soporte el primer mes. Los planes de seguimiento son
                   opcionales y se pueden cancelar —{" "}
                   <Link
-                    href="/#soporte"
+                    href="/ayuda#soporte"
                     className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]"
                   >
                     así funciona el seguimiento

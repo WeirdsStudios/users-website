@@ -2,6 +2,7 @@ import Link from "next/link"
 import Header from "@/components/site/Header"
 import Footer from "@/components/site/Footer"
 import AyudaClient from "./AyudaClient"
+import CentroAtencion from "@/components/sections/CentroAtencion"
 import { KB_CATEGORIES, KB_ENTRIES } from "@/lib/knowledge-base"
 import { siteConfig } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
@@ -92,6 +93,8 @@ export default function AyudaPage() {
             </div>
           </div>
         </section>
+        {/* «Después del lanzamiento» salió de la Home (plan V1, fase 2) y vive aquí; ancla #soporte. */}
+        <CentroAtencion />
       </main>
       <Footer />
     </>

@@ -17,8 +17,8 @@
  * con el nombre del fundador. El sitio no usa nombres de personas.
  */
 export const CTA = {
-  analizar: "Analizar mi negocio",
-  analizarGratis: "Analizar mi negocio gratis",
+  analizar: "Ver qué necesita mi negocio",
+  analizarGratis: "Empezar mi diagnóstico gratis",
   whatsapp: "Platicarlo por WhatsApp",
   experto: "Escríbele a un experto",
   reservar: "Reservar mi sesión",

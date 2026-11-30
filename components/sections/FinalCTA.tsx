@@ -5,6 +5,7 @@ import type { CSSProperties } from "react"
 import { siteConfig } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 import { CTA } from "@/lib/cta"
+import { RESPONSABLE } from "@/lib/expertos"
 
 /**
  * Cierre. Responde "ya entendí qué hacen, ¿qué hago ahora?" con dos rutas
@@ -85,23 +86,29 @@ export default function FinalCTA() {
 
       <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <h2 className="text-[1.75rem] sm:text-3xl lg:text-5xl font-bold leading-[1.1] max-w-2xl text-balance tracking-tight">
-          ¿Empezamos?
+          Dos formas de empezar. Ninguna te compromete.
         </h2>
         <p className="text-[#9E9E9E] text-base lg:text-lg mt-5 max-w-xl leading-relaxed">
-          Si ya sabes qué necesitas, escríbenos y lo platicamos. Si todavía no
-          lo tienes claro, el análisis te da un punto de partida en unos minutos.
+          Antes de pagar un peso recibes por escrito qué incluye, cuánto cuesta
+          y cuándo se entrega. Trabajamos con negocios de todo México, también
+          por videollamada.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-12 max-w-3xl">
           {/* Ruta 1 — no sabe qué necesita */}
           <div className="border border-[#4cfc0f]/40 bg-[#111] p-7 flex flex-col">
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[#4cfc0f]">
-              No sé por dónde empezar
+              Todavía no sé qué necesito
             </p>
-            <p className="text-[#9E9E9E] text-sm mt-3 leading-relaxed flex-1">
-              Contesta 5 pasos sobre tu negocio y recibe un diagnóstico con
-              prioridades y un punto de partida de inversión.
+            <p className="text-[#9E9E9E] text-sm mt-3 leading-relaxed">
+              Haz el diagnóstico gratuito en 5 pasos y ve tu resultado en
+              pantalla. No te pedimos teléfono ni correo para mostrártelo.
             </p>
+            <ul className="text-[#B0B0B0] text-sm mt-3 space-y-1.5 flex-1">
+              <li>· Lo primero que conviene resolver, y por qué</li>
+              <li>· Lo que puede esperar</li>
+              <li>· Un punto de partida de inversión, o la recomendación honesta de no construir todavía</li>
+            </ul>
             <Link
               href="/analisis"
               className="group bg-[#4cfc0f] text-black font-bold px-6 py-3.5 text-sm inline-flex items-center justify-center gap-2.5 mt-6 transition-all hover:shadow-[0_0_24px_rgba(76,252,15,0.35)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
@@ -114,11 +121,11 @@ export default function FinalCTA() {
           {/* Ruta 2 — ya sabe qué necesita */}
           <div className="border border-[#2A2A2A] p-7 flex flex-col">
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[#888]">
-              Ya sé qué necesito
+              Ya sé qué quiero
             </p>
             <p className="text-[#9E9E9E] text-sm mt-3 leading-relaxed flex-1">
-              Cuéntanos qué tienes en mente y te decimos si podemos ayudarte y
-              cómo.
+              Mándanos tu giro y qué te está costando trabajo. Te responde{" "}
+              {RESPONSABLE.nombre}, quien construye tu proyecto.
             </p>
             <a
               href={getWhatsAppLink("hero")}

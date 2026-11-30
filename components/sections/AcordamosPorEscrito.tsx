@@ -1,6 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
-import { Wallet, Receipt, RefreshCw, Globe, LifeBuoy, type LucideIcon } from "lucide-react"
+import { Wallet, ShieldCheck, Receipt, RefreshCw, Globe, LifeBuoy, type LucideIcon } from "lucide-react"
 import { siteConfig } from "@/lib/site-config"
 import { CTA } from "@/lib/cta"
 
@@ -20,6 +20,11 @@ const PUNTOS: { titulo: string; icono: LucideIcon; texto: string }[] = [
     titulo: "Pagas por etapas",
     icono: Wallet,
     texto: `${payment.upfront}% al iniciar y ${payment.onDelivery}% cuando apruebas el resultado. El pago final no se libera hasta que lo apruebas.`,
+  },
+  {
+    titulo: "Garantía de aprobación",
+    icono: ShieldCheck,
+    texto: `Si no lo apruebas, no pagas el ${payment.onDelivery}% final y seguimos ajustando hasta cumplir lo acordado.`,
   },
   {
     titulo: "Precio final",

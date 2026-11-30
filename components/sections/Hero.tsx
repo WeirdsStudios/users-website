@@ -76,7 +76,7 @@ export default function Hero() {
             {...fotoMovil}
             alt=""
             srcSet={srcMovil}
-            className="block w-full h-[clamp(8.5rem,calc(100svh_-_31rem),13.5rem)] object-cover object-[50%_64%] sm:h-auto sm:aspect-[3/2] sm:max-h-[max(12rem,min(58svh,calc(100svh_-_26rem)))] sm:object-[50%_70%] select-none pointer-events-none xl:max-h-none xl:h-full xl:aspect-auto xl:object-[70%_60%]"
+            className="block w-full h-[clamp(7rem,calc(100svh_-_37rem),13.5rem)] object-cover object-[50%_64%] sm:h-auto sm:aspect-[3/2] sm:max-h-[max(12rem,min(58svh,calc(100svh_-_26rem)))] sm:object-[50%_70%] select-none pointer-events-none xl:max-h-none xl:h-full xl:aspect-auto xl:object-[70%_60%]"
           />
         </picture>
         {/* Fundido con el negro en el borde inferior (layout apilado): el
@@ -114,16 +114,17 @@ export default function Hero() {
         <div className="max-w-xl xl:max-w-[30rem]">
           <span className="inline-flex items-center gap-2 font-mono text-[9px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.18em] uppercase text-[#8A8A8A] border border-[#252525] px-2 py-1 sm:px-2.5 sm:py-1.5">
             <span className="w-1.5 h-1.5 bg-[#4cfc0f]" aria-hidden="true" />
-            Web, plataformas y apps · Negocios mexicanos
+            Sitios web, plataformas y software para PyMEs
           </span>
 
           <h1 className="text-[1.85rem] leading-[1.12] sm:text-[2.6rem] lg:text-[3rem] xl:text-[3.4rem] font-bold text-white mt-4 sm:mt-5 lg:mt-6 text-balance tracking-tight">
-            Tecnología para{" "}
-            <span className="text-[#4cfc0f]">vender más y operar mejor</span>
+            Que tu página web también{" "}
+            <span className="text-[#4cfc0f]">trabaje por tu negocio</span>
           </h1>
 
           <p className="text-[#9E9E9E] text-[15px] sm:text-base lg:text-lg mt-3 sm:mt-4 lg:mt-6 max-w-xl leading-relaxed">
-            Sitios web y apps que trabajan para tu negocio.
+            Tus clientes cotizan, compran o reservan ahí mismo, y tú lo
+            administras todo desde tu propio panel.
           </p>
 
           {/* CTAs — a ancho completo en móvil. Sin cortes de línea: si no
@@ -151,15 +152,24 @@ export default function Hero() {
               cifra entendible es una señal de acceso, no de barato. Junto al
               precio, cómo se paga (COPY_DECK_V2 §2.1): monto y porcentajes
               salen de siteConfig. */}
-          <p className="text-[12px] sm:text-sm text-[#8A8A8A] mt-3 sm:mt-5 lg:mt-6 max-w-md leading-relaxed flex flex-wrap items-baseline gap-x-2">
-            <span className="font-mono text-white text-[12px] sm:text-sm">
-              Desde {siteConfig.pricing.offerLabelIva("sitio-funcional")}
-            </span>
-            <span className="hidden sm:inline text-[#8A8A8A]" aria-hidden="true">·</span>
-            <span>
-              Pagas {siteConfig.terms.payment.upfront}% al iniciar y{" "}
-              {siteConfig.terms.payment.onDelivery}% cuando apruebas el resultado
-            </span>
+          <p className="text-[13px] sm:text-[15px] text-[#B0B0B0] mt-3 sm:mt-5 lg:mt-6 max-w-md leading-relaxed">
+            <strong className="text-white font-semibold">
+              Desde {siteConfig.pricing.offerLabelIva("sitio-funcional")}.
+            </strong>{" "}
+            Pagas {siteConfig.terms.payment.upfront}% al iniciar y el{" "}
+            {siteConfig.terms.payment.onDelivery}% final hasta que apruebas el resultado.
+          </p>
+          {/* Prueba en el primer pantallazo (plan V1, fase 2): casos reales. */}
+          <p className="text-[12px] sm:text-[13px] text-[#8A8A8A] mt-2 max-w-md leading-relaxed">
+            Funcionando en{" "}
+            <Link href="/proyectos/greek-gym" className="text-white underline decoration-[#4cfc0f]/60 underline-offset-[3px] hover:text-[#4cfc0f] py-1 inline-block">
+              Greek Gym
+            </Link>{" "}
+            (Puebla, 3 sucursales) y{" "}
+            <Link href="/proyectos/las-frescas" className="text-white underline decoration-[#4cfc0f]/60 underline-offset-[3px] hover:text-[#4cfc0f] py-1 inline-block">
+              Las Frescas
+            </Link>
+            .
           </p>
         </div>
       </div>

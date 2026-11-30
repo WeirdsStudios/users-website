@@ -249,7 +249,7 @@ export default function SoftwareAMedidaPage() {
                   respaldos, actualizaciones y ajustes conforme el negocio
                   cambia. Incluimos soporte el primer mes y después es opcional
                   —{" "}
-                  <Link href="/#soporte" className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]">
+                  <Link href="/ayuda#soporte" className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]">
                     puedes ver los planes de seguimiento
                   </Link>
                   . {siteConfig.infrastructure.platformNote}

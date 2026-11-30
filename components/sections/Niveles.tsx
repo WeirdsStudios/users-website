@@ -103,7 +103,7 @@ export default function Niveles() {
                     <span className="font-mono text-[11px] text-[#B0B0B0] whitespace-nowrap">IVA incluido</span>
                   </p>
                 ) : (
-                  <p className="text-2xl lg:text-[1.75rem] font-bold text-white mt-3 leading-tight">
+                  <p className="text-base lg:text-lg font-semibold text-white mt-3 leading-snug">
                     A cotizar, tras revisar tu proceso
                   </p>
                 )}

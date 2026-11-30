@@ -290,7 +290,7 @@ export const KB_ENTRIES: KbEntry[] = [
       "Es el mantenimiento después del lanzamiento. Un proyecto publicado necesita hosting, dominio activo, respaldos y actualizaciones de seguridad; si además es un sistema con usuarios y datos, necesita monitoreo. Todos los proyectos incluyen soporte el primer mes; después el seguimiento es opcional.",
     mode: "INFO",
     tags: ["mantenimiento", "seguimiento", "soporte", "después", "mensualidad", "qué cubre", "pago mensual", "qué incluye al mes"],
-    related: [{ label: "Ver planes", href: "/#soporte" }],
+    related: [{ label: "Ver planes", href: "/ayuda#soporte" }],
   },
   {
     id: "plan-sitio",
@@ -299,7 +299,7 @@ export const KB_ENTRIES: KbEntry[] = [
     answer: `${SITE_PLAN.forWhat}. Cuesta ${SITE_PLAN_PRECIO}, e incluye: ${SITE_PLAN.features.map(minuscula).join(", ")}.`,
     mode: "INFO",
     tags: ["plan sitio", "mantenimiento web", "399", "hosting"],
-    related: [{ label: "Ver planes", href: "/#soporte" }],
+    related: [{ label: "Ver planes", href: "/ayuda#soporte" }],
   },
   {
     id: "plan-sistemas",
@@ -330,7 +330,7 @@ export const KB_ENTRIES: KbEntry[] = [
       `Tu Sitio Funcional incluye dominio y hosting el primer año. Después puedes seguir con el plan ${SITE_PLAN.name} (${SITE_PLAN_PRECIO}) y que USERS se encargue. El sitio no se apaga por no contratar el plan, pero el hosting y el dominio tienen que mantenerse vigentes.`,
     mode: "GUIDED",
     tags: ["hosting", "dominio", "renovación", "quién paga", "anual", "primer año", "infraestructura", "queda"],
-    related: [{ label: "Ver planes", href: "/#soporte" }],
+    related: [{ label: "Ver planes", href: "/ayuda#soporte" }],
   },
   {
     id: "sin-plan-de-seguimiento",
@@ -387,7 +387,7 @@ export const KB_ENTRIES: KbEntry[] = [
     tags: ["freelance", "freelancer", "independiente", "mas barato", "barato", "por qué ustedes", "comparación", "precio alto", "caro"],
     related: [
       { label: "Cómo trabajamos", href: "/#proceso" },
-      { label: "Ver planes de seguimiento", href: "/#soporte" },
+      { label: "Ver planes de seguimiento", href: "/ayuda#soporte" },
     ],
   },
   // ── CONSULTORÍA (C11) ──────────────────────────────────────────────────────

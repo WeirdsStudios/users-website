@@ -1,7 +1,7 @@
 import Image from "next/image"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 import { CTA } from "@/lib/cta"
-import { EQUIPO_FORMULA } from "@/lib/expertos"
+import { EQUIPO_FORMULA, RESPONSABLE } from "@/lib/expertos"
 import ExpertosFila from "@/components/sections/ExpertosFila"
 
 /**
@@ -75,6 +75,10 @@ export default function Equipo() {
               No hay un vendedor que promete y alguien más que después
               interpreta. La persona que entiende tu negocio es la misma que
               define qué se construye y responde por la entrega.
+            </p>
+            <p className="text-white text-[15px] lg:text-lg mt-4 leading-relaxed max-w-xl">
+              <strong className="font-semibold">{RESPONSABLE.nombre}</strong>
+              <span className="text-[#B0B0B0]"> · {RESPONSABLE.rol}</span>
             </p>
             <p className="text-[#B0B0B0] text-[15px] lg:text-lg mt-3 leading-relaxed max-w-xl">
               {EQUIPO_FORMULA}
