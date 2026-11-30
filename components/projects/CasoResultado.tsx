@@ -15,13 +15,15 @@ export default function CasoResultado({ r }: { r: ResultadoCaso }) {
     r.inversion ? { k: "Inversión", v: r.inversion } : null,
   ].filter((x): x is { k: string; v: string } => x !== null)
   if (!hayCambio && datos.length === 0 && !r.testimonio) return null
+  // Solo testimonio: el título no promete un antes/ahora que no se muestra.
+  const titulo = hayCambio || datos.length > 0 ? "Qué cambió" : "Lo que dice el cliente"
 
   return (
     <section aria-labelledby="cambio" className="py-12 lg:py-20 border-t border-[#1A1A1A]">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 lg:grid lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-4">
           <h2 id="cambio" className="text-xl lg:text-2xl font-bold tracking-tight">
-            Qué cambió
+            {titulo}
           </h2>
         </div>
         <div className="lg:col-span-8 mt-5 lg:mt-0">

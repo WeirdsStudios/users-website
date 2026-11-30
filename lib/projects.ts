@@ -506,6 +506,15 @@ export const PROJECTS: Project[] = [
     ],
 
     solutions: [],
+    // Testimonio dado por Haza (2026-11-30); ortografía corregida, sin cambiar palabras.
+    resultado: {
+      testimonio: {
+        texto:
+          "Ha sido fácil familiarizarnos con el panel de gestión, ya empezamos a migrar a nuestros clientes a la plataforma y ya empezamos a utilizarlo con clientes de confianza. Nos dieron un respiro enorme para dedicarnos a lo nuestro.",
+        autor: "Jonathan Ayala",
+        cargo: "Framestein",
+      },
+    },
     metaTitle: "Framestein — cotizador de piezas impresas en 3D | USERS",
     metaDescription:
       "Demo en vivo de un cotizador para un taller de impresión 3D: vista previa del modelo, estimado al instante y panel para gestionar pedidos.",
@@ -631,6 +640,14 @@ export const PROJECTS: Project[] = [
     ],
 
     solutions: [],
+    // Testimonio dado por Haza (2026-11-30); ortografía corregida, sin cambiar palabras.
+    resultado: {
+      testimonio: {
+        texto: "Mi programa de citas y recompensas ya tienen un nuevo hogar. Y es hermoso y fácil de usar.",
+        autor: "Karina Romero",
+        cargo: "PITAHAYA",
+      },
+    },
     metaTitle: "PITAHAYA — reserva de citas en línea para un estudio de belleza | USERS",
     metaDescription:
       "Demo en vivo para un estudio de belleza: reserva de citas en línea, cuenta para cada clienta con su historial, instalable como app.",

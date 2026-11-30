@@ -59,7 +59,8 @@ test("casos: sin cifras inventadas mientras no haya datos reales (D8)", () => {
     // Tiempos confirmados por Haza (2026-11-30): greek-gym (aprox. 16 semanas), las-frescas (6 semanas).
     if (p.slug !== "greek-gym" && p.slug !== "las-frescas") assert.ok(!p.resultado.tiempo, `${p.slug}: tiempo sin dato confirmado`)
     assert.ok(!p.resultado.inversion, `${p.slug}: inversión sin dato confirmado`)
-    assert.ok(!p.resultado.testimonio, `${p.slug}: testimonio sin dato confirmado`)
+    // Testimonios con permiso (Haza, 2026-11-30): framestein y pitahaya.
+    if (p.slug !== "framestein" && p.slug !== "pitahaya") assert.ok(!p.resultado.testimonio, `${p.slug}: testimonio sin dato confirmado`)
   }
 })
 
