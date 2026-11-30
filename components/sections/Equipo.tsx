@@ -49,7 +49,7 @@ export function QuienRespondeFoto({ className = "" }: { className?: string }) {
   )
 }
 
-export default function Equipo() {
+export default function Equipo({ conExpertos = false }: { conExpertos?: boolean } = {}) {
   return (
     <section
       id="equipo"
@@ -95,7 +95,7 @@ export default function Equipo() {
         </div>
 
         {/* ── Los expertos que nos acompañan ── */}
-        <ExpertosFila className="mt-12 lg:mt-16" />
+        {conExpertos && <ExpertosFila className="mt-12 lg:mt-16" />}
       </div>
     </section>
   )

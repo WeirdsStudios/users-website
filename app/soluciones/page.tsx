@@ -6,6 +6,8 @@ import { getSolution } from "@/lib/solutions"
 import { siteConfig, defaultOgImage, ogComun, tienePrecio, priceLabel } from "@/lib/site-config"
 import type { OfferId } from "@/lib/site-config"
 import QueNecesitas from "@/components/sections/QueNecesitas"
+import PorQueUsers from "@/components/sections/PorQueUsers"
+import AcordamosPorEscrito from "@/components/sections/AcordamosPorEscrito"
 import { CASOS, PROJECT_STATUS_FRASE, demoPublica, tienePagina } from "@/lib/projects"
 
 /** COPY_DECK_V2 §3. La cifra sale de siteConfig. */
@@ -261,6 +263,10 @@ export default function SolucionesPage() {
             </ul>
           </div>
         </section>
+
+        {/* Vienen de la Home (decisión de Haza, 2026-11-29). */}
+        <PorQueUsers />
+        <AcordamosPorEscrito />
 
         {/* Sexta tarjeta (§3), con los textos del teaser de la home (§2.6). */}
         {CONSULTORIA_PAGINA && (

@@ -34,7 +34,8 @@ import { CTA } from "@/lib/cta"
  * La foto es el elemento LCP: fetchPriority "high" (preload no se combina
  * con fetchPriority, según la documentación de next/image).
  *
- * Teléfono (< 640, C11b): la foto es una franja de alto fijo según la
+ * Teléfono (plan V1, decisión de Haza): la foto se ve completa en 3:2, sin
+ * recorte, con más presencia; el texto baja un poco. Antes (C11b): franja de alto fijo según la
  * pantalla, clamp(8.5rem, 100svh − 31rem, 13.5rem) —136 a 216 px—, recortada
  * sobre la laptop y las tarjetas. Con espacios y botones un poco más
  * compactos, el título, las dos CTAs y el precio caben sin scroll desde
@@ -60,7 +61,7 @@ const {
 // tenga DPR 3. Se filtra en el servidor; no añade JS.
 const srcMovil = srcMovilCompleto
   ?.split(", ")
-  .filter((c) => Number(c.match(/ (\d+)w$/)?.[1]) <= 750)
+  .filter((c) => Number(c.match(/ (\d+)w$/)?.[1]) <= 1080)
   .join(", ")
 
 export default function Hero() {
@@ -76,7 +77,7 @@ export default function Hero() {
             {...fotoMovil}
             alt=""
             srcSet={srcMovil}
-            className="block w-full h-[clamp(8.5rem,calc(100svh_-_31rem),13.5rem)] object-cover object-[50%_64%] sm:h-auto sm:aspect-[3/2] sm:max-h-[max(12rem,min(58svh,calc(100svh_-_26rem)))] sm:object-[50%_70%] select-none pointer-events-none xl:max-h-none xl:h-full xl:aspect-auto xl:object-[70%_60%]"
+            className="block w-full h-auto aspect-[3/2] object-cover sm:max-h-[max(12rem,min(58svh,calc(100svh_-_26rem)))] sm:object-[50%_70%] select-none pointer-events-none xl:max-h-none xl:h-full xl:aspect-auto xl:object-[70%_60%]"
           />
         </picture>
         {/* Fundido con el negro en el borde inferior (layout apilado): el
@@ -109,7 +110,7 @@ export default function Hero() {
         style={{ background: "radial-gradient(ellipse at center, #4cfc0f 0%, transparent 70%)" }}
       />
 
-      <div className="relative w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 mt-4 sm:mt-6 xl:mt-0">
+      <div className="relative w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 mt-6 sm:mt-6 xl:mt-0">
         {/* ── Copy ── En escritorio cabe en ~40 % del ancho. */}
         <div className="max-w-xl xl:max-w-[30rem]">
           <span className="inline-flex items-center gap-2 font-mono text-[9px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.18em] uppercase text-[#8A8A8A] border border-[#252525] px-2 py-1 sm:px-2.5 sm:py-1.5">

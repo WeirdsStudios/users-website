@@ -2,6 +2,8 @@
 
 > Fecha: 2026-11-29 · Base: 7 auditorías (UX/CRO, growth, estrategia, SEO, Motor, solución y caso) contrastadas con el código publicado (`b6bbc6a`).
 > Regla: nada se publica con datos inventados. Las decisiones de Haza están en el §2.
+> **Regla de diseño (Haza, 2026-11-29):** el sitio debe verse editorial, no como bloques de texto: fotos de stock e imágenes alusivas, iconos y gráficas, tipo infografía de negocios. Menos párrafos, más visual.
+> **Home (Haza, 2026-11-29):** «Por qué USERS» y «Lo acordamos por escrito» viven en /soluciones; «Los expertos que nos acompañan», en /nosotros. La barra superior es siempre oscura.
 
 ---
 

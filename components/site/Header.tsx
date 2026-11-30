@@ -3,17 +3,23 @@
 import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import Image from "next/image"
+import { usePathname } from "next/navigation"
+import { ArrowRight } from "lucide-react"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 import { CTA } from "@/lib/cta"
 
 /**
- * Navegación mínima: cuatro destinos que corresponden al recorrido real del
- * sitio. Ayuda y Blog viven en el footer — no compiten aquí. "Productos" salió
- * del menú en PLAN_FOTOS_V1 · A1 y desde C11 /productos redirige a /soluciones.
+ * Barra superior (plan V1, rediseño pedido por Haza el 2026-11-29).
  *
- * "Contacto" apuntaba a `/#contacto`, un ancla de la home: desde cualquier
- * otra página obligaba a volver al inicio y bajar. Ahora es una ruta propia,
- * que además se puede poner en una firma de correo o en un anuncio.
+ * Siempre oscura: transparente sobre el hero y, al bajar, negro translúcido
+ * con desenfoque y una línea fina. Antes se volvía blanca y rompía con el
+ * resto del sitio. La página actual se marca con una línea verde y
+ * aria-current.
+ *
+ * Menú móvil a pantalla completa, también oscuro: destinos grandes y
+ * numerados, las dos acciones principales y los enlaces secundarios (Ayuda,
+ * Centro de Atención, Blog). Escape cierra y devuelve el foco al botón, y lo
+ * que queda detrás se marca `inert` (C13).
  */
 const navLinks = [
   { label: "Soluciones", href: "/soluciones" },
@@ -23,20 +29,31 @@ const navLinks = [
   { label: "Contacto", href: "/contacto" },
 ]
 
+const secundarios = [
+  { label: "Central de Ayuda", href: "/ayuda" },
+  { label: "Centro de Atención", href: "/centro-de-atencion" },
+  { label: "Blog", href: "/blog" },
+]
+
+function esActual(pathname: string | null, href: string) {
+  if (!pathname) return false
+  return pathname === href || pathname.startsWith(`${href}/`)
+}
+
 export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
   const botonRef = useRef<HTMLButtonElement>(null)
+  const pathname = usePathname()
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 60)
+    const handleScroll = () => setScrolled(window.scrollY > 24)
     handleScroll()
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  // Bloquea el scroll del fondo mientras el menú móvil está abierto
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : ""
     return () => {
@@ -44,8 +61,6 @@ export default function Header() {
     }
   }, [menuOpen])
 
-  // Cerrar con Escape y devolver el foco al botón (C13): sin esto, con el
-  // foco en un enlace del menú, el foco caía al <body> al desmontarse.
   useEffect(() => {
     if (!menuOpen) return
     const onKey = (e: KeyboardEvent) => {
@@ -58,9 +73,6 @@ export default function Header() {
     return () => window.removeEventListener("keydown", onKey)
   }, [menuOpen])
 
-  // Con el menú abierto, lo que queda detrás es `inert` (C13): el menú tapa
-  // la pantalla y Tab ya no puede llevar el foco a contenido que no se ve.
-  // Se marca cada hermano del header en cada nivel hasta <body>.
   useEffect(() => {
     if (!menuOpen || !headerRef.current) return
     const inertes: Element[] = []
@@ -84,20 +96,23 @@ export default function Header() {
   return (
     <header
       ref={headerRef}
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-        solid ? "bg-white shadow-sm" : "bg-transparent"
+      className={`fixed top-0 left-0 right-0 ${menuOpen ? "z-[70]" : "z-50"} transition-[background-color,border-color,backdrop-filter] duration-300 border-b ${
+        solid
+          ? "bg-[#0A0A0A]/85 backdrop-blur-md border-white/[0.08]"
+          : "bg-transparent border-transparent"
       }`}
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
+        <div className={`flex items-center justify-between transition-[height] duration-300 ${solid ? "h-14 lg:h-16" : "h-16 lg:h-20"}`}>
           <Link
             href="/"
+            aria-label="USERS — inicio"
             className="flex items-center shrink-0 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4cfc0f]"
             onClick={() => setMenuOpen(false)}
           >
             <Image
-              src={solid ? "/logos/imagotipo_user_black.svg" : "/logos/imagotipo_user.svg"}
-              alt="USERS — inicio"
+              src="/logos/imagotipo_user.svg"
+              alt=""
               width={120}
               height={32}
               className="h-7 lg:h-8 w-auto"
@@ -105,56 +120,54 @@ export default function Header() {
             />
           </Link>
 
-          {/* Desktop */}
-          <nav className="hidden lg:flex items-center gap-8" aria-label="Principal">
-            {navLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className={`text-sm font-medium transition-opacity hover:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${
-                  solid
-                    ? "text-[#0A0A0A] focus-visible:outline-[#0A0A0A]"
-                    : "text-white focus-visible:outline-white"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
+          {/* Escritorio */}
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Principal">
+            {navLinks.map((link) => {
+              const actual = esActual(pathname, link.href)
+              return (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  aria-current={actual ? "page" : undefined}
+                  className={`relative px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f] after:absolute after:left-3.5 after:right-3.5 after:-bottom-px after:h-0.5 after:bg-[#4cfc0f] after:transition-transform after:origin-left ${
+                    actual ? "text-white after:scale-x-100" : "text-[#A3A3A3] hover:text-white after:scale-x-0 hover:after:scale-x-100"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              )
+            })}
           </nav>
 
           <div className="hidden lg:block">
             <Link
               href="/analisis"
-              className="bg-[#4cfc0f] text-black px-5 py-2.5 text-sm font-bold transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+              className="group inline-flex items-center gap-2 bg-[#4cfc0f] text-black px-4 py-2.5 text-sm font-bold transition-shadow hover:shadow-[0_0_24px_rgba(76,252,15,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               {CTA.analizar}
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
           </div>
 
-          {/* Botón menú móvil — 44px de área táctil */}
+          {/* Botón del menú móvil: dos líneas que forman una X. 44 px de área. */}
           <button
             ref={botonRef}
-            className={`lg:hidden flex flex-col justify-center gap-1.5 w-11 h-11 -mr-2 items-center transition-colors ${
-              solid ? "text-[#0A0A0A]" : "text-white"
-            }`}
+            className="lg:hidden relative w-11 h-11 -mr-2 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={menuOpen}
             aria-controls="menu-movil"
           >
             <span
-              className={`block w-6 h-0.5 bg-current transition-transform duration-300 ${
-                menuOpen ? "rotate-45 translate-y-2" : ""
+              aria-hidden="true"
+              className={`absolute left-[10px] block w-6 h-0.5 bg-current transition-all duration-300 ${
+                menuOpen ? "top-[21px] rotate-45" : "top-[17px]"
               }`}
             />
             <span
-              className={`block w-6 h-0.5 bg-current transition-opacity duration-300 ${
-                menuOpen ? "opacity-0" : "opacity-100"
-              }`}
-            />
-            <span
-              className={`block w-6 h-0.5 bg-current transition-transform duration-300 ${
-                menuOpen ? "-rotate-45 -translate-y-2" : ""
+              aria-hidden="true"
+              className={`absolute left-[10px] block h-0.5 bg-current transition-all duration-300 ${
+                menuOpen ? "top-[21px] w-6 -rotate-45" : "top-[25px] w-4"
               }`}
             />
           </button>
@@ -165,49 +178,63 @@ export default function Header() {
       {menuOpen && (
         <div
           id="menu-movil"
-          className="lg:hidden bg-white border-t border-[#E5E5E5] h-[calc(100dvh-4rem)] overflow-y-auto"
+          className="lg:hidden bg-[#0A0A0A] h-[calc(100dvh-3.5rem)] overflow-y-auto"
         >
-          <nav className="px-6 py-4 flex flex-col" aria-label="Principal móvil">
-            {navLinks.map((link) => (
+          <nav className="px-5 sm:px-6 pt-4 pb-10 flex flex-col min-h-full" aria-label="Principal móvil">
+            <ul>
+              {navLinks.map((link, i) => {
+                const actual = esActual(pathname, link.href)
+                return (
+                  <li key={link.label} className="border-b border-white/[0.08]">
+                    <Link
+                      href={link.href}
+                      aria-current={actual ? "page" : undefined}
+                      className="group flex items-baseline gap-4 py-4"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      <span className="font-mono text-[11px] text-[#4cfc0f] tnum w-6">0{i + 1}</span>
+                      <span className={`text-[1.65rem] font-bold tracking-tight ${actual ? "text-[#4cfc0f]" : "text-white"}`}>
+                        {link.label}
+                      </span>
+                      <ArrowRight className="ml-auto size-5 self-center text-[#5A5A5A] group-hover:text-white" aria-hidden="true" />
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+
+            <div className="grid gap-3 mt-8">
               <Link
-                key={link.label}
-                href={link.href}
-                className="text-lg font-semibold text-[#0A0A0A] py-4 border-b border-[#F0F0F0]"
+                href="/analisis"
+                className="bg-[#4cfc0f] text-black text-center font-bold px-5 py-4 text-base"
                 onClick={() => setMenuOpen(false)}
               >
-                {link.label}
+                {CTA.analizar}
               </Link>
-            ))}
-
-            <Link
-              href="/analisis"
-              className="bg-[#4cfc0f] text-black text-center font-bold px-5 py-4 mt-6 text-base"
-              onClick={() => setMenuOpen(false)}
-            >
-              {CTA.analizar}
-            </Link>
-            <a
-              href={getWhatsAppLink("hero")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border border-[#0A0A0A] text-[#0A0A0A] text-center font-semibold px-5 py-4 mt-3 text-base"
-              onClick={() => setMenuOpen(false)}
-            >
-              {CTA.whatsapp}
-            </a>
-
-            {/* Secundario: lo que no está en la navegación principal.
-                min-h-11 da 44 px de área táctil; -my-1.5 la compensa para
-                que el texto quede donde estaba con py-1.5 (32 px). */}
-            <div className="flex gap-6 mt-8 pt-6 border-t border-[#F0F0F0] text-sm text-[#6B6B6B]">
-              <Link
-                href="/ayuda"
-                className="inline-flex items-center min-h-11 -my-1.5"
+              <a
+                href={getWhatsAppLink("hero")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border border-white/20 text-white text-center font-semibold px-5 py-4 text-base"
                 onClick={() => setMenuOpen(false)}
               >
-                Central de Ayuda
-              </Link>
+                {CTA.whatsapp}
+              </a>
             </div>
+
+            <ul className="mt-auto pt-10 flex flex-wrap gap-x-6 gap-y-1 text-sm text-[#8A8A8A]">
+              {secundarios.map((s) => (
+                <li key={s.href}>
+                  <Link
+                    href={s.href}
+                    className="inline-flex items-center gap-1 min-h-11 hover:text-white"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {s.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </nav>
         </div>
       )}

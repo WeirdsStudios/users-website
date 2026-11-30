@@ -31,15 +31,27 @@ import { CTA, CTA_DEMO } from "@/lib/cta"
  * El `alt` de lib/projects describe el video ("Recorrido por…"); aquí se
  * muestra una imagen fija, así que se describe la captura.
  */
-const POSTER: Record<string, { alto: number; alt: string }> = {
+const POSTER: Record<string, { alto: number; alt: string; src?: string; ancho?: number }> = {
   "greek-gym": { alto: 540, alt: "Portada del sitio de Greek Gym en greekgym.mx" },
   llevelin: { alto: 602, alt: "Punto de venta de Llevelín registrando productos en una venta" },
   "las-frescas": {
     alto: 540,
     alt: "Portada del sitio de Las Frescas, con el botón para personalizar la barra",
   },
-  framestein: { alto: 443, alt: "Configurador 3D de un llavero personalizado en la demo de Framestein" },
-  pitahaya: { alto: 444, alt: "Lista de servicios y reserva de citas en la demo de PITAHAYA" },
+  // Tarjetas compuestas para la home (plan V1): la captura ancha recortada
+  // en una caja angosta se veía como una franja oscura sin contenido.
+  framestein: {
+    src: "/imgs/projects/framestein/tarjeta.webp",
+    ancho: 1280,
+    alto: 800,
+    alt: "Configurador 3D de un llavero con su cotización al lado, en la demo de Framestein",
+  },
+  pitahaya: {
+    src: "/imgs/projects/pitahaya/tarjeta.webp",
+    ancho: 1280,
+    alto: 800,
+    alt: "Reserva de citas de PITAHAYA en escritorio y su lista de servicios en el celular",
+  },
 }
 
 export default function CasosHome() {
@@ -88,24 +100,24 @@ export default function CasosHome() {
                     "Ver el caso": un solo enlace por caso, con área táctil
                     amplia. Sin página, la tarjeta no enlaza. */}
                 <article
-                  className={`relative h-full flex md:flex-col border border-[#252525] bg-[#0E0E0E]${conPagina ? " hover:border-[#4cfc0f] focus-within:border-[#4cfc0f] motion-safe:transition-colors" : ""}`}
+                  className={`relative h-full flex flex-col border border-[#252525] bg-[#0E0E0E]${conPagina ? " hover:border-[#4cfc0f] focus-within:border-[#4cfc0f] motion-safe:transition-colors" : ""}`}
                 >
-                  <div className="relative w-[38%] shrink-0 overflow-hidden border-r border-[#252525] md:w-full md:aspect-[16/10] md:border-r-0 md:border-b">
+                  <div className="relative w-full aspect-[16/10] shrink-0 overflow-hidden border-b border-[#252525]">
                     {/* Sin captura real: color de la marca y su logo
                         (MarcaCaso). Espacio reservado para capturas y video. */}
                     {!conPoster && <MarcaCaso slug={project.slug} />}
                     {conPoster && slot && poster && (
                       <Image
-                        src={mediaSources(slot).poster}
+                        src={poster.src ?? mediaSources(slot).poster}
                         alt={poster.alt}
-                        width={960}
+                        width={poster.ancho ?? 960}
                         height={poster.alto}
                         // object-cover agranda el póster: en móvil la caja es
                         // estrecha y alta y se pinta a ~86vw de ancho; en
                         // columnas, ~1.11 × la caja (póster 16:9 en caja 16:10).
-                        sizes="(min-width: 1280px) 440px, (min-width: 768px) 36vw, 90vw"
+                        sizes="(min-width: 1280px) 440px, (min-width: 768px) 36vw, 92vw"
                         loading="lazy"
-                        className="absolute inset-0 h-full w-full object-cover object-left-top"
+                        className={`absolute inset-0 h-full w-full object-cover ${poster.src ? "object-center" : "object-left-top"}`}
                       />
                     )}
                     {conPoster && slot?.badge && (
@@ -115,7 +127,7 @@ export default function CasosHome() {
                     )}
                   </div>
 
-                  <div className="flex flex-col flex-1 min-w-0 p-3.5 md:p-5">
+                  <div className="flex flex-col flex-1 min-w-0 p-4 md:p-5">
                     {/* Estado real, siempre visible (§7), y el nivel como
                         referencia de tamaño. Va en la columna de texto y no
                         sobre la captura, donde chocaba con su etiqueta en

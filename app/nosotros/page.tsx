@@ -5,6 +5,7 @@ import Footer from "@/components/site/Footer"
 import ComoTrabajamos from "@/components/sections/ComoTrabajamos"
 import FotoEquipo from "@/components/sections/FotoEquipo"
 import { QuienRespondeFoto } from "@/components/sections/Equipo"
+import ExpertosFila from "@/components/sections/ExpertosFila"
 import { siteConfig, defaultOgImage, ogComun } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 import { CASOS, getProject } from "@/lib/projects"
@@ -261,6 +262,10 @@ export default function NosotrosPage() {
                 </p>
               </article>
             </div>
+          </div>
+          {/* Viene de la Home (decisión de Haza, 2026-11-29). */}
+          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+            <ExpertosFila className="mt-12 lg:mt-16" />
           </div>
         </section>
 

@@ -3,8 +3,6 @@ import Footer from "@/components/site/Footer"
 import Hero from "@/components/sections/Hero"
 import QueNecesitas from "@/components/sections/QueNecesitas"
 import Niveles from "@/components/sections/Niveles"
-import PorQueUsers from "@/components/sections/PorQueUsers"
-import AcordamosPorEscrito from "@/components/sections/AcordamosPorEscrito"
 import CasosHome from "@/components/sections/CasosHome"
 import ComoTrabajamos from "@/components/sections/ComoTrabajamos"
 import Equipo from "@/components/sections/Equipo"
@@ -31,9 +29,11 @@ export const metadata: Metadata = {
  * Orden de la home (PLAN_OPTIMIZACION_V1, fase 2 — 9 bloques):
  *   1 Hero (tesis, precio y 60/40) · 2 ¿Qué necesitas? («Empieza por aquí»,
  *   incluye Consultoría y el diagnóstico) · 3 Niveles («Cómo empezamos») ·
- *   4 Prueba: casos y testimonios · 5 Por qué USERS (comparativo + pilares en una
- *   línea) · 6 Cómo trabajamos y condiciones · 7 Quién lo construye ·
- *   8 Preguntas frecuentes · 9 Cierre con dos rutas.
+ *   4 Prueba: casos y testimonios · 5 Cómo trabajamos · 6 Quién lo construye
+ *   (sin la fila de expertos) · 7 Preguntas frecuentes · 8 Cierre.
+ *
+ * Decisión de Haza (2026-11-29): «Por qué USERS» y «Lo acordamos por escrito»
+ * viven en /soluciones; «Los expertos que nos acompañan», en /nosotros.
  *
  * Salieron de la home y se conservan: FranjaPrueba, Capas, ConsultoriaTeaser,
  * DiagnosticoBanner, CentroAtencion (vive en /ayuda#soporte) y MotorCTA.
@@ -50,9 +50,7 @@ export default function HomePage() {
         <Niveles />
         <CasosHome />
         <Testimonials />
-        <PorQueUsers />
         <ComoTrabajamos />
-        <AcordamosPorEscrito />
         <Equipo />
         <PreguntasFrecuentes />
         <FinalCTA />
