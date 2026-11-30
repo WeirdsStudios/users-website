@@ -101,7 +101,7 @@ export const KB_CATEGORIES: KbCategory[] = [
 ]
 
 const TERMS = siteConfig.terms
-/** "$8,900 MXN, IVA incluido". */
+/** "$9,800 MXN, IVA incluido". */
 const SITIO_FUNCIONAL = siteConfig.pricing.offerLabelIva("sitio-funcional")
 const PLATAFORMA = siteConfig.pricing.offerLabelIva("plataforma")
 /** "a cotizar tras revisar tu proceso", para ir a media frase. */

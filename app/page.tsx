@@ -11,12 +11,12 @@ import PreguntasFrecuentes from "@/components/sections/PreguntasFrecuentes"
 import FinalCTA from "@/components/sections/FinalCTA"
 import AuthHashRedirect from "@/components/auth/AuthHashRedirect"
 import type { Metadata } from "next"
-import { ogComun } from "@/lib/site-config"
+import { ogComun, siteConfig } from "@/lib/site-config"
 
 /** Title y description de la home (COPY_DECK_V2 §2.13). */
 const TITLE = "USERS — Que tu página web también trabaje por tu negocio"
 const DESCRIPTION =
-  "Sitios web que cotizan, venden o agendan por tu negocio, con panel para administrarlo. Desde $8,900 MXN con IVA y propuesta por escrito."
+  `Sitios web que cotizan, venden o agendan por tu negocio, con panel para administrarlo. Desde ${siteConfig.pricing.startingPriceLabel} con IVA y propuesta por escrito.`
 
 export const metadata: Metadata = {
   title: TITLE,

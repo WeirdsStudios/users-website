@@ -225,7 +225,7 @@ export interface Diagnosis {
     /** Nombre del nivel, p. ej. "Sitio Funcional". Vacío cuando no hay proyecto. */
     nivel: string | null
     /**
-     * "$8,900 MXN, IVA incluido" del nivel recomendado; en App a medida, «A
+     * "$9,800 MXN, IVA incluido" del nivel recomendado; en App a medida, «A
      * cotizar tras un diagnóstico de tu proceso». Vacío cuando no hay proyecto.
      */
     desde: string | null

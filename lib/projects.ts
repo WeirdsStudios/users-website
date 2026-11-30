@@ -104,7 +104,7 @@ export interface ResultadoCaso {
   ahora?: string
   /** Tiempo de entrega real: «5 semanas». */
   tiempo?: string
-  /** Rango de inversión real, con IVA: «$8,900 a $12,000 MXN, IVA incluido». */
+  /** Rango de inversión real, con IVA: «$9,800 a $12,000 MXN, IVA incluido». */
   inversion?: string
   /** Testimonio textual con permiso de quien lo dijo. */
   testimonio?: { texto: string; autor: string; cargo?: string }

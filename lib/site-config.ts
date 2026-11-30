@@ -78,7 +78,7 @@ export interface Product {
   tags: readonly string[]
 }
 
-/** "$8,900 MXN". Un solo formateador para toda cifra comercial. */
+/** "$9,800 MXN". Un solo formateador para toda cifra comercial. */
 export function priceLabel(amount: number, currency = "MXN"): string {
   return `${monto(amount)} ${currency}`
 }
@@ -89,7 +89,7 @@ export function monto(amount: number): string {
 }
 
 /**
- * "$8,900 MXN, IVA incluido" · con `mensual`: "$2,490 MXN/mes, IVA incluido".
+ * "$9,800 MXN, IVA incluido" · con `mensual`: "$2,490 MXN/mes, IVA incluido".
  * Todos los precios de USERS incluyen IVA (CATALOGO_SERVICIOS_V2 §2).
  */
 export function ivaLabel(amount: number, mensual = false, currency = "MXN"): string {
@@ -111,7 +111,7 @@ export const COMMERCIAL_OFFERS = [
   {
     id: "sitio-funcional",
     name: "Sitio Funcional",
-    startingPrice: 8900,
+    startingPrice: 9800,
     forWhom:
       "Para negocios que quieren verse profesionales, resolver algo concreto en línea —recibir citas, cotizar o vender— y administrarlo desde su propio panel.",
     solves:
@@ -382,7 +382,7 @@ export const siteConfig = {
     get startingPrice() {
       return COMMERCIAL_OFFERS[0].startingPrice
     },
-    /** "$8,900 MXN" — usar siempre esto en vez de escribirlo a mano. */
+    /** "$9,800 MXN" — usar siempre esto en vez de escribirlo a mano. */
     get startingPriceLabel() {
       return priceLabel(this.startingPrice, this.currency)
     },
@@ -391,7 +391,7 @@ export const siteConfig = {
       return priceLabel(getOffer(id).startingPrice as number, this.currency)
     },
     /**
-     * "$8,900 MXN, IVA incluido". El mismo monto, dicho como se cobra. Sin
+     * "$9,800 MXN, IVA incluido". El mismo monto, dicho como se cobra. Sin
      * precio de lista (App a medida): «A cotizar tras un diagnóstico de tu
      * proceso». Quien lo use no antepone «desde» sin mirar `tienePrecio`.
      */

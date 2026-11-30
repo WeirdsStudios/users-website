@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { usePathname } from "next/navigation"
-import { getWhatsAppLink } from "@/lib/whatsapp"
+import { getWhatsAppLinkTexto, mensajeParaRuta } from "@/lib/whatsapp"
 import { CTA } from "@/lib/cta"
 
 const SESSION_KEY = "wa-entered"
@@ -40,7 +40,7 @@ export default function WhatsAppButton() {
 
   return (
     <a
-      href={getWhatsAppLink("default")}
+      href={getWhatsAppLinkTexto(mensajeParaRuta(pathname))}
       target="_blank"
       rel="noopener noreferrer"
       /* Mismo texto en móvil (solo ícono: va en aria-label) y en escritorio

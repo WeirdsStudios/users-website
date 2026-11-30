@@ -93,7 +93,7 @@ export default function Niveles() {
 
                 <h3 className="text-xl lg:text-2xl font-bold mt-4 tracking-tight">{offer.name}</h3>
 
-                {/* «Desde $8,900 MXN, IVA incluido» (deck §2.5): la cifra
+                {/* «Desde $9,800 MXN, IVA incluido» (deck §2.5): la cifra
                     grande y el IVA a su lado, sin partir la cifra. App a
                     medida no tiene precio de lista (§15). */}
                 {tienePrecio(offer.id) ? (
