@@ -321,7 +321,7 @@ export const siteConfig = {
      * Agenda de 15 minutos con Google Calendar (D7). `null` hasta tener el
      * enlace de citas; sin él, «Llamada de 15 minutos» se pide por WhatsApp.
      */
-    agendaUrl: null as string | null,
+    agendaUrl: "https://calendar.app.google/EncSnbvjyrcEL7N26" as string | null,
     city: "Ciudad de México",
     country: "MX",
     /**
