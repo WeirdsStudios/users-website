@@ -29,10 +29,10 @@ test("objeciones: Home, Contacto y Soluciones cubren las cinco clave", () => {
   assert.ok(OBJECIONES_SOLUCIONES.length > 0)
 })
 
-test("objeciones: el año 2 cita el plan de seguimiento y no inventa un costo anual", () => {
+test("objeciones: el año 2 no da cifras; se define en la reunión de contratación (D16)", () => {
   const r = OBJECIONES.anio2.a
-  assert.ok(r.includes("399"), "debe citar el plan de $399/mes")
-  assert.ok(!/anual(es)?\b.*\$\s?\d/.test(r), "no debe dar una cifra anual")
+  assert.ok(!/\$\s?\d/.test(r), "no debe dar ninguna cifra")
+  assert.ok(r.includes("reunión de contratación"))
 })
 
 test("whatsapp: el mensaje cambia según la página", () => {

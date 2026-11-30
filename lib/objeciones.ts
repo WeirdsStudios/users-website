@@ -1,5 +1,5 @@
 import { getEntry } from "@/lib/knowledge-base"
-import { siteConfig, priceLabel } from "@/lib/site-config"
+import { siteConfig } from "@/lib/site-config"
 
 /**
  * Objeciones de compra, respondidas donde se decide.
@@ -23,8 +23,7 @@ export interface Objecion {
   a: string
 }
 
-const { terms, maintenancePlans } = siteConfig
-const planSitio = maintenancePlans.find((p) => p.id === "sitio")!
+const { terms } = siteConfig
 
 /** Respuesta de la base de conocimiento; si alguien borra la entrada, falla el build, no el sitio. */
 function kb(id: string): { q: string; a: string } {
@@ -42,7 +41,7 @@ export const OBJECIONES: Record<string, Objecion> = {
   anio2: {
     id: "anio2",
     q: "¿Cuánto pago después del primer año?",
-    a: `Dominio y hosting van incluidos el primer año. Después puedes seguir con el plan de seguimiento (${priceLabel(planSitio.price)}/mes, IVA incluido), que cubre dominio, hosting, respaldos y actualizaciones, o encargarte tú de mantenerlos vigentes. El sitio no se apaga si no contratas el plan.`,
+    a: "Dominio y hosting van incluidos el primer año. Después es un servicio de mantenimiento, no un costo que se sume al precio de tu sitio: puedes seguir con el plan de seguimiento o encargarte tú de mantenerlos vigentes, y el sitio no se apaga si no contratas el plan. Lo vemos contigo en la reunión de contratación, antes de que decidas.",
   },
   wix: { id: "wix", ...kb("por-que-no-un-constructor") },
   fuera: { id: "fuera", ...kb("trabajan-fuera-cdmx") },
