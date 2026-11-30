@@ -74,18 +74,18 @@
 
 ### Fase 2 — Hero y Home (D1, D3, D4, D15)
 1. Hero con la tesis elegida. Precio y 60/40 en texto normal, no en monoespaciada chica.
-2. Línea de prueba bajo los botones: «Funcionando en Greek Gym (Puebla, 3 sucursales) y Las Frescas».
-3. Botón principal que dice lo que recibe el usuario: **«Ver qué necesita mi negocio»** · «gratis, 3 min, sin dejar tu teléfono».
-4. Nuevo orden (9 secciones):
+2. ~~Línea de prueba bajo los botones~~: se quitó del hero por decisión de Haza (2026-11-29).
+3. Botón principal que dice lo que recibe el usuario: **«Ver qué necesita mi negocio»**.
+4. Nuevo orden (decisión de Haza, 2026-11-29: lo que ofrecemos va antes del portafolio, para no parecer una agencia web básica):
    1. Hero
-   2. Prueba: Greek Gym y Las Frescas con su grabación real y un testimonio cada uno
-   3. ¿Qué quieres lograr? (tarjetas actuales, cada una con un destino distinto; Consultoría como tarjeta)
-   4. Niveles e inversión, con un caso por nivel y «A cotizar» con menos peso que los precios
-   5. Por qué USERS: comparativo frente a plantilla, freelancer y agencia (contenido que ya existe en Ayuda) + pilares en una línea
-   6. Cómo trabajamos y condiciones en un solo bloque (60/40, 3 rondas, alcance por escrito, garantía)
-   7. Quién lo construye (según D1)
-   8. Preguntas frecuentes de objeciones (fase 6)
-   9. Cierre con dos rutas: «Todavía no sé qué necesito» / «Ya sé qué quiero»
+   2. ¿Qué necesitas? («Empieza por aquí»; incluye Consultoría y el diagnóstico)
+   3. Niveles e inversión («Cómo empezamos»)
+   4. Trabajo real y testimonios
+   5. Por qué USERS: comparativo frente a plantilla, freelancer y agencia + pilares en una línea
+   6. Cómo trabajamos y condiciones (60/40, garantía, 3 rondas, alcance por escrito)
+   7. Quién lo construye (Haza Munguía)
+   8. Preguntas frecuentes
+   9. Cierre con dos rutas
 5. Menos repetición: precio en hero, niveles y cierre; textos de botón distintos por sección.
 6. Etiquetas de sección con más contraste y que orienten.
 7. Una línea: «Trabajamos con negocios de todo México, por videollamada».

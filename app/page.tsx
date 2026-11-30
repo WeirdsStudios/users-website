@@ -29,14 +29,15 @@ export const metadata: Metadata = {
 
 /**
  * Orden de la home (PLAN_OPTIMIZACION_V1, fase 2 — 9 bloques):
- *   1 Hero (tesis, precio, 60/40 y prueba) · 2 Prueba: casos y testimonios ·
- *   3 ¿Qué quieres lograr? (incluye Consultoría y el diagnóstico) ·
- *   4 Niveles e inversión · 5 Por qué USERS (comparativo + pilares en una
+ *   1 Hero (tesis, precio y 60/40) · 2 ¿Qué necesitas? («Empieza por aquí»,
+ *   incluye Consultoría y el diagnóstico) · 3 Niveles («Cómo empezamos») ·
+ *   4 Prueba: casos y testimonios · 5 Por qué USERS (comparativo + pilares en una
  *   línea) · 6 Cómo trabajamos y condiciones · 7 Quién lo construye ·
  *   8 Preguntas frecuentes · 9 Cierre con dos rutas.
  *
  * Salieron de la home y se conservan: FranjaPrueba, Capas, ConsultoriaTeaser,
- * DiagnosticoBanner, CentroAtencion (vive en /centro-de-atencion) y MotorCTA.
+ * DiagnosticoBanner, CentroAtencion (vive en /ayuda#soporte) y MotorCTA.
+ * Decisión de Haza (2026-11-29): lo que ofrecemos va antes del portafolio.
  */
 export default function HomePage() {
   return (
@@ -45,10 +46,10 @@ export default function HomePage() {
       <Header />
       <main id="contenido">
         <Hero />
-        <CasosHome />
-        <Testimonials />
         <QueNecesitas />
         <Niveles />
+        <CasosHome />
+        <Testimonials />
         <PorQueUsers />
         <ComoTrabajamos />
         <AcordamosPorEscrito />

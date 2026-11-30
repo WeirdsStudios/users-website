@@ -76,7 +76,7 @@ export default function Hero() {
             {...fotoMovil}
             alt=""
             srcSet={srcMovil}
-            className="block w-full h-[clamp(7rem,calc(100svh_-_37rem),13.5rem)] object-cover object-[50%_64%] sm:h-auto sm:aspect-[3/2] sm:max-h-[max(12rem,min(58svh,calc(100svh_-_26rem)))] sm:object-[50%_70%] select-none pointer-events-none xl:max-h-none xl:h-full xl:aspect-auto xl:object-[70%_60%]"
+            className="block w-full h-[clamp(8.5rem,calc(100svh_-_31rem),13.5rem)] object-cover object-[50%_64%] sm:h-auto sm:aspect-[3/2] sm:max-h-[max(12rem,min(58svh,calc(100svh_-_26rem)))] sm:object-[50%_70%] select-none pointer-events-none xl:max-h-none xl:h-full xl:aspect-auto xl:object-[70%_60%]"
           />
         </picture>
         {/* Fundido con el negro en el borde inferior (layout apilado): el
@@ -158,18 +158,6 @@ export default function Hero() {
             </strong>{" "}
             Pagas {siteConfig.terms.payment.upfront}% al iniciar y el{" "}
             {siteConfig.terms.payment.onDelivery}% final hasta que apruebas el resultado.
-          </p>
-          {/* Prueba en el primer pantallazo (plan V1, fase 2): casos reales. */}
-          <p className="text-[12px] sm:text-[13px] text-[#8A8A8A] mt-2 max-w-md leading-relaxed">
-            Funcionando en{" "}
-            <Link href="/proyectos/greek-gym" className="text-white underline decoration-[#4cfc0f]/60 underline-offset-[3px] hover:text-[#4cfc0f] py-1 inline-block">
-              Greek Gym
-            </Link>{" "}
-            (Puebla, 3 sucursales) y{" "}
-            <Link href="/proyectos/las-frescas" className="text-white underline decoration-[#4cfc0f]/60 underline-offset-[3px] hover:text-[#4cfc0f] py-1 inline-block">
-              Las Frescas
-            </Link>
-            .
           </p>
         </div>
       </div>
