@@ -243,3 +243,45 @@
 #contenido[tabindex="-1"]:focus {
   outline: none;
 }
+
+/* ── Impresión / «Guardar como PDF» del diagnóstico ─────────────────────────
+   El sitio es oscuro; en papel un fondo negro y letra blanca se pierden (los
+   navegadores no imprimen fondos por defecto). Dentro de `.motor-print` todo
+   pasa a tinta sobre blanco. Fuera de él se oculta lo que no es diagnóstico:
+   barra, pie y botones. */
+@media print {
+  header,
+  footer,
+  nav,
+  [data-no-print] {
+    display: none !important;
+  }
+  html,
+  body,
+  #contenido {
+    background: #fff !important;
+  }
+  .motor-print,
+  .motor-print * {
+    color: #111 !important;
+    border-color: #999 !important;
+    box-shadow: none !important;
+  }
+  .motor-print *:not([data-print-keep]) {
+    background: transparent !important;
+  }
+  .motor-print [data-print-keep] {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .motor-print [data-print-empty] {
+    border: 1px solid #bbb;
+  }
+  .motor-print section,
+  .motor-print li {
+    break-inside: avoid;
+  }
+  .motor-print a {
+    text-decoration: none !important;
+  }
+}

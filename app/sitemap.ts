@@ -45,6 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     entrada("/", ["app/page.tsx"], "weekly", 1),
     entrada("/analisis", ["app/analisis/page.tsx"], "monthly", 0.9),
+    entrada("/calculadora", ["app/calculadora/page.tsx"], "monthly", 0.6),
     entrada("/soluciones", ["app/soluciones/page.tsx"], "monthly", 0.9),
     ...solutionUrls,
     entrada("/consultoria", ["app/consultoria/page.tsx"], "monthly", 0.8),

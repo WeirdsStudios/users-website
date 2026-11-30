@@ -13,6 +13,7 @@ import { siteConfig, defaultOgImage, ogComun } from "@/lib/site-config"
 import { getWhatsAppLink } from "@/lib/whatsapp"
 import ViewTracker from "@/components/analytics/ViewTracker"
 import { CTA, CTA_DEMO } from "@/lib/cta"
+import { analisisHref } from "@/lib/motor/origen"
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }))
@@ -386,7 +387,7 @@ export default async function ProyectoPage({
             </h2>
             <div className="flex flex-col sm:flex-row gap-3 mt-6">
               <Link
-                href="/analisis"
+                href={analisisHref(project.slug)}
                 className="group bg-[#4cfc0f] text-black font-bold px-6 py-4 text-[15px] inline-flex items-center justify-center gap-2.5 transition-all hover:shadow-[0_0_32px_rgba(76,252,15,0.4)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 {CTA.analizar}

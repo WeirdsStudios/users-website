@@ -99,7 +99,9 @@
 4. El caso correcto junto a cada solución, con formato **Antes / Ahora**.
 5. Botones con contexto: «Cotizar mi sitio», «Cotizar mi plataforma», «Platicar sobre mi proyecto», «Quiero una solución como esta».
 
-### Fase 4 — Diagnóstico gratuito (Motor)
+### Fase 4 — Diagnóstico gratuito (Motor) · HECHA (pendiente de publicar)
+
+> Implementada: nuevo orden (giro → qué quieres mejorar → cómo trabajas → qué necesitas → opcionales con nombre al final), resumen bajo «Paso X de 5», pantalla previa con ejemplo del resultado, columnas «Resolver hoy / Dejar para después» y recomendación honesta «no construyas nada», guardar como PDF (impresión), compartir resumen con referencia, mensaje de WhatsApp armado, `?desde=` (soluciones y casos), y calculadora `/calculadora` aparte con resultado hipotético. Detalle en MOTOR_AUDITORIA_V1.md §10.
 1. Nuevo orden: giro → qué quieres mejorar → cómo trabajas hoy → qué necesitas → (opcional) tamaño e ingresos → nombre del negocio al final.
 2. Bajo «Paso X de 5», qué se responde en ese paso.
 3. Antes de empezar: vista previa de cómo se ve el resultado.

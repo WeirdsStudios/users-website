@@ -4,8 +4,8 @@ import { useState, useEffect, useMemo, useRef, useId } from "react"
 import Link from "next/link"
 import { diagnose } from "@/lib/motor/diagnose"
 import {
-  QUESTIONS,
   STEPS,
+  answeredSummary,
   isStepComplete,
   pruneHidden,
   questionsForStep,
@@ -13,6 +13,10 @@ import {
   type Question,
 } from "@/lib/motor/questions"
 import DiagnosisView from "@/components/motor/DiagnosisView"
+import ResultPreview from "@/components/motor/ResultPreview"
+import { resolverOrigen, type Origen } from "@/lib/motor/origen"
+import { mensajeWhatsApp, resumenCompartible } from "@/lib/motor/share"
+import { Download, Share2, Check } from "lucide-react"
 import { trackEvent } from "@/lib/analytics/track"
 import { siteConfig } from "@/lib/site-config"
 import { normalizeOfferId } from "@/lib/offer-id"
@@ -37,20 +41,40 @@ const consultoriaMeta = (d: Diagnosis | null) =>
  * nada a ningún lado hasta que la persona decide contactarnos.
  */
 
-const DRAFT_KEY = "users-motor-v3"
+// v4: los pasos cambiaron de orden (Fase 4). Un borrador v3 caería en el paso equivocado.
+const DRAFT_KEY = "users-motor-v4"
 
-function Progress({ step }: { step: number }) {
+function Progress({ step, resumen, onBack }: { step: number; resumen: string[]; onBack?: () => void }) {
   const pct = (step / STEPS.length) * 100
+  const info = STEPS[step - 1]
   return (
-    <div className="sticky top-0 z-20 bg-[#0A0A0A]/95 backdrop-blur border-b border-[#1A1A1A]">
-      <div className="max-w-2xl mx-auto px-5 sm:px-6 py-3 flex items-center justify-between gap-4">
-        <Link href="/" className="font-mono text-[11px] text-[#8A8A8A] hover:text-white transition-colors py-1.5">
-          ← {siteConfig.wordmark}
-        </Link>
+    <div className="sticky top-0 z-20 bg-[#0A0A0A]/95 backdrop-blur border-b border-[#1A1A1A]" data-no-print>
+      <div className="max-w-2xl mx-auto px-5 sm:px-6 pt-3 pb-2 flex items-center justify-between gap-4">
+        {onBack ? (
+          <button
+            type="button"
+            onClick={onBack}
+            className="font-mono text-[11px] text-[#8A8A8A] hover:text-white transition-colors py-1.5"
+          >
+            ← Inicio
+          </button>
+        ) : (
+          <Link href="/" className="font-mono text-[11px] text-[#8A8A8A] hover:text-white transition-colors py-1.5">
+            ← {siteConfig.wordmark}
+          </Link>
+        )}
         <p className="font-mono text-[11px] text-[#8A8A8A]">
           Paso {step} de {STEPS.length}
         </p>
       </div>
+      {/* Lo ya contestado en este paso: la persona ve que sus respuestas se quedaron. */}
+      <p
+        className="max-w-2xl mx-auto px-5 sm:px-6 pb-2.5 text-[12px] leading-snug truncate"
+        aria-live="polite"
+      >
+        <span className="text-white font-semibold">{info.title}</span>
+        {resumen.length > 0 && <span className="text-[#4cfc0f]"> · {resumen.join(" · ")}</span>}
+      </p>
       <div
         className="h-0.5 bg-[#1A1A1A]"
         role="progressbar"
@@ -69,10 +93,13 @@ function Field({
   q,
   value,
   onChange,
+  nota,
 }: {
   q: Question
   value: string | string[] | undefined
   onChange: (v: string | string[]) => void
+  /** Aviso bajo la pregunta, p. ej. «Marcamos esto porque vienes de…». */
+  nota?: string
 }) {
   const groupId = useId()
   const selected = Array.isArray(value) ? value : value ? [value] : []
@@ -95,7 +122,10 @@ function Field({
       {q.why && (
         <p className="text-[#8A8A8A] text-[13px] leading-relaxed mb-3.5 max-w-prose">{q.why}</p>
       )}
-      {!q.why && <div className="mb-3.5" />}
+      {!q.why && !nota && <div className="mb-3.5" />}
+      {nota && (
+        <p className="text-[#4cfc0f] text-[12px] leading-relaxed mb-3.5 mt-1">{nota}</p>
+      )}
 
       {q.kind === "text" ? (
         <input
@@ -154,32 +184,47 @@ function Field({
 }
 
 export default function MotorClient() {
+  const [intro, setIntro] = useState(true)
   const [step, setStep] = useState(1)
   const [answers, setAnswers] = useState<Answers>({})
   const [diagnosis, setDiagnosis] = useState<Diagnosis | null>(null)
+  const [origen, setOrigen] = useState<{ slug: string; origen: Origen } | null>(null)
+  /** Respuestas que dejamos marcadas por venir de una solución o un caso. */
+  const [prefilled, setPrefilled] = useState<string[]>([])
   const [showContact, setShowContact] = useState(false)
   const [contact, setContact] = useState({ name: "", email: "", whatsapp: "" })
   const [sending, setSending] = useState(false)
   const [sent, setSent] = useState(false)
   const [error, setError] = useState("")
+  const [copiado, setCopiado] = useState(false)
+  const [fecha, setFecha] = useState("")
 
   const topRef = useRef<HTMLDivElement>(null)
   const started = useRef(false)
 
-  // Borrador: solo las respuestas del negocio, nunca los datos de contacto.
-  // La clave cambió a v3 con las preguntas nuevas: un borrador v2 podía dejar
-  // a alguien en el paso 5 sin haber visto las preguntas nuevas del paso 4.
+  // Borrador y origen. El borrador manda: si la persona ya había contestado,
+  // se retoma donde iba y no se le vuelve a marcar nada. Solo cuando empieza
+  // de cero y llega con `?desde=` se dejan marcadas las respuestas probables.
   useEffect(() => {
+    let saved: { step: number; answers: Answers } | null = null
     try {
       const raw = sessionStorage.getItem(DRAFT_KEY)
-      if (!raw) return
-      const saved = JSON.parse(raw) as { step: number; answers: Answers }
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- sessionStorage no existe en el render del servidor
-      if (saved.answers) setAnswers(saved.answers)
-      if (saved.step && saved.step <= STEPS.length) setStep(saved.step)
+      if (raw) saved = JSON.parse(raw) as { step: number; answers: Answers }
     } catch {
       /* borrador corrupto o sin almacenamiento */
     }
+    const o = resolverOrigen(new URLSearchParams(window.location.search).get("desde"))
+    /* eslint-disable react-hooks/set-state-in-effect -- sessionStorage y la URL no existen en el render del servidor */
+    if (o) setOrigen(o)
+    if (saved?.answers && Object.keys(saved.answers).length > 0) {
+      setAnswers(saved.answers)
+      if (saved.step && saved.step <= STEPS.length) setStep(saved.step)
+      setIntro(false)
+    } else if (o && Object.keys(o.origen.prefill).length > 0) {
+      setAnswers(o.origen.prefill)
+      setPrefilled(Object.keys(o.origen.prefill))
+    }
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, [])
 
   useEffect(() => {
@@ -191,12 +236,23 @@ export default function MotorClient() {
   }, [step, answers])
 
   const complete = useMemo(() => isStepComplete(step, answers), [step, answers])
+  const resumen = useMemo(() => answeredSummary(step, answers), [step, answers])
+
+  /** Para analítica: el slug de lo que se leyó, en la clave que ya existe para eso. */
+  const origenMeta = () =>
+    origen ? (origen.origen.tipo === "project" ? { project: origen.slug } : { solution: origen.slug }) : {}
+
+  const empezar = () => {
+    setIntro(false)
+    window.scrollTo({ top: 0 })
+  }
 
   const update = (id: string, v: string | string[]) => {
     if (!started.current) {
       started.current = true
-      trackEvent("analysis_started", { step: 1 })
+      trackEvent("analysis_started", { step: 1, ...origenMeta() })
     }
+    setPrefilled((p) => p.filter((x) => x !== id))
     setAnswers((prev) => ({ ...prev, [id]: v }))
   }
 
@@ -211,6 +267,7 @@ export default function MotorClient() {
 
     const d = diagnose(answers)
     setDiagnosis(d)
+    setFecha(new Date().toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" }))
     trackEvent("analysis_completed", {
       step: STEPS.length,
       category: d.recomendacion.category,
@@ -218,28 +275,44 @@ export default function MotorClient() {
       // qué se diagnosticó, la otra qué se propuso vender.
       offer: normalizeOfferId(d.recomendacion.offer) ?? "ninguna",
       consultoria: consultoriaMeta(d),
+      ...origenMeta(),
     })
     topRef.current?.scrollIntoView({ block: "start" })
   }
 
-  /** Resumen para WhatsApp. Sin ingresos ni datos personales. */
   const whatsappUrl = () => {
     if (!diagnosis) return "#"
-    const giro = QUESTIONS.find((q) => q.id === "industry")
-      ?.options?.find((o) => o.value === answers.industry)?.label
-    const texto = [
-      "Diagnóstico USERS",
-      giro ? `Negocio: ${giro}` : "",
-      `Prioridad: ${diagnosis.prioridad.label}`,
-      `Recomendación inicial: ${diagnosis.recomendacion.title}`,
-      diagnosis.inversion.nivel ? `Punto de partida: ${diagnosis.inversion.entrada}` : "",
-      `Referencia: ${diagnosis.ref}`,
-      "",
-      "Quiero platicar este diagnóstico con un experto.",
-    ]
-      .filter(Boolean)
-      .join("\n")
+    const texto = mensajeWhatsApp(diagnosis, answers, origen?.origen.etiqueta)
     return `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(texto)}`
+  }
+
+  /** «Guardar como PDF»: el diálogo de impresión del navegador lo ofrece en todos. */
+  const guardarPdf = () => {
+    trackEvent("analysis_exported", { cta: "pdf" })
+    window.print()
+  }
+
+  /** Compartir con la referencia. Sin nombre del negocio ni ingresos. */
+  const compartir = async () => {
+    if (!diagnosis) return
+    trackEvent("analysis_exported", { cta: "share" })
+    const text = resumenCompartible(diagnosis, answers, origen?.origen.etiqueta)
+    try {
+      if (typeof navigator.share === "function") {
+        await navigator.share({ title: "Diagnóstico USERS", text })
+        return
+      }
+    } catch (e) {
+      // Cerrar el panel de compartir no es un error: no se copia nada a escondidas.
+      if (e instanceof DOMException && e.name === "AbortError") return
+    }
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopiado(true)
+      setTimeout(() => setCopiado(false), 2500)
+    } catch {
+      /* sin portapapeles: el botón de PDF y el de WhatsApp siguen ahí */
+    }
   }
 
   const submitContact = async (e: React.FormEvent) => {
@@ -264,6 +337,7 @@ export default function MotorClient() {
                 consultoria: diagnosis.recomendacion.consultoria?.map((c) => c.id) ?? [],
                 caso: diagnosis.recomendacion.caso?.slug ?? null,
                 titular: diagnosis.headline,
+                desde: origen?.slug ?? null,
               }
             : null,
           contact,
@@ -275,6 +349,7 @@ export default function MotorClient() {
         category: diagnosis?.recomendacion.category,
         offer: normalizeOfferId(diagnosis?.recomendacion.offer) ?? "ninguna",
         consultoria: consultoriaMeta(diagnosis),
+        ...origenMeta(),
       })
       try {
         sessionStorage.removeItem(DRAFT_KEY)
@@ -294,19 +369,64 @@ export default function MotorClient() {
   if (diagnosis) {
     return (
       <div ref={topRef} className="max-w-2xl mx-auto px-5 sm:px-6 py-10 lg:py-16">
-        <DiagnosisView
-          diagnosis={diagnosis}
-          businessName={typeof answers.businessName === "string" ? answers.businessName : undefined}
-          onContact={() => {
-            setShowContact(true)
-            requestAnimationFrame(() =>
-              document.getElementById("contacto-motor")?.scrollIntoView({ behavior: "smooth" })
-            )
-          }}
-        />
+        {/* Solo en papel: de dónde viene el PDF y cómo retomarlo. */}
+        <p className="hidden print:block text-[12px] mb-6">
+          users.mx · Diagnóstico generado el {fecha} · Referencia {diagnosis.ref}
+        </p>
+
+        <div className="motor-print">
+          <DiagnosisView
+            diagnosis={diagnosis}
+            businessName={typeof answers.businessName === "string" ? answers.businessName : undefined}
+            onContact={() => {
+              setShowContact(true)
+              requestAnimationFrame(() =>
+                document.getElementById("contacto-motor")?.scrollIntoView({ behavior: "smooth" })
+              )
+            }}
+          />
+        </div>
+
+        {/* Guardarlo y compartirlo: para quien quiere pensarlo o enseñárselo a su socio. */}
+        <div className="border border-[#242424] bg-[#0E0E0E] p-4 lg:p-5 mt-6 print:hidden" data-no-print>
+          <p className="text-sm font-semibold text-white">Llévatelo contigo</p>
+          <p className="text-[#8A8A8A] text-[13px] mt-1.5 leading-relaxed">
+            Guárdalo en PDF o compártelo con tu referencia{" "}
+            <span className="text-[#4cfc0f] font-mono">{diagnosis.ref}</span>. El resumen no lleva el
+            nombre de tu negocio ni tus ingresos.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-2.5 mt-3.5">
+            <button
+              type="button"
+              onClick={guardarPdf}
+              className="inline-flex items-center justify-center gap-2 border border-[#2E2E2E] text-white font-semibold px-4 py-2.5 text-[13px] transition-colors hover:border-[#4cfc0f] hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
+            >
+              <Download className="w-4 h-4" aria-hidden="true" /> Guardar como PDF
+            </button>
+            <button
+              type="button"
+              onClick={compartir}
+              className="inline-flex items-center justify-center gap-2 border border-[#2E2E2E] text-white font-semibold px-4 py-2.5 text-[13px] transition-colors hover:border-[#4cfc0f] hover:text-[#4cfc0f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4cfc0f]"
+            >
+              {copiado ? (
+                <>
+                  <Check className="w-4 h-4" aria-hidden="true" /> Resumen copiado
+                </>
+              ) : (
+                <>
+                  <Share2 className="w-4 h-4" aria-hidden="true" /> Compartir resumen
+                </>
+              )}
+            </button>
+          </div>
+        </div>
 
         {showContact && !sent && (
-          <div id="contacto-motor" className="border border-[#242424] bg-[#0E0E0E] p-5 lg:p-6 mt-6">
+          <div
+            id="contacto-motor"
+            className="border border-[#242424] bg-[#0E0E0E] p-5 lg:p-6 mt-6 print:hidden"
+            data-no-print
+          >
             <h3 className="text-lg font-bold text-white">¿A dónde te escribimos?</h3>
             <p className="text-[#8A8A8A] text-[13px] mt-2 leading-relaxed">
               Te contactamos para revisar el diagnóstico. Nada más — no te vamos
@@ -371,7 +491,11 @@ export default function MotorClient() {
         )}
 
         {sent && (
-          <div className="border border-[#4cfc0f]/40 bg-[#0E0E0E] p-5 lg:p-6 mt-6" role="status">
+          <div
+            className="border border-[#4cfc0f]/40 bg-[#0E0E0E] p-5 lg:p-6 mt-6 print:hidden"
+            role="status"
+            data-no-print
+          >
             <p className="text-white font-semibold">Listo. Te escribimos pronto.</p>
             <p className="text-[#8A8A8A] text-sm mt-2 leading-relaxed">
               Guarda tu referencia <span className="text-[#4cfc0f]">{diagnosis.ref}</span> por si
@@ -380,7 +504,7 @@ export default function MotorClient() {
           </div>
         )}
 
-        <div className="flex flex-col sm:flex-row gap-3 mt-6">
+        <div className="flex flex-col sm:flex-row gap-3 mt-6 print:hidden" data-no-print>
           <a
             href={whatsappUrl()}
             target="_blank"
@@ -394,6 +518,7 @@ export default function MotorClient() {
             onClick={() => {
               setDiagnosis(null)
               setShowContact(false)
+              setSent(false)
               goTo(1)
             }}
             className="border border-[#2E2E2E] text-[#8A8A8A] px-5 py-3 text-sm transition-colors hover:text-white"
@@ -405,11 +530,63 @@ export default function MotorClient() {
     )
   }
 
+  // ── Antes de empezar: qué te llevas ────────────────────────────────────────
+  if (intro) {
+    return (
+      <div ref={topRef} className="max-w-2xl mx-auto px-5 sm:px-6 pt-5 pb-10 lg:pb-14">
+        <Link
+          href="/"
+          className="inline-block font-mono text-[11px] text-[#8A8A8A] hover:text-white transition-colors py-1.5"
+        >
+          ← {siteConfig.wordmark}
+        </Link>
+
+        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#4cfc0f] mt-6">
+          Diagnóstico gratis
+        </p>
+        <h1 className="text-[1.7rem] lg:text-4xl font-bold text-white mt-2 tracking-tight text-balance leading-[1.1]">
+          Contesta cinco pasos y sabrás qué resolver hoy y qué puede esperar.
+        </h1>
+        <p className="text-[#B0B0B0] text-[15px] mt-4 leading-relaxed max-w-prose">
+          Sin dejar teléfono ni correo para verlo. Al final lo guardas en PDF o, si quieres, lo
+          platicas con un experto.
+        </p>
+
+        {origen && (
+          <p className="text-[13px] text-[#B0B0B0] mt-5 border-l-2 border-[#4cfc0f] pl-3.5 leading-relaxed">
+            Vienes de <span className="text-white font-semibold">{origen.origen.etiqueta}</span>. Dejamos
+            marcada la respuesta que probablemente das; la puedes cambiar.
+          </p>
+        )}
+
+        <div className="mt-7">
+          <ResultPreview />
+        </div>
+
+        <button
+          type="button"
+          onClick={empezar}
+          className="w-full sm:w-auto bg-[#4cfc0f] text-black font-bold px-7 py-3.5 text-sm mt-7 transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          Empezar mi diagnóstico →
+        </button>
+        <p className="font-mono text-[10px] text-[#8A8A8A] mt-4 leading-relaxed">
+          ¿Solo quieres ver cuánto te cuesta seguir igual?{" "}
+          <Link href="/calculadora" className="text-white underline underline-offset-4">
+            Usa la calculadora
+          </Link>
+          .
+        </p>
+      </div>
+    )
+  }
+
   // ── Cuestionario ───────────────────────────────────────────────────────────
   const info = STEPS[step - 1]
+  const nota = origen && prefilled.length > 0 ? `Marcamos esto porque vienes de ${origen.origen.etiqueta}. Cámbialo si no aplica.` : undefined
   return (
     <>
-      <Progress step={step} />
+      <Progress step={step} resumen={resumen} onBack={step === 1 ? () => setIntro(true) : undefined} />
       <div ref={topRef} className="max-w-2xl mx-auto px-5 sm:px-6 py-8 lg:py-12">
         <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#4cfc0f]">
           {info.subtitle}
@@ -420,7 +597,13 @@ export default function MotorClient() {
 
         <div className="mt-8">
           {questionsForStep(step, answers).map((q) => (
-            <Field key={q.id} q={q} value={answers[q.id]} onChange={(v) => update(q.id, v)} />
+            <Field
+              key={q.id}
+              q={q}
+              value={answers[q.id]}
+              onChange={(v) => update(q.id, v)}
+              nota={prefilled.includes(q.id) ? nota : undefined}
+            />
           ))}
         </div>
 

@@ -4,6 +4,7 @@ import { createAdminClient } from "@/lib/supabase-admin"
 import { normalizeOfferId, offerDisplayName } from "@/lib/offer-id"
 import { CONSULTORIA, type ConsultoriaId } from "@/lib/site-config"
 import { getProject } from "@/lib/projects"
+import { resolverOrigen } from "@/lib/motor/origen"
 
 /**
  * Registro del lead del Motor de Análisis.
@@ -58,7 +59,7 @@ function limpiarRespuestas(raw: unknown): Record<string, string | string[]> {
 async function notificar(d: {
   negocio: string; giro: string; prioridad: string; categoria: string; oferta: string | null
   consultoria: ConsultoriaId[]; caso: string | null
-  titular: string; ref: string; nombre: string; email: string; whatsapp: string
+  titular: string; ref: string; nombre: string; email: string; whatsapp: string; desde: string | null
 }): Promise<string | null> {
   const key = process.env.RESEND_API_KEY
   const from = process.env.RESEND_FROM
@@ -79,6 +80,7 @@ async function notificar(d: {
           : "Ninguna"
       }</li>
       <li>Caso comparable: ${(d.caso && getProject(d.caso)?.name) ?? "—"}</li>
+      <li>Llegó desde: ${d.desde ?? "—"}</li>
     </ul>
     <h3>Contacto</h3>
     <ul><li>${d.nombre}</li><li>${d.email}</li><li>${d.whatsapp}</li></ul>
@@ -130,6 +132,8 @@ export async function POST(req: NextRequest) {
   const casoSlug = sanitizeText(dx.caso, 40)
   const caso = casoSlug && getProject(casoSlug) ? casoSlug : null
   const titular = sanitizeText(dx.titular, 300) ?? ""
+  // Solo orígenes que existen (`?desde=` de una solución o un caso). Lo demás se descarta.
+  const desde = resolverOrigen(sanitizeText(dx.desde, 40))?.slug ?? null
 
   let dbError = false
   try {
@@ -139,7 +143,7 @@ export async function POST(req: NextRequest) {
       nombre_negocio: respuestas.businessName ?? null,
       giro: respuestas.industry ?? null,
       respuestas,
-      diagnostico: { ref, prioridad, categoria, oferta, consultoria, caso, titular },
+      diagnostico: { ref, prioridad, categoria, oferta, consultoria, caso, titular, desde },
       referencia: ref,
       nombre_contacto: nombre,
       email,
@@ -164,7 +168,7 @@ export async function POST(req: NextRequest) {
     oferta,
     consultoria,
     caso,
-    titular, ref, nombre, email, whatsapp,
+    titular, ref, nombre, email, whatsapp, desde,
   })
   if (emailError) console.error("[calcular] Email:", emailError)
 

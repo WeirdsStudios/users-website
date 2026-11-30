@@ -323,7 +323,7 @@ function evidenciaDeApp(a: Answers, byId: Record<DimensionId, DimensionResult>):
    * quién coordinar: una persona sola con cinco procesos manuales necesita
    * quitarse trabajo de encima, no una aplicación construida a medida.
    */
-  const hayEquipo = (a.size as string) !== "solo"
+  const hayEquipo = typeof a.size === "string" && a.size !== "solo"
 
   return variosProcesos && operacionCritica && tecnologiaNotable && herramientasSinConectar && hayEquipo
 }

@@ -42,26 +42,22 @@ export interface Question {
 
 export const STEPS = [
   { n: 1, title: "Tu negocio", subtitle: "Para entender de qué estamos hablando" },
-  { n: 2, title: "Cómo vendes", subtitle: "De dónde llegan tus clientes hoy" },
-  { n: 3, title: "Cómo operas", subtitle: "Qué haces a mano todos los días" },
-  { n: 4, title: "Tus clientes", subtitle: "Qué te preguntan una y otra vez" },
-  { n: 5, title: "Prioridad", subtitle: "Qué quieres resolver primero" },
+  { n: 2, title: "Qué quieres mejorar", subtitle: "Lo que más te pesa hoy" },
+  { n: 3, title: "Cómo trabajas hoy", subtitle: "De dónde llegan tus clientes y qué haces a mano" },
+  { n: 4, title: "Qué necesitas", subtitle: "Lo que tu sitio haría por ti" },
+  { n: 5, title: "Para ajustar el resultado", subtitle: "Opcional · puedes pasar directo a tu diagnóstico" },
   // No hay paso de contacto: el diagnóstico se entrega completo y los datos se
-  // piden después, cuando la persona ya sabe si le sirve. Dejarlo aquí creaba
-  // un sexto paso vacío.
+  // piden después, cuando la persona ya sabe si le sirve.
+  //
+  // ORDEN (Fase 4): giro → qué quieres mejorar → cómo trabajas → qué necesitas
+  // → opcionales (tamaño, ingresos) → nombre del negocio al final. Lo que se
+  // siente personal o invasivo va último y es opcional: quien no lo contesta
+  // recibe el mismo diagnóstico.
 ] as const
 
 export const QUESTIONS: Question[] = [
-  // ── 1. Tu negocio ────────────────────────────────────────────────────────
-  {
-    id: "businessName",
-    step: 1,
-    kind: "text",
-    label: "¿Cómo se llama tu negocio?",
-    placeholder: "Ej. Taquería El Güero",
-    required: true,
-    feeds: ["presencia"],
-  },
+
+  // ── 1. Tu negocio ─────────────────────────────────────────────────────
   {
     id: "industry",
     step: 1,
@@ -82,56 +78,43 @@ export const QUESTIONS: Question[] = [
       { value: "otro", label: "Otro" },
     ],
   },
+
+  // ── 2. Qué quieres mejorar ─────────────────────────────────────────────────────
   {
-    id: "size",
-    step: 1,
+    id: "priority",
+    step: 2,
     kind: "single",
-    label: "¿De qué tamaño es el equipo?",
-    why: "El tamaño cambia qué tanto sentido tiene automatizar y con qué orden.",
+    label: "Si pudieras resolver una sola cosa este año, ¿cuál sería?",
     required: true,
-    feeds: ["operacion", "escalabilidad"],
+    feeds: ["presencia", "adquisicion", "operacion", "clientes"],
     options: [
-      { value: "solo", label: "Solo yo" },
-      { value: "2-5", label: "2 a 5 personas" },
-      { value: "6-20", label: "6 a 20 personas" },
-      { value: "20+", label: "Más de 20" },
+      { value: "vender-mas", label: "Que me encuentren y me compren más" },
+      { value: "menos-manual", label: "Dejar de hacer tanto a mano" },
+      { value: "atender-mejor", label: "Que mis clientes resuelvan solos" },
+      { value: "ordenar", label: "Tener el negocio ordenado y medido" },
+      { value: "crecer", label: "Poder crecer sin que se caiga todo" },
+      { value: "no-se", label: "No sé por dónde empezar" },
     ],
   },
   {
-    id: "revenue",
-    step: 1,
+    id: "pricingClarity",
+    step: 2,
     kind: "single",
-    label: "¿En qué rango están tus ingresos mensuales?",
-    why: "Nos ayuda a dimensionar qué inversión y qué alcance tienen sentido para el tamaño actual del negocio. No cambia el diagnóstico, sí el orden de lo que conviene construir primero.",
-    required: false,
-    feeds: ["escalabilidad"],
+    label: "¿Qué tan claro tienes cuánto cobrar y qué ofrecer?",
+    why: "A veces el primer paso no es construir nada, sino ordenar precios y oferta.",
+    required: true,
+    feeds: ["adquisicion", "escalabilidad"],
     options: [
-      { value: "menos-50k", label: "Menos de $50,000" },
-      { value: "50k-150k", label: "$50,000 a $150,000" },
-      { value: "150k-500k", label: "$150,000 a $500,000" },
-      { value: "500k+", label: "Más de $500,000" },
-      { value: "prefiero-no", label: "Prefiero no decirlo" },
+      { value: "claro", label: "Lo tengo claro" },
+      { value: "duda", label: "Dudo de mis precios o de mis paquetes" },
+      { value: "margen", label: "No sé cuánto me deja cada venta" },
     ],
   },
 
-  // ── 2. Cómo vendes ───────────────────────────────────────────────────────
-  {
-    id: "hasWebsite",
-    step: 2,
-    kind: "single",
-    label: "¿Tienes sitio web hoy?",
-    required: true,
-    feeds: ["presencia"],
-    options: [
-      { value: "no", label: "No tengo" },
-      { value: "redes", label: "Solo redes sociales" },
-      { value: "viejo", label: "Tengo uno, pero está desactualizado" },
-      { value: "si", label: "Sí, y funciona bien" },
-    ],
-  },
+  // ── 3. Cómo trabajas hoy ─────────────────────────────────────────────────────
   {
     id: "acquisition",
-    step: 2,
+    step: 3,
     kind: "multi",
     label: "¿Por dónde te llegan los clientes?",
     required: true,
@@ -147,7 +130,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     id: "closeProcess",
-    step: 2,
+    step: 3,
     kind: "single",
     label: "Cuando alguien se interesa, ¿cómo sigue el proceso?",
     required: true,
@@ -159,8 +142,6 @@ export const QUESTIONS: Question[] = [
       { value: "automatizado", label: "El cliente puede avanzar solo" },
     ],
   },
-
-  // ── 3. Cómo operas ───────────────────────────────────────────────────────
   {
     id: "manualWork",
     step: 3,
@@ -194,7 +175,21 @@ export const QUESTIONS: Question[] = [
     ],
   },
 
-  // ── 4. Tus clientes ──────────────────────────────────────────────────────
+  // ── 4. Qué necesitas ─────────────────────────────────────────────────────
+  {
+    id: "hasWebsite",
+    step: 4,
+    kind: "single",
+    label: "¿Tienes sitio web hoy?",
+    required: true,
+    feeds: ["presencia"],
+    options: [
+      { value: "no", label: "No tengo" },
+      { value: "redes", label: "Solo redes sociales" },
+      { value: "viejo", label: "Tengo uno, pero está desactualizado" },
+      { value: "si", label: "Sí, y funciona bien" },
+    ],
+  },
   {
     id: "customerAsks",
     step: 4,
@@ -243,41 +238,9 @@ export const QUESTIONS: Question[] = [
       { value: "mas10", label: "Más de 10" },
     ],
   },
-
-  // ── 5. Prioridad ─────────────────────────────────────────────────────────
-  {
-    id: "pricingClarity",
-    step: 5,
-    kind: "single",
-    label: "¿Qué tan claro tienes cuánto cobrar y qué ofrecer?",
-    why: "A veces el primer paso no es construir nada, sino ordenar precios y oferta.",
-    required: true,
-    feeds: ["adquisicion", "escalabilidad"],
-    options: [
-      { value: "claro", label: "Lo tengo claro" },
-      { value: "duda", label: "Dudo de mis precios o de mis paquetes" },
-      { value: "margen", label: "No sé cuánto me deja cada venta" },
-    ],
-  },
-  {
-    id: "priority",
-    step: 5,
-    kind: "single",
-    label: "Si pudieras resolver una sola cosa este año, ¿cuál sería?",
-    required: true,
-    feeds: ["presencia", "adquisicion", "operacion", "clientes"],
-    options: [
-      { value: "vender-mas", label: "Que me encuentren y me compren más" },
-      { value: "menos-manual", label: "Dejar de hacer tanto a mano" },
-      { value: "atender-mejor", label: "Que mis clientes resuelvan solos" },
-      { value: "ordenar", label: "Tener el negocio ordenado y medido" },
-      { value: "crecer", label: "Poder crecer sin que se caiga todo" },
-      { value: "no-se", label: "No sé por dónde empezar" },
-    ],
-  },
   {
     id: "timeline",
-    step: 5,
+    step: 4,
     kind: "single",
     label: "¿Para cuándo te gustaría tenerlo funcionando?",
     required: true,
@@ -287,6 +250,49 @@ export const QUESTIONS: Question[] = [
       { value: "normal", label: "En los próximos meses" },
       { value: "explorando", label: "Estoy explorando, sin prisa" },
     ],
+  },
+
+  // ── 5. Para ajustar el resultado (opcional) ─────────────────────────────────────────────────────
+  {
+    id: "size",
+    step: 5,
+    kind: "single",
+    label: "¿De qué tamaño es el equipo?",
+    why: "Cambia qué tanto sentido tiene automatizar y con qué orden. Si lo dejas vacío, no suponemos equipo.",
+    required: false,
+    feeds: ["operacion", "escalabilidad"],
+    options: [
+      { value: "solo", label: "Solo yo" },
+      { value: "2-5", label: "2 a 5 personas" },
+      { value: "6-20", label: "6 a 20 personas" },
+      { value: "20+", label: "Más de 20" },
+    ],
+  },
+  {
+    id: "revenue",
+    step: 5,
+    kind: "single",
+    label: "¿En qué rango están tus ingresos mensuales?",
+    why: "Nos ayuda a dimensionar qué inversión y qué alcance tienen sentido para el tamaño actual del negocio. No cambia el diagnóstico, sí el orden de lo que conviene construir primero.",
+    required: false,
+    feeds: ["escalabilidad"],
+    options: [
+      { value: "menos-50k", label: "Menos de $50,000" },
+      { value: "50k-150k", label: "$50,000 a $150,000" },
+      { value: "150k-500k", label: "$150,000 a $500,000" },
+      { value: "500k+", label: "Más de $500,000" },
+      { value: "prefiero-no", label: "Prefiero no decirlo" },
+    ],
+  },
+  {
+    id: "businessName",
+    step: 5,
+    kind: "text",
+    label: "¿Cómo se llama tu negocio?",
+    why: "Solo para personalizar el resultado en pantalla. No se envía a ningún lado a menos que tú nos contactes.",
+    placeholder: "Ej. Taquería El Güero",
+    required: false,
+    feeds: ["presencia"],
   },
 ]
 
@@ -326,4 +332,27 @@ export function isStepComplete(step: number, answers: Answers): boolean {
     if (Array.isArray(v)) return v.length > 0
     return typeof v === "string" && v.trim().length > 0
   })
+}
+
+/**
+ * Lo ya contestado en un paso, en palabras: «Restaurante o alimentos», «3
+ * opciones». Se muestra bajo «Paso X de 5» para que la persona vea que sus
+ * respuestas se quedaron. Nunca incluye el nombre del negocio: es una línea
+ * que se ve en pantalla compartida y no hace falta.
+ */
+export function answeredSummary(step: number, answers: Answers): string[] {
+  const out: string[] = []
+  for (const q of questionsForStep(step, answers)) {
+    if (q.kind === "text") continue
+    const v = answers[q.id]
+    const list = Array.isArray(v) ? v : v ? [v] : []
+    if (list.length === 0) continue
+    if (q.kind === "multi" && list.length > 1) {
+      out.push(`${list.length} opciones`)
+      continue
+    }
+    const label = q.options?.find((o) => o.value === list[0])?.label
+    if (label) out.push(label)
+  }
+  return out
 }

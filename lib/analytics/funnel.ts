@@ -106,6 +106,8 @@ const STAGE_BY_EVENT: Record<string, FunnelStage> = {
   support_escalated: "high_intent",
   product_trial_clicked: "high_intent",
 
+  analysis_exported: "high_intent",
+
   analysis_completed: "converted",
 }
 

@@ -12,6 +12,7 @@ import {
   SolutionPrice,
 } from "@/components/solutions/SolutionShell"
 import { getSolution } from "@/lib/solutions"
+import { analisisHref } from "@/lib/motor/origen"
 
 const solution = getSolution("software-a-medida")!
 
@@ -228,7 +229,7 @@ export default function SoftwareAMedidaPage() {
                   sitio más que una aplicación construida desde tu proceso, el
                   nivel de Plataforma empieza en{" "}
                   {siteConfig.pricing.offerLabelIva("plataforma")}. El{" "}
-                  <Link href="/analisis" className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]">
+                  <Link href={analisisHref("software-a-medida")} className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]">
                     Motor de Análisis
                   </Link>{" "}
                   te dice qué conviene construir primero y desde dónde parte la

@@ -27,6 +27,8 @@ export type AnalyticsEvent =
   | "analysis_progressed"
   | "analysis_completed"
   | "analysis_contact_clicked"
+  | "analysis_exported"
+  | "calculator_used"
   | "cta_analysis_clicked"
   | "cta_contact_clicked"
   | "whatsapp_clicked"

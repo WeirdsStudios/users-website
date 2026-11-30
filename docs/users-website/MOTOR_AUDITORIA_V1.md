@@ -167,3 +167,16 @@ Archivo de pruebas por tabla para `diagnose()`. Defaults comunes: `size 2-5`, `r
 
 ## 9. Criterio de «terminado»
 `npx tsc --noEmit`, `npm run lint` y las pruebas del Motor pasan; ninguna aparición de «Web Activa», «web-activa» (fuera del mapa de compatibilidad), «ACTIIVA» o «producto» en `lib/motor`, `components/motor`, `app/analisis` y `app/api/analisis`; el flujo completo se recorre en el navegador con tres perfiles distintos.
+
+## 10. Fase 4 — flujo del Diagnóstico (cambios)
+
+- **Pasos (5):** 1 Tu negocio (giro) · 2 Qué quieres mejorar (prioridad, claridad de precios) · 3 Cómo trabajas hoy (clientes, cierre, trabajo a mano, herramientas) · 4 Qué necesitas (sitio actual, qué preguntan, qué haría el sitio, productos, urgencia) · 5 Para ajustar el resultado, **opcional** (equipo, ingresos, nombre del negocio al final).
+- **Sin tamaño de equipo** no se supone equipo: la regla de App a medida exige un equipo declarado distinto de «solo yo».
+- **Sin datos de contacto** nunca para ver el resultado; el contacto solo se pide al enviar el lead.
+- **Antes de empezar:** pantalla con un ejemplo (rotulado como tal) del resultado.
+- **Resultado:** «Resolver hoy» (oportunidad 1) / «Dejar para después» (el resto); con `offer = null` se muestra «Todavía no construyas nada» y las columnas lo dicen en vez de rellenar.
+- **PDF:** `window.print()` con estilos de impresión (`.motor-print` en globals.css). **Compartir:** `navigator.share` o copiar; el resumen no lleva nombre del negocio ni ingresos (`lib/motor/share.ts`).
+- **`?desde=<slug>`** (`lib/motor/origen.ts`): marca la respuesta probable (nunca giro/tamaño/ingresos), lo dice en pantalla y viaja a analítica (`solution`/`project`) y al lead (`diagnostico.desde`, solo slugs conocidos).
+- **Calculadora** (`/calculadora`, `lib/motor/costo.ts`): sin valores por defecto, sin comparar con precios de USERS, resultado «hipotético». Eventos nuevos: `analysis_exported`, `calculator_used`.
+- Borrador en `sessionStorage` pasó a `users-motor-v4`.
+

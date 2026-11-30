@@ -15,7 +15,18 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import { diagnose, casoComparableSlug } from "@/lib/motor/diagnose"
-import { QUESTIONS, isStepComplete, pruneHidden, questionsForStep, type Answers } from "@/lib/motor/questions"
+import {
+  QUESTIONS,
+  STEPS,
+  answeredSummary,
+  isStepComplete,
+  pruneHidden,
+  questionsForStep,
+  type Answers,
+} from "@/lib/motor/questions"
+import { ORIGENES, analisisHref, resolverOrigen } from "@/lib/motor/origen"
+import { mensajeWhatsApp, resumenCompartible } from "@/lib/motor/share"
+import { calcularCosto } from "@/lib/motor/costo"
 import { normalizeOfferId } from "@/lib/offer-id"
 import { getProject } from "@/lib/projects"
 import { siteConfig } from "@/lib/site-config"
@@ -260,8 +271,8 @@ test("showIf: «cuántos productos» solo existe para quien vende", () => {
   assert.ok(!questionsForStep(4, sinVender).some((q) => q.id === "catalogSize"))
   assert.ok(questionsForStep(4, vende).some((q) => q.id === "catalogSize"))
 
-  // Oculta no es obligatoria; visible sí.
-  const paso4 = { customerAsks: ["precios"] }
+  // Oculta no es obligatoria; visible sí. (Paso 4 completo salvo lo que se prueba.)
+  const paso4 = { hasWebsite: "no", customerAsks: ["precios"], timeline: "normal" }
   assert.equal(isStepComplete(4, { ...paso4, siteDoes: ["cotizar"] }), true)
   assert.equal(isStepComplete(4, { ...paso4, siteDoes: ["vender"] }), false)
   assert.equal(isStepComplete(4, { ...paso4, siteDoes: ["vender"], catalogSize: "hasta10" }), true)
@@ -273,4 +284,105 @@ test("showIf: «cuántos productos» solo existe para quien vende", () => {
 
 test("cada pregunta declara a qué dimensión alimenta", () => {
   for (const q of QUESTIONS) assert.ok(q.feeds.length > 0, q.id)
+})
+
+// ── Fase 4: el nuevo orden del cuestionario ──────────────────────────────────
+
+/** Lo mínimo que exige el cuestionario: nada de tamaño, ingresos ni nombre. */
+const SOLO_OBLIGATORIAS: Answers = {
+  industry: "servicios", priority: "vender-mas", pricingClarity: "claro",
+  acquisition: ["recomendacion", "whatsapp"], closeProcess: "manual-cotiza",
+  manualWork: ["clientes"], tools: "excel", hasWebsite: "viejo",
+  customerAsks: ["precios"], siteDoes: ["cotizar"], timeline: "normal",
+}
+
+test("Fase 4 · el orden es giro → mejorar → cómo trabajas → qué necesitas → opcionales", () => {
+  assert.equal(STEPS.length, 5)
+  const paso = (id: string) => QUESTIONS.find((q) => q.id === id)!.step
+  assert.equal(paso("industry"), 1)
+  assert.equal(paso("priority"), 2)
+  assert.ok(paso("manualWork") === 3 && paso("acquisition") === 3)
+  assert.ok(paso("siteDoes") === 4 && paso("timeline") === 4)
+  // Lo que se siente personal va al final y es opcional.
+  for (const id of ["size", "revenue", "businessName"]) {
+    assert.equal(paso(id), 5, id)
+    assert.equal(QUESTIONS.find((q) => q.id === id)!.required, false, id)
+  }
+  // Toda pregunta cae en un paso que existe y todo paso tiene preguntas.
+  for (const q of QUESTIONS) assert.ok(q.step >= 1 && q.step <= STEPS.length, q.id)
+  for (const s of STEPS) assert.ok(questionsForStep(s.n, SOLO_OBLIGATORIAS).length > 0, `paso ${s.n}`)
+})
+
+test("Fase 4 · el diagnóstico se ve sin tamaño, ingresos, nombre ni datos de contacto", () => {
+  for (const s of STEPS) assert.equal(isStepComplete(s.n, SOLO_OBLIGATORIAS), true, `paso ${s.n}`)
+  assert.equal(isStepComplete(5, {}), true) // el paso 5 se puede pasar en blanco
+  const d = diagnose(SOLO_OBLIGATORIAS, "TEST")
+  assert.ok(d.headline.length > 0)
+  assert.ok(d.recomendacion.title.length > 0)
+  assert.match(d.ref, /^TEST$/)
+})
+
+test("Fase 4 · sin dato de equipo no se supone equipo: no salta a App a medida", () => {
+  const procesos = perfil({
+    industry: "b2b", hasWebsite: "viejo", acquisition: ["recomendacion"],
+    closeProcess: "manual-cotiza", manualWork: ["cobros", "inventario", "reportes", "clientes"],
+    tools: "apps", customerAsks: ["estado", "precios"], siteDoes: ["informar"], priority: "menos-manual",
+  })
+  const conEquipo = diagnose({ ...procesos, size: "6-20" }, "T").recomendacion.offer
+  const sinDato = diagnose({ ...procesos, size: undefined }, "T").recomendacion.offer
+  assert.equal(conEquipo, "app-a-medida")
+  assert.notEqual(sinDato, "app-a-medida")
+})
+
+test("Fase 4 · el resumen bajo «Paso X de 5» dice lo contestado sin el nombre del negocio", () => {
+  assert.deepEqual(answeredSummary(1, {}), [])
+  assert.deepEqual(answeredSummary(1, { industry: "retail" }), ["Tienda o comercio"])
+  assert.deepEqual(answeredSummary(3, { manualWork: ["agenda", "cobros"] }), ["2 opciones"])
+  assert.deepEqual(answeredSummary(5, { businessName: "Taquería Secreta" }), [])
+})
+
+test("Fase 4 · ?desde= solo marca respuestas que existen y nunca datos del negocio", () => {
+  for (const [slug, o] of Object.entries(ORIGENES)) {
+    for (const [id, valor] of Object.entries(o.prefill)) {
+      const q = QUESTIONS.find((x) => x.id === id)
+      assert.ok(q, `${slug}: la pregunta ${id} no existe`)
+      assert.ok(!["industry", "size", "revenue", "businessName"].includes(id), `${slug}: marca ${id}`)
+      for (const v of Array.isArray(valor) ? valor : [valor])
+        assert.ok(q!.options?.some((op) => op.value === v), `${slug}: ${id}=${v} no es una opción`)
+    }
+  }
+  assert.equal(resolverOrigen("cotizadores-digitales")?.origen.etiqueta, "Cotizadores digitales")
+  assert.equal(resolverOrigen("  COTIZADORES-DIGITALES ")?.slug, "cotizadores-digitales")
+  assert.equal(resolverOrigen("__proto__"), null)
+  assert.equal(resolverOrigen("no-existe"), null)
+  assert.equal(analisisHref("pitahaya"), "/analisis?desde=pitahaya")
+  assert.equal(analisisHref("greek-gym"), "/analisis")
+  assert.equal(analisisHref(), "/analisis")
+})
+
+test("Fase 4 · el mensaje de WhatsApp lleva giro, prioridad, nivel y referencia; no ingresos ni nombre", () => {
+  const a = { ...PERFILES["3 · Imprenta que cotiza a mano"], businessName: "Imprenta Secreta", revenue: "500k+" }
+  const d = diagnose(a, "DX-ABC12")
+  const msg = mensajeWhatsApp(d, a, "Cotizadores digitales")
+  assert.match(msg, /Negocio: Servicios profesionales/)
+  assert.match(msg, new RegExp(`Prioridad: ${d.prioridad.label}`))
+  assert.match(msg, /Nivel sugerido: Sitio Funcional/)
+  assert.match(msg, /Referencia: DX-ABC12/)
+  assert.match(msg, /Vengo de: Cotizadores digitales/)
+  assert.doesNotMatch(msg, /Secreta|500|ingres/i)
+  assert.doesNotMatch(resumenCompartible(d, a), /Quiero platicar/)
+})
+
+test("Fase 4 · calculadora: solo multiplica lo que la persona escribe", () => {
+  const vacio = calcularCosto({ horasSemana: null, valorHora: null, perdidosMes: null, ticket: null, porcentajeCompra: null })
+  assert.equal(vacio.vacio, true)
+  assert.equal(vacio.totalAnio, 0)
+  const r = calcularCosto({ horasSemana: 10, valorHora: 100, perdidosMes: 10, ticket: 1000, porcentajeCompra: 20 })
+  assert.equal(r.tiempoMes, Math.round(10 * 4.33 * 100))
+  assert.equal(r.ventasMes, 2000)
+  assert.equal(r.totalAnio, r.totalMes * 12)
+  // Un porcentaje de 500 no infla el resultado: se acota a 100.
+  assert.equal(calcularCosto({ horasSemana: null, valorHora: null, perdidosMes: 1, ticket: 100, porcentajeCompra: 500 }).ventasMes, 100)
+  // Negativos y NaN valen cero.
+  assert.equal(calcularCosto({ horasSemana: -5, valorHora: 100, perdidosMes: NaN, ticket: 100, porcentajeCompra: 50 }).vacio, true)
 })

@@ -12,6 +12,7 @@ import {
 } from "@/components/solutions/SolutionShell"
 import { getSolution } from "@/lib/solutions"
 import { siteConfig, defaultOgImage } from "@/lib/site-config"
+import { analisisHref } from "@/lib/motor/origen"
 
 const solution = getSolution("desarrollo-web")!
 
@@ -274,7 +275,7 @@ export default function DesarrolloWebPage() {
 
               <p className="text-[#8A8A8A] text-sm mt-5 leading-relaxed max-w-prose">
                 El{" "}
-                <Link href="/analisis" className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]">
+                <Link href={analisisHref("desarrollo-web")} className="text-[#4cfc0f] underline decoration-[#4cfc0f]/50 underline-offset-[3px] hover:decoration-[#4cfc0f]">
                   Motor de Análisis
                 </Link>{" "}
                 te dice por dónde conviene empezar con tus datos, en unos

@@ -1,7 +1,8 @@
 "use client"
 
 import Link from "next/link"
-import { STATE_LABEL, HORIZON_LABEL, type Diagnosis, type DimensionState } from "@/lib/motor/types"
+import { STATE_LABEL, type Diagnosis, type DimensionState } from "@/lib/motor/types"
+import { Check, Clock } from "lucide-react"
 import { PROJECT_STATUS_FRASE, PROJECT_STATUS_LABEL } from "@/lib/projects"
 import { siteConfig, tienePrecio } from "@/lib/site-config"
 import { CTA } from "@/lib/cta"
@@ -59,6 +60,8 @@ export default function DiagnosisView({
 }) {
   const d = diagnosis
   const rec = d.recomendacion
+  const hoy = d.oportunidades.filter((o) => o.horizon === "ahora")
+  const despues = d.oportunidades.filter((o) => o.horizon !== "ahora")
   let bloque = 0
   const num = () => String(++bloque).padStart(2, "0")
 
@@ -71,7 +74,7 @@ export default function DiagnosisView({
   return (
     <div className="text-white">
       {/* ── 1. Resumen ── */}
-      <header>
+      <div>
         <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#4cfc0f]">
           Diagnóstico digital USERS
           {businessName ? ` · ${businessName}` : ""}
@@ -86,7 +89,7 @@ export default function DiagnosisView({
             ({STATE_LABEL[d.prioridad.state]})
           </span>
         </p>
-      </header>
+      </div>
 
       <div className="mt-8">
         {/* ── 2. Qué vemos ── */}
@@ -122,6 +125,8 @@ export default function DiagnosisView({
                       <span
                         key={i}
                         aria-hidden="true"
+                        // Relleno: conserva su color al imprimir. Vacío: solo contorno.
+                        {...(i <= st.fill ? { "data-print-keep": "" } : { "data-print-empty": "" })}
                         className={`w-4 sm:w-6 h-1.5 ${i <= st.fill ? st.dot : "bg-[#242424]"}`}
                       />
                     ))}
@@ -136,30 +141,76 @@ export default function DiagnosisView({
           </ul>
         </Block>
 
-        {/* ── 4. Oportunidades ── */}
-        {d.oportunidades.length > 0 && (
-          <Block n={num()} title="Por dónde empezar">
-            <ol className="space-y-3">
-              {d.oportunidades.map((o) => (
-                <li key={o.title} className="border border-[#242424] bg-[#0E0E0E] p-4">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4cfc0f]">
-                    {HORIZON_LABEL[o.horizon]}
-                  </p>
-                  <p className="text-sm font-semibold text-white mt-2">{o.title}</p>
-                  <p className="text-[#8A8A8A] text-[13px] mt-1.5 leading-relaxed">{o.body}</p>
-                  {o.solution && (
-                    <Link
-                      href={o.solution}
-                      className="inline-block font-mono text-[10px] text-white border-b border-[#4cfc0f] mt-3 pb-0.5 hover:text-[#4cfc0f] transition-colors"
-                    >
-                      Ver cómo lo resolvemos →
-                    </Link>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </Block>
-        )}
+        {/* ── 4. Resolver hoy / Dejar para después ──
+            Las oportunidades ya vienen ordenadas por peso: la primera es la
+            que más urge. Solo esa es «hoy»; el resto puede esperar. Cuando no
+            hay nada que construir, las dos columnas lo dicen en vez de
+            quedarse vacías o inventar trabajo. */}
+        <Block n={num()} title="Qué resolver hoy y qué esperar">
+          {rec.offer === null && (
+            <div className="border border-[#4cfc0f]/40 bg-[#0E0E0E] p-4 lg:p-5 mb-4">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4cfc0f]">
+                Nuestra recomendación honesta
+              </p>
+              <p className="text-base lg:text-lg font-bold text-white mt-2">
+                Todavía no construyas nada.
+              </p>
+              <p className="text-[#B0B0B0] text-sm mt-2 leading-relaxed">
+                Por tus respuestas, hoy no hace falta construir nada. Más abajo te explicamos por qué.
+              </p>
+            </div>
+          )}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="border border-[#4cfc0f]/35 bg-[#0E0E0E] p-4">
+              <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#4cfc0f]">
+                <Check className="w-3 h-3" aria-hidden="true" /> Resolver hoy
+              </p>
+              {hoy.length > 0 ? (
+                <ul className="mt-3 space-y-3.5">
+                  {hoy.map((o) => (
+                    <li key={o.title}>
+                      <p className="text-sm font-semibold text-white">{o.title}</p>
+                      <p className="text-[#8A8A8A] text-[13px] mt-1.5 leading-relaxed">{o.body}</p>
+                      {o.solution && (
+                        <Link
+                          href={o.solution}
+                          className="inline-block font-mono text-[10px] text-white border-b border-[#4cfc0f] mt-2.5 pb-0.5 hover:text-[#4cfc0f] transition-colors print:hidden"
+                        >
+                          Ver cómo lo resolvemos →
+                        </Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-[#B0B0B0] text-sm mt-3 leading-relaxed">
+                  Nada urgente. Lo que tienes está funcionando.
+                </p>
+              )}
+            </div>
+            <div className="border border-[#242424] bg-[#0E0E0E] p-4">
+              <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#8A8A8A]">
+                <Clock className="w-3 h-3" aria-hidden="true" /> Dejar para después
+              </p>
+              {despues.length > 0 ? (
+                <ul className="mt-3 space-y-3.5">
+                  {despues.map((o) => (
+                    <li key={o.title}>
+                      <p className="text-sm font-semibold text-white">{o.title}</p>
+                      <p className="text-[#8A8A8A] text-[13px] mt-1.5 leading-relaxed">{o.body}</p>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-[#B0B0B0] text-sm mt-3 leading-relaxed">
+                  {rec.offer === null
+                    ? "Todo lo demás: no hace falta construir nada todavía."
+                    : "Nada más por ahora: con lo de hoy alcanza para arrancar."}
+                </p>
+              )}
+            </div>
+          </div>
+        </Block>
 
         {/* ── 5 + 6. Recomendación y alcance ── */}
         <Block n={num()} title="Nuestra recomendación inicial">
@@ -170,7 +221,7 @@ export default function DiagnosisView({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5 pt-5 border-t border-[#1F1F1F]">
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4cfc0f]">
-                  Fase inicial
+                  Primera etapa
                 </p>
                 <ul className="mt-2 space-y-1.5">
                   {d.recomendacion.fase_inicial.map((f) => (
@@ -182,7 +233,7 @@ export default function DiagnosisView({
               </div>
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8A8A8A]">
-                  Puede venir después
+                  Segunda etapa
                 </p>
                 <ul className="mt-2 space-y-1.5">
                   {d.recomendacion.evolucion.map((f) => (
@@ -322,6 +373,13 @@ export default function DiagnosisView({
         </button>
         <p className="font-mono text-[10px] text-[#8A8A8A] mt-3">
           Referencia {d.ref} · sin compromiso
+        </p>
+        <p className="text-[#8A8A8A] text-[12px] mt-3 leading-relaxed print:hidden">
+          ¿Quieres ver cuánto te cuesta seguir trabajando igual?{" "}
+          <Link href="/calculadora" className="text-white underline underline-offset-4 hover:text-[#4cfc0f]">
+            Usa la calculadora con tus propios números
+          </Link>
+          .
         </p>
       </div>
     </div>

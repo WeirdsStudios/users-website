@@ -7,6 +7,7 @@ import { SOLUTIONS, type Solution } from "@/lib/solutions"
 import ViewTracker from "@/components/analytics/ViewTracker"
 import { CTA } from "@/lib/cta"
 import { tienePagina } from "@/lib/projects"
+import { analisisHref } from "@/lib/motor/origen"
 
 /**
  * Carcasa común de las landing de solución: breadcrumb, encabezado, cierre y
@@ -89,7 +90,7 @@ export function SolutionHeader({
 
         <div className="flex flex-col sm:flex-row gap-3 mt-7">
           <Link
-            href="/analisis"
+            href={analisisHref(solution.slug)}
             className="group bg-[#4cfc0f] text-black font-bold px-6 py-4 text-[15px] inline-flex items-center justify-center gap-2.5 transition-all hover:shadow-[0_0_32px_rgba(76,252,15,0.4)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             {CTA.analizar}
@@ -294,7 +295,7 @@ export function SolutionFooterNav({ current }: { current: string }) {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 mt-6">
             <Link
-              href="/analisis"
+              href={analisisHref(current)}
               className="group bg-[#4cfc0f] text-black font-bold px-6 py-4 text-[15px] inline-flex items-center justify-center gap-2.5 transition-all hover:shadow-[0_0_32px_rgba(76,252,15,0.4)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               {CTA.analizar}
