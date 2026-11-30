@@ -316,7 +316,7 @@ export const siteConfig = {
      * promete un plazo que nadie ha confirmado. Al escribirlo aquí aparece solo
      * en Contacto («Respondemos {…}»).
      */
-    responseTime: null as string | null,
+    responseTime: "en menos de 24 horas" as string | null,
     /**
      * Agenda de 15 minutos con Google Calendar (D7). `null` hasta tener el
      * enlace de citas; sin él, «Llamada de 15 minutos» se pide por WhatsApp.
