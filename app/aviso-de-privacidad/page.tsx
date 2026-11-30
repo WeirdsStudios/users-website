@@ -13,8 +13,12 @@ import ConsentPreferencesLink from "@/components/consent/ConsentPreferencesLink"
  * responsable real.
  *
  * USERS opera como persona física. NO se menciona ninguna sociedad porque no
- * existe todavía, y el RFC no se publica: no hay obligación confirmada de
- * exhibirlo aquí y publicarlo sin necesidad es exponer un dato de más.
+ * existe todavía. El RFC no va en este aviso.
+ *
+ * Revisado contra la LFPDPPP vigente desde el 21 de marzo de 2025 (aviso
+ * integral: datos tratados, finalidades que requieren consentimiento,
+ * mecanismo para revocarlo y medios para limitar el uso). Es una revisión
+ * técnica de cobertura, no una opinión legal.
  *
  * PENDIENTE DE REVISIÓN LEGAL antes de activar los pixels de Meta o Google.
  * La clasificación contractual de cada proveedor —encargado, responsable
@@ -94,11 +98,27 @@ export default function AvisoDePrivacidadPage() {
 
             <Section title="Qué datos recopilamos">
               <p>
+                Este es nuestro aviso de privacidad integral y está siempre
+                disponible en esta página. Los datos que recopilamos son de
+                identificación y contacto (nombre, correo, WhatsApp) y de tu
+                negocio (nombre, giro, tamaño, necesidades). No te pedimos datos
+                personales sensibles, como salud, creencias, origen étnico o
+                situación financiera; te pedimos no escribirlos en los campos
+                abiertos.
+              </p>
+              <p>
                 <strong className="text-white">Motor de Análisis.</strong> Si
                 completas el diagnóstico, guardamos lo que escribes sobre tu
                 negocio —nombre, giro, tamaño, necesidades— junto con tu nombre
                 de contacto, correo y WhatsApp. Es la única parte del sitio donde
                 pedimos datos personales, y siempre los das tú.
+              </p>
+              <p>
+                <strong className="text-white">Contacto y agenda.</strong> Si nos
+                escribes desde el formulario de contacto guardamos tu nombre,
+                correo, WhatsApp, el nombre de tu negocio, tu mensaje y la página
+                desde la que escribiste. Si agendas una reunión, la reserva se
+                hace en Google Calendar y se rige también por sus condiciones.
               </p>
               <p>
                 <strong className="text-white">Centro de Atención.</strong> La
@@ -121,6 +141,11 @@ export default function AvisoDePrivacidadPage() {
             </Section>
 
             <Section title="Para qué los usamos">
+              <p>
+                Las primeras tres finalidades son necesarias para atender lo que
+                nos pides y no requieren un consentimiento adicional. Las dos
+                últimas —medición y publicidad— solo se activan si las aceptas.
+              </p>
               <ul className="list-disc pl-5 space-y-2">
                 <li>Prepararte un diagnóstico de tu negocio y darle seguimiento.</li>
                 <li>Contactarte para dar seguimiento a lo que solicitaste.</li>
@@ -211,8 +236,23 @@ export default function AvisoDePrivacidadPage() {
                 >
                   {legal.correoPrivacidad}
                 </a>{" "}
-                indicándonos qué necesitas y cómo contactarte. Te respondemos por
-                la misma vía.
+                indicándonos tu nombre, qué derecho quieres ejercer, a qué datos se
+                refiere y cómo contactarte. Te respondemos por la misma vía y
+                dentro de los plazos que marca la ley. Ejercer estos derechos no
+                tiene costo.
+              </p>
+              <p>
+                <strong className="text-white">Retirar tu consentimiento.</strong>{" "}
+                Puedes retirarlo cuando quieras, sin efectos hacia atrás. Para
+                medición y publicidad, usa las preferencias de cookies de abajo.
+                Para dejar de recibir seguimiento o pedir que borremos tus datos,
+                escríbenos al correo de privacidad.
+              </p>
+              <p>
+                Si consideras que no atendimos tu solicitud como debíamos, puedes
+                acudir a la Secretaría Anticorrupción y Buen Gobierno, la
+                autoridad en materia de protección de datos personales en
+                posesión de particulares.
               </p>
             </Section>
 
