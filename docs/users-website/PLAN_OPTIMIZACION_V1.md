@@ -182,3 +182,26 @@ Preguntas nuevas, colocadas donde se decide (Home, Contacto, página de cada niv
 4. **Perfil de Negocio de Google**: crear o reclamar el perfil con nombre, categoría, servicios, sitio `https://www.users.mx` y WhatsApp igual que en el sitio.
 5. **Enlaces**: «Sitio por USERS» con enlace en los sitios de clientes, perfiles de WhatsApp/Instagram/LinkedIn con el mismo nombre y sitio, y los directorios que apliquen.
 6. **LCP de la Home**: la simulación daba ~3.6 s; el objetivo es menos de 2.5 s. Se mide con PageSpeed/Search Console una vez en producción.
+
+---
+
+## Actualización del 2026-11-30 (tarde)
+
+**Hecho**
+- Supabase: producción apuntaba a un proyecto inexistente (`dehgbu…`, desde el 15 de nov). Ahora usa `users-mx-motor` (`uoewgj…`), con llaves nuevas en Vercel (Production y Preview).
+- Base de datos: creada `crm_events`; agregadas a `analisis_negocio` las columnas `respuestas`, `diagnostico` y `referencia` (estaban en `supabase/schema.sql` pero no aplicadas). Probado: el formulario guarda la fila y manda el correo.
+- Ping diario `/api/keepalive` (tarea en `vercel.json`) para que el plan gratuito no pause el proyecto. **Quitarlo cuando el proyecto pase a Pro.**
+- Precio de Sitio Funcional: $9,800 MXN con IVA (`COMMERCIAL_OFFERS` en `lib/site-config.ts`).
+- Barra superior: solo «Soy cliente»; WhatsApp otra vez flotante, con mensaje según la página.
+- Contacto: «Respondemos en menos de 24 horas» y llamada de 15 min con Google Calendar.
+- Objeciones: costo del año 2 sin cifra, se define en la reunión de contratación. «Lo que ya tengo» y «publicidad» confirmadas.
+- Casos: Greek Gym aprox. 16 semanas; Las Frescas 6 semanas; testimonios de Framestein (Jonathan Ayala) y PITAHAYA (Karina Romero). No se muestra inversión.
+- SEO: Search Console verificado (DNS), sitemap enviado (29 páginas, correcto), 3 artículos nuevos con indexación solicitada; Perfil de Negocio creado (verificación en proceso, hasta 5 días); Bing importado desde Search Console. `users.mx` redirige 308 a `www.users.mx`.
+
+**Pendiente**
+- Pasar Supabase a Pro (Haza lo hará en estos días) y entonces quitar el ping.
+- Revisar el estado de la verificación del Perfil de Negocio y subirle logo y fotos.
+- Foto real, grabaciones y capturas reales (Home/Soluciones; PITAHAYA sin nombres reales).
+- Píxeles GA/Meta/Ads: esperan la revisión legal del aviso de privacidad.
+- Posible ajuste: Sitio Funcional dice «3 a 5 semanas» y el caso Las Frescas tardó 6.
+- La pregunta del Centro de Ayuda «¿Quién paga el hosting y el dominio?» todavía cita el precio del plan de seguimiento.
