@@ -105,6 +105,10 @@ const nextConfig: NextConfig = {
           { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'" },
         ],
       },
+      ...["/cuenta/activar", "/cuenta/expedientes/activar", "/auth/confirm"].map((source) => ({
+        source,
+        headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
+      })),
       ...["/verificar/:path*"].map((source) => ({
         source,
         headers: [

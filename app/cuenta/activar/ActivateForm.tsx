@@ -3,8 +3,12 @@
 import { useActionState } from "react"
 import { acceptInvitation } from "./actions"
 
-export default function ActivateForm({ token, type }: { token: string; type: string }) {
-  const [state, action, pending] = useActionState(acceptInvitation, {})
+export default function ActivateForm({ token, type, destination }: {
+  token: string
+  type: string
+  destination: "business" | "dossier"
+}) {
+  const [state, action, pending] = useActionState(acceptInvitation.bind(null, destination), {})
   return (
     <form action={action} className="mt-6 space-y-4">
       <input type="hidden" name="token" value={token} />

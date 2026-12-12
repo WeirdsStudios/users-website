@@ -15,6 +15,19 @@ export type RegisterBusinessState = { ok?: boolean; message?: string }
 
 type AccessEmailKind = "invite" | "recovery"
 
+function activationLink(token: string, type: AccessEmailKind) {
+  const url = new URL("/cuenta/activar", getSiteUrl())
+  url.searchParams.set("token_hash", token)
+  url.searchParams.set("type", type)
+  return url.href
+}
+
+function refreshClientRegistration() {
+  for (const path of ["/crm", "/crm/leads", "/crm/clientes", "/crm/empresas", "/admin", "/admin/leads", "/admin/clientes", "/admin/empresas"]) {
+    revalidatePath(path)
+  }
+}
+
 function escapeHtml(value: string): string {
   return value.replace(/[&<>'"]/g, (character) => {
     const entities: Record<string, string> = {
@@ -117,24 +130,24 @@ export async function convertLeadToClient(
       email: ownerEmail,
       options: { redirectTo: `${getSiteUrl()}/cuenta/configurar` },
     })
-    if (error || !data.user || !data.properties?.action_link) {
+    if (error || !data.user || !data.properties?.hashed_token) {
       return { ok: false, message: "No se pudo preparar la invitación para el propietario." }
     }
     user = data.user
     createdForInvite = true
     accessEmailKind = "invite"
-    actionLink = data.properties.action_link
+    actionLink = activationLink(data.properties.hashed_token, accessEmailKind)
   } else if (!user.email_confirmed_at && !user.last_sign_in_at) {
     const { data, error } = await supabase.auth.admin.generateLink({
       type: "recovery",
       email: ownerEmail,
       options: { redirectTo: `${getSiteUrl()}/cuenta/configurar` },
     })
-    if (error || !data.properties?.action_link) {
+    if (error || !data.properties?.hashed_token) {
       return { ok: false, message: "No se pudo preparar un nuevo acceso para el propietario." }
     }
     accessEmailKind = "recovery"
-    actionLink = data.properties.action_link
+    actionLink = activationLink(data.properties.hashed_token, accessEmailKind)
   }
 
   if (accessEmailKind && actionLink) {
@@ -167,7 +180,7 @@ export async function convertLeadToClient(
     return { ok: false, message: "No se pudo crear la cuenta; no se modificó el prospecto." }
   }
 
-  revalidatePath("/crm")
+  refreshClientRegistration()
   return {
     ok: true,
     message: createdForInvite
@@ -194,12 +207,16 @@ export async function registerBusiness(
   let actionLink: string | null = null
   if (!user) {
     const { data, error } = await supabase.auth.admin.generateLink({ type: "invite", email: ownerEmail, options: { redirectTo: `${getSiteUrl()}/cuenta/configurar` } })
-    if (error || !data.user || !data.properties?.action_link) return { ok: false, message: "No se pudo preparar la invitación." }
-    user = data.user; createdForInvite = true; accessEmailKind = "invite"; actionLink = data.properties.action_link
+    if (error || !data.user || !data.properties?.hashed_token) return { ok: false, message: "No se pudo preparar la invitación." }
+    user = data.user
+    createdForInvite = true
+    accessEmailKind = "invite"
+    actionLink = activationLink(data.properties.hashed_token, accessEmailKind)
   } else if (!user.email_confirmed_at && !user.last_sign_in_at) {
     const { data, error } = await supabase.auth.admin.generateLink({ type: "recovery", email: ownerEmail, options: { redirectTo: `${getSiteUrl()}/cuenta/configurar` } })
-    if (error || !data.properties?.action_link) return { ok: false, message: "No se pudo preparar el acceso." }
-    accessEmailKind = "recovery"; actionLink = data.properties.action_link
+    if (error || !data.properties?.hashed_token) return { ok: false, message: "No se pudo preparar el acceso." }
+    accessEmailKind = "recovery"
+    actionLink = activationLink(data.properties.hashed_token, accessEmailKind)
   }
   if (accessEmailKind && actionLink) {
     const deliveryError = await sendAccountAccessEmail({ email: ownerEmail, organizationName, actionLink, kind: accessEmailKind })
@@ -229,6 +246,6 @@ export async function registerBusiness(
     if (createdForInvite) await supabase.auth.admin.deleteUser(user.id)
     return { ok: false, message: "No se pudo vincular al propietario." }
   }
-  revalidatePath("/crm"); revalidatePath("/crm/leads"); revalidatePath("/crm/clientes")
+  refreshClientRegistration()
   return { ok: true, message: accessEmailKind ? `Negocio creado e invitación enviada a ${ownerEmail}.` : `Negocio creado y acceso vinculado a ${ownerEmail}.` }
 }

@@ -3,6 +3,7 @@ import { requireStaffIdentity } from "@/lib/account-auth"
 import { CRM_STATUS_LABELS, listCrmCompanies, listCrmContacts, listCrmNotes } from "@/lib/crm-v1"
 import { createCompany, createContact, createNote, updateStatus } from "../manage-actions"
 import { CrmCard, CrmEmpty, CrmField, CrmSelect, CrmShell, CrmSubmit } from "../CrmShell"
+import RegisterBusinessForm from "../RegisterBusinessForm"
 
 const companyStatuses = Object.entries(CRM_STATUS_LABELS.company) as [string, string][]
 
@@ -62,8 +63,15 @@ export default async function CompaniesPage() {
         </div>
 
         <div className="space-y-5">
+          <CrmCard id="nuevo-cliente">
+            <h2 className="text-lg font-semibold">Alta de cliente</h2>
+            <p className="mt-2 text-sm text-zinc-600">Crea el portal del negocio e invita al propietario por correo.</p>
+            <RegisterBusinessForm />
+          </CrmCard>
+
           <CrmCard>
             <h2 className="text-lg font-semibold">Nueva empresa</h2>
+            <p className="mt-2 text-sm text-zinc-600">Registro interno para el seguimiento comercial.</p>
             <form action={createCompany} className="mt-4 grid gap-3">
               <CrmField label="Nombre" name="name" required />
               <CrmSelect label="Estado" name="status" options={companyStatuses} defaultValue="prospect" />

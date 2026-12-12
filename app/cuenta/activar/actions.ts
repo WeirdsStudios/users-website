@@ -4,7 +4,11 @@ import { redirect } from "next/navigation"
 import { createSupabaseServerClient } from "@/lib/supabase/server"
 import { EXPEDIENTES } from "@/lib/expedientes/shared"
 
-export async function acceptInvitation(_state: { message?: string }, form: FormData): Promise<{ message?: string }> {
+export async function acceptInvitation(
+  destination: "business" | "dossier",
+  _state: { message?: string },
+  form: FormData,
+): Promise<{ message?: string }> {
   const token = String(form.get("token") ?? "")
   const type = form.get("type")
   if ((type !== "invite" && type !== "recovery") || !/^[A-Za-z0-9_-]{16,256}$/.test(token)) {
@@ -13,5 +17,5 @@ export async function acceptInvitation(_state: { message?: string }, form: FormD
   const supabase = await createSupabaseServerClient()
   const { error } = await supabase.auth.verifyOtp({ token_hash: token, type })
   if (error) return { message: "El enlace venció o ya se usó. Solicita uno nuevo a USERS." }
-  redirect(`/cuenta/configurar?next=${EXPEDIENTES}`)
+  redirect(destination === "dossier" ? `/cuenta/configurar?next=${EXPEDIENTES}` : "/cuenta/configurar")
 }

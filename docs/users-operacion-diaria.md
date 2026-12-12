@@ -8,6 +8,14 @@
 | Cliente | `/cuenta` | El cliente consulta su hito, aprueba entregables o solicita cambios. USERS puede reenviar el entregable a revisión con un enlace actualizado. |
 | Widget Hoy | Pantalla de inicio | Muestra tareas pendientes y la categoría y fecha del siguiente compromiso. Al tocar el widget se abre Agenda. |
 
+## Alta de clientes
+
+1. En **Empresas**, abre **Alta de cliente**. Escribe el nombre del negocio y el correo individual de su propietario. Pulsa **Dar de alta e invitar**.
+2. Si el negocio ya llenó el Motor, usa **Leads** y convierte su registro. El alta y la conversión crean una empresa vinculada a una organización con su portal.
+3. Para un propietario nuevo, el correo abre **Activa tu acceso**. Después de confirmar el enlace, el propietario crea una contraseña de al menos 12 caracteres. Para volver, entra en `/cuenta`. Si ya tenía un acceso activo, conserva su contraseña y verá el nuevo negocio al entrar.
+4. Registra el proyecto en **Proyectos** y usa **Atención a clientes** para publicarlo en el portal. Los entregables en **En revisión** permiten aprobar o pedir cambios.
+5. Registra las cotizaciones y facturas en **Cotizaciones**. Publica en el portal las facturas que correspondan y otorga acceso al expediente desde **Expedientes** cuando quieras compartir los documentos de una cotización.
+
 ## Activación y validación
 
 1. Confirmar y aplicar las migraciones pendientes de expedientes, avisos y operación diaria en el entorno. La última es `20261212112413_users_daily_operations.sql`.
