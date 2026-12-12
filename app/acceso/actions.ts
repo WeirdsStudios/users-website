@@ -1,13 +1,10 @@
 "use server"
 
 import { redirect } from "next/navigation"
+import { safeAccountDestination } from "./destination"
 import { createSupabaseServerClient } from "@/lib/supabase/server"
 
 export type AccessActionState = { message?: string }
-
-function safeDestination(value: FormDataEntryValue | null): "/cuenta" | "/admin" {
-  return value === "/admin" || value === "/crm" ? "/admin" : "/cuenta"
-}
 
 export async function signIn(
   _state: AccessActionState,
@@ -15,7 +12,7 @@ export async function signIn(
 ): Promise<AccessActionState> {
   const email = String(formData.get("email") ?? "").trim().toLowerCase()
   const password = String(formData.get("password") ?? "")
-  const next = safeDestination(formData.get("next"))
+  const next = safeAccountDestination(formData.get("next"))
   if (!email || !password) return { message: "Escribe tu correo y contraseña." }
 
   const supabase = await createSupabaseServerClient()
@@ -26,6 +23,6 @@ export async function signIn(
 
 export async function signOut() {
   const supabase = await createSupabaseServerClient()
-  await supabase.auth.signOut()
+  await supabase.auth.signOut({ scope: "local" })
   redirect("/acceso")
 }

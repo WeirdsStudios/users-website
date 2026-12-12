@@ -1,0 +1,10 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root" android:orientation="vertical" android:background="@drawable/widget_panel"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:padding="14dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textSize="13sp" android:textStyle="bold" android:textColor="#A5FA8F" android:text="USERS · Hoy"/>
+    <TextView android:id="@+id/widget_tasks" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:maxLines="2" android:textSize="17sp" android:textStyle="bold" android:textColor="#FFFFFF" android:text="Abrir agenda"/>
+    <TextView android:id="@+id/widget_commitment" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="4dp" android:maxLines="2" android:textSize="12sp" android:textColor="#D1DBCF" android:text="Actualiza al entrar a USERS"/>
+</LinearLayout>

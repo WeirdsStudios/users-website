@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { requireStaffIdentity } from "@/lib/account-auth"
 import { CRM_STATUS_LABELS, listCrmCompanies, listCrmContacts, listCrmNotes } from "@/lib/crm-v1"
 import { createCompany, createContact, createNote, updateStatus } from "../manage-actions"
@@ -15,7 +16,7 @@ export default async function CompaniesPage() {
             <CrmCard key={company.id}>
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <h2 className="text-lg font-semibold">{company.name}</h2>
+                  <h2 className="text-lg font-semibold"><Link className="workspace-link" href={`/admin/empresas/${company.id}`}>{company.name} · Ver ficha</Link></h2>
                   <p className="mt-1 text-sm text-zinc-500">{[company.industry, company.website, company.phone].filter(Boolean).join(" · ") || "Sin datos de contacto adicionales"}</p>
                 </div>
                 <form action={updateStatus} className="flex items-center gap-2">

@@ -99,6 +99,7 @@ export default function Footer() {
                   { href: "/consultoria", label: "Consultoría" },
                   { href: "/nosotros", label: "Nosotros" },
                   { href: "/contacto", label: "Contacto" },
+                  { href: "/confianza", label: "Verifica tu cotización" },
                   { href: "/#proceso", label: "Cómo trabajamos" },
                   { href: "/analisis", label: CTA.analizar },
                   { href: "/ayuda", label: "Central de Ayuda" },

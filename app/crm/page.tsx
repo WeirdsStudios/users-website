@@ -1,48 +1,116 @@
+import Link from "next/link"
+import { ArrowRight, CalendarDays, Check, ChevronRight, CircleAlert, ClipboardList, FileText, Layers3, Plus, Users } from "lucide-react"
 import { requireStaffIdentity } from "@/lib/account-auth"
-import { getCrmDashboard } from "@/lib/crm-v1"
-import { listClientPortalAdminData } from "@/lib/client-portal-admin"
-import { CrmCard, CrmShell } from "./CrmShell"
+import { CRM_STATUS_LABELS, formatMoney, getCrmDashboard } from "@/lib/crm-v1"
+import { getWorkQueue } from "@/lib/workspace/today"
+import { readableToday, shortDay } from "@/lib/workspace/dates"
+import { WorkspaceCard, WorkspaceLinkTo } from "@/components/workspace/Frame"
+import { updateStatus } from "./manage-actions"
+import { CrmShell } from "./CrmShell"
 
-const cards = [
-  ["Leads por convertir", "leads", "/admin/leads", "Diagnósticos terminados que aún no son una empresa."],
-  ["Empresas activas", "companies", "/admin/empresas", "Cuentas comerciales y sus contactos."],
-  ["Oportunidades abiertas", "opportunities", "/admin/oportunidades", "Conversaciones de venta en curso."],
-  ["Proyectos en marcha", "projects", "/admin/proyectos", "Trabajo planeado, activo o esperando al cliente."],
-  ["Tareas pendientes", "tasks", "/admin/proyectos", "Siguientes acciones internas."],
-  ["Facturas por cobrar", "invoices", "/admin/cotizaciones", "Facturas enviadas, parciales o vencidas."],
+const metrics = [
+  { label: "Leads sin convertir", key: "leads", href: "/admin/leads", icon: Users },
+  { label: "Oportunidades abiertas", key: "opportunities", href: "/admin/oportunidades", icon: Layers3 },
+  { label: "Proyectos en marcha", key: "projects", href: "/admin/proyectos", icon: ClipboardList },
+  { label: "Facturas por cobrar", key: "invoices", href: "/admin/cotizaciones", icon: FileText },
 ] as const
 
+function QueueEmpty({ unavailable, children }: { unavailable: boolean; children: React.ReactNode }) {
+  return <p className="workspace-empty">{unavailable ? "Esta información no está disponible ahora. Vuelve a cargar la página." : children}</p>
+}
+
+function QueueLink({ href, title, context, status }: { href: string; title: string; context?: string | null; status?: string }) {
+  return <Link className="workspace-row group hover:bg-[#f8faf7]" href={href} prefetch={false}>
+    <div className="min-w-0 flex-1">
+      <p className="break-words text-sm font-semibold">{title}</p>
+      {context && <p className="mt-0.5 break-words text-xs text-[#596458]">{context}</p>}
+    </div>
+    {status && <span className="workspace-chip" data-tone="neutral">{status}</span>}
+    <ChevronRight className="shrink-0 text-[#596458]" size={16} aria-hidden="true" />
+  </Link>
+}
+
 export default async function CrmPage() {
-  const [staff, dashboard, portal] = await Promise.all([requireStaffIdentity(), getCrmDashboard(), listClientPortalAdminData()])
-  const pendingRequests = portal.support.filter((request) => !["resolved", "closed"].includes(request.status))
+  const staff = await requireStaffIdentity()
+  const now = new Date()
+  const [counts, queue] = await Promise.all([
+    getCrmDashboard().catch(() => null), getWorkQueue(staff.userId, now),
+  ])
+  const next = queue.tasks?.[0]
 
   return (
-    <CrmShell email={staff.email} title="Resumen de operación" description="La vista diaria de USERS: ventas en curso, clientes, proyectos, pendientes y cobranza.">
-      <div className="mb-7 flex flex-col justify-between gap-4 rounded-2xl bg-zinc-950 p-6 text-white sm:flex-row sm:items-end sm:p-7">
-        <div><p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#4cfc0f]">Centro de mando</p><h2 className="mt-3 text-2xl font-semibold tracking-tight">Todo tu negocio, en orden.</h2><p className="mt-2 max-w-xl text-sm leading-6 text-zinc-400">Da seguimiento a cada cliente desde el primer contacto hasta la entrega y el cobro.</p></div>
-        <a className="shrink-0 rounded-xl bg-[#4cfc0f] px-4 py-2.5 text-center text-sm font-bold text-zinc-950 transition hover:bg-[#72ff36]" href="/admin/leads">+ Registrar cliente</a>
-      </div>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {cards.map(([label, key, href, description]) => (
-          <a className="group rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm shadow-zinc-200/40 transition hover:-translate-y-0.5 hover:border-zinc-950" href={href} key={key}>
-            <p className="text-sm font-medium text-zinc-600">{label}</p>
-            <p className="mt-3 text-4xl font-bold tracking-tight">{dashboard[key]}</p>
-            <p className="mt-3 text-xs leading-5 text-zinc-500">{description}</p>
-            <p className="mt-4 text-xs font-semibold text-zinc-950 opacity-0 transition group-hover:opacity-100">Abrir módulo →</p>
-          </a>
+    <CrmShell email={staff.email} title="Hoy" eyebrow={readableToday(now)}
+      action={<Link href="/admin/proyectos#nueva-tarea" className="workspace-action"><Plus size={17} aria-hidden="true" /> Crear tarea</Link>}>
+      <div className="mb-5 grid grid-cols-2 gap-2.5 xl:grid-cols-4 xl:gap-3.5">
+        {metrics.map(({ label, key, href, icon: Icon }) => (
+          <Link key={key} href={href} prefetch={false} className="workspace-card group p-4 transition-colors hover:border-[#68bd52] sm:p-5">
+            <div className="flex items-center justify-between gap-2"><Icon className="text-[#2f6029]" size={20} aria-hidden="true" /><ArrowRight size={15} className="shrink-0 text-[#596458] group-hover:text-[#1f730f]" aria-hidden="true" /></div>
+            <p className="mt-3 text-3xl font-bold tracking-[-.06em] tabular-nums">{counts?.[key] ?? "—"}</p>
+            <p className="mt-1 text-xs font-semibold text-[#596458] sm:text-sm">{label}</p>
+          </Link>
         ))}
       </div>
-      <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
-        <CrmCard>
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#568000]">Ruta de trabajo</p>
-          <h2 className="mt-2 text-lg font-semibold">Cómo usar este CRM</h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-3"><p className="rounded-xl bg-zinc-50 p-3 text-sm"><strong className="block text-zinc-950">1. Registra</strong><span className="mt-1 block text-xs leading-5 text-zinc-500">Convierte un lead o da de alta una empresa.</span></p><p className="rounded-xl bg-zinc-50 p-3 text-sm"><strong className="block text-zinc-950">2. Vende</strong><span className="mt-1 block text-xs leading-5 text-zinc-500">Da seguimiento a oportunidad y cotización.</span></p><p className="rounded-xl bg-zinc-50 p-3 text-sm"><strong className="block text-zinc-950">3. Entrega</strong><span className="mt-1 block text-xs leading-5 text-zinc-500">Abre proyecto, tareas, factura y portal.</span></p></div>
-        </CrmCard>
-        <CrmCard>
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#568000]">Bandeja</p>
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-lg font-semibold">Notificaciones</h2><p className="mt-1 text-sm leading-6 text-zinc-600">{pendingRequests.length ? `${pendingRequests.length} solicitudes requieren atención.` : "No hay solicitudes pendientes."}</p></div><a className="rounded-xl bg-zinc-950 px-3 py-2 text-sm font-semibold text-white" href="/admin/clientes">Abrir</a></div>
-          {pendingRequests.slice(0, 3).map((request) => <p className="mt-3 border-t border-zinc-100 pt-3 text-sm" key={request.id}>{request.organizationName ?? "Cliente"} · {request.subject} · <span className="text-zinc-500">{request.status}</span></p>)}
-        </CrmCard>
+      <div className="grid items-start gap-4 xl:grid-cols-[1.25fr_1fr]">
+        <div className="min-w-0 space-y-4">
+          <WorkspaceCard title="Por hacer" description="Tus tareas y las que aún están por asignar." action={<WorkspaceLinkTo href="/admin/proyectos#tareas">Ver tareas</WorkspaceLinkTo>}>
+            {queue.tasks?.length ? (
+              <ul>
+                {queue.tasks.map((task) => (
+                  <li className="workspace-row" key={task.id}>
+                    <form action={updateStatus} className="shrink-0">
+                      <input type="hidden" name="table" value="crm_tasks" /><input type="hidden" name="id" value={task.id} /><input type="hidden" name="status" value="done" />
+                      <button type="submit" className="grid size-10 place-items-center rounded-lg border border-[#e4e8e2] text-[#566254] hover:border-[#69b959] hover:bg-[#e7f9e1]"
+                        aria-label={`Completar: ${task.title}`}><Check size={17} aria-hidden="true" /></button>
+                    </form>
+                    <Link href={`/admin/proyectos#task-${task.id}`} prefetch={false} className="min-w-0 flex-1 hover:underline">
+                      <p className="break-words text-sm font-semibold">{task.title}</p>
+                      <p className="mt-0.5 break-words text-xs text-[#596458]">{task.context ?? "Tarea interna"}{task.due_on && ` · ${shortDay(task.due_on)}`}</p>
+                    </Link>
+                    {task.due_on && task.due_on <= queue.today && <span className="workspace-chip" data-tone={task.due_on < queue.today ? "alert" : "warn"}>{task.due_on < queue.today ? "Vencida" : "Hoy"}</span>}
+                  </li>
+                ))}
+              </ul>
+            ) : <QueueEmpty unavailable={queue.tasks === null}>No hay tareas abiertas asignadas para ti.</QueueEmpty>}
+          </WorkspaceCard>
+          <WorkspaceCard title="Proyectos que necesitan atención" action={<WorkspaceLinkTo href="/admin/proyectos">Ver proyectos</WorkspaceLinkTo>}>
+            {queue.projects?.length ? queue.projects.map((project) => (
+              <QueueLink key={project.id} href={`/admin/proyectos#project-${project.id}`} title={project.name}
+                context={[project.company, project.target_date && shortDay(project.target_date)].filter(Boolean).join(" · ")}
+                status={project.health === "blocked" ? "Bloqueado" : project.health === "attention" ? "Revisar" : CRM_STATUS_LABELS.project[project.status as keyof typeof CRM_STATUS_LABELS.project]} />
+            )) : <QueueEmpty unavailable={queue.projects === null}>Sin bloqueos ni plazos próximos registrados.</QueueEmpty>}
+          </WorkspaceCard>
+        </div>
+        <div className="min-w-0 space-y-4">
+          <div className="rounded-[20px] bg-[#171e16] p-5 text-white sm:p-6">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#a2f689]"><CalendarDays size={16} aria-hidden="true" /> Siguiente acción</div>
+            <h2 className="mt-2 break-words text-xl font-bold tracking-tight">{next?.title ?? "Organiza tus próximos pasos"}</h2>
+            {next?.context && <p className="mt-1 text-sm text-[#c5d0c3]">{next.context}</p>}
+            <Link className="mt-3 inline-flex min-h-9 items-center gap-2 text-sm font-semibold text-[#8bff68] hover:underline"
+              href={next ? `/admin/proyectos#task-${next.id}` : "/admin/proyectos#nueva-tarea"} prefetch={false}>
+              {next ? "Abrir tarea" : "Registrar tarea"}<ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          <WorkspaceCard title="Seguimientos comerciales" action={<WorkspaceLinkTo href="/admin/oportunidades">Ver ventas</WorkspaceLinkTo>}>
+            {queue.opportunities?.length ? queue.opportunities.map((item) => (
+              <QueueLink key={item.id} href={`/admin/oportunidades#opportunity-${item.id}`} title={item.title}
+                context={[item.company, item.expected_close_on && shortDay(item.expected_close_on)].filter(Boolean).join(" · ")}
+                status={CRM_STATUS_LABELS.opportunity[item.stage as keyof typeof CRM_STATUS_LABELS.opportunity]} />
+            )) : <QueueEmpty unavailable={queue.opportunities === null}>Sin cierres programados para los próximos siete días.</QueueEmpty>}
+          </WorkspaceCard>
+          <WorkspaceCard title="Cobranza próxima o vencida" action={<WorkspaceLinkTo href="/admin/cotizaciones#facturas">Facturas</WorkspaceLinkTo>}>
+            {queue.invoices?.length ? queue.invoices.map((invoice) => (
+              <QueueLink key={invoice.id} href={`/admin/cotizaciones#invoice-${invoice.id}`} title={invoice.reference}
+                context={[invoice.company, CRM_STATUS_LABELS.invoice[invoice.status as keyof typeof CRM_STATUS_LABELS.invoice], invoice.due_on && shortDay(invoice.due_on)].filter(Boolean).join(" · ")} status={`Total ${formatMoney(invoice.total, invoice.currency)}`} />
+            )) : <QueueEmpty unavailable={queue.invoices === null}>Sin facturas próximas o vencidas.</QueueEmpty>}
+          </WorkspaceCard>
+          <WorkspaceCard title="Solicitudes de clientes" action={<WorkspaceLinkTo href="/admin/clientes#solicitudes">Ver solicitudes</WorkspaceLinkTo>}>
+            {queue.support?.length ? queue.support.map((request) => (
+              <QueueLink key={request.id} href={`/admin/clientes#request-${request.id}`} title={request.subject} context={request.company}
+                status={request.priority === "urgent" ? "Urgente" : undefined} />
+            )) : <QueueEmpty unavailable={queue.support === null}>Sin solicitudes nuevas o en atención.</QueueEmpty>}
+          </WorkspaceCard>
+          {counts === null && <p className="flex items-center gap-2 text-sm text-[#596458]"><CircleAlert size={16} /> Los totales no están disponibles ahora.</p>}
+        </div>
       </div>
     </CrmShell>
   )

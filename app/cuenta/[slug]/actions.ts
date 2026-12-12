@@ -1,5 +1,6 @@
 "use server"
 
+import { scheduleWorkspaceNotice } from "@/lib/workspace/dispatch"
 import { revalidatePath } from "next/cache"
 import { listAccountOrganizations, requireAccountIdentity } from "@/lib/account-auth"
 import { createSupabaseServerClient } from "@/lib/supabase/server"
@@ -22,15 +23,20 @@ export async function createSupportRequest(organizationId: string, slug: string,
     throw new Error("Completa el asunto, el detalle y la prioridad de tu solicitud.")
   }
   const supabase = await createSupabaseServerClient()
-  const { error } = await supabase.from("client_portal_support_requests").insert({
+  const { data: created, error } = await supabase.from("client_portal_support_requests").insert({
     organization_id: organizationId,
     subject,
     body,
     priority,
     submitted_by: identity.userId,
+  }).select("id").single()
+  if (error || !created) throw new Error("No pudimos enviar tu solicitud. Intenta de nuevo.")
+  scheduleWorkspaceNotice({
+    audience: "staff", push: priority === "urgent", dedupeKey: `support:${created.id}`, title: "Nueva solicitud de un cliente",
+    detail: subject, href: `/admin/clientes#request-${created.id}`,
   })
-  if (error) throw new Error("No pudimos enviar tu solicitud. Intenta de nuevo.")
   revalidatePath(`/cuenta/${slug}`)
+  revalidatePath(`/cuenta/${slug}/negocio`)
 }
 
 /**
@@ -65,4 +71,5 @@ export async function requestConsoleActivation(organizationId: string, slug: str
     if (error) throw new Error("No pudimos solicitar la activación. Intenta de nuevo.")
   }
   revalidatePath(`/cuenta/${slug}`)
+  revalidatePath(`/cuenta/${slug}/negocio`)
 }

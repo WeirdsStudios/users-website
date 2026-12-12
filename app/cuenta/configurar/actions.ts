@@ -1,6 +1,7 @@
 "use server"
 
 import { redirect } from "next/navigation"
+import { EXPEDIENTES } from "@/lib/expedientes/shared"
 import { isStaffEmail, requireAccountIdentity } from "@/lib/account-auth"
 import { createSupabaseServerClient } from "@/lib/supabase/server"
 
@@ -19,6 +20,8 @@ export async function finishAccountSetup(
   const supabase = await createSupabaseServerClient()
   const { error: passwordError } = await supabase.auth.updateUser({ password })
   if (passwordError) return { message: "No pudimos guardar tu contraseña." }
+
+  if (formData.get("next") === EXPEDIENTES) redirect(EXPEDIENTES)
 
   // USERS staff accounts access the internal CRM and are not necessarily
   // members of a client organization. Client accounts continue below to

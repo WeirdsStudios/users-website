@@ -6,7 +6,7 @@ import ConsentBanner from "@/components/consent/ConsentBanner"
 import SupportWidget, { HIDDEN_ON } from "@/components/support/SupportWidget"
 import WhatsAppButton, { OCULTO_EN } from "@/components/site/WhatsAppButton"
 
-const PRIVATE_PREFIXES = ["/acceso", "/auth", "/crm", "/cuenta"]
+const PRIVATE_PREFIXES = ["/acceso", "/auth", "/crm", "/admin", "/cuenta", "/verificar"]
 
 export default function PrivateAwareUtilities() {
   const pathname = usePathname()

@@ -16,7 +16,7 @@ export default async function ProjectsPage() {
             <h2 className="mb-3 text-lg font-semibold">Proyectos</h2>
             <div className="space-y-4">
               {projects.map((project) => (
-                <CrmCard key={project.id}>
+                <CrmCard key={project.id} id={`project-${project.id}`}>
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
                       <h3 className="text-lg font-semibold">{project.name}</h3>
@@ -37,10 +37,10 @@ export default async function ProjectsPage() {
             </div>
           </section>
           <section>
-            <h2 className="mb-3 text-lg font-semibold">Tareas</h2>
+            <h2 id="tareas" className="mb-3 scroll-mt-24 text-lg font-semibold">Tareas</h2>
             <div className="space-y-3">
               {tasks.map((task) => (
-                <CrmCard key={task.id}>
+                <CrmCard key={task.id} id={`task-${task.id}`}>
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <p className="font-medium">{task.title}</p>
@@ -74,7 +74,7 @@ export default async function ProjectsPage() {
               <CrmSubmit>Crear proyecto</CrmSubmit>
             </form>
           </CrmCard>
-          <CrmCard>
+          <CrmCard id="nueva-tarea">
             <h2 className="text-lg font-semibold">Nueva tarea</h2>
             <form action={createTask} className="mt-4 grid gap-3">
               <label className="grid gap-1 text-xs font-medium text-zinc-700">Proyecto (opcional)

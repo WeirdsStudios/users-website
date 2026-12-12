@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache"
 import { requireStaffIdentity } from "@/lib/account-auth"
+import { scheduleWorkspaceNotice } from "@/lib/workspace/dispatch"
 import { createAdminClient } from "@/lib/supabase-admin"
 
 function text(formData: FormData, key: string, limit = 500): string | null {
@@ -20,6 +21,7 @@ function mapProjectStatus(status: string) {
 
 function refresh() {
   revalidatePath("/crm/clientes")
+  revalidatePath("/admin/clientes")
   revalidatePath("/cuenta", "layout")
 }
 
@@ -100,11 +102,19 @@ export async function createPortalDeliverable(formData: FormData) {
   if (!["planned", "in_progress", "review", "ready", "accepted"].includes(status)) throw new Error("Estado de entregable inválido.")
   const url = text(formData, "url", 500)
   if (url && !url.startsWith("https://")) throw new Error("El enlace del entregable debe usar https://.")
-  const { error } = await supabase.from("client_portal_deliverables").insert({
+  const { data: deliverable, error } = await supabase.from("client_portal_deliverables").insert({
     organization_id: project.organization_id, portal_project_id: projectId, title, status,
     description: text(formData, "description", 4000), due_on: date(formData, "dueOn"), url, published_by: staff.userId,
-  })
-  if (error) throw new Error("No se pudo publicar el entregable.")
+  }).select("id").single()
+  if (error || !deliverable) throw new Error("No se pudo publicar el entregable.")
+  if (status === "ready" || status === "review") {
+    const { data: organization } = await supabase.from("organizations").select("slug").eq("id", project.organization_id).maybeSingle()
+    if (organization) scheduleWorkspaceNotice({
+      audience: "client", push: status === "review", organizationId: project.organization_id,
+      dedupeKey: `deliverable:${deliverable.id}`, title: status === "review" ? "Entregable para revisión" : "Nuevo entregable disponible",
+      detail: title, href: `/cuenta/${organization.slug}#entrega-${deliverable.id}`,
+    })
+  }
   refresh()
 }
 
@@ -134,9 +144,42 @@ export async function replyToSupportRequest(formData: FormData) {
   const status = text(formData, "status", 30)
   const response = text(formData, "response", 5000)
   if (!id || !status || !["received", "in_progress", "waiting_client", "resolved", "closed"].includes(status)) throw new Error("Actualización de solicitud inválida.")
-  const { error } = await createAdminClient().from("client_portal_support_requests").update({
-    status, staff_response: response, responded_at: response ? new Date().toISOString() : null,
+  const db = createAdminClient()
+  const { data: before, error: readError } = await db.from("client_portal_support_requests")
+    .select("organization_id,subject,staff_response").eq("id", id).maybeSingle()
+  if (readError || !before) throw new Error("No encontramos la solicitud.")
+  const now = new Date().toISOString()
+  const { error } = await db.from("client_portal_support_requests").update({
+    status, staff_response: response, responded_at: response ? now : null,
   }).eq("id", id)
   if (error) throw new Error("No se pudo actualizar la solicitud.")
+  if (response && response !== before.staff_response) {
+    const { data: organization } = await db.from("organizations").select("slug").eq("id", before.organization_id).maybeSingle()
+    if (organization) scheduleWorkspaceNotice({
+      audience: "client", organizationId: before.organization_id,
+      dedupeKey: `support-reply:${id}:${now}`, title: "USERS respondió a tu solicitud",
+      detail: before.subject, href: `/cuenta/${organization.slug}#soporte`,
+    })
+  }
   refresh()
+}
+
+export async function resubmitDelivery(formData: FormData) {
+  const staff = await requireStaffIdentity()
+  const id = text(formData, "id", 60)
+  const url = httpsUrl(formData, "url")
+  const comment = text(formData, "comment", 4000) ?? ""
+  if (!id || (text(formData, "url") && !url)) throw new Error("Selecciona un entregable y revisa el enlace.")
+  const db = createAdminClient()
+  const result = await db.rpc("users_resubmit_delivery", { p_delivery: id, p_actor: staff.userId, p_comment: comment, p_url: url })
+  if (result.error) throw new Error("Solo puedes enviar a revisión un entregable en preparación.")
+  const { data: review } = await db.from("users_deliverable_reviews").select("id,organization_id,organizations(slug)")
+    .eq("deliverable_id", id).eq("decision", "resubmitted").order("created_at", { ascending: false }).limit(1).maybeSingle()
+  const org = Array.isArray(review?.organizations) ? review.organizations[0] : review?.organizations
+  if (review && org?.slug) scheduleWorkspaceNotice({
+    audience: "client", organizationId: review.organization_id, dedupeKey: `resubmitted:${review.id}`,
+    title: "Tienes un entregable para revisar", detail: "Consulta la actualización en tu portal.", href: `/cuenta/${org.slug}#entrega-${id}`, push: true,
+  })
+  refresh()
+  revalidatePath("/admin/agenda")
 }

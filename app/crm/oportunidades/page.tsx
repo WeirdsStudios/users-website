@@ -12,7 +12,7 @@ export default async function OpportunitiesPage() {
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-4">
           {opportunities.map((opportunity) => (
-            <CrmCard key={opportunity.id}>
+            <CrmCard key={opportunity.id} id={`opportunity-${opportunity.id}`}>
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <h2 className="text-lg font-semibold">{opportunity.title}</h2>

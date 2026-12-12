@@ -9,7 +9,7 @@ export interface AccountIdentity {
   email: string
 }
 
-function staffEmails(): Set<string> {
+export function staffEmails(): Set<string> {
   return new Set(
     (process.env.USERS_STAFF_EMAILS ?? "")
       .split(",")
@@ -39,9 +39,9 @@ export async function requireAccountIdentity(): Promise<AccountIdentity> {
   return identity
 }
 
-export async function requireStaffIdentity(): Promise<AccountIdentity> {
+export async function requireStaffIdentity(destination: "/admin" | "/admin/agenda" = "/admin"): Promise<AccountIdentity> {
   const identity = await getAccountIdentity()
-  if (!identity) redirect("/acceso?next=/admin")
+  if (!identity) redirect(`/acceso?next=${destination}`)
   if (!isStaffEmail(identity.email)) redirect("/cuenta")
   return identity
 }

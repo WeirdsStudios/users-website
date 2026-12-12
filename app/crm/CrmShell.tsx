@@ -1,39 +1,34 @@
 import type { ReactNode } from "react"
-import { signOut } from "@/app/acceso/actions"
-import { CrmSidebar } from "./CrmSidebar"
+import { WorkspaceFrame, WorkspaceHeading } from "@/components/workspace/Frame"
+import type { WorkspaceLink } from "@/components/workspace/navigation"
 
-export function CrmShell({
-  email,
-  title,
-  description,
-  children,
-}: {
-  email: string
-  title: string
-  description: string
-  children: ReactNode
+const navigation: WorkspaceLink[] = [
+  { label: "Hoy", icon: "home", href: "/admin", match: ["/admin", "/crm"], mobile: true },
+  { label: "Agenda", icon: "calendar", href: "/admin/agenda", mobile: true },
+  { label: "Bandeja", icon: "inbox", href: "/admin/bandeja", mobile: true },
+  { label: "Proyectos", icon: "projects", href: "/admin/proyectos", match: ["/admin/proyectos", "/crm/proyectos"], mobile: true },
+  { label: "Ventas", icon: "sales", href: "/admin/oportunidades", match: ["/admin/oportunidades", "/crm/oportunidades"] },
+  { label: "Leads", icon: "people", href: "/admin/leads", match: ["/admin/leads", "/crm/leads"] },
+  { label: "Empresas", icon: "organization", href: "/admin/empresas", match: ["/admin/empresas", "/crm/empresas"] },
+  { label: "Cotizaciones", icon: "quotes", href: "/admin/cotizaciones", match: ["/admin/cotizaciones", "/crm/cotizaciones"] },
+  { label: "Atención a clientes", icon: "support", href: "/admin/clientes", match: ["/admin/clientes", "/crm/clientes"] },
+  { label: "Expedientes", icon: "quotes", href: "/admin/expedientes" },
+  { label: "App y avisos", icon: "alerts", href: "/admin/avisos" },
+]
+
+export function CrmShell({ email, title, description, children, eyebrow, action }: {
+  email: string; title: string; description?: string; children: ReactNode; eyebrow?: string; action?: ReactNode
 }) {
   return (
-    <main id="contenido" className="min-h-screen bg-[#f6f6f7] text-zinc-950">
-      <div className="flex min-h-screen flex-col lg:flex-row">
-        <CrmSidebar email={email} />
-        <section className="min-w-0 flex-1">
-          <header className="flex min-h-[69px] items-center justify-between border-b border-zinc-200 bg-white px-5 py-4 sm:px-8 lg:px-10">
-            <div><p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#568000]">USERS · CRM INTERNO</p><p className="mt-1 text-sm text-zinc-500">Administración de clientes y operación</p></div>
-            <form action={signOut}><button className="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm font-medium text-zinc-700 transition hover:border-zinc-400 hover:text-zinc-950" type="submit">Salir</button></form>
-          </header>
-          <div className="px-5 py-8 sm:px-8 lg:px-10">
-            <header className="mb-8 max-w-4xl"><p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#568000]">Vista de operación</p><h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1><p className="mt-2 max-w-3xl text-sm leading-6 text-zinc-600">{description}</p></header>
-          {children}
-          </div>
-        </section>
-      </div>
-    </main>
+    <WorkspaceFrame email={email} name="Operación de agencia" home="/admin" area="admin" links={navigation}>
+      <WorkspaceHeading title={title} description={description} eyebrow={eyebrow} action={action} />
+      {children}
+    </WorkspaceFrame>
   )
 }
 
-export function CrmCard({ children }: { children: ReactNode }) {
-  return <section className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm shadow-zinc-200/40 sm:p-6">{children}</section>
+export function CrmCard({ children, id }: { children: ReactNode; id?: string }) {
+  return <section id={id} className="scroll-mt-24 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm shadow-zinc-200/40 sm:p-6">{children}</section>
 }
 
 export function CrmEmpty({ children }: { children: ReactNode }) {

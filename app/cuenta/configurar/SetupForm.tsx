@@ -5,10 +5,11 @@ import { finishAccountSetup, type SetupActionState } from "./actions"
 
 const initialState: SetupActionState = {}
 
-export default function SetupForm() {
+export default function SetupForm({ next }: { next?: string }) {
   const [state, action, pending] = useActionState(finishAccountSetup, initialState)
   return (
     <form action={action} className="mt-8 space-y-5">
+      {next && <input name="next" type="hidden" value={next} />}
       <label className="block text-sm font-medium">
         Crea una contraseña
         <input

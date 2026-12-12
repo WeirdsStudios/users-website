@@ -1,3 +1,6 @@
+import { DeliveryHistory } from "@/components/workspace/DeliveryHistory"
+import { listDeliveryReviews } from "@/lib/workspace/reviews"
+import { resubmitDelivery } from "../clientes-actions"
 import { requireStaffIdentity } from "@/lib/account-auth"
 import { listClientPortalAdminData } from "@/lib/client-portal-admin"
 import { formatMoney, listCrmInvoices, listCrmProjects } from "@/lib/crm-v1"
@@ -6,12 +9,28 @@ import { CrmCard, CrmEmpty, CrmField, CrmSelect, CrmShell, CrmSubmit } from "../
 
 export default async function ClientPortalOperationsPage() {
   const [staff, internalProjects, internalInvoices, portal] = await Promise.all([requireStaffIdentity(), listCrmProjects(), listCrmInvoices(), listClientPortalAdminData()])
+  const reviews = await listDeliveryReviews(portal.deliverables.map((item) => item.id))
   return (
     <CrmShell email={staff.email} title="Portal de clientes" description="Convierte e invita desde Leads; aquí publicas la relación con USERS y vinculas la consola aislada de catálogo, clientes, cotizaciones y ventas de cada negocio.">
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-5">
           <CrmCard><h2 className="text-lg font-semibold">Proyectos publicados</h2><div className="mt-4 space-y-3">{portal.projects.map((project) => <article className="rounded-xl border border-zinc-200 p-4" key={project.id}><p className="font-medium">{project.title}</p><p className="mt-1 text-sm text-zinc-500">{project.status} · {project.deliverables} entregables · {project.targetDate ?? "sin fecha"}</p><p className="mt-2 text-sm text-zinc-600">{project.summary}</p></article>)}{!portal.projects.length ? <CrmEmpty>Aún no hay proyectos visibles para clientes.</CrmEmpty> : null}</div></CrmCard>
-          <CrmCard><h2 className="text-lg font-semibold">Solicitudes de soporte</h2><div className="mt-4 space-y-4">{portal.support.map((request) => <form action={replyToSupportRequest} className="rounded-xl border border-zinc-200 p-4" key={request.id}><input name="id" type="hidden" value={request.id} /><p className="font-medium">{request.subject}</p><p className="mt-1 text-xs text-zinc-500">{request.organizationName ?? "Organización"} · {request.priority} · {request.status}</p><textarea className="mt-3 min-h-20 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm" defaultValue={request.response ?? ""} name="response" placeholder="Respuesta para el cliente" /><div className="mt-3 flex items-center gap-3"><select className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm" defaultValue={request.status} name="status"><option value="received">Recibida</option><option value="in_progress">En atención</option><option value="waiting_client">Esperando cliente</option><option value="resolved">Resuelta</option><option value="closed">Cerrada</option></select><button className="text-sm font-medium underline" type="submit">Actualizar</button></div></form>)}{!portal.support.length ? <CrmEmpty>No hay solicitudes del portal todavía.</CrmEmpty> : null}</div></CrmCard>
+          <CrmCard>
+            <h2 className="text-lg font-semibold">Revisión de entregables</h2>
+            <div className="mt-4 space-y-4">{portal.deliverables.map((delivery) => <article className="rounded-xl border border-zinc-200 p-4" key={delivery.id}>
+              <p className="font-semibold">{delivery.title}</p>
+              <p className="text-xs text-zinc-600">{delivery.projectTitle}</p>
+              <DeliveryHistory reviews={reviews?.filter((review) => review.deliverable_id === delivery.id) ?? null} />
+              {delivery.status === "in_progress" && <form className="mt-3 grid gap-2" action={resubmitDelivery}>
+                <input name="id" type="hidden" value={delivery.id} />
+                <CrmField label="Enlace actualizado (opcional)" name="url" type="url" />
+                <CrmField label="Comentario para el cliente" name="comment" />
+                <CrmSubmit>Enviar a revisión</CrmSubmit>
+              </form>}
+            </article>)}
+            {!portal.deliverables.length && <CrmEmpty>Aún no hay entregables publicados.</CrmEmpty>}</div>
+          </CrmCard>
+          <CrmCard id="solicitudes"><h2 className="text-lg font-semibold">Solicitudes de soporte</h2><div className="mt-4 space-y-4">{portal.support.map((request) => <form action={replyToSupportRequest} className="rounded-xl border border-zinc-200 p-4" key={request.id} id={`request-${request.id}`}><input name="id" type="hidden" value={request.id} /><p className="font-medium">{request.subject}</p><p className="mt-1 text-xs text-zinc-500">{request.organizationName ?? "Organización"} · {request.priority} · {request.status}</p><textarea className="mt-3 min-h-20 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm" defaultValue={request.response ?? ""} name="response" placeholder="Respuesta para el cliente" /><div className="mt-3 flex items-center gap-3"><select className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm" defaultValue={request.status} name="status"><option value="received">Recibida</option><option value="in_progress">En atención</option><option value="waiting_client">Esperando cliente</option><option value="resolved">Resuelta</option><option value="closed">Cerrada</option></select><button className="text-sm font-medium underline" type="submit">Actualizar</button></div></form>)}{!portal.support.length ? <CrmEmpty>No hay solicitudes del portal todavía.</CrmEmpty> : null}</div></CrmCard>
         </div>
         <div className="space-y-5">
           <CrmCard><h2 className="text-lg font-semibold">Publicar proyecto</h2><form action={publishProjectToPortal} className="mt-4 grid gap-3"><label className="grid gap-1 text-xs font-medium text-zinc-700">Proyecto interno<select className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm font-normal" name="projectId" required><option value="">Selecciona un proyecto</option>{internalProjects.map((project) => <option key={project.id} value={project.id}>{project.name} · {project.companyName}</option>)}</select></label><label className="grid gap-1 text-xs font-medium text-zinc-700">Resumen para cliente<textarea className="min-h-24 rounded-lg border border-zinc-300 px-3 py-2 text-sm font-normal" name="summary" required /></label><CrmSubmit>Publicar proyecto</CrmSubmit></form></CrmCard>

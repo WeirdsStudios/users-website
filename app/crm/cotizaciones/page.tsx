@@ -16,7 +16,7 @@ export default async function QuotesPage() {
             <h2 className="mb-3 text-lg font-semibold">Cotizaciones</h2>
             <div className="space-y-3">
               {quotes.map((quote) => (
-                <CrmCard key={quote.id}>
+                <CrmCard key={quote.id} id={`quote-${quote.id}`}>
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div><p className="font-medium">{quote.title}</p><p className="mt-1 text-sm text-zinc-500">{quote.reference} · {quote.companyName} · {formatMoney(quote.total, quote.currency)}</p></div>
                     <form action={updateStatus} className="flex items-center gap-2"><input name="table" type="hidden" value="crm_quotes" /><input name="id" type="hidden" value={quote.id} /><select className="rounded-lg border border-zinc-300 bg-white px-2 py-1.5 text-xs" defaultValue={quote.status} name="status">{quoteStatuses.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select><button className="text-xs font-medium text-zinc-600 underline" type="submit">Actualizar</button></form>
@@ -27,10 +27,10 @@ export default async function QuotesPage() {
             </div>
           </section>
           <section>
-            <h2 className="mb-3 text-lg font-semibold">Facturas</h2>
+            <h2 id="facturas" className="mb-3 scroll-mt-24 text-lg font-semibold">Facturas</h2>
             <div className="space-y-3">
               {invoices.map((invoice) => (
-                <CrmCard key={invoice.id}>
+                <CrmCard key={invoice.id} id={`invoice-${invoice.id}`}>
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div><p className="font-medium">{invoice.reference}</p><p className="mt-1 text-sm text-zinc-500">{invoice.companyName} · {formatMoney(invoice.total, invoice.currency)}{invoice.dueOn ? ` · vence ${invoice.dueOn}` : ""}</p></div>
                     <form action={updateStatus} className="flex items-center gap-2"><input name="table" type="hidden" value="crm_invoices" /><input name="id" type="hidden" value={invoice.id} /><select className="rounded-lg border border-zinc-300 bg-white px-2 py-1.5 text-xs" defaultValue={invoice.status} name="status">{invoiceStatuses.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select><button className="text-xs font-medium text-zinc-600 underline" type="submit">Actualizar</button></form>

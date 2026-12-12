@@ -1,13 +1,28 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import AccessForm from "./AccessForm"
+import { safeAccountDestination } from "./destination"
 
-export default async function AccessPage({
-  searchParams,
-}: {
+type AccessPageProps = {
   searchParams: Promise<{ next?: string; error?: string }>
-}) {
+}
+
+export async function generateMetadata({ searchParams }: AccessPageProps): Promise<Metadata> {
+  const destination = safeAccountDestination((await searchParams).next)
+  const staff = destination.startsWith("/admin")
+  const title = staff ? "USERS Agencia" : "Mi USERS"
+  return {
+    title,
+    robots: { index: false, follow: false },
+    manifest: staff ? "/users-admin.webmanifest" : "/users-cuenta.webmanifest",
+    appleWebApp: { capable: true, title, statusBarStyle: "default" },
+    icons: { apple: [{ url: "/users-app/icon-192.png" }] },
+  }
+}
+
+export default async function AccessPage({ searchParams }: AccessPageProps) {
   const params = await searchParams
-  const next = params.next === "/admin" || params.next === "/crm" ? "/admin" : "/cuenta"
+  const next = safeAccountDestination(params.next)
   const initialMessage = params.error === "enlace-invalido"
     ? "El enlace venció o ya fue utilizado. Solicita una nueva invitación."
     : undefined

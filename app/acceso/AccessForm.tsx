@@ -2,12 +2,13 @@
 
 import { useActionState } from "react"
 import { signIn } from "./actions"
+import type { safeAccountDestination } from "./destination"
 
 export default function AccessForm({
   next,
   initialMessage,
 }: {
-  next: "/cuenta" | "/admin"
+  next: ReturnType<typeof safeAccountDestination>
   initialMessage?: string
 }) {
   const [state, action, pending] = useActionState(signIn, { message: initialMessage })

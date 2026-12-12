@@ -21,7 +21,10 @@ function money(formData: FormData, key: string): number {
 }
 
 function refresh(...paths: string[]) {
-  paths.forEach((path) => revalidatePath(path))
+  paths.forEach((path) => {
+    revalidatePath(path)
+    if (path === "/crm" || path.startsWith("/crm/")) revalidatePath(path.replace(/^\/crm/, "/admin"))
+  })
 }
 
 async function save(table: string, values: Record<string, unknown>) {
@@ -112,7 +115,7 @@ export async function createNote(formData: FormData) {
     body,
     author_user_id: staff.userId,
   })
-  refresh("/crm", "/crm/empresas")
+  refresh("/crm", "/crm/empresas", `/admin/empresas/${companyId}`)
 }
 
 function reference(prefix: "COT" | "FAC") {
