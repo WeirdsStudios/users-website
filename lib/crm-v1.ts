@@ -282,5 +282,5 @@ export async function listCrmNotes(): Promise<CrmNote[]> {
 
 export function formatMoney(amount: number | null, currency = "MXN") {
   if (amount === null) return "—"
-  return new Intl.NumberFormat("es-MX", { style: "currency", currency, maximumFractionDigits: 0 }).format(amount)
+  return new Intl.NumberFormat("es-MX", { style: "currency", currency, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount)
 }

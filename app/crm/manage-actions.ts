@@ -50,6 +50,37 @@ export async function createCompany(formData: FormData) {
   refresh("/crm", "/crm/empresas")
 }
 
+export async function updateCompanyProfile(formData: FormData) {
+  await requireStaffIdentity()
+  const id = text(formData, "companyId", 60)
+  const name = text(formData, "name", 160)
+  if (!id || !name) throw new Error("Empresa inválida.")
+  const website = text(formData, "website", 240)
+  if (website) {
+    const url = new URL(website)
+    if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) throw new Error("El sitio debe ser una URL http o https sin credenciales.")
+  }
+  const { error } = await createAdminClient().from("crm_companies").update({
+    name, industry: text(formData, "industry", 120), website,
+    phone: text(formData, "phone", 40), billing_email: text(formData, "billingEmail", 160),
+  }).eq("id", id)
+  if (error) throw new Error("No se pudo actualizar la empresa.")
+  refresh("/crm", "/crm/empresas", `/admin/empresas/${id}`, "/crm/oportunidades", "/crm/cotizaciones", "/crm/proyectos")
+}
+
+export async function updateContactProfile(formData: FormData) {
+  await requireStaffIdentity()
+  const id = text(formData, "contactId", 60)
+  const companyId = text(formData, "companyId", 60)
+  const name = text(formData, "name", 160)
+  if (!id || !companyId || !name) throw new Error("Contacto inválido.")
+  const { error } = await createAdminClient().from("crm_contacts").update({
+    name, email: text(formData, "email", 160), phone: text(formData, "phone", 40), job_title: text(formData, "jobTitle", 120),
+  }).eq("id", id).eq("company_id", companyId)
+  if (error) throw new Error("No se pudo actualizar el contacto.")
+  refresh("/crm/empresas", `/admin/empresas/${companyId}`)
+}
+
 export async function createContact(formData: FormData) {
   const staff = await requireStaffIdentity()
   const companyId = text(formData, "companyId", 60)
@@ -74,7 +105,7 @@ export async function createOpportunity(formData: FormData) {
     expected_close_on: date(formData, "expectedCloseOn"), description: text(formData, "description", 4000),
     owner_user_id: staff.userId, created_by: staff.userId,
   })
-  refresh("/crm", "/crm/oportunidades")
+  refresh("/crm", "/crm/oportunidades", `/admin/empresas/${companyId}`)
 }
 
 export async function createProject(formData: FormData) {
@@ -102,7 +133,7 @@ export async function createTask(formData: FormData) {
     priority: text(formData, "priority", 20) ?? "normal", due_on: date(formData, "dueOn"),
     assignee_user_id: staff.userId, created_by: staff.userId,
   })
-  refresh("/crm", "/crm/proyectos", "/admin/agenda")
+  refresh("/crm", "/crm/proyectos", "/admin/agenda", ...(companyId ? [`/admin/empresas/${companyId}`] : []))
 }
 
 export async function createNote(formData: FormData) {
@@ -129,13 +160,18 @@ export async function createQuote(formData: FormData) {
   if (!companyId || !title) throw new Error("La cotización requiere empresa y título.")
   const subtotal = money(formData, "subtotal")
   const tax = money(formData, "tax")
+  const opportunityId = text(formData, "opportunityId", 60)
+  if (opportunityId) {
+    const { data: opportunity, error } = await createAdminClient().from("crm_opportunities").select("id").eq("id", opportunityId).eq("company_id", companyId).maybeSingle()
+    if (error || !opportunity) throw new Error("La oportunidad no pertenece a la empresa seleccionada.")
+  }
   await save("crm_quotes", {
-    company_id: companyId, opportunity_id: text(formData, "opportunityId", 60),
+    company_id: companyId, opportunity_id: opportunityId,
     reference: reference("COT"), title, subtotal, tax, total: subtotal + tax,
     currency: text(formData, "currency", 3) ?? "MXN", valid_until: date(formData, "validUntil"),
     notes: text(formData, "notes", 4000), created_by: staff.userId,
   })
-  refresh("/crm", "/crm/cotizaciones")
+  refresh("/crm", "/crm/cotizaciones", `/admin/empresas/${companyId}`)
 }
 
 export async function createInvoice(formData: FormData) {
