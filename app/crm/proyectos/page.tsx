@@ -44,7 +44,7 @@ export default async function ProjectsPage() {
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <p className="font-medium">{task.title}</p>
-                      <p className="mt-1 text-xs text-zinc-500">{[task.projectName ?? task.companyName, task.dueOn ? `vence ${task.dueOn}` : null, task.priority].filter(Boolean).join(" · ")}</p>
+                      <p className="mt-1 text-xs text-zinc-500">{[task.projectName ?? task.companyName ?? "Tarea interna", task.dueOn ? `vence ${task.dueOn}` : null, task.priority].filter(Boolean).join(" · ")}</p>
                     </div>
                     <form action={updateStatus} className="flex items-center gap-2">
                       <input name="table" type="hidden" value="crm_tasks" /><input name="id" type="hidden" value={task.id} />
@@ -76,11 +76,12 @@ export default async function ProjectsPage() {
           </CrmCard>
           <CrmCard id="nueva-tarea">
             <h2 className="text-lg font-semibold">Nueva tarea</h2>
+            <p className="mt-1 text-xs text-zinc-500">Si no eliges empresa ni proyecto, será una tarea interna de USERS.</p>
             <form action={createTask} className="mt-4 grid gap-3">
               <label className="grid gap-1 text-xs font-medium text-zinc-700">Proyecto (opcional)
                 <select className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm font-normal" name="projectId"><option value="">Sin proyecto</option>{projects.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)}</select>
               </label>
-              <label className="grid gap-1 text-xs font-medium text-zinc-700">Empresa
+              <label className="grid gap-1 text-xs font-medium text-zinc-700">Empresa (opcional)
                 <select className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm font-normal" name="companyId"><option value="">Sin empresa</option>{companies.map((company) => <option key={company.id} value={company.id}>{company.name}</option>)}</select>
               </label>
               <CrmField label="Tarea" name="title" required />

@@ -96,13 +96,13 @@ export async function createTask(formData: FormData) {
   const projectId = text(formData, "projectId", 60)
   const companyId = text(formData, "companyId", 60)
   const title = text(formData, "title", 240)
-  if (!title || (!projectId && !companyId)) throw new Error("La tarea requiere un proyecto o una empresa.")
+  if (!title) throw new Error("La tarea requiere un título.")
   await save("crm_tasks", {
     project_id: projectId, company_id: companyId, title,
     priority: text(formData, "priority", 20) ?? "normal", due_on: date(formData, "dueOn"),
     assignee_user_id: staff.userId, created_by: staff.userId,
   })
-  refresh("/crm", "/crm/proyectos")
+  refresh("/crm", "/crm/proyectos", "/admin/agenda")
 }
 
 export async function createNote(formData: FormData) {
@@ -203,5 +203,5 @@ export async function updateStatus(formData: FormData) {
       })
     }
   }
-  refresh("/crm", "/crm/empresas", "/crm/oportunidades", "/crm/proyectos", "/crm/cotizaciones")
+  refresh("/crm", "/crm/empresas", "/crm/oportunidades", "/crm/proyectos", "/crm/cotizaciones", "/admin/agenda")
 }
