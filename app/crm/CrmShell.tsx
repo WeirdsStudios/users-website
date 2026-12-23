@@ -60,6 +60,8 @@ export function CrmField({
         placeholder={placeholder}
         required={required}
         type={type}
+        step={type === "number" ? "0.01" : undefined}
+        min={type === "number" ? 0 : undefined}
       />
     </label>
   )

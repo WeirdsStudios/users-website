@@ -1,5 +1,5 @@
 import { requireStaffIdentity } from "@/lib/account-auth"
-import { CRM_STATUS_LABELS, formatMoney, listCrmCompanies, listCrmInvoices, listCrmQuotes } from "@/lib/crm-v1"
+import { CRM_STATUS_LABELS, formatMoney, listCrmCompanies, listCrmInvoices, listCrmQuotes, listCrmOpportunities } from "@/lib/crm-v1"
 import { createInvoice, createQuote, updateStatus } from "../manage-actions"
 import { CrmCard, CrmEmpty, CrmField, CrmShell, CrmSubmit } from "../CrmShell"
 
@@ -7,7 +7,7 @@ const quoteStatuses = Object.entries(CRM_STATUS_LABELS.quote) as [string, string
 const invoiceStatuses = Object.entries(CRM_STATUS_LABELS.invoice) as [string, string][]
 
 export default async function QuotesPage() {
-  const [staff, companies, quotes, invoices] = await Promise.all([requireStaffIdentity(), listCrmCompanies(), listCrmQuotes(), listCrmInvoices()])
+  const [staff, companies, quotes, invoices, opportunities] = await Promise.all([requireStaffIdentity(), listCrmCompanies(), listCrmQuotes(), listCrmInvoices(), listCrmOpportunities()])
   return (
     <CrmShell email={staff.email} title="Cotizaciones y facturas" description="Registra el compromiso comercial y el seguimiento de cobro. Esta V1 guarda el estado; la emisión fiscal y pagos se conectan después al proveedor elegido.">
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
@@ -46,10 +46,12 @@ export default async function QuotesPage() {
             <h2 className="text-lg font-semibold">Nueva cotización</h2>
             <form action={createQuote} className="mt-4 grid gap-3">
               <label className="grid gap-1 text-xs font-medium text-zinc-700">Empresa<select className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm font-normal" name="companyId" required><option value="">Selecciona una empresa</option>{companies.map((company) => <option key={company.id} value={company.id}>{company.name}</option>)}</select></label>
+              <label className="grid gap-1 text-xs font-medium text-zinc-700">Oportunidad (opcional)<select className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm font-normal" name="opportunityId"><option value="">Sin oportunidad</option>{opportunities.map((opportunity) => <option key={opportunity.id} value={opportunity.id}>{opportunity.companyName} · {opportunity.title}</option>)}</select></label>
               <CrmField label="Título" name="title" required />
               <CrmField label="Subtotal" name="subtotal" type="number" required />
               <CrmField label="IVA / impuestos" name="tax" type="number" />
               <CrmField label="Válida hasta" name="validUntil" type="date" />
+              <label className="grid gap-1 text-xs font-medium text-zinc-700">Notas y condiciones<textarea name="notes" className="min-h-24 rounded-lg border border-zinc-300 p-2 text-sm font-normal" maxLength={4000} /></label>
               <CrmSubmit>Crear cotización</CrmSubmit>
             </form>
           </CrmCard>
